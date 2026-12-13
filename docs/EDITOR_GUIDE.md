@@ -81,6 +81,18 @@ are in `data/`, the rules code in `systems/`, and what you see in `scenes/`. Its
 - Balance data (troops, buildings, classes and so on) lives in `res://data/`, as `.json` text files
   sorted by area.
 - Double-clicking a `.json` file opens it in Godot's text editor.
+- The character and RPG numbers are in `res://data/rpg/`. The ones you're most likely to change:
+
+  | File | What's in it |
+  |---|---|
+  | `constants.json` | stats, levels, HP and damage formulas, class stat weights, where Leadership can roll |
+  | `items.json` and `rpg_tables.json` | gear: names, damage, armour, prices, rarity odds, gear perks |
+  | `enemies.json` | the eight enemy types and their stat weights |
+  | `consumables.json` and `loot.json` | potions and what enemies drop |
+  | `class_passives.json` | each class's passive |
+
+- Run the tests after changing numbers (see section 6). A few tests check numbers against the Python
+  game, so a deliberate balance change can make one fail; tell Claude and it updates the test.
 
 **Code**
 - Double-click a `.gd` file to open it in the Script workspace. Feel free to look around.

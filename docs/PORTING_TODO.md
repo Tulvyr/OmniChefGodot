@@ -44,18 +44,18 @@ open ones are listed per step.
 
 ### Step 1: Shared character model and RPG data
 
-- [ ] Data loader: read `res://data` JSON and check it, so a bad file gives a clear error.
-- [ ] Seeded random numbers, so the same seed gives the same results (port `rng.py`).
-- [ ] **One character model for the player, Adventurers and Champions [S1].** Port `character.py`:
+- [x] Data loader: read `res://data` JSON and check it, so a bad file gives a clear error.
+- [x] Seeded random numbers, so the same seed gives the same results (port `rng.py`).
+- [x] **One character model for the player, Adventurers and Champions [S1].** Port `character.py`:
   - primary and secondary stats;
   - levels and progression;
   - class passives.
-- [ ] Add **Leadership** as the sixth secondary stat [S2].
-- [ ] Move **Renown** into the character model as a status, not a spendable stat [S3].
-- [ ] Classes, skills and techniques.
-- [ ] Items, equipment, gear perks, consumables and loot.
-- [ ] Enemies and creatures.
-- [ ] Rebuild the key stat and level tests from the Python suite as gdUnit4 tests.
+- [x] Add **Leadership** as the sixth secondary stat [S2].
+- [x] Move **Renown** into the character model as a status, not a spendable stat [S3].
+- [x] Classes, skills and techniques.
+- [x] Items, equipment, gear perks, consumables and loot.
+- [x] Enemies and creatures.
+- [x] Rebuild the key stat and level tests from the Python suite as gdUnit4 tests.
 
 **Answered (2026-12-12):**
 - **Leadership** is the sixth secondary stat. In your words: "leadership is meant to be used in army
@@ -79,6 +79,17 @@ open ones are listed per step.
    the six ranks Unknown, Recognized, Respected, Renowned, Famous, Legendary. It's separate from noble
    titles (Commoner up to King or Queen).
 5. True Words magic becomes its own step, 3b, after the 12x12 test fight.
+
+**Done (2026-12-12), 122 gdUnit4 tests passing.** Smaller choices made while building it:
+- Class Leadership weights for gear rolls: Paladin 1.4; Fighter and Bard 1.3; Cleric 1.1; Journeyman,
+  Barbarian, Ranger and Shaman 1.0; Druid, Magus, Oracle and Summoner 0.9; Artificer, Monk,
+  Occultist, Sorcerer, Witch, Warlock and Wizard 0.8; Rogue 0.7.
+- Enemies have Leadership 0, so their stats match the Python game exactly.
+- A Leadership skill gives no move in party fights.
+- New gear perk **Attuned (Leadership)**: helmet, necklace and back only, like Leadership itself.
+- Random rolls follow the same rules as Python but aren't the same rolls (Godot's dice differ).
+- Waiting for later steps: True Word skill books in loot and the True Words effects on hits (3b);
+  making custom items by hand (DM tools, step 10); pets.
 
 ### Step 2: Hex grid core (shared by both battle sizes)
 
