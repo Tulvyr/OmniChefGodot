@@ -1,0 +1,10 @@
+{
+  "RENOWN_TITLES": [
+    [0, "Unknown"],
+    [250, "Recognized"],
+    [750, "Respected"],
+    [1500, "Renowned"],
+    [3000, "Famous"],
+    [6000, "Legendary"]
+  ]
+}

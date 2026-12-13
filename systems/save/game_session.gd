@@ -13,6 +13,9 @@ const SAVE_VERSION: int = 1
 var seed_value: int = 0
 ## The game's main random stream. Rules are handed this (or a stream made from a key).
 var rng: GameRng = GameRng.from_seed(0)
+## Every character in the game (player, Adventurers, Champions), by character_id.
+var characters: Dictionary = {}
+var _next_character_number: int = 1
 
 
 static func create(seed_value_: int) -> GameSession:
@@ -22,11 +25,31 @@ static func create(seed_value_: int) -> GameSession:
 	return session
 
 
+## Give [param character] an id (if it has none) and add it to the game. Returns the id.
+func add_character(character: CharacterState) -> String:
+	if character.character_id.is_empty() or characters.has(character.character_id):
+		while characters.has("char_%d" % _next_character_number):
+			_next_character_number += 1
+		character.character_id = "char_%d" % _next_character_number
+		_next_character_number += 1
+	characters[character.character_id] = character
+	return character.character_id
+
+
+func get_character(character_id: String) -> CharacterState:
+	return characters.get(character_id) as CharacterState
+
+
 func to_dict() -> Dictionary:
+	var saved_characters: Array = []
+	for id: String in characters:
+		saved_characters.append((characters[id] as CharacterState).to_dict())
 	return {
 		"save_version": SAVE_VERSION,
 		"seed": str(seed_value),
 		"rng": rng.to_dict(),
+		"characters": saved_characters,
+		"next_character_number": _next_character_number,
 	}
 
 
@@ -40,4 +63,8 @@ static func from_dict(data: Dictionary) -> GameSession:
 	var session: GameSession = GameSession.new()
 	session.seed_value = int(str(data.get("seed", "0")))
 	session.rng = GameRng.from_dict(data.get("rng", {}) as Dictionary)
+	for entry: Variant in data.get("characters", []):
+		var character: CharacterState = CharacterState.from_dict(entry as Dictionary)
+		session.characters[character.character_id] = character
+	session._next_character_number = maxi(1, int(data.get("next_character_number", 1)))
 	return session
