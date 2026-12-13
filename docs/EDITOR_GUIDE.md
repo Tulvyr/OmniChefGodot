@@ -25,7 +25,7 @@ Godot starts in the **Project Manager**, a list of your projects.
 **The first time:**
 
 1. Click **Import**.
-2. Browse to `C:\Users\ckell\Desktop\AI stuff\Remake\OmniChefClaude\OmniChefGodot` and pick the file
+2. Browse to `C:\Users\ckell\Desktop\Godot Stuff\OmniChefGodot` and pick the file
    `project.godot`.
 3. Click **Import** (or **Import & Edit**). The editor opens.
 
