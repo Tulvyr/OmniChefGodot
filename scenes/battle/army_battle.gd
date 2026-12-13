@@ -235,7 +235,7 @@ func _refresh() -> void:
 			(button as Button).disabled = true
 		return
 	var actor: ArmyFighter = battle.current()
-	var whose: String = "Your move: " if not actor.controlled_by_ai else "Enemy turn: "
+	var whose: String = "Your move: " if actor.side == PLAYER_SIDE else "Enemy turn: "
 	_turn_label.text = "Round %d  |  %s%s" % [battle.round_number, whose, actor.display_name()]
 	_info_label.text = _describe(actor)
 	var mine: bool = _player_turn()
@@ -249,7 +249,7 @@ func _refresh() -> void:
 		_selected_key = actor.key
 		_shown_turn = turn_id
 	var picked: ArmyFighter = battle.fighter(_selected_key)
-	if picked != null and picked != actor and picked.is_active():
+	if mine and picked != null and picked != actor and picked.is_active():
 		_info_label.text = _describe(picked)
 	if mine:
 		(_buttons["skill"] as Button).disabled = battle.skill_moves(actor).is_empty()
@@ -605,14 +605,12 @@ func _draw() -> void:
 
 ## The turn order across the top: everyone still in the fight, the one acting now first.
 func _draw_turn_order(font: Font) -> void:
-	draw_string(font, Vector2(MAP_ORIGIN.x, 20.0), "Turn order (seed %d)   I infantry, A archers, C cavalry, H hero (gold edge: commander)" % seed_value,
+	draw_string(font, Vector2(MAP_ORIGIN.x, 20.0), "Turn order (seed %d): each army's regiments act right after its first hero.  I infantry, A archers, C cavalry, H hero" % seed_value,
 		HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.85, 0.85, 0.85))
 	var x: float = MAP_ORIGIN.x
-	var count: int = battle.order.size()
-	for step: int in range(count):
-		var fighter: ArmyFighter = battle.order[(battle.turn_index + step) % count]
-		if not fighter.is_active():
-			continue
+	var upcoming: Array[ArmyFighter] = battle.upcoming()
+	for step: int in range(upcoming.size()):
+		var fighter: ArmyFighter = upcoming[step]
 		if x > PANEL_LEFT - 70.0:
 			break
 		var color: Color = PLAYER_COLOR if fighter.side == ArmyBattle.SIDE_A else FOE_COLOR

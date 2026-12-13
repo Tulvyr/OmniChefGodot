@@ -303,7 +303,7 @@ func _refresh() -> void:
 		_selected_key = actor.key
 		_shown_turn = turn_id
 	var picked: BattleUnit = battle.fighter(_selected_key)
-	if picked != null and picked != actor and picked.is_active():
+	if mine and picked != null and picked != actor and picked.is_active():
 		_info_label.text = _describe(picked)
 	if mine:
 		(_buttons["skill"] as Button).disabled = battle.skill_moves(actor).is_empty()

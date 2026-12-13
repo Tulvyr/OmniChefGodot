@@ -11,7 +11,7 @@ func after_test() -> void:
 
 
 ## The screen (not in the tree, so the AI doesn't move) with your hero and militia next to an
-## enemy militia; your militia acts first.
+## enemy militia; it's your militia's turn (your hero has waited).
 func _screen() -> Node2D:
 	var screen: Node2D = auto_free((load(SCENE) as PackedScene).instantiate()) as Node2D
 	screen.call("_build_ui")
@@ -26,6 +26,8 @@ func _screen() -> Node2D:
 		dice.append(float(roll))
 	var battle: ArmyBattle = ArmyBattle.create(map, a, [map.grid.cell_of("J8"), map.grid.cell_of("J10")], b,
 		[map.grid.cell_of("J11")], GameRng.scripted(dice), {"ai_b": false})
+	if battle.current().key == "lead":
+		battle.wait()  # your hero goes first, then your regiments
 	screen.set("battle", battle)
 	return screen
 

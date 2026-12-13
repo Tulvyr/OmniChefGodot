@@ -1,7 +1,8 @@
 # ArmyBattle: regiments lose soldiers to damage and hit weaker when hurt, heavy losses may make
 # them flee (less often with Leadership), commanders pass on command when they fall, Rally,
 # retreats, and what the armies keep afterwards. Dice of 0.5 make the damage spread 0 and no
-# flee (at Leadership 0 the chance is exactly 50%).
+# flee (at Leadership 0 the chance is exactly 50%). Turn order: heroes by initiative, each
+# army's regiments right after its first hero, an army with no hero at the end of the round.
 extends GdUnitTestSuite
 
 const KIT: GDScript = preload("res://tests/battle/battle_test_kit.gd")
@@ -34,6 +35,44 @@ func _battle(a: ArmyState, cells_a: Array, b: ArmyState, cells_b: Array, dice: A
 		return cells
 	return ArmyBattle.create(map, a, to_cells.call(cells_a), b, to_cells.call(cells_b), GameRng.scripted(scripted),
 		{"ai_a": false, "ai_b": false})
+
+
+## Let everyone else wait until it's [param key]'s turn.
+func _until_turn_of(battle: ArmyBattle, key: String) -> void:
+	for _i: int in range(20):
+		if battle.current().key == key:
+			return
+		battle.wait()
+
+
+func _keys(fighters: Array[ArmyFighter]) -> Array:
+	var keys: Array = []
+	for each: ArmyFighter in fighters:
+		keys.append(each.key)
+	return keys
+
+
+func test_regiments_act_right_after_their_armys_first_hero() -> void:
+	var a: ArmyState = _army("left", [[KIT.hero("Lead", {"Sense": 3}), "player"], [KIT.hero("Slow", {"Sense": 1}), "champion"]],
+		[["militia", 100], ["scout_rider", 100], ["archer", 100]])
+	var b: ArmyState = _army("right", [[KIT.hero("Chief", {"Sense": 9}), "champion"]], [["axeman", 100]])
+	var battle: ArmyBattle = _battle(a, ["A1", "B1", "J10", "K10", "L10"], b, ["Z1", "J20"], KIT.rolls(0.5))
+	assert_array(_keys(battle.order)).is_equal(["chief", "axeman", "lead", "scout_rider", "archer", "militia", "slow"])
+	var c: ArmyState = _army("third", [], [["militia", 100]])
+	var leaderless: ArmyBattle = _battle(c, ["J10"], b, ["Z1", "J20"], KIT.rolls(0.5))
+	assert_array(_keys(leaderless.order)).is_equal(["chief", "axeman", "militia"])
+
+
+func test_when_the_first_hero_falls_the_regiments_follow_the_next() -> void:
+	var a: ArmyState = _army("left", [[KIT.hero("Lead", {"Sense": 6}, {"hp": 1}), "player"], [KIT.hero("Second", {"Sense": 2}), "champion"]],
+		[["militia", 100]])
+	var b: ArmyState = _army("right", [], [["archer", 100]])
+	var battle: ArmyBattle = _battle(a, ["J10", "A1", "J14"], b, ["J12"], KIT.rolls(0.5))
+	assert_array(_keys(battle.upcoming()).slice(0, 4)).is_equal(["lead", "militia", "second", "archer"])
+	_until_turn_of(battle, "archer")
+	battle.attack("lead")
+	assert_bool(battle.fighter("lead").is_active()).is_false()
+	assert_array(_keys(battle.upcoming()).slice(0, 3)).is_equal(["second", "militia", "archer"])
 
 
 func test_damage_kills_a_share_and_hurt_regiments_hit_weaker() -> void:
@@ -73,6 +112,7 @@ func test_leadership_makes_a_regiment_hold() -> void:
 	var b: ArmyState = _army("right", [[KIT.hero("Chief", {"Leadership": 100}), "adventurer"]], [["militia", 25]])
 	var battle: ArmyBattle = _battle(a, ["J10"], b, ["A1", "J11"], [0.9, 0.5, 0.1, 0.5, 0.3] + KIT.rolls(0.5))
 	assert_int(battle.leadership(ArmyBattle.SIDE_B)).is_equal(100)
+	_until_turn_of(battle, "militia")
 	var result: ActionResult = battle.attack("militia_2")
 	assert_str(result.message).contains("holds firm (25% chance to flee)")
 	assert_bool(battle.fighter("militia_2").fled).is_false()
@@ -83,7 +123,7 @@ func test_the_next_hero_takes_command_when_the_commander_falls() -> void:
 		[KIT.hero("Second", {"Leadership": 20}), "champion"]], [["militia", 100]])
 	var b: ArmyState = _army("right", [], [["scout_rider", 100]])
 	var battle: ArmyBattle = _battle(a, ["J10", "A1", "Z1"], b, ["J11"], KIT.rolls(0.5))
-	assert_str(battle.current().key).is_equal("scout_rider")
+	_until_turn_of(battle, "scout_rider")
 	var fell: Array = []
 	battle.hero_fell.connect(func(key: String, successor: String) -> void: fell.append([key, successor]))
 	var result: ActionResult = battle.attack("lead")
@@ -97,6 +137,7 @@ func test_an_army_with_no_hero_left_is_leaderless() -> void:
 	var a: ArmyState = _army("left", [[KIT.hero("Lead", {"Leadership": 50}, {"hp": 1}), "player"]], [["militia", 100]])
 	var b: ArmyState = _army("right", [], [["scout_rider", 100]])
 	var battle: ArmyBattle = _battle(a, ["J10", "Z1"], b, ["J11"], KIT.rolls(0.5))
+	_until_turn_of(battle, "scout_rider")
 	assert_str(battle.attack("lead").message).contains("no one left to lead it")
 	assert_int(battle.leadership(ArmyBattle.SIDE_A)).is_equal(0)
 	assert_str(battle.current().key).is_equal("militia")
@@ -122,11 +163,11 @@ func test_a_hero_rallies_a_battered_regiment() -> void:
 	var a: ArmyState = _army("left", [[KIT.hero("Lead"), "player"]], [["militia", 100]])
 	var b: ArmyState = _army("right", [], [["militia", 100]])
 	var battle: ArmyBattle = _battle(a, ["J8", "J10"], b, ["J11"], [0.5, 0.1, 0.9] + KIT.rolls(0.5))
-	assert_str(battle.current().key).is_equal("militia_2")
+	_until_turn_of(battle, "militia_2")
 	battle.attack("militia")
 	var hurt: int = a.troops[0].soldiers()
 	assert_int(hurt).is_less(80)
-	battle.wait()  # the left militia
+	_until_turn_of(battle, "lead")
 	assert_str(battle.current().key).is_equal("lead")
 	assert_array(battle.rally_targets(battle.current())).has_size(1)
 	var rallied: ActionResult = battle.rally("militia")
@@ -140,8 +181,7 @@ func test_a_hero_cuts_down_several_soldiers() -> void:
 	var a: ArmyState = _army("left", [[KIT.hero("Lead", {"Strength": 10}), "player"]], [["militia", 100]])
 	var b: ArmyState = _army("right", [], [["militia", 100]])
 	var battle: ArmyBattle = _battle(a, ["J10", "A1"], b, ["J11"], [0.5, 0.1, 0.05] + KIT.rolls(0.5))
-	battle.wait()
-	battle.wait()
+	_until_turn_of(battle, "lead")
 	assert_str(battle.current().key).is_equal("lead")
 	var hit: ActionResult = battle.attack("militia_2")
 	assert_bool(hit.ok).is_true()
@@ -161,6 +201,7 @@ func test_the_winners_heroes_gain_experience() -> void:
 	var a: ArmyState = _army("left", [[KIT.hero("Lead"), "player"]], [["militia", 100]])
 	var b: ArmyState = _army("right", [], [["militia", 25]])
 	var battle: ArmyBattle = _battle(a, ["A1", "J10"], b, ["J11"], [0.5, 0.9, 0.1, 0.5, 0.2])
+	_until_turn_of(battle, "militia")
 	battle.attack("militia_2")
 	assert_str(battle.outcome).is_equal(ArmyBattle.OUTCOME_VICTORY)
 	assert_int(int(battle.result()["experience"]["lead"])).is_equal(13)

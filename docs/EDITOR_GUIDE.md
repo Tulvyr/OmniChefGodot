@@ -89,6 +89,8 @@ seed (shown top left); a new one is picked every time you start.
 
 - **Turn order** runs along the top, the fighter acting now first. It's 60% Sense + 40% Agility,
   worked out once at the start. New characters have 0 Sense, so Agility decides at first.
+- **Auto battle and Orders:** the same as in the army battle (see "Letting units act on their
+  own" in the army battle section). Only heroes with a bow can Kite.
 - **Your turn** (the glowing blue token): blue tiles are where you can still walk (3 tiles; rough
   ground costs 2; walking next to an enemy stops you). Click one to move. You can move in several
   hops.
@@ -134,8 +136,12 @@ Wolf Riders.
   and the small letter above says what it is (I infantry, A archers, C cavalry). A diamond is a
   hero; a gold edge marks the army's commander. The green bar is HP. A grey "fled" ring marks
   where a regiment ran off the field.
-- **Turn order** runs along the top. Cavalry goes first, then archers, then infantry, then heroes
-  (by 60% Sense + 40% Agility).
+- **Turn order** runs along the top. Heroes from both armies go by initiative (60% Sense + 40%
+  Agility). Regiments have no stats of their own, so all of an army's regiments act right after
+  that army's first hero to act: cavalry first, then archers, then infantry (the numbers are
+  "initiative" under TYPES in `data/army/troop_combat.json`). The army's other heroes act at their
+  own place. An army with no hero left has its regiments act at the end of the round. If the first
+  hero falls, the regiments follow the next one.
 - **Your turn** (the glowing token): blue tiles are where it can walk. Infantry and archers move
   2, cavalry 4, heroes 3; rough ground costs 2, and walking next to an enemy stops you.
 - **Then one action:**
@@ -151,6 +157,21 @@ Wolf Riders.
   - **Retreat:** your whole army leaves the field and loses 5% of its soldiers on the way. The
     battle ends as "You retreated".
   - **Esc** cancels an Attack, Skill or Rally choice.
+- **Letting units act on their own** (works the same in the party fight):
+  - **Auto battle** (button, or the **A** key) hands your whole side to the same AI the enemy
+    uses. Press it again any time to take control back. Tokens on auto show a yellow "A".
+  - **Orders...** gives the selected unit a standing order. Click one of your tokens first to
+    select it (a white ring; you can do this even when it isn't your turn). While it has an order
+    it plays its own turns, with a short pause so you can follow it. Its letter shows on the token:
+    - **H Hold:** stays where it is; attacks an enemy in reach, otherwise defends.
+    - **G Guard area:** guards the tile it stood on. It attacks enemies that come within 3 tiles
+      of that spot, never leaving the area, and walks back to the spot when none are near.
+      (The 3 is `GUARD_RADIUS` in `data/battle/battle_grid.json`.)
+    - **T Target:** click an enemy after choosing it; the unit hunts that enemy every turn. When
+      the enemy is gone the order ends and the unit waits for you.
+    - **K Kite** (archers and other ranged units only): steps back from the nearest enemy and
+      then shoots, so it keeps its distance.
+    - **Manual** clears the order. An order also beats auto battle: a unit with one follows it.
 - **How damage works:** a regiment hits with all its standing soldiers, so a battered one hits
   weaker. When one attack kills half or more of a regiment, it may **flee**: 50% with no
   Leadership, less with more (your Hero has 40 Leadership, so about 36%).

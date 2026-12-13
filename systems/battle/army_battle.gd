@@ -2,8 +2,12 @@ class_name ArmyBattle
 extends RefCounted
 ## A turn-based battle between two armies on the 26×26 army grid.
 ##
-## Every regiment and every hero is one token on one hex. They act one at a time in initiative
-## order (heroes: 0.6 × Sense + 0.4 × Agility; regiments: their type's initiative), worked out once.
+## Every regiment and every hero is one token on one hex. They act one at a time. Heroes go in
+## initiative order (0.6 × Sense + 0.4 × Agility). Regiments have no stats of their own, so an
+## army's regiments all act right after its first hero to act (its highest-initiative hero still
+## standing), ordered among themselves by their type's number in troop_combat.json (cavalry
+## first). An army with no hero left has its regiments act at the end of the round. Ties are
+## settled by a seeded roll. The order is worked out each round, and again when a hero falls.
 ## On its turn a token may [method move] up to its speed, then takes one action: [method attack],
 ## [method rally] or [method use_skill] (heroes), [method defend] or [method wait]. Any action
 ## ends the turn. [method retreat] pulls the whole army out.
@@ -42,6 +46,10 @@ var units: Array[ArmyFighter] = []
 var order: Array[ArmyFighter] = []
 var round_number: int = 1
 var turn_index: int = 0
+## Keys of the tokens that have had their turn this round.
+var _acted: Dictionary = {}
+## A hero fell this turn, so the order is worked out again when the turn ends.
+var _reorder: bool = false
 var turn: HexTurn
 var outcome: String = OUTCOME_ONGOING
 var events: Array[Dictionary] = []
@@ -98,9 +106,7 @@ static func create(map_: HexMap, army_a: ArmyState, cells_a: Array, army_b: Army
 	for each: ArmyFighter in battle.units:
 		each.initiative = BattleRules.initiative(each.hero) if each.is_hero() else TroopCatalog.initiative(each.troop.troop_id)
 		each.tiebreak = rng_.next_float()
-	battle.order = battle.units.duplicate()
-	battle.order.sort_custom(func(a: ArmyFighter, b: ArmyFighter) -> bool:
-		return a.initiative > b.initiative or (a.initiative == b.initiative and a.tiebreak > b.tiebreak))
+	battle.order = battle.build_order()
 	battle._record("battle", null, null, 0, "%s (Leadership %d) against %s (Leadership %d)" % [army_a.name,
 		battle.leadership(SIDE_A), army_b.name, battle.leadership(SIDE_B)])
 	battle._check_outcome()
@@ -542,7 +548,69 @@ func _flee_check(troop_fighter: ArmyFighter, killed: int, before: int) -> String
 	return "; %s holds firm (%.0f%% chance to flee)" % [troop_fighter.display_name(), chance * 100.0]
 
 
+## The round's turn order: heroes by initiative, each army's regiments straight after its first
+## hero still standing (or at the end if it has none), by type number. Everyone is listed, those
+## out of the fight too (they're skipped).
+func build_order() -> Array[ArmyFighter]:
+	var by_initiative: Callable = func(a: ArmyFighter, b: ArmyFighter) -> bool:
+		return a.initiative > b.initiative or (a.initiative == b.initiative and a.tiebreak > b.tiebreak)
+	var heroes: Array[ArmyFighter] = []
+	var regiments: Dictionary = {SIDE_A: [] as Array[ArmyFighter], SIDE_B: [] as Array[ArmyFighter]}
+	for each: ArmyFighter in units:
+		if each.is_hero():
+			heroes.append(each)
+		else:
+			(regiments[each.side] as Array[ArmyFighter]).append(each)
+	heroes.sort_custom(by_initiative)
+	var result: Array[ArmyFighter] = []
+	var placed: Dictionary = {}
+	for side: String in [SIDE_A, SIDE_B]:
+		(regiments[side] as Array[ArmyFighter]).sort_custom(by_initiative)
+	for hero_fighter: ArmyFighter in heroes:
+		result.append(hero_fighter)
+		if hero_fighter.is_active() and not placed.has(hero_fighter.side):
+			placed[hero_fighter.side] = true
+			result.append_array(regiments[hero_fighter.side] as Array[ArmyFighter])
+	for side: String in [SIDE_A, SIDE_B]:
+		if not placed.has(side):
+			result.append_array(regiments[side] as Array[ArmyFighter])
+	return result
+
+
+## Who acts next: the rest of this round, then the next round as things stand.
+func upcoming() -> Array[ArmyFighter]:
+	var result: Array[ArmyFighter] = []
+	if is_over():
+		return result
+	result.append(current())
+	for step: int in range(turn_index + 1, order.size()):
+		if order[step].is_active() and not _acted.has(order[step].key):
+			result.append(order[step])
+	for each: ArmyFighter in build_order():
+		if each.is_active():
+			result.append(each)
+	return result
+
+
+## After a hero falls: work the order out again, keeping whoever hasn't acted yet this round
+## (anyone the new order puts behind the current turn moves to just after it).
+func _rebuild_order() -> void:
+	var now: ArmyFighter = order[turn_index]
+	order = build_order()
+	var waiting: Array[ArmyFighter] = []
+	var index: int = order.find(now)
+	for step: int in range(index):
+		if order[step].is_active() and not _acted.has(order[step].key):
+			waiting.append(order[step])
+	for each: ArmyFighter in waiting:
+		order.erase(each)
+	turn_index = order.find(now)
+	for offset: int in range(waiting.size()):
+		order.insert(turn_index + 1 + offset, waiting[offset])
+
+
 func _hero_down(fallen: ArmyFighter) -> String:
+	_reorder = true
 	fallen.last_cell = map.cell_of(fallen.key)
 	map.remove(fallen.key)
 	var was_commander: bool = fallen.army.commander_id == fallen.character().character_id
@@ -581,6 +649,9 @@ func _end_turn() -> void:
 	_check_outcome()
 	if is_over():
 		return
+	if _reorder:
+		_reorder = false
+		_rebuild_order()
 	_advance_index()
 	if not is_over():
 		_begin_turn()
@@ -594,7 +665,9 @@ func _advance_index() -> void:
 			_end_round()
 			if is_over():
 				return
-		if order[turn_index].is_active():
+			_acted.clear()
+			order = build_order()
+		if order[turn_index].is_active() and not _acted.has(order[turn_index].key):
 			return
 	_check_outcome()
 
@@ -607,6 +680,7 @@ func _begin_turn() -> void:
 			return
 		actor = order[turn_index]
 	actor.defending = false
+	_acted[actor.key] = true
 	turn = HexTurn.begin(actor.key, actor.speed())
 	_record("turn", actor, null, 0, "%s's turn" % actor.display_name())
 

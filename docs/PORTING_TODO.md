@@ -278,8 +278,15 @@ building it:
   army +5% damage (player, Champion), +3% (Adventurer) or 0 (generic commander, who instead gives
   +15% to the troops their building trains, +20% for siege). Heroes can Rally (heal a regiment
   within 3 tiles by 15% of its full HP, never past where it started the battle; every 3 rounds).
-- Turn order: regiments by type (cavalry 6, archers 4, infantry 3, ...), heroes by 60% Sense +
-  40% Agility, ties settled by a seeded roll.
+- Turn order (changed after you played it): heroes by 60% Sense + 40% Agility; each army's
+  regiments act right after its first hero to act, by type (cavalry 6, archers 4, infantry 3, ...);
+  an army with no hero left goes at the end of the round; ties settled by a seeded roll. Worked out
+  each round and again when a hero falls. (Heroes leading armies will be much higher level later.)
+- Auto battle and standing orders (your request after playing it), in both battles: Auto battle
+  (button or A) hands your side to the AI and back; Orders on a selected unit: Hold, Guard area
+  (radius 3, in battle_grid.json), Target (ends when the target is gone) and Kite (ranged only).
+  The rules are in `systems/battle/unit_orders.gd`, and both AIs follow a unit's order first, so
+  auto-resolve can use them later.
 - Fleeing regiments leave the field but stay in the army. Wiped-out regiments and fallen heroes
   are removed from the army after the battle [R11].
 - Losses: 40% of a regiment's lost soldiers are wounded (they heal in a town at 25% of the
