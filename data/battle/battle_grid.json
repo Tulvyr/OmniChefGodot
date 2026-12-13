@@ -1,0 +1,12 @@
+{
+  "_about": "Grid rules for party battles (step 3). The combat numbers (crits, dodge, techniques...) are in data/rpg/battle.json.",
+  "INITIATIVE_WEIGHTS": {
+    "Sense": 0.6,
+    "Agility": 0.4
+  },
+  "UNIT_SPEED": 3,
+  "FLEE_FROM_EDGE_ONLY": true,
+  "SPELL_RANGE": 4,
+  "SUPPORT_RANGE": 1,
+  "AI_RANGED_PREFERRED_DISTANCE": 3
+}
