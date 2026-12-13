@@ -11,6 +11,10 @@ Left out:
 - constants built from rpg_tables.json, which is already copied to data/rpg/rpg_tables.json;
 - constants that only name Python attributes.
 
+Since step 1 the JSON is edited by hand (Leadership was added), so the files are now the source of
+truth. This script won't overwrite an existing file unless you add --force; it stays as a record
+of where each value came from.
+
 JSON has no tuples, sets or non-string keys, so:
 - tuples and frozensets become lists (sets sorted);
 - int keys become strings ("1");
@@ -121,10 +125,12 @@ def to_json(value: Any) -> Any:
 
 
 def main() -> int:
-    if len(sys.argv) != 3:
+    args = [a for a in sys.argv[1:] if a != "--force"]
+    force = "--force" in sys.argv[1:]
+    if len(args) != 2:
         print(__doc__)
         return 2
-    project, out_dir = Path(sys.argv[1]).resolve(), Path(sys.argv[2]).resolve()
+    project, out_dir = Path(args[0]).resolve(), Path(args[1]).resolve()
     sys.path.insert(0, str(project))
     out_dir.mkdir(parents=True, exist_ok=True)
     for module_name, file_name in MODULES.items():
@@ -133,6 +139,10 @@ def main() -> int:
         data = {name: to_json(getattr(module, name)) for name in names}
         if not data:
             print(f"{module_name}: nothing to export")
+            continue
+        target = out_dir / f"{file_name}.json"
+        if target.exists() and not force:
+            print(f"{file_name}.json exists; skipped (use --force to overwrite hand edits)")
             continue
         text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"
         (out_dir / f"{file_name}.json").write_text(text, encoding="utf-8", newline="\n")

@@ -24,7 +24,7 @@ func test_core_constants() -> void:
 	var constants: Dictionary = _load("constants")
 	assert_int(int(constants["MAX_LEVEL"])).is_equal(100)
 	assert_array(constants["PRIMARY_STATS"]).contains_exactly(["Strength", "Agility", "Vitality", "Intellect", "Will"])
-	assert_array(constants["SECONDARY_STATS"]).has_size(5)
+	assert_array(constants["SECONDARY_STATS"]).has_size(6)
 	assert_array(constants["CLASSES"]).has_size(20)
 	assert_array(constants["QUALITIES"]).contains(["Common", "Legendary"])
 
@@ -44,7 +44,7 @@ func test_every_enemy_type_has_a_template() -> void:
 	for enemy_type: Variant in enemies["ENEMY_TYPES"]:
 		assert_bool(templates.has(enemy_type)).override_failure_message("no template for %s" % enemy_type).is_true()
 		var template: Dictionary = templates[enemy_type]
-		assert_int((template["stat_weights"] as Dictionary).size()).is_equal(10)
+		assert_int((template["stat_weights"] as Dictionary).size()).is_equal(11)
 
 
 func test_consumables_and_loot_agree() -> void:
