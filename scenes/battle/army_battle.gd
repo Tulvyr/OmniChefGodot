@@ -11,6 +11,9 @@ extends Node2D
 ##   and then click one.
 ## - Heroes also have Rally (a green ring marks regiments it can lift) and their combat Skill.
 ## - Defend, End turn and Retreat act at once. Esc cancels a choice.
+## - Click one of your tokens to select it; Orders gives it a standing order (Hold, Guard area,
+##   Target, Kite) so it plays its own turns until you set it back to Manual. Auto battle (or the
+##   A key) hands your whole army to the AI and back, at any time.
 
 const MAP_ORIGIN: Vector2 = Vector2(12.0, 64.0)
 const HEX_SIZE: float = 16.0
@@ -22,6 +25,7 @@ const TERRAIN_COLORS: Dictionary = {
 	"rough": Color(0.52, 0.40, 0.22),
 	"blocking": Color(0.14, 0.14, 0.16),
 }
+const PLAYER_SIDE: String = ArmyBattle.SIDE_A
 const PLAYER_COLOR: Color = Color(0.28, 0.55, 0.95)
 const FOE_COLOR: Color = Color(0.85, 0.30, 0.25)
 const TYPE_LETTERS: Dictionary = {"infantry": "I", "ranged": "A", "cavalry": "C", "flyer": "F", "sappers": "S",
@@ -33,6 +37,9 @@ var seed_value: int = 1
 ## "skill:<name>".
 var mode: String = ""
 var _busy: bool = false
+## Your token whose details are shown and which Orders applies to.
+var _selected_key: String = ""
+var _shown_turn: String = ""
 
 var _turn_label: Label
 var _info_label: Label
@@ -40,6 +47,7 @@ var _hint_label: Label
 var _log: RichTextLabel
 var _buttons: Dictionary = {}
 var _skill_menu: PopupMenu
+var _orders_menu: PopupMenu
 var _end_panel: PanelContainer
 var _end_title: Label
 var _end_text: Label
@@ -60,6 +68,7 @@ func _start(new_seed: int) -> void:
 	_log.clear()
 	_end_panel.visible = false
 	mode = ""
+	_selected_key = ""
 	if battle == null:
 		_hint_label.text = "The test battle couldn't be built: " + " ".join(errors)
 		return
@@ -88,7 +97,7 @@ func _build_ui() -> void:
 	grid.columns = 3
 	column.add_child(grid)
 	for spec: Array in [["attack", "Attack"], ["skill", "Skill"], ["rally", "Rally"], ["defend", "Defend"],
-			["end", "End turn"], ["retreat", "Retreat"]]:
+			["end", "End turn"], ["retreat", "Retreat"], ["orders", "Orders..."], ["auto", "Auto battle: off"]]:
 		var button: Button = Button.new()
 		button.text = str(spec[1])
 		button.custom_minimum_size = Vector2(150, 32)
@@ -116,6 +125,9 @@ func _build_ui() -> void:
 	_skill_menu = PopupMenu.new()
 	_skill_menu.id_pressed.connect(_on_skill_chosen)
 	layer.add_child(_skill_menu)
+	_orders_menu = PopupMenu.new()
+	_orders_menu.id_pressed.connect(_on_order_chosen)
+	layer.add_child(_orders_menu)
 	_end_panel = PanelContainer.new()
 	_end_panel.position = Vector2(170.0, 170.0)
 	_end_panel.custom_minimum_size = Vector2(460.0, 300.0)
@@ -167,20 +179,33 @@ func _to_menu() -> void:
 
 
 func _player_turn() -> bool:
-	return battle != null and not battle.is_over() and not battle.current().controlled_by_ai and not _busy
+	return battle != null and not battle.is_over() and not _plays_itself(battle.current()) and not _busy
 
 
-## Let the goblins act, one at a time with a short pause so you can follow them.
+## The AI plays it (an enemy, or yours on auto battle), or it has a standing order.
+func _plays_itself(fighter: ArmyFighter) -> bool:
+	return fighter.controlled_by_ai or UnitOrders.has_order(fighter)
+
+
+## Let the goblins (and your units on orders or auto battle) act, one at a time with a short
+## pause so you can follow them.
 func _run_ai() -> void:
 	if _busy:
 		return
 	_busy = true
-	while battle != null and not battle.is_over() and battle.current().controlled_by_ai:
+	while battle != null and not battle.is_over() and _plays_itself(battle.current()):
 		_refresh()
 		await get_tree().create_timer(AI_DELAY).timeout
-		if battle == null:
+		if battle == null or battle.is_over() or not _plays_itself(battle.current()):
 			break
-		var acted: ActionResult = ArmyAI.take_turn(battle)
+		var acted: ActionResult
+		if battle.current().controlled_by_ai:
+			acted = ArmyAI.take_turn(battle)
+		else:
+			acted = UnitOrders.take_turn(battle)
+			if acted == null:
+				_hint_label.text = "%s's target is gone, so its order ended." % battle.current().display_name()
+				break
 		if not acted.ok and not battle.is_over():
 			battle.wait()
 	_busy = false
@@ -216,13 +241,24 @@ func _refresh() -> void:
 	var mine: bool = _player_turn()
 	for button: Variant in _buttons.values():
 		(button as Button).disabled = not mine
+	(_buttons["orders"] as Button).disabled = false
+	(_buttons["auto"] as Button).disabled = false
+	(_buttons["auto"] as Button).text = "Auto battle: %s (A)" % ("ON" if UnitOrders.side_auto(battle, PLAYER_SIDE) else "off")
+	var turn_id: String = "%d:%d" % [battle.round_number, battle.turn_index]
+	if mine and turn_id != _shown_turn:
+		_selected_key = actor.key
+		_shown_turn = turn_id
+	var picked: ArmyFighter = battle.fighter(_selected_key)
+	if picked != null and picked != actor and picked.is_active():
+		_info_label.text = _describe(picked)
 	if mine:
 		(_buttons["skill"] as Button).disabled = battle.skill_moves(actor).is_empty()
 		(_buttons["rally"] as Button).disabled = not actor.is_hero()
 		if mode.is_empty():
 			_hint_label.text = "Click a blue tile to move (%d movement left), or a red-ringed enemy to attack." % battle.turn.movement_left
-	else:
-		_hint_label.text = "The goblins are moving..."
+	elif mode != "order_target":
+		_hint_label.text = "The goblins are moving..." if actor.side != PLAYER_SIDE else "%s acts on its own (%s)." % [
+			actor.display_name(), "auto battle" if actor.controlled_by_ai else UnitOrders.describe(actor, battle)]
 
 
 func _describe(fighter: ArmyFighter) -> String:
@@ -245,6 +281,8 @@ func _describe(fighter: ArmyFighter) -> String:
 			troop.soldiers(), troop.max_soldiers])
 		lines.append("Speed %d, reach %d, armour %d%%, %.1f damage per soldier%s" % [fighter.speed(), fighter.reach(),
 			int(stats["armour_percent"]), float(stats["damage_per_soldier"]), ", holding ground" if fighter.defending else ""])
+	if fighter.side == PLAYER_SIDE:
+		lines.append("Orders: %s" % UnitOrders.describe(fighter, battle))
 	lines.append("%s: Leadership %d%s, strength %d%%" % [army.name, army.leadership(),
 		" (leaderless)" if army.leaderless else "", roundi(battle.strength(fighter.side) * 100.0)])
 	return "\n".join(lines)
@@ -294,6 +332,12 @@ func _on_event(event: Dictionary) -> void:
 
 
 func _on_button(which: String) -> void:
+	if which == "auto":
+		_toggle_auto()
+		return
+	if which == "orders":
+		_open_orders()
+		return
 	if not _player_turn():
 		return
 	var actor: ArmyFighter = battle.current()
@@ -333,6 +377,59 @@ func _on_button(which: String) -> void:
 	queue_redraw()
 
 
+## Hand your whole army to the AI, or take it back.
+func _toggle_auto() -> void:
+	if battle == null or battle.is_over():
+		return
+	UnitOrders.set_side_auto(battle, PLAYER_SIDE, not UnitOrders.side_auto(battle, PLAYER_SIDE))
+	mode = ""
+	_refresh()
+	_run_ai()
+
+
+func _selected() -> ArmyFighter:
+	var picked: ArmyFighter = battle.fighter(_selected_key) if battle != null else null
+	if picked == null or not picked.is_active() or picked.side != PLAYER_SIDE:
+		return null
+	return picked
+
+
+func _open_orders() -> void:
+	if battle == null or battle.is_over():
+		return
+	var picked: ArmyFighter = _selected()
+	if picked == null:
+		_hint_label.text = "Click one of your tokens first, then Orders."
+		return
+	_orders_menu.clear()
+	_orders_menu.add_item("Manual (no order)", 0)
+	_orders_menu.add_item("Hold: stay put, attack what's in reach, else defend", 1)
+	_orders_menu.add_item("Guard area: attack enemies within %d tiles, then return" % GameDataStore.shared().int_value("battle/battle_grid", "GUARD_RADIUS"), 2)
+	_orders_menu.add_item("Target: hunt one enemy (click it next)", 3)
+	_orders_menu.add_item("Kite: step back from enemies, then shoot", 4)
+	_orders_menu.set_item_disabled(4, picked.reach() <= 1)
+	_orders_menu.popup(Rect2i(Vector2i(int(PANEL_LEFT), 230), Vector2i(10, 10)))
+
+
+func _on_order_chosen(id: int) -> void:
+	var picked: ArmyFighter = _selected()
+	if picked == null:
+		return
+	if id == 0:
+		UnitOrders.clear(picked)
+		_hint_label.text = "%s is back under your control." % picked.display_name()
+	elif id == 3:
+		mode = "order_target"
+		_hint_label.text = "Target: click the enemy %s should hunt (Esc to cancel)." % picked.display_name()
+		queue_redraw()
+		return
+	else:
+		var given: ActionResult = UnitOrders.give(battle, picked, [UnitOrders.HOLD, UnitOrders.GUARD, UnitOrders.TARGET, UnitOrders.KITE][id - 1])
+		_hint_label.text = given.message
+	_refresh()
+	_run_ai()
+
+
 func _on_skill_chosen(id: int) -> void:
 	if not _player_turn():
 		return
@@ -352,17 +449,36 @@ func _unhandled_input(event: InputEvent) -> void:
 		if key.pressed and not key.echo and key.keycode == KEY_ESCAPE and not mode.is_empty():
 			mode = ""
 			_refresh()
+		elif key.pressed and not key.echo and key.keycode == KEY_A:
+			_toggle_auto()
 		return
 	if not (event is InputEventMouseButton):
 		return
 	var click: InputEventMouseButton = event as InputEventMouseButton
-	if not click.pressed or click.button_index != MOUSE_BUTTON_LEFT or not _player_turn():
+	if not click.pressed or click.button_index != MOUSE_BUTTON_LEFT or battle == null or battle.is_over():
 		return
 	var cell: Vector2i = _cell_at(click.position)
 	if cell == HexGrid.NO_CELL:
 		return
 	var actor: ArmyFighter = battle.current()
 	var who: ArmyFighter = battle.fighter(battle.map.occupant_at(cell)) if battle.map.is_occupied(cell) else null
+	if mode == "order_target":
+		if who != null and who.side != PLAYER_SIDE and _selected() != null:
+			var given: ActionResult = UnitOrders.give(battle, _selected(), UnitOrders.TARGET, who.key)
+			mode = ""
+			_hint_label.text = given.message
+			_refresh()
+			_run_ai()
+		else:
+			_hint_label.text = "Click an enemy to hunt, or press Esc to cancel."
+		return
+	if not _player_turn():
+		# Not your move: you can still look at tokens and pick one of yours for Orders.
+		if who != null:
+			if who.side == PLAYER_SIDE:
+				_selected_key = who.key
+			_info_label.text = _describe(who)
+		return
 	if mode == "rally":
 		if who != null and who.side == actor.side:
 			_after_action(battle.rally(who.key))
@@ -379,7 +495,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		_hint_label.text = "Click a red-ringed enemy, or press Esc to cancel."
 		return
 	if who != null:
+		if who.side == PLAYER_SIDE:
+			_selected_key = who.key
 		_info_label.text = _describe(who)
+		queue_redraw()
 		return
 	if battle.reachable_cells().has(cell):
 		var moved: ActionResult = battle.move(cell)
@@ -417,7 +536,9 @@ func _draw() -> void:
 	var reach: Dictionary = battle.reachable_cells() if mine else {}
 	var targets: Array[ArmyFighter] = []
 	var rallied: Array[ArmyFighter] = []
-	if mine and mode == "rally":
+	if mode == "order_target":
+		targets = battle.opponents(actor) if actor.side == PLAYER_SIDE else battle.opponents(battle.units[0])
+	elif mine and mode == "rally":
 		rallied = battle.rally_targets(actor)
 	elif mine:
 		targets = battle.targets(actor)
@@ -470,6 +591,15 @@ func _draw() -> void:
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * fighter.hp_ratio(), bar.size.y)), Color(0.3, 0.9, 0.35))
 		if fighter.defending:
 			draw_arc(center, HEX_SIZE * 0.5, PI * 1.1, PI * 1.9, 8, Color(0.8, 0.9, 1.0), 2.0)
+		if fighter.key == _selected_key and fighter.side == PLAYER_SIDE:
+			draw_arc(center, HEX_SIZE * 1.0, 0.0, TAU, 24, Color(1, 1, 1, 0.8), 1.0)
+		var order_letter: String = UnitOrders.letter(fighter)
+		if fighter.controlled_by_ai and fighter.side == PLAYER_SIDE and order_letter.is_empty():
+			order_letter = "A"
+		if not order_letter.is_empty():
+			draw_rect(Rect2(center + Vector2(HEX_SIZE * 0.35, -HEX_SIZE * 0.95), Vector2(10, 11)), Color(0.1, 0.1, 0.1, 0.85))
+			draw_string(font, center + Vector2(HEX_SIZE * 0.35 + 1.0, -HEX_SIZE * 0.95 + 9.0), order_letter,
+				HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(1.0, 0.9, 0.3))
 	_draw_turn_order(font)
 
 

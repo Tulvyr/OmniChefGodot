@@ -46,6 +46,9 @@ var invisible: bool = false
 var last_stand_used: bool = false
 ## Fractions of regenerated HP and mana carried between rounds.
 var regen_carry: Dictionary = {"hp": 0.0, "mana": 0.0}
+## A standing order ([UnitOrders]): {} for none (you or the AI decide), or {"kind": hold, guard,
+## target or kite, ...}.
+var order: Dictionary = {}
 
 
 static func _data() -> GameDataStore:

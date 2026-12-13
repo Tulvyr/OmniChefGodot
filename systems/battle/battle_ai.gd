@@ -50,6 +50,9 @@ static func take_turn(battle: PartyBattle) -> ActionResult:
 	var actor: BattleUnit = battle.current()
 	if actor.is_bound():
 		return battle.struggle()
+	var ordered: ActionResult = UnitOrders.take_turn(battle)
+	if ordered != null:
+		return ordered
 	var item: String = _choose_item(actor)
 	if not item.is_empty():
 		return battle.use_item(item)

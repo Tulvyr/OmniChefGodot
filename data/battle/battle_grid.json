@@ -8,5 +8,7 @@
   "FLEE_FROM_EDGE_ONLY": true,
   "SPELL_RANGE": 4,
   "SUPPORT_RANGE": 1,
-  "AI_RANGED_PREFERRED_DISTANCE": 3
+  "AI_RANGED_PREFERRED_DISTANCE": 3,
+  "_orders": "Standing orders (both battles): a unit on Guard area attacks enemies that come within GUARD_RADIUS tiles of the spot it was told to guard, then goes back to it.",
+  "GUARD_RADIUS": 3
 }

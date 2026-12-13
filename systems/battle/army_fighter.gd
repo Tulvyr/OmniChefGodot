@@ -22,6 +22,8 @@ var start_hp: int = 0
 var start_soldiers: int = 0
 ## Where it stood when it fled or fell (it's off the map then).
 var last_cell: Vector2i = HexGrid.NO_CELL
+## A standing order ([UnitOrders]): {} for none, or {"kind": hold, guard, target or kite, ...}.
+var order: Dictionary = {}
 
 
 static func for_troop(key_: String, troop_: TroopState, army_: ArmyState, side_: String, ai: bool) -> ArmyFighter:

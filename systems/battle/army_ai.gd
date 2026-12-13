@@ -20,6 +20,9 @@ static func take_turn(battle: ArmyBattle) -> ActionResult:
 	var actor: ArmyFighter = battle.current()
 	if actor == null:
 		return ActionResult.failure("The battle is over.")
+	var ordered: ActionResult = UnitOrders.take_turn(battle)
+	if ordered != null:
+		return ordered
 	if actor.is_hero():
 		var rallied: ActionResult = _try_rally(battle, actor)
 		if rallied != null:
