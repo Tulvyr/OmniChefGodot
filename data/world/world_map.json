@@ -1,0 +1,88 @@
+{
+  "_about": "The step 5 world map: its size and how it is generated, in the order the generator runs. docs/WORLD_GENERATION.md explains each stage in plain words. Percents are of the whole map unless they say otherwise.",
+
+  "SIZES": {
+    "small": [96, 60],
+    "standard": [128, 80],
+    "large": [160, 100],
+    "huge": [200, 125]
+  },
+  "DEFAULT_SIZE": "standard",
+
+  "_plates": "Stage 1: the map is split into tectonic plates. Each is continental (land) or oceanic and drifts one way. More plates on bigger maps.",
+  "PLATES_PER_1000_HEXES": 1.6,
+  "MIN_PLATES": 10,
+  "PLATE_BORDER_WOBBLE": 4.0,
+
+  "_elevation": "Stage 2: height. Continental plates sit high, oceanic ones low, with noise on top. Where plates push together the land is raised (mountain ranges, island arcs); where they pull apart it sinks a little. Then the sea level is set so LAND_PERCENT of the map is land.",
+  "LAND_PERCENT": 38,
+  "CONTINENTAL_HEIGHT": 0.55,
+  "OCEANIC_HEIGHT": 0.22,
+  "NOISE_STRENGTH": 0.32,
+  "NOISE_FREQUENCY": 0.045,
+  "COLLISION_UPLIFT": 0.45,
+  "ISLAND_ARC_UPLIFT": 0.30,
+  "RIFT_DROP": 0.10,
+  "UPLIFT_REACH": 3,
+  "EDGE_OCEAN_HEXES": 3,
+
+  "_relief": "Stage 3: hills and mountains, picked by how steep the land is compared with its neighbours (plus a little for height), as a share of the land.",
+  "MOUNTAIN_PERCENT_OF_LAND": 8,
+  "HILLS_PERCENT_OF_LAND": 16,
+  "RELIEF_HEIGHT_WEIGHT": 0.12,
+
+  "_climate": "Stages 4 and 5: temperature falls from the equator (the middle row) to the poles and with height. Winds carry rain inland from the sea, by latitude band: easterly near the equator and the poles, westerly between. Mountains wring the rain out, so the land behind them is dry.",
+  "TEMPERATURE_HEIGHT_DROP": 0.35,
+  "TEMPERATURE_NOISE": 0.08,
+  "WIND_BANDS": [[0.0, 0.33, -1], [0.33, 0.70, 1], [0.70, 1.01, -1]],
+  "RAIN_PER_HEX": 0.10,
+  "MOUNTAIN_RAIN": 0.45,
+  "HILLS_RAIN": 0.20,
+  "RAIN_NOISE": 0.15,
+
+  "_biomes": "Stage 6: each land hex's biome. Hills and mountains are their own biomes. Otherwise temperature and rainfall decide (checked top to bottom, first match wins). Flat shore hexes that would be plains or desert become coast. The magical biomes are rare patches: volcanic near colliding plates, leylands in low basins, astral anywhere, primeval in old forests.",
+  "BIOME_RULES": [
+    {"biome": "tundra", "max_temperature": 0.17},
+    {"biome": "desert", "min_temperature": 0.55, "max_rainfall": 0.22},
+    {"biome": "wetlands", "min_rainfall": 0.78, "max_height_above_sea": 0.08},
+    {"biome": "forest", "min_rainfall": 0.45},
+    {"biome": "plains"}
+  ],
+  "COAST_FROM": ["plains", "desert"],
+  "MAGIC_BIOMES": {
+    "volcanic": {"patches_per_1000_land": 1.2, "size": [2, 5], "on": ["mountains", "hills"], "near_collision": true},
+    "leylands": {"patches_per_1000_land": 0.8, "size": [3, 6], "on": ["plains", "wetlands", "forest"], "lowland": true},
+    "astral": {"patches_per_1000_land": 0.5, "size": [2, 4], "on": ["plains", "desert", "tundra", "hills"]},
+    "primeval": {"patches_per_1000_land": 0.7, "size": [4, 8], "on": ["forest"]}
+  },
+
+  "_rivers": "Stage 7: rivers start on wet hills and mountains and flow downhill to the sea. Where a river passes through a hollow at least LAKE_DEPTH deep, the hollow is a lake. Small enclosed seas (up to MAX_LAKE_HEXES) are lakes too.",
+  "RIVERS_PER_1000_LAND": 16,
+  "RIVER_SOURCE_MIN_RAIN": 0.45,
+  "RIVER_MIN_LENGTH": 3,
+  "MAX_LAKE_HEXES": 6,
+  "LAKE_DEPTH": 0.03,
+
+  "_features": "Stage 8: what grows on a hex. Forest biome grows woods (jungle when hot), wetlands grow marsh, cold wet tundra grows pine woods, and some wet plains get a few woods too.",
+  "JUNGLE_MIN_TEMPERATURE": 0.72,
+  "PINE_MIN_RAINFALL": 0.45,
+  "PLAINS_WOODS_MIN_RAINFALL": 0.38,
+  "PLAINS_WOODS_PERCENT": 25,
+  "HILLS_WOODS_PERCENT": 40,
+
+  "_resources": "Stage 9: resource nodes, from data/town/materials.json (natural ones only, by the biomes each lists). Rarer qualities are picked less often.",
+  "RESOURCE_PERCENT_OF_LAND": 9,
+  "RESOURCE_QUALITY_WEIGHTS": {"Common": 50, "Uncommon": 25, "Rare": 13, "Epic": 8, "Exotic": 4},
+
+  "_towns": "Stage 10: towns go on the best spots (food, fresh water, coast, resources nearby), at least MIN_TOWN_DISTANCE hexes apart. Your home town is the best spot that also has enough good land around it.",
+  "TOWNS_PER_1000_LAND": 6,
+  "MIN_TOWN_DISTANCE": 6,
+  "TOWN_SCORE_RADIUS": 2,
+  "TOWN_SCORES": {"plains": 3, "coast": 3, "wetlands": 2, "forest": 2, "hills": 2, "desert": 0, "tundra": 0, "mountains": -1,
+    "volcanic": 0, "leylands": 2, "astral": 1, "primeval": 1, "river": 3, "sea": 2, "resource": 2, "lake": 2},
+  "TOWN_PICK_FROM_TOP": 4,
+  "HOME_FAIR_RADIUS": 4,
+  "HOME_MIN_GOOD_LAND": 30,
+  "SITES_PER_1000_LAND": {"hostile_camp": 4, "ruins": 3, "dungeon": 2, "landmark": 2},
+  "MIN_SITE_DISTANCE": 3
+}
