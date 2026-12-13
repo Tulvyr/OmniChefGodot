@@ -199,6 +199,35 @@ Wolf Riders.
 If you have the project open in the editor while Claude changes `project.godot`, Godot may ask to
 reload it; pick **Reload**, or the main scene may go back to the old one.
 
+### The world map (step 5)
+
+Press **F5**, pick a size next to **New world map** (Standard is the default), and press it.
+A new world is made from a random seed. While you play, **Continue world** in the menu brings you
+back to it. Saving comes later.
+
+- **Look around:** drag with the right or middle mouse button, or use WASD or the arrow keys. The
+  mouse wheel zooms.
+- **Select:** click your army (the blue **A**) or party (the blue **P**). **Tab** picks the next
+  one.
+- **Move:** click a hex to see the way there and how many days it takes. Click it again, press
+  **Go**, or right-click it to set off. They walk what they can today and carry on by themselves
+  on later days. **Go home** heads back to the home town, and **Stop** stays put.
+- **End Turn** (or **Enter**) ends the day. Warbands (the red **W**) move first.
+- **Hovering** over a hex shows what it is, who is there, and what it costs to enter.
+- **Fog:** black is unexplored. Greyed-out land is explored but out of sight; warbands there are
+  hidden. **F** lifts the fog to show the whole map (a testing aid).
+- **Battles:** when your army and a warband meet, a panel shows exactly what auto-resolve would
+  do. **Auto-resolve** fights that very battle. **Fight** opens the 26×26 battle with the same
+  armies, and when it ends, **Back to the world map** settles it. The **Map** button at the top of
+  that battle retreats, on your own turn.
+
+| File | What's in it |
+|---|---|
+| `data/world/world_map.json` | map sizes and every number the world generator uses (land share, mountains, climate, rivers, towns, sites) |
+| `data/world/world_travel.json` | movement per day, terrain costs, mountain days, flying, how far you see, warbands |
+
+How the world is made, in plain words: `docs/WORLD_GENERATION.md`.
+
 ## 5. Changing things safely
 
 **Where things live:** `docs/ARCHITECTURE.md` explains how the project is organized. Game numbers

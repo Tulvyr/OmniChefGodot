@@ -21,6 +21,7 @@ const HEX_SIZE: float = 16.0
 const PANEL_LEFT: float = 790.0
 const AI_DELAY: float = 0.35
 const MENU_SCENE: String = "res://scenes/battle/battle_menu.tscn"
+const WORLD_SCENE: String = "res://scenes/world/world_map.tscn"
 const TERRAIN_COLORS: Dictionary = {
 	"open": Color(0.32, 0.44, 0.30),
 	"rough": Color(0.52, 0.40, 0.22),
@@ -51,13 +52,48 @@ var _skill_menu: PopupMenu
 var _orders_menu: PopupMenu
 var _item_menu: PopupMenu
 var _end_panel: PanelContainer
+var _restart_button: Button
 var _end_title: Label
 var _end_text: Label
 
 
 func _ready() -> void:
 	_build_ui()
+	if not WorldSession.battle.is_empty():
+		_start_from_world()
+		return
 	_start(int(Time.get_unix_time_from_system()) % 100000)
+
+
+## The world map sent this battle (you chose Fight): its armies, on the same field auto-resolve
+## would have used.
+func _start_from_world() -> void:
+	var world: WorldState = WorldSession.world
+	var player: WorldMover = world.mover(str(WorldSession.battle["player"])) if world != null else null
+	var enemy: WorldMover = world.mover(str(WorldSession.battle["enemy"])) if world != null else null
+	if player == null or enemy == null:
+		WorldSession.battle = {}
+		_start(int(Time.get_unix_time_from_system()) % 100000)
+		return
+	seed_value = int(WorldSession.battle["seed"])
+	var errors: Array[String] = []
+	battle = TestArmyFight.start(player.army, enemy.army, GameRng.from_seed(seed_value), {}, errors)
+	_log.clear()
+	_end_panel.visible = false
+	mode = ""
+	_selected_key = ""
+	if battle == null:
+		_hint_label.text = "The battle couldn't be built: " + " ".join(errors)
+		return
+	_restart_button.text = "Back to the world map"
+	battle.event_logged.connect(_on_event)
+	for event: Dictionary in battle.events:
+		_on_event(event)
+	_refresh()
+
+
+func _from_world() -> bool:
+	return not WorldSession.battle.is_empty()
 
 
 # ----- setting up -----
@@ -119,7 +155,7 @@ func _build_ui() -> void:
 	_log.add_theme_font_size_override("normal_font_size", 12)
 	column.add_child(_log)
 	var menu_button: Button = Button.new()
-	menu_button.text = "Menu"
+	menu_button.text = "Map" if _from_world() else "Menu"
 	menu_button.position = Vector2(1196.0, 14.0)
 	menu_button.custom_minimum_size = Vector2(66, 26)
 	menu_button.pressed.connect(_to_menu)
@@ -155,12 +191,12 @@ func _build_ui() -> void:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	end_column.add_child(row)
-	var restart: Button = Button.new()
-	restart.text = "Restart (new battle)"
-	restart.custom_minimum_size = Vector2(0, 40)
-	restart.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	restart.pressed.connect(func() -> void: _start(randi() % 100000))
-	row.add_child(restart)
+	_restart_button = Button.new()
+	_restart_button.text = "Restart (new battle)"
+	_restart_button.custom_minimum_size = Vector2(0, 40)
+	_restart_button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_restart_button.pressed.connect(_on_restart)
+	row.add_child(_restart_button)
 	var back: Button = Button.new()
 	back.text = "Menu"
 	back.custom_minimum_size = Vector2(120, 40)
@@ -175,7 +211,31 @@ func _label(parent: Control, font_size: int) -> Label:
 	return label
 
 
+func _on_restart() -> void:
+	if _from_world():
+		_back_to_world()
+		return
+	_start(randi() % 100000)
+
+
+## Settle the battle on the world map and go back there.
+func _back_to_world() -> void:
+	var outcome: String = battle.outcome if battle != null and battle.is_over() else ArmyBattle.OUTCOME_RETREATED
+	battle = null
+	WorldSession.finish_battle(outcome)
+	get_tree().change_scene_to_file(WORLD_SCENE)
+
+
 func _to_menu() -> void:
+	if _from_world():
+		# Leaving a world battle half-way is retreating, which you can do on your own turn.
+		if battle != null and not battle.is_over():
+			var left: ActionResult = battle.retreat() if battle.current().side == ArmyBattle.SIDE_A else ActionResult.failure("")
+			if not left.ok:
+				_hint_label.text = "To leave this battle, retreat on one of your turns."
+				return
+		_back_to_world()
+		return
 	battle = null
 	get_tree().change_scene_to_file(MENU_SCENE)
 
@@ -235,7 +295,8 @@ func _refresh() -> void:
 		_show_end()
 		_turn_label.text = "Round %d: the battle is over" % battle.round_number
 		_info_label.text = ""
-		_hint_label.text = "Restart starts a new battle; Menu goes back to the fight list."
+		_hint_label.text = ("Back to the world map settles the battle there." if _from_world()
+			else "Restart starts a new battle; Menu goes back to the fight list.")
 		for button: Variant in _buttons.values():
 			(button as Button).disabled = true
 		return

@@ -312,18 +312,31 @@ building it:
 
 ### Step 5: World map
 
-- [ ] Hex world map like Civ 6 [W1], with terrain types [W2] built from the existing biomes and
+- [x] Hex world map like Civ 6 [W1], with terrain types [W2] built from the existing biomes and
       resource nodes.
-- [ ] World generation (port `world.py` and `world_generation.json`) on hexes, with a minimum
-      distance between towns [W3].
-- [ ] Moving armies and parties across the map, with travel costs by terrain [W9]. Port `travel.py`
+- [x] World generation (port `world.py` and `world_generation.json`) on hexes, with a minimum
+      distance between towns [W3]. Plain-language write-up: `docs/WORLD_GENERATION.md`.
+- [x] Moving armies and parties across the map, with travel costs by terrain [W9]. Port `travel.py`
       and `flight.py`.
-- [ ] Map camera, picking things on the map, and town and army markers.
-- [ ] Game clock and time passing (port `clock.py` and `time_runtime.py`).
-- [ ] Fog of war.
-- [ ] Hostile armies meeting: play the 26×26 battle or auto-resolve, with the auto-resolve result
+- [x] Map camera, picking things on the map, and town and army markers.
+- [x] Game clock and time passing (port `clock.py`). The town events in `time_runtime.py` come
+      with the towns in step 6.
+- [x] Fog of war.
+- [x] Hostile armies meeting: play the 26×26 battle or auto-resolve, with the auto-resolve result
       shown before you choose.
-- [ ] The leaderless "march home only" rule from step 4.
+- [x] The leaderless "march home only" rule from step 4.
+- [ ] **Checkpoint:** you play the world map and judge the feel before step 6.
+
+**Smaller choices I made (say if you want any changed):**
+- The map doesn't wrap from east to west yet (the research suggested it; easy to add later).
+- Your party can't fight yet: it walks, sees and explores. Party fights, and visiting ruins,
+  dungeons and camps, come with step 9.
+- Warbands use the step 4 test armies (`test_army_fight.json`), and your army and party are the
+  step 3 and 4 test ones. Saving the world comes with step 10.
+- A warband that gets within 4 hexes of your army marches at it; otherwise it goes back to its
+  camp. A beaten warband is removed; a beaten or retreating army of yours falls back one hex.
+- Your army heals at home (its home town), a day's worth per turn.
+- The F key on the map lifts the fog, as a testing aid.
 
 **Decided (your answers to the 5 step 5 questions):**
 1. **Map size:** much larger than Civ's. Sizes in data: Small 96×60, Standard 128×80 (the

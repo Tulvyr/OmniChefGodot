@@ -1,9 +1,13 @@
 extends Control
-## The battle menu (the main scene for now): pick the step 3 party fight or the step 4 army
-## battle. Each battle has a Menu button that comes back here.
+## The test menu (the main scene for now): the step 3 party fight, the step 4 army battle, or
+## the step 5 world map (pick a size; Continue goes back to the world you were playing).
+## Each screen has a Menu button that comes back here.
 
 const PARTY_SCENE: String = "res://scenes/battle/party_battle.tscn"
 const ARMY_SCENE: String = "res://scenes/battle/army_battle.tscn"
+const WORLD_SCENE: String = "res://scenes/world/world_map.tscn"
+
+var _size_choice: OptionButton
 
 
 func _ready() -> void:
@@ -34,6 +38,49 @@ func _ready() -> void:
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		note.modulate = Color(0.8, 0.8, 0.8)
 		column.add_child(note)
+	_add_world_buttons(column)
+
+
+func _add_world_buttons(column: VBoxContainer) -> void:
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	column.add_child(row)
+	var button: Button = Button.new()
+	button.name = "WorldButton"
+	button.text = "New world map"
+	button.custom_minimum_size = Vector2(230, 54)
+	button.add_theme_font_size_override("font_size", 20)
+	button.pressed.connect(_new_world)
+	row.add_child(button)
+	_size_choice = OptionButton.new()
+	_size_choice.custom_minimum_size = Vector2(122, 54)
+	var sizes: Dictionary = GameDataStore.shared().dict_value("world/world_map", "SIZES")
+	var default_size: String = GameDataStore.shared().string_value("world/world_map", "DEFAULT_SIZE")
+	for size_name: Variant in sizes:
+		var span: Array = sizes[size_name] as Array
+		_size_choice.add_item("%s %d×%d" % [str(size_name).capitalize(), int(span[0]), int(span[1])])
+		_size_choice.set_item_metadata(_size_choice.item_count - 1, str(size_name))
+		if str(size_name) == default_size:
+			_size_choice.select(_size_choice.item_count - 1)
+	row.add_child(_size_choice)
+	if WorldSession.world != null:
+		var again: Button = Button.new()
+		again.text = "Continue world (Day %d)" % WorldSession.world.day()
+		again.custom_minimum_size = Vector2(360, 40)
+		again.pressed.connect(_open.bind(WORLD_SCENE))
+		column.add_child(again)
+	var note: Label = Label.new()
+	note.text = "Move your army and party, end the day, meet goblin warbands."
+	note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	note.modulate = Color(0.8, 0.8, 0.8)
+	column.add_child(note)
+
+
+func _new_world() -> void:
+	var size_name: String = str(_size_choice.get_item_metadata(_size_choice.selected))
+	var errors: Array = []
+	if WorldSession.start_new(int(Time.get_unix_time_from_system()) % 1000000, size_name, errors):
+		_open(WORLD_SCENE)
 
 
 func _open(scene_path: String) -> void:
