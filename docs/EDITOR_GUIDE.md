@@ -1,0 +1,114 @@
+# How to open and use OmniChef in the Godot editor
+
+This guide is for you, the designer. Claude writes most of the code. You open the project, play it,
+change numbers and report what feels wrong. You don't need to know how to program to follow it.
+
+## 1. Get Godot running
+
+1. Open `C:\Users\ckell\Desktop\Godot Stuff`. Godot is already unzipped there.
+2. Open the **folder** called `Godot_v4.8-stable_win64.exe`. It's named like the program, but it's a
+   folder that holds the program.
+3. Inside you'll find two programs:
+   - `Godot_v4.8-stable_win64.exe`: **the one you use.** It opens the editor.
+   - `Godot_v4.8-stable_win64_console.exe`: the same editor plus a black text window that shows extra
+     messages. It's handy when something crashes; otherwise ignore it.
+4. Double-click the first one. Godot doesn't install anything; the `.exe` *is* the program.
+   - If Windows shows "Windows protected your PC", click **More info**, then **Run anyway**. That
+     happens because the file came from the internet.
+5. Optional: right-click the `.exe` and choose **Pin to Start** or **Show more options → Pin to
+   taskbar**, so you can find it later.
+
+## 2. Open the OmniChef project
+
+Godot starts in the **Project Manager**, a list of your projects.
+
+**The first time:**
+
+1. Click **Import**.
+2. Browse to `C:\Users\ckell\Desktop\AI stuff\Remake\OmniChefClaude\OmniChefGodot` and pick the file
+   `project.godot`.
+3. Click **Import** (or **Import & Edit**). The editor opens.
+
+**After that:** OmniChef stays in the Project Manager list. Double-click it to open.
+
+The first opening takes a little longer, because Godot builds a hidden cache folder called `.godot`.
+That's normal.
+
+Right now the game is only a placeholder screen that says "OmniChef". Press **F5** and you should see
+it in its own window. That confirms everything works.
+
+## 3. A quick tour of the editor
+
+| Area | Where | What it's for |
+|---|---|---|
+| **Workspace buttons** | Top middle (2D, 3D, Script, …) | Switch between the visual scene view, the code editor and the add-on store. OmniChef is 2D, so you'll mostly use **2D** and **Script**. |
+| **FileSystem** | Bottom left | Every file in the project. `res://` means "the project folder". |
+| **Scene** | Top left | The parts (called *nodes*) of whatever scene is open, in a tree. |
+| **Inspector** | Right | The settings of the selected node or file. **This is where you tweak numbers.** |
+| **Bottom panel** | Bottom (Output, Debugger, …) | Messages and errors. If something goes wrong, look here first. |
+| **Play buttons** | Top right | Run the game. |
+
+### Words you'll see
+
+- **Node:** one building block, such as a sprite, a label, a button or a camera.
+- **Scene:** a saved tree of nodes (a `.tscn` file). For example, the hex battle screen is one scene
+  and a single unit token might be another.
+- **Script:** code attached to a node (a `.gd` file, written in GDScript).
+- **Resource:** a saved bundle of data (`.tres`), such as a character class or a troop type.
+- **Main scene:** the scene that runs when you press Play.
+
+## 4. Playing the game
+
+| Key | What it does |
+|---|---|
+| **F5** | Run the whole game from its main scene. |
+| **F6** | Run only the scene you have open. Useful for testing one screen, like a single battle. |
+| **F8** | Stop the game. You can also just close the game window. |
+
+The game opens in its own window. When you close it, you're back in the editor.
+
+## 5. Changing things safely
+
+**Numbers and settings**
+- Select a node or a `.tres` file and change values in the **Inspector**.
+- Press **Ctrl+S** to save. A `(*)` on a tab means it has unsaved changes.
+
+**Game data**
+- Balance data (troops, buildings, classes and so on) lives in `res://data/`. It's either `.json` text
+  files or `.tres` resources; we'll note which as we go.
+- Double-clicking a `.json` file opens it in Godot's text editor.
+
+**Code**
+- Double-click a `.gd` file to open it in the Script workspace. Feel free to look around.
+- If you change code, tell Claude what you changed, so nothing gets overwritten.
+
+**Avoid these**
+- **Don't move or rename files in Windows Explorer.** Do it in Godot's FileSystem dock (right-click →
+  Rename / Move To…). Godot then fixes the links between files; Explorer doesn't, and scenes break.
+- **Don't keep a file open with unsaved changes while Claude is working on it.** If Godot says a file
+  changed on disk, pick **Reload** to get Claude's version, unless you meant to keep your own edits.
+- The `.godot` folder is only a cache. Deleting it is safe, but the next startup will be slow.
+
+## 6. Running the tests
+
+The project uses **gdUnit4** for tests, the Godot version of the Python pytest suite.
+
+- In the editor there's a **GdUnit** panel. Click its run-all button to run every test; green means
+  pass, red means fail.
+- Claude also runs the tests from the command line after every change, so you don't have to.
+
+## 7. Undoing mistakes
+
+The project is a local **git** repository: a saved history on your computer only, never uploaded
+anywhere. Claude saves a checkpoint (a *commit*) after each finished piece of work.
+
+If something you changed went wrong, or you want an earlier version of a file back, just ask Claude
+something like "undo my changes to the troop data" or "go back to how the battle worked yesterday".
+
+## 8. When something breaks
+
+1. Look at the **Output** and **Debugger** tabs in the bottom panel. Errors show in red.
+2. Copy the error text (or take a screenshot) and paste it to Claude, along with what you were doing
+   when it happened.
+3. If the editor itself crashes, open the `_console.exe` version instead. It keeps a text window open
+   that shows what went wrong.

@@ -1,0 +1,5 @@
+# Godot's rebuildable cache
+.godot/
+
+# gdUnit4 test reports
+reports/
