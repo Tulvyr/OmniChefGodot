@@ -46,6 +46,9 @@ var base_stats: Dictionary = {}
 var hp: int = 0
 var mana: int = 0
 
+## Advancement skills. Their stat points are already in [member base_stats].
+var skills: Array[SkillState] = []
+
 
 func _init(name_: String = "Unnamed") -> void:
 	name = name_
@@ -192,9 +195,9 @@ func level_up(times: int = 1) -> ActionResult:
 	return ActionResult.success("%s is now level %d." % [name, level], details)
 
 
-## How many advancement skills the character has. (Skills are ported in a later piece.)
+## How many advancement skills the character has.
 func advancement_skill_count() -> int:
-	return 0
+	return skills.size()
 
 
 func experience_to_next_level() -> int:
@@ -255,6 +258,68 @@ func spend_free_points(allocations: Dictionary) -> ActionResult:
 	if total > 0:
 		stats_changed.emit()
 	return ActionResult.success("Spent %d point(s)." % total, {"spent": total, "free_points": free_points})
+
+
+# ----- skills -----
+
+
+func find_skill(skill_name: String) -> SkillState:
+	for skill: SkillState in skills:
+		if skill.name.to_lower() == skill_name.strip_edges().to_lower():
+			return skill
+	return null
+
+
+## Learn a new advancement skill at rank 1. Its stat gains the rank 1 points (4) at once.
+func gain_skill(skill_name: String, stat: String, description: String = "", quality: String = "Common",
+		damage_stat: String = "") -> ActionResult:
+	var errors: Array[String] = []
+	var skill: SkillState = SkillState.create(skill_name, stat, description, 1, quality, damage_stat, errors)
+	if skill == null:
+		return ActionResult.failure(" ".join(errors))
+	return add_skill(skill)
+
+
+## Add a skill at its current rank, applying every point its ranks give.
+func add_skill(skill: SkillState) -> ActionResult:
+	if find_skill(skill.name) != null:
+		return ActionResult.failure("%s already knows %s." % [name, skill.name])
+	var points: int = skill.points_granted()
+	_add_stat_points(skill.associated_stat, points)
+	skills.append(skill)
+	return ActionResult.success("%s learned %s." % [name, skill.name], {"skill": skill, "points": points})
+
+
+## Raise a skill one rank; its stat gains that rank's points (7, 10, 13 or 16).
+func rank_up_skill(skill_name: String) -> ActionResult:
+	var skill: SkillState = find_skill(skill_name)
+	if skill == null:
+		return ActionResult.failure("%s doesn't know %s." % [name, skill_name])
+	var max_rank: int = _data().int_value(CONSTANTS, "SKILL_MAX_RANK")
+	if skill.rank >= max_rank:
+		return ActionResult.failure("%s is already at the top rank (%d)." % [skill.name, max_rank])
+	skill.rank += 1
+	var points: int = SkillState.points_for_rank(skill.rank)
+	_add_stat_points(skill.associated_stat, points)
+	return ActionResult.success("%s is now rank %d." % [skill.name, skill.rank], {"skill": skill, "points": points})
+
+
+## Retrain: remove a skill and take back every point it gave. The level stays, but further
+## levels may be blocked until the skill count is met again (when that rule is on).
+func remove_skill(skill_name: String) -> ActionResult:
+	var skill: SkillState = find_skill(skill_name)
+	if skill == null:
+		return ActionResult.failure("%s doesn't know %s." % [name, skill_name])
+	var points: int = skill.points_granted()
+	_add_stat_points(skill.associated_stat, -points)
+	skills.erase(skill)
+	return ActionResult.success("%s forgot %s." % [name, skill.name], {"skill": skill, "points": points})
+
+
+func _add_stat_points(stat: String, points: int) -> void:
+	base_stats[stat] = int(base_stats.get(stat, 0)) + points
+	clamp_resources()
+	stats_changed.emit()
 
 
 # ----- title, class and Renown -----
@@ -334,6 +399,7 @@ func to_dict() -> Dictionary:
 		"base_stats": base_stats.duplicate(),
 		"hp": hp,
 		"mana": mana,
+		"skills": skills.map(func(skill: SkillState) -> Dictionary: return skill.to_dict()),
 	}
 
 
@@ -357,6 +423,10 @@ static func from_dict(data: Dictionary) -> CharacterState:
 	for stat: String in StatFormulas.all_stats():
 		if saved_stats.has(stat):
 			c.base_stats[stat] = int(saved_stats[stat])
+	for entry: Variant in data.get("skills", []):
+		var skill: SkillState = SkillState.from_dict(entry as Dictionary)
+		if skill != null:
+			c.skills.append(skill)
 	c.hp = int(data.get("hp", 0))
 	c.mana = int(data.get("mana", 0))
 	c.clamp_resources()
