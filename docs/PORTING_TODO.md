@@ -104,11 +104,18 @@ open ones are listed per step.
 - [ ] Ranged attacks reach up to 4 tiles [B9].
 - [ ] Thorough tests, since everything in steps 3 and 4 builds on this.
 
-**Open questions:**
-- Hex orientation (pointy-top or flat-top) and how columns are offset.
-- Does terrain or blocking matter on battle maps?
-- Does ranged need line of sight?
-- Can a unit move and attack in the same turn?
+**Decided (2026-12-13, your "All yes"):**
+1. Pointy-top hexes in offset rows: every other row is shifted half a tile to the right. Labels are
+   chess-style, letter = column and number = row. Labels outside the map are rejected. Inside, the
+   code uses axial/cube coordinates for neighbours and distance.
+2. Terrain matters. **Blocking** tiles can't be entered and block line of sight. **Rough** tiles
+   cost 2 movement. The terrain rules live in data (`data/hexgrid/`), not in code.
+3. One occupant per tile.
+4. Movement goes through neighbouring tiles up to the unit's speed (default 1). Pathfinding counts
+   movement cost. **Zone of control:** entering a tile next to an enemy ends movement.
+5. Melee reaches neighbouring tiles only. Ranged reaches up to 4 tiles and needs line of sight:
+   blocking terrain blocks it, units don't.
+6. In a turn a unit may move, then attack. Attacking ends its turn; no moving after attacking.
 
 ### Step 3: Party combat on 12×12 (the test slice)
 
