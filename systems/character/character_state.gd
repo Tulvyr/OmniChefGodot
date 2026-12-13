@@ -77,7 +77,7 @@ func roll_primary_stats(rng: GameRng) -> void:
 	var low: int = _data().int_value(CONSTANTS, "PRIMARY_STAT_MIN")
 	var high: int = _data().int_value(CONSTANTS, "PRIMARY_STAT_MAX")
 	for stat: String in StatFormulas.primary_stats():
-		base_stats[stat] = rng.randi_range(low, high)
+		base_stats[stat] = rng.roll_int(low, high)
 	stats_changed.emit()
 
 

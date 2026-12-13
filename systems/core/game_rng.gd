@@ -54,7 +54,8 @@ func next_float() -> float:
 
 
 ## A whole number from [param low] to [param high], both included (Python's randint).
-func randi_range(low: int, high: int) -> int:
+## (Not called randi_range: inside this class that name would call Godot's global, unseeded one.)
+func roll_int(low: int, high: int) -> int:
 	if high < low:
 		var swap: int = low
 		low = high
@@ -63,7 +64,7 @@ func randi_range(low: int, high: int) -> int:
 
 
 ## A number from [param low] to [param high] (Python's uniform).
-func randf_range(low: float, high: float) -> float:
+func roll_float(low: float, high: float) -> float:
 	return low + (high - low) * next_float()
 
 
@@ -82,7 +83,7 @@ func pick(items: Array) -> Variant:
 	if items.is_empty():
 		push_error("GameRng.pick from an empty list")
 		return null
-	return items[randi_range(0, items.size() - 1)]
+	return items[roll_int(0, items.size() - 1)]
 
 
 ## A key of [param weights] (key -> weight), picked in proportion to its weight. Keys are
@@ -111,7 +112,7 @@ func pick_weighted(weights: Dictionary) -> Variant:
 func shuffled(items: Array) -> Array:
 	var result: Array = items.duplicate()
 	for i: int in range(result.size() - 1, 0, -1):
-		var j: int = randi_range(0, i)
+		var j: int = roll_int(0, i)
 		var swap: Variant = result[i]
 		result[i] = result[j]
 		result[j] = swap

@@ -5,7 +5,7 @@ extends GdUnitTestSuite
 func _rolls(stream: GameRng, count: int) -> Array[int]:
 	var out: Array[int] = []
 	for i: int in count:
-		out.append(stream.randi_range(1, 1000))
+		out.append(stream.roll_int(1, 1000))
 	return out
 
 
@@ -17,11 +17,11 @@ func test_different_keys_give_different_rolls() -> void:
 	assert_array(_rolls(GameRng.from_key("a"), 20)).is_not_equal(_rolls(GameRng.from_key("b"), 20))
 
 
-func test_randi_range_includes_both_ends_and_nothing_else() -> void:
+func test_roll_int_includes_both_ends_and_nothing_else() -> void:
 	var stream: GameRng = GameRng.from_seed(7)
 	var seen: Dictionary = {}
 	for i: int in 2000:
-		var roll: int = stream.randi_range(1, 6)
+		var roll: int = stream.roll_int(1, 6)
 		assert_int(roll).is_between(1, 6)
 		seen[roll] = true
 	assert_int(seen.size()).is_equal(6)
@@ -38,8 +38,8 @@ func test_saved_stream_continues_identically() -> void:
 
 func test_scripted_rolls_pick_ends() -> void:
 	var stream: GameRng = GameRng.scripted([0.0, 0.999, 0.5])
-	assert_int(stream.randi_range(1, 6)).is_equal(1)
-	assert_int(stream.randi_range(1, 6)).is_equal(6)
+	assert_int(stream.roll_int(1, 6)).is_equal(1)
+	assert_int(stream.roll_int(1, 6)).is_equal(6)
 	assert_bool(stream.chance(0.6)).is_true()
 
 
@@ -61,3 +61,18 @@ func test_shuffled_keeps_every_item() -> void:
 	var mixed: Array = GameRng.from_seed(9).shuffled(items)
 	assert_array(mixed).contains_exactly_in_any_order(items)
 	assert_array(items).is_equal([1, 2, 3, 4, 5, 6, 7, 8])
+
+
+func test_pick_and_shuffle_follow_the_seed() -> void:
+	# Guards against calling Godot's unseeded global dice inside GameRng by mistake.
+	var items: Array = ["a", "b", "c", "d", "e", "f", "g", "h"]
+	var first: Array = []
+	var second: Array = []
+	var a: GameRng = GameRng.from_key("same")
+	var b: GameRng = GameRng.from_key("same")
+	for i: int in 20:
+		first.append(a.pick(items))
+		second.append(b.pick(items))
+	first.append_array(a.shuffled(items))
+	second.append_array(b.shuffled(items))
+	assert_array(first).is_equal(second)
