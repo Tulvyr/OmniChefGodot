@@ -1,0 +1,296 @@
+# OmniChef port to Godot: to-do list
+
+This is the master checklist for moving OmniChef from Python (`MasterFileOmniChef`) into this Godot
+project. Tick items off as they're done.
+
+Items from the user's feature list are tagged **[A1]**, **[R7]** and so on. Section 2 maps every tag to
+the step that builds it, so nothing gets lost. Before each step starts we ask detail questions; the
+open ones are listed per step.
+
+**Working rules**
+
+- Typed GDScript.
+- Tests in gdUnit4, run with `.\run_tests.ps1`.
+- One git commit per finished piece.
+- The Python project is read-only reference: we port the rules that still fit and redesign the rest.
+
+---
+
+## 1. Steps
+
+### Step 0: Project setup
+
+- [x] Create the Godot 4.8 project with a placeholder main scene.
+- [x] Start the local git repo.
+- [x] Write the editor guide (`docs/EDITOR_GUIDE.md`).
+- [ ] Install gdUnit4, with a test runner and a smoke test. `run_tests.ps1` is ready, but the
+      downloaded gdUnit4 5.0.3 doesn't work with Godot 4.8 (parser errors), so a newer release is
+      needed.
+- [ ] Create the `data/` folder and copy every Python JSON data file into it, sorted by area (see
+      section 3).
+- [ ] Pull the RPG data that's written inside Python code into JSON: items, enemies, classes,
+      constants, gear perks and consumables.
+
+### Step 1: Shared character model and RPG data
+
+- [ ] Data loader: read `res://data` JSON and check it, so a bad file gives a clear error.
+- [ ] Seeded random numbers, so the same seed gives the same results (port `rng.py`).
+- [ ] **One character model for the player, Adventurers and Champions [S1].** Port `character.py`:
+  - primary and secondary stats;
+  - levels and progression;
+  - class passives.
+- [ ] Add **Leadership** as a secondary stat [S2].
+- [ ] Move **Renown** into the RPG stats [S3].
+- [ ] Classes, skills and techniques.
+- [ ] Items, equipment, gear perks, consumables and loot.
+- [ ] True Words magic: casting, skill books and unique effects (about 280 KB of Python; may split off
+      into its own step).
+- [ ] Enemies and creatures.
+- [ ] Rebuild the key stat and level tests from the Python suite as gdUnit4 tests.
+
+**Open questions:**
+- What does Leadership do (army size, troop buffs, Champion cap, party size)?
+- How is it raised?
+- Does Renown stay a rank that's never spent?
+
+### Step 2: Hex grid core (shared by both battle sizes)
+
+- [ ] Hex grid code: neighbouring tiles, distance, line of sight and pathfinding.
+- [ ] Chess-style tile labels: letter for the column, number for the row (A1, Q13) [B5].
+  - [ ] Party grid: A–L × 1–12, so `M14` is rejected [B3][B5].
+  - [ ] Army grid: A–Z × 1–26 [B2][B5].
+- [ ] Only one occupant per tile: troop, Champion, Adventurer, player or enemy [B4].
+- [ ] Movement goes through neighbouring tiles, up to the unit's speed per turn [B6]. The default
+      speed is 1 [B7].
+- [ ] Melee reaches neighbouring tiles only [B8].
+- [ ] Ranged attacks reach up to 4 tiles [B9].
+- [ ] Thorough tests, since everything in steps 3 and 4 builds on this.
+
+**Open questions:**
+- Hex orientation (pointy-top or flat-top) and how columns are offset.
+- Does terrain or blocking matter on battle maps?
+- Does ranged need line of sight?
+- Can a unit move and attack in the same turn?
+
+### Step 3: Party combat on 12×12 (the test slice)
+
+- [ ] Port the RPG battle rules to the grid [B1]:
+  - turn order;
+  - abilities;
+  - status effects;
+  - barriers, binding and stuns;
+  - weapons and shields.
+- [ ] Enemy AI on the grid (port `battle_ai.py` and add movement and positioning).
+- [ ] Playable battle scene:
+  - hex map;
+  - unit tokens;
+  - showing move and attack range;
+  - clicking to move and attack;
+  - turn and HP display.
+- [ ] Battle results feed back into the character: XP, injuries, loot.
+- [ ] **Checkpoint:** you play it and judge the feel before we go further.
+
+### Step 4: Armies and army combat on 26×26
+
+- [ ] Troop types from `troops.json`, `troop_lineages.json` and `troop_progression.json`, each with:
+  - unit count, with some types bigger than others (archers have far more units than cavalry) [R9];
+  - rarity;
+  - cost;
+  - training time.
+- [ ] Assemble armies from troops [R1]:
+  - a commander and at least 2 troops are required [R2];
+  - 15 slots [R6];
+  - each hero (Champion, Adventurer or player) takes 1 slot [R6];
+  - several heroes may share one army [R5].
+- [ ] Commanders can be a Champion, an Adventurer, the player, or a generic commander trained at any
+      military building [R3].
+- [ ] Generic commanders give bonuses tied to the building that trained them; an archery-range
+      commander boosts archer damage [R4].
+- [ ] Champions act like Total War lords [C2]:
+  - strong single units;
+  - special abilities;
+  - army-wide buffs;
+  - they gain XP.
+- [ ] Every troop and commander has its own HP bar [R7].
+- [ ] Damage kills a share of a troop's units [R8], and injured troops fight weaker [R10].
+- [ ] Dead commanders and troops are removed from the army [R11].
+- [ ] Healing comes from commander abilities or from being stationed in a town [R12].
+- [ ] Refill losses at a town that can train that troop type at equal or higher rarity. The cost and
+      time are a share of the full price, matching the share of units lost (25% lost means 25% of the
+      cost and time) [R13].
+- [ ] The army battle scene on the 26×26 grid uses the step 2 rules [B2].
+- [ ] Army upkeep.
+
+**Open questions:**
+- Does a troop take 1 slot?
+- What happens to a commander's army when the commander dies?
+- How do auto-resolved battles work for NPC-vs-NPC fights and for players who skip a battle?
+
+### Step 5: World map
+
+- [ ] Hex world map like Civ 6 [W1], with terrain types [W2] built from the existing biomes and
+      resource nodes.
+- [ ] World generation (port `world.py` and `world_generation.json`) on hexes, with a minimum
+      distance between towns [W3].
+- [ ] Moving armies and parties across the map, with travel costs by terrain [W9]. Port `travel.py`
+      and `flight.py`.
+- [ ] Map camera, picking things on the map, and town and army markers.
+- [ ] Game clock and time passing (port `clock.py` and `time_runtime.py`).
+
+### Step 6: Towns, districts and the economy
+
+- [ ] Towns are made of districts, each on its own hex [W4].
+- [ ] Every town starts with a government district, and has only one [W5].
+- [ ] The 11 district types [W6]: government, residential, agricultural, industrial, commercial,
+      cultural, religious, military, arcane, alchemical, maritime.
+- [ ] Placement rules [W7]:
+  - industrial goes on a ranch, mine or forest;
+  - agricultural needs farmable land;
+  - residential must be within N tiles of the government district;
+  - rules for the rest still to be decided.
+- [ ] Each building belongs to a district type, and new buildings fill the types that have none yet
+      [W8].
+- [ ] City management on the world map [W9].
+- [ ] Port the economy:
+  - resources, materials and population;
+  - construction and its quality;
+  - upkeep and treasury;
+  - processing recipes and crafting;
+  - research;
+  - herb beds;
+  - town levels.
+- [ ] Trade between towns.
+
+**Open questions:**
+- Placement rules for every district.
+- What N is for residential.
+- Can districts be moved or demolished?
+- Do districts have their own levels?
+
+### Step 7: Adventurers, NPC parties and NPC towns
+
+- [ ] Adventurers are NPCs with classes, items and skills, like the player [A1].
+- [ ] Adventurers found towns or already rule them [A2], using NPC town growth and build AI.
+- [ ] Champions and Adventurers can join the player's party, or form their own NPC parties that act on
+      the world map [A3].
+- [ ] Adventurers can have their own Champions [A4].
+- [ ] NPC town growth and build AI (port `town_growth.py`, `npc_build_ai.py` and `npc_town_runtime.py`).
+- [ ] Diplomacy between towns and factions.
+- [ ] Warfare: declaring war, conquest, occupation, raids.
+- [ ] Governance, succession and elections (port `governance_runtime.py` and `champion_elections.py`).
+- [ ] World events.
+
+**Open questions:**
+- How Adventurers decide things: found a town, join the player, go adventuring.
+- How many Adventurers exist at the start, and do new ones appear?
+
+### Step 8: Champions overhaul
+
+- [ ] Rename the old word "councillor" to "Champion" and "council" to "champion council". Government
+      types ("merchant council", "elder council") keep their names.
+- [ ] Every Champion has a building type and a military type that follow from their class or classes,
+      and these decide which buildings they can work in [C5].
+- [ ] Place a Champion in one or more buildings to boost that building and the town [C1]:
+  - work buildings (blacksmith, mine) raise production or quality [C6];
+  - military buildings (archery range) give faster training, lower upkeep or bonus stats [C6].
+- [ ] The building bonus applies only while the Champion is in the town [C7].
+- [ ] A player or Adventurer can put a Champion in charge of a conquered vassal town [C3].
+- [ ] **Champion cap** [C4]:
+  - every town has a Champion limit;
+  - your cap is the sum of the 3 highest limits among the towns you hold;
+  - so towns with limits 10, 9, 8 and 7 give 27.
+- [ ] Recruiting: guild, tavern and tokens, kept or reworked.
+- [ ] Decide what stays from loyalty, ties and bonds, legend and feats, ambitions, retirement, captives
+      and occupation. Port it slimmed down, with a single model of what a Champion wants.
+
+**Open questions:**
+- Does placing a Champion in a building conflict with being in an army or party?
+- Where does each town's Champion limit come from (town level, districts)?
+- What happens to Champions over the cap after losing a town?
+
+### Step 9: Location maps and exploration
+
+- [ ] Walkable maps for dungeons, cities, buildings and outdoors, with free 8-direction movement like
+      Stardew Valley [L1].
+- [ ] Moving between the world map and location maps.
+- [ ] Dungeons and their rewards, encounters (which lead into step 3 battles), kill drops.
+- [ ] Outposts, missions and strategic missions.
+
+### Step 10: Saving, DM tools and release
+
+- [ ] Save and load, using versioned save files.
+- [ ] DM tools and the DM API, ported alongside each system and gathered here into a DM screen.
+- [ ] Main menu, settings and new game setup.
+- [ ] Windows export (a single `.exe` build).
+
+---
+
+## 2. Feature list coverage
+
+| Tag | Feature (from the user's list) | Step |
+|---|---|---|
+| A1 | Adventurers are NPCs with classes, items and skills like the player | 7 |
+| A2 | Adventurers create, or have created, towns | 7 |
+| A3 | Champions and Adventurers join the player's party or form NPC parties | 7 |
+| A4 | Adventurers can have their own Champions | 7 |
+| C1 | Champions placed in one or more buildings boost that building and the town | 8 |
+| C2 | Champions work like Total War lords: strong units, abilities, army buffs, XP | 4 |
+| C3 | A Champion can be put in charge of a conquered vassal town | 8 |
+| C4 | The Champion cap is the sum of your 3 highest town limits | 8 |
+| C5 | Every Champion has a building type and a military type that follow from their class | 8 |
+| C6 | Work buildings raise production or quality; military buildings raise training, upkeep or stats | 8 |
+| C7 | The building bonus applies only while the Champion is in town | 8 |
+| R1 | Armies are assembled from troop types | 4 |
+| R2 | An army needs a commander and at least 2 troops | 4 |
+| R3 | A commander can be a Champion, Adventurer, the player or a generic commander | 4 |
+| R4 | Generic commanders give bonuses from the building that trained them | 4 |
+| R5 | Several heroes can share an army | 4 |
+| R6 | 15 army slots; each hero takes 1 slot | 4 |
+| R7 | Every troop and commander has its own HP bar | 4 |
+| R8 | Damage kills a share of a troop's units | 4 |
+| R9 | Troops have set unit counts that differ by type | 4 |
+| R10 | Injured troops lose combat strength | 4 |
+| R11 | Dead commanders and troops leave the army | 4 |
+| R12 | Healing from commander abilities or from stationing in a town | 4 |
+| R13 | Refills cost a share of the full price, at a town of equal or higher rarity | 4 |
+| B1 | RPG combat works like army combat | 3 |
+| B2 | Army battles on a 26×26 hex grid | 2, 4 |
+| B3 | Party battles on a 12×12 hex grid | 2, 3 |
+| B4 | One occupant per tile | 2 |
+| B5 | Tiles labelled letter + number; labels outside the map are rejected | 2 |
+| B6 | Move through neighbouring tiles, up to the unit's speed | 2 |
+| B7 | Default speed is 1 tile | 2 |
+| B8 | Melee reaches neighbouring tiles only | 2 |
+| B9 | Ranged attacks reach up to 4 tiles | 2 |
+| W1 | Hex world map like Civ 6 | 5 |
+| W2 | Terrain types | 5 |
+| W3 | Minimum distance between towns | 5 |
+| W4 | Towns are made of one-hex districts | 6 |
+| W5 | Every town starts with exactly one government district | 6 |
+| W6 | The 11 district types | 6 |
+| W7 | Each district needs suitable land | 6 |
+| W8 | Buildings belong to district types; new buildings fill the gaps | 6 |
+| W9 | The world map is used for moving armies and managing cities | 5, 6 |
+| L1 | Walkable location maps with 8-direction free movement | 9 |
+| S1 | One stat system for the player, Adventurers and Champions | 1 |
+| S2 | Leadership added to the secondary stats | 1 |
+| S3 | Renown moved into the RPG stats | 1 |
+
+---
+
+## 3. Where the data lives
+
+All game data lives in one place: **`res://data/`**, which is the `OmniChefGodot\data` folder. It's
+sorted by area:
+
+| Folder | What goes there |
+|---|---|
+| `data/rpg/` | Classes, items, enemies, gear perks, consumables, RPG tables, True Words |
+| `data/army/` | Troops, troop lineages and progression, army and combat rules, warfare |
+| `data/world/` | World generation, biomes and terrain, travel, flight, world events |
+| `data/town/` | Buildings, districts, resources, materials, processing, population, economy, upkeep, research, town levels, outposts |
+| `data/npc/` | NPC content, NPC build AI, NPC town growth |
+| `data/champions/` | All the `champion_*.json` rules |
+| `data/encounters/` | Encounter generation and outcomes, dungeon rewards, missions |
+
+The Python project stays where it is, unchanged, as the reference.
