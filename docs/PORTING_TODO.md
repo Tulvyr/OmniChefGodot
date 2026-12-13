@@ -93,16 +93,16 @@ open ones are listed per step.
 
 ### Step 2: Hex grid core (shared by both battle sizes)
 
-- [ ] Hex grid code: neighbouring tiles, distance, line of sight and pathfinding.
-- [ ] Chess-style tile labels: letter for the column, number for the row (A1, Q13) [B5].
-  - [ ] Party grid: A–L × 1–12, so `M14` is rejected [B3][B5].
-  - [ ] Army grid: A–Z × 1–26 [B2][B5].
-- [ ] Only one occupant per tile: troop, Champion, Adventurer, player or enemy [B4].
-- [ ] Movement goes through neighbouring tiles, up to the unit's speed per turn [B6]. The default
+- [x] Hex grid code: neighbouring tiles, distance, line of sight and pathfinding.
+- [x] Chess-style tile labels: letter for the column, number for the row (A1, Q13) [B5].
+  - [x] Party grid: A–L × 1–12, so `M14` is rejected [B3][B5].
+  - [x] Army grid: A–Z × 1–26 [B2][B5].
+- [x] Only one occupant per tile: troop, Champion, Adventurer, player or enemy [B4].
+- [x] Movement goes through neighbouring tiles, up to the unit's speed per turn [B6]. The default
       speed is 1 [B7].
-- [ ] Melee reaches neighbouring tiles only [B8].
-- [ ] Ranged attacks reach up to 4 tiles [B9].
-- [ ] Thorough tests, since everything in steps 3 and 4 builds on this.
+- [x] Melee reaches neighbouring tiles only [B8].
+- [x] Ranged attacks reach up to 4 tiles [B9].
+- [x] Thorough tests, since everything in steps 3 and 4 builds on this.
 
 **Decided (2026-12-13, your "All yes"):**
 1. Pointy-top hexes in offset rows: every other row is shifted half a tile to the right. Labels are
@@ -116,6 +116,18 @@ open ones are listed per step.
 5. Melee reaches neighbouring tiles only. Ranged reaches up to 4 tiles and needs line of sight:
    blocking terrain blocks it, units don't.
 6. In a turn a unit may move, then attack. Attacking ends its turn; no moving after attacking.
+
+**Done (2026-12-13), 165 gdUnit4 tests passing.** Smaller choices made while building it:
+- Row 1 is the top row on screen; the shifted rows are 2, 4, 6 and so on.
+- Units can walk through allies but not through enemies, and can only stop on an empty tile.
+- A unit that starts its turn next to an enemy may walk away.
+- A unit that hasn't moved yet can always take one step, even onto rough ground costing more than
+  its speed. Otherwise speed-1 units could never cross rough ground. (`ALWAYS_ONE_STEP` in
+  `data/hexgrid/hex_rules.json` turns this off.)
+- A line of sight running exactly along the edge between two tiles is clear if either side is.
+- Only enemies can be attacked.
+- Turn actions (move, then attack, attack ends the turn) are in `HexTurn` now; damage waits for step 3.
+- Debug view: `scenes/hexgrid/hex_grid_debug.tscn` (see EDITOR_GUIDE).
 
 ### Step 3: Party combat on 12×12 (the test slice)
 

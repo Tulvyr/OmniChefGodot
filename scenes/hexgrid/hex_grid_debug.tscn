@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/hexgrid/hex_grid_debug.gd" id="1_debug"]
+
+[node name="HexGridDebug" type="Node2D"]
+script = ExtResource("1_debug")

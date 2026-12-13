@@ -37,6 +37,18 @@ That's normal.
 Right now the game is only a placeholder screen that says "OmniChef". Press **F5** and you should see
 it in its own window. That confirms everything works.
 
+**The hex grid debug view (step 2).** In the FileSystem panel, open `scenes/hexgrid/` and
+double-click `hex_grid_debug.tscn`, then press **F6** (run this scene). You'll see the 12×12 party
+grid with every tile labelled, a Hero (H) and a Goblin (G):
+- Blue tiles are where the Hero can move this turn (speed 3). Click one to move there.
+- Brown tiles are rough ground (cost 2 movement); dark tiles are blocked.
+- A yellow ring around the Goblin means the Hero can attack it. Click the Goblin to attack (melee
+  next to it, ranged up to 4 tiles with a clear view). Attacking ends the turn.
+- Click any other tile to see its label, terrain, distance and whether the Hero can see it.
+- **Enter** starts a new turn; **Space** switches to the 26×26 army grid and back.
+
+It's only a test view of the rules, not the real battle screen; that comes in step 3.
+
 ## 3. A quick tour of the editor
 
 | Area | Where | What it's for |
