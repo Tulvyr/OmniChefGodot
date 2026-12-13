@@ -2,10 +2,8 @@ class_name CharacterState
 extends RefCounted
 ## One character: the player, an Adventurer or a Champion. They all share this model [S1].
 ##
-## Ported from the Python character.py. This piece holds identity, stats, level and XP, free
-## points, noble title, money, Renown, HP and mana. Skills, equipment, inventory and
-## consumables are added by the pieces that port them, and hook in through
-## [method stat_bonuses].
+## Ported from the Python character.py: identity, stats, level and XP, free points, noble title,
+## money, Renown, HP and mana, advancement skills, inventory and equipment.
 ##
 ## Actions return an [ActionResult] instead of crashing, so a screen can show what went wrong.
 
@@ -49,6 +47,12 @@ var mana: int = 0
 ## Advancement skills. Their stat points are already in [member base_stats].
 var skills: Array[SkillState] = []
 
+## Carried items. The limit can be passed when unequipping (the extra is flagged as overflow).
+var inventory: Array[ItemState] = []
+var inventory_limit: int = 10
+## Equipment slot -> worn item (or null). Rings sit in ring1 and ring2.
+var equipped: Dictionary = {}
+
 
 func _init(name_: String = "Unnamed") -> void:
 	name = name_
@@ -56,6 +60,9 @@ func _init(name_: String = "Unnamed") -> void:
 		base_stats[stat] = 10
 	for stat: String in StatFormulas.secondary_stats():
 		base_stats[stat] = 0
+	inventory_limit = GameDataStore.shared().int_value(CONSTANTS, "DEFAULT_INVENTORY_LIMIT")
+	for equip_slot: String in GameDataStore.shared().string_list(CONSTANTS, "EQUIPMENT_SLOTS"):
+		equipped[equip_slot] = null
 
 
 static func _data() -> GameDataStore:
@@ -86,31 +93,55 @@ func finalize_new_character(rng: GameRng, roll_stats: bool = true) -> void:
 # ----- stats -----
 
 
-## Bonuses on top of base stats, from gear and other sources. Every stat is present.
-## (Equipment adds to this once items are ported.)
+## Stat bonuses from worn gear (the items' own stats, before perks). Every stat is present.
 func stat_bonuses() -> Dictionary:
-	return StatFormulas.zero_stats()
+	var totals: Dictionary = StatFormulas.zero_stats()
+	for item: ItemState in worn_items():
+		for stat: String in item.stats:
+			if totals.has(stat):
+				totals[stat] = int(totals[stat]) + int(item.stats[stat])
+	return totals
 
 
-## Every stat including bonuses.
+## Every stat: base, plus gear, then gear perks.
 func total_stats() -> Dictionary:
 	var bonuses: Dictionary = stat_bonuses()
 	var totals: Dictionary = {}
 	for stat: String in StatFormulas.all_stats():
 		totals[stat] = int(base_stats.get(stat, 0)) + int(bonuses.get(stat, 0))
-	return totals
+	return GearPerks.apply_stat_perks(worn_items(), totals)
 
 
 func total_stat(stat: String) -> int:
 	return int(total_stats().get(stat, 0))
 
 
+## Armour from worn gear, with perks.
+func total_armor() -> int:
+	var raw: int = 0
+	for item: ItemState in worn_items():
+		raw += item.armor
+	return GearPerks.apply_armor(worn_items(), raw)
+
+
 func max_hp() -> int:
-	return StatFormulas.max_hp(total_stat("Vitality"), level)
+	return GearPerks.apply_max_hp(worn_items(), StatFormulas.max_hp(total_stat("Vitality"), level))
 
 
 func max_mana() -> int:
-	return StatFormulas.max_mana(total_stat("Intellect"))
+	return GearPerks.apply_max_mana(worn_items(), StatFormulas.max_mana(total_stat("Intellect")))
+
+
+func physical_dr() -> float:
+	return GearPerks.damage_reduction(worn_items(), StatFormulas.physical_dr(total_armor()))
+
+
+func magic_dr() -> float:
+	return GearPerks.damage_reduction(worn_items(), StatFormulas.magic_dr(total_stat("Resilience")), "magical")
+
+
+func versatility_in() -> float:
+	return StatFormulas.versatility_in(total_stat("Versatility"))
 
 
 func hp5() -> float:
@@ -322,6 +353,134 @@ func _add_stat_points(stat: String, points: int) -> void:
 	stats_changed.emit()
 
 
+# ----- inventory and equipment -----
+
+
+## The items currently worn.
+func worn_items() -> Array[ItemState]:
+	var worn: Array[ItemState] = []
+	for equip_slot: String in equipped:
+		if equipped[equip_slot] != null:
+			worn.append(equipped[equip_slot] as ItemState)
+	return worn
+
+
+## Put an item in the bag. With [param allow_overflow] false, a full bag refuses it.
+func add_item(item: ItemState, allow_overflow: bool = true) -> ActionResult:
+	if not allow_overflow and inventory.size() >= inventory_limit:
+		return ActionResult.failure("%s's bag is full (%d items)." % [name, inventory_limit])
+	inventory.append(item)
+	return ActionResult.success("%s got %s." % [name, item.name], {"overflow": inventory.size() > inventory_limit})
+
+
+func find_inventory_item(item_name: String) -> ItemState:
+	for item: ItemState in inventory:
+		if item.name.to_lower() == item_name.strip_edges().to_lower():
+			return item
+	return null
+
+
+## Take an item out of the bag by name; null if there's none.
+func remove_item_by_name(item_name: String) -> ItemState:
+	var item: ItemState = find_inventory_item(item_name)
+	if item != null:
+		inventory.erase(item)
+	return item
+
+
+## Whether the character may use an item: level, class and stat requirements.
+## Returns "" when allowed, otherwise the reason.
+func requirement_problem(item: ItemState) -> String:
+	var stats: Dictionary = total_stats()
+	for raw_key: Variant in item.requirements:
+		var key: String = str(raw_key).strip_edges().to_lower()
+		var need: Variant = item.requirements[raw_key]
+		if key == "class":
+			if class_id.to_lower() != str(need).to_lower():
+				return "Requires class %s" % need
+		elif key == "level":
+			if level < int(need):
+				return "Requires level %d" % int(need)
+		else:
+			var stat: String = StatFormulas.normalize_stat_name(str(raw_key))
+			if stat.is_empty():
+				return "Unknown requirement %s" % raw_key
+			if int(stats.get(stat, 0)) < int(need):
+				return "Requires %s %d" % [stat, int(need)]
+	return ""
+
+
+## Wear an item from the bag. A two-hander takes off the one-hander and offhand (and the other
+## way round); whatever was in the way goes back in the bag. A ring goes in the first free ring
+## slot, or replaces ring1.
+func equip(item_name: String) -> ActionResult:
+	var item: ItemState = find_inventory_item(item_name)
+	if item == null:
+		return ActionResult.failure("%s isn't carrying %s." % [name, item_name])
+	var target: String = item.slot
+	if target == "ring":
+		target = "ring1" if equipped.get("ring1") == null else ("ring2" if equipped.get("ring2") == null else "ring1")
+	if not equipped.has(target):
+		return ActionResult.failure("%s can't be worn." % item.name)
+	var problem: String = requirement_problem(item)
+	if not problem.is_empty():
+		return ActionResult.failure("%s: %s." % [item.name, problem])
+	var clear: Array[String] = [target]
+	if target == "twohand":
+		clear = ["twohand", "onehand", "offhand"]
+	elif target == "onehand" or target == "offhand":
+		clear = [target, "twohand"]
+	var moved_back: Array[String] = []
+	for equip_slot: String in clear:
+		var old: ItemState = equipped.get(equip_slot) as ItemState
+		if old != null:
+			equipped[equip_slot] = null
+			inventory.append(old)
+			moved_back.append(old.name)
+	inventory.erase(item)
+	equipped[target] = item
+	clamp_resources()
+	stats_changed.emit()
+	return ActionResult.success("%s equipped %s." % [name, item.name], {"slot": target, "moved_back": moved_back})
+
+
+## Take off an item, by slot ("ring" means the first worn ring) or by item name.
+func unequip(slot_or_name: String) -> ActionResult:
+	var key: String = ItemState.normalize_slot(slot_or_name)
+	if key == "ring":
+		key = "ring1" if equipped.get("ring1") != null else "ring2"
+	var found_slot: String = ""
+	if equipped.has(key) and equipped[key] != null:
+		found_slot = key
+	else:
+		for equip_slot: String in equipped:
+			var worn: ItemState = equipped[equip_slot] as ItemState
+			if worn != null and worn.name.to_lower() == slot_or_name.strip_edges().to_lower():
+				found_slot = equip_slot
+				break
+	if found_slot.is_empty():
+		return ActionResult.failure("Nothing to take off for \"%s\"." % slot_or_name)
+	var item: ItemState = equipped[found_slot] as ItemState
+	equipped[found_slot] = null
+	inventory.append(item)
+	clamp_resources()
+	stats_changed.emit()
+	return ActionResult.success("%s took off %s." % [name, item.name],
+		{"slot": found_slot, "overflow": inventory.size() > inventory_limit})
+
+
+## The weapon used for the main attack: the two-hander, else the one-hander (or null).
+func main_weapon() -> ItemState:
+	var twohand: ItemState = equipped.get("twohand") as ItemState
+	return twohand if twohand != null else equipped.get("onehand") as ItemState
+
+
+## The worn focus (a damaging offhand that isn't a shield), or null.
+func equipped_focus() -> ItemState:
+	var offhand: ItemState = equipped.get("offhand") as ItemState
+	return offhand if offhand != null and offhand.is_focus() else null
+
+
 # ----- title, class and Renown -----
 
 
@@ -400,7 +559,18 @@ func to_dict() -> Dictionary:
 		"hp": hp,
 		"mana": mana,
 		"skills": skills.map(func(skill: SkillState) -> Dictionary: return skill.to_dict()),
+		"inventory_limit": inventory_limit,
+		"inventory": inventory.map(func(item: ItemState) -> Dictionary: return item.to_dict()),
+		"equipped": _equipped_to_dict(),
 	}
+
+
+func _equipped_to_dict() -> Dictionary:
+	var result: Dictionary = {}
+	for equip_slot: String in equipped:
+		var item: ItemState = equipped[equip_slot] as ItemState
+		result[equip_slot] = item.to_dict() if item != null else null
+	return result
 
 
 ## Rebuild a character from [method to_dict]. Stats missing from an older save start at their
@@ -427,6 +597,15 @@ static func from_dict(data: Dictionary) -> CharacterState:
 		var skill: SkillState = SkillState.from_dict(entry as Dictionary)
 		if skill != null:
 			c.skills.append(skill)
+	c.inventory_limit = maxi(0, int(data.get("inventory_limit", c.inventory_limit)))
+	for entry: Variant in data.get("inventory", []):
+		var item: ItemState = ItemState.from_dict(entry as Dictionary)
+		if item != null:
+			c.inventory.append(item)
+	var saved_equipped: Dictionary = data.get("equipped", {}) as Dictionary
+	for equip_slot: String in c.equipped:
+		if saved_equipped.get(equip_slot) is Dictionary:
+			c.equipped[equip_slot] = ItemState.from_dict(saved_equipped[equip_slot] as Dictionary)
 	c.hp = int(data.get("hp", 0))
 	c.mana = int(data.get("mana", 0))
 	c.clamp_resources()

@@ -2049,6 +2049,19 @@
     "per_level": 0.03,
     "flat": true
    },
+   "attuned_leadership": {
+    "name": "Attuned",
+    "effect": "stat:Leadership",
+    "base": 0.5,
+    "slots": [
+     "helmet",
+     "necklace",
+     "back"
+    ],
+    "text": "+{value} Leadership",
+    "per_level": 0.03,
+    "flat": true
+   },
    "swift": {
     "name": "Swift",
     "effect": "initiative",
