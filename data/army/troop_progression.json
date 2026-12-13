@@ -1,0 +1,7 @@
+{
+  "minimum_building_levels": {
+    "basic": 1,
+    "professional": 4,
+    "elite": 7
+  }
+}

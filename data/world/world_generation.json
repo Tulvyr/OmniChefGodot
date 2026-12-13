@@ -1,0 +1,523 @@
+{
+  "faction_name_adjectives": [
+    "Ashen",
+    "Emerald",
+    "Golden",
+    "Iron",
+    "Ivory",
+    "Red",
+    "Silver",
+    "Storm",
+    "Verdant",
+    "White"
+  ],
+  "faction_name_nouns": [
+    "Banner",
+    "Compact",
+    "Concord",
+    "Crown",
+    "League",
+    "Marches",
+    "Pact",
+    "Realm",
+    "Throne",
+    "Union"
+  ],
+  "cultures": [
+    "highland",
+    "riverland",
+    "woodland",
+    "coastal",
+    "frontier",
+    "scholastic",
+    "mercantile",
+    "pastoral"
+  ],
+  "governments": [
+    "hereditary lordship",
+    "merchant council",
+    "elder council",
+    "military prefecture",
+    "free commune",
+    "temple administration"
+  ],
+  "dispositions": [
+    "friendly",
+    "cautious",
+    "neutral",
+    "suspicious",
+    "hostile"
+  ],
+  "military_doctrines": [
+    "heavy infantry",
+    "light infantry",
+    "archery",
+    "cavalry",
+    "fortification",
+    "battle magic",
+    "skirmishing"
+  ],
+  "town_specialties": [
+    "grain",
+    "timber",
+    "stone",
+    "iron",
+    "gold",
+    "arcane_crystals",
+    "horses",
+    "crafting",
+    "trade",
+    "fishing"
+  ],
+  "town_prefixes": [
+    "Ash",
+    "Black",
+    "Bright",
+    "Clear",
+    "Dawn",
+    "East",
+    "Elder",
+    "Frost",
+    "Gold",
+    "Gray",
+    "Green",
+    "High",
+    "Iron",
+    "Lake",
+    "North",
+    "Oak",
+    "Red",
+    "River",
+    "Silver",
+    "Stone",
+    "West",
+    "White",
+    "Wind",
+    "Wolf"
+  ],
+  "town_suffixes": [
+    "barrow",
+    "bridge",
+    "brook",
+    "cross",
+    "fall",
+    "ford",
+    "gate",
+    "haven",
+    "hold",
+    "mere",
+    "moor",
+    "port",
+    "rest",
+    "ridge",
+    "stead",
+    "vale",
+    "watch",
+    "wick",
+    "wood"
+  ],
+  "problems": [
+    "bandit raids",
+    "crop blight",
+    "collapsed mine",
+    "monster attacks",
+    "missing caravan",
+    "political feud",
+    "resource shortage",
+    "smuggling ring",
+    "strange magical weather",
+    "unrest among workers"
+  ],
+  "location_names": {
+    "forest": [
+      "Blackwood",
+      "Cinderwood",
+      "Elderwild",
+      "Greenveil",
+      "Hollowpine",
+      "Moonwood",
+      "Thornwood",
+      "Ashen Canopy",
+      "Briarshade",
+      "Crowpine",
+      "Dawnleaf Wood",
+      "Deepbough",
+      "Mistgrove",
+      "Oakheart Wilds",
+      "Whispering Timber"
+    ],
+    "resource_site": [
+      "Sunmeadow Basin",
+      "Redberry Vale",
+      "Wildgrain Flats",
+      "Silverstream Fishery",
+      "Greenpasture",
+      "Orchard Hollow",
+      "Timber Reach",
+      "Pinefall Stand",
+      "Cedar Run",
+      "Ironbark Grove",
+      "Ashwood Copse",
+      "Longbranch Forest",
+      "Deepcut Quarry",
+      "Redstone Shelf",
+      "Greyrock Face",
+      "Marble Scar",
+      "Slateback Ridge",
+      "Basalt Steps",
+      "Ironvein",
+      "Blackore Cut",
+      "Red Iron Ridge",
+      "Hammerfall Deposit",
+      "Ferric Hollow",
+      "Steelroot Lode",
+      "Arcane Crystal Springs",
+      "Starfall Shards",
+      "Leyglass Basin",
+      "Mooncrystal Grotto",
+      "Aether Vein",
+      "Spellstone Cradle"
+    ],
+    "ruins": [
+      "Ashen Ruins",
+      "Broken Crown",
+      "Fallen Spire",
+      "Oldwatch",
+      "Shattered Abbey",
+      "Sunken Hall",
+      "Crumbling Forum",
+      "Drowned Cloister",
+      "Ember Keep",
+      "Forgotten Aqueduct",
+      "Hollow Citadel",
+      "Ivory Court",
+      "Last Bell Tower",
+      "Mossbound Manor",
+      "Ruined Observatory"
+    ],
+    "hostile_camp": [
+      "Bone Camp",
+      "Crag Raiders",
+      "Red Fang Camp",
+      "Skullwatch",
+      "Wolf Den",
+      "Ash Banner Camp",
+      "Black Pike Stockade",
+      "Broken Spear Camp",
+      "Cinder Raiders",
+      "Gallows Ridge Camp",
+      "Iron Jackal Camp",
+      "Mudwall Encampment",
+      "Ravenwatch Camp",
+      "Thorn Knife Camp",
+      "White Hand Redoubt"
+    ],
+    "landmark": [
+      "Dragon's Teeth",
+      "Glass Lake",
+      "King's Stone",
+      "Moon Pillars",
+      "Silent Arch",
+      "Worldroot",
+      "Bleeding Mesa",
+      "Crown of Pines",
+      "Echoing Chasm",
+      "Frost Mirror",
+      "Giantstone Steps",
+      "Lantern Cliffs",
+      "Seven Sisters",
+      "Storm Needle",
+      "Veiled Falls"
+    ],
+    "dungeon": [
+      "Black Vault",
+      "Deep Warrens",
+      "Forgotten Crypt",
+      "Hollow Keep",
+      "Underfort",
+      "Ashen Catacombs",
+      "Cavern of Chains",
+      "Drowned Vault",
+      "Gloam Prison",
+      "Iron Sepulcher",
+      "Labyrinth of Glass",
+      "Obsidian Barrow",
+      "Rootbound Depths",
+      "Sepulcher of Bells",
+      "Sunless Bastion"
+    ]
+  },
+  "location_descriptions": {
+    "forest": "A broad tract of wild woodland with uncertain paths and useful natural resources.",
+    "resource_site": "A potentially valuable natural resource site suitable for later exploitation.",
+    "ruins": "The remains of an older town or structure, likely hiding history and danger.",
+    "hostile_camp": "A fortified camp occupied by a hostile force.",
+    "landmark": "A distinctive landmark visible across the surrounding countryside.",
+    "dungeon": "A dangerous enclosed site suitable for expeditions and future RPG encounters."
+  },
+  "resource_site_resources": [
+    "food",
+    "wood",
+    "stone",
+    "iron",
+    "arcane_crystals"
+  ],
+  "resource_site_names": {
+    "food": [
+      "Sunmeadow Basin",
+      "Redberry Vale",
+      "Wildgrain Flats",
+      "Silverstream Fishery",
+      "Greenpasture",
+      "Orchard Hollow"
+    ],
+    "wood": [
+      "Timber Reach",
+      "Pinefall Stand",
+      "Cedar Run",
+      "Ironbark Grove",
+      "Ashwood Copse",
+      "Longbranch Forest"
+    ],
+    "stone": [
+      "Deepcut Quarry",
+      "Redstone Shelf",
+      "Greyrock Face",
+      "Marble Scar",
+      "Slateback Ridge",
+      "Basalt Steps"
+    ],
+    "iron": [
+      "Ironvein",
+      "Blackore Cut",
+      "Red Iron Ridge",
+      "Hammerfall Deposit",
+      "Ferric Hollow",
+      "Steelroot Lode"
+    ],
+    "arcane_crystals": [
+      "Arcane Crystal Springs",
+      "Starfall Shards",
+      "Leyglass Basin",
+      "Mooncrystal Grotto",
+      "Aether Vein",
+      "Spellstone Cradle"
+    ]
+  },
+  "location_description_variants": {
+    "forest": [
+      "A broad tract of wild woodland with uncertain paths and useful natural resources.",
+      "Dense woodland broken by old trails, game tracks, and pockets of harvestable timber.",
+      "A remote forest whose tangled paths make travel difficult but conceal useful natural wealth."
+    ],
+    "ruins": [
+      "The remains of an older town or structure, likely hiding history and danger.",
+      "Collapsed walls and weathered foundations mark a once-important site now claimed by hazards.",
+      "A forgotten complex of broken masonry where valuables and hostile occupants may both remain."
+    ],
+    "hostile_camp": [
+      "A fortified camp occupied by a hostile force.",
+      "A defended field encampment whose occupants control the nearby roads and countryside.",
+      "Barricades, watchfires, and armed sentries mark this as an active hostile base."
+    ],
+    "landmark": [
+      "A distinctive landmark visible across the surrounding countryside.",
+      "A striking natural or ancient feature useful for navigation and regional exploration.",
+      "A well-known feature of the landscape whose position makes it a valuable travel reference."
+    ],
+    "dungeon": [
+      "A dangerous enclosed site suitable for expeditions and RPG encounters.",
+      "A deep, enclosed complex with restricted approaches and signs of persistent danger.",
+      "An isolated underground or fortified complex whose interior promises both danger and valuable discoveries."
+    ]
+  },
+  "resource_site_descriptions": {
+    "food": [
+      "A fertile or well-stocked natural site that can support a Food-producing outpost.",
+      "A dependable source of wild crops, grazing, fish, or other provisions suitable for organized exploitation."
+    ],
+    "wood": [
+      "A timber-rich site suitable for a Wood-producing outpost.",
+      "A dense stand of usable trees with enough accessible lumber to support sustained harvesting."
+    ],
+    "stone": [
+      "An exposed deposit of useful stone suitable for a Stone-producing outpost.",
+      "A quarryable formation with accessible building stone and room for permanent extraction works."
+    ],
+    "iron": [
+      "A workable iron-bearing deposit suitable for an Iron-producing outpost.",
+      "An exposed ore body whose veins can support organized Iron extraction."
+    ],
+    "arcane_crystals": [
+      "An arcane geological site rich in crystallized magical energy and suitable for an Arcane Crystal outpost.",
+      "A concentrated magical formation where stable Arcane Crystals can be extracted and studied."
+    ]
+  },
+  "town_specialty_descriptions": {
+    "grain": [
+      "Wide cultivated fields and granaries dominate the surrounding settlement.",
+      "The settlement is organized around grain farming, mills, and seasonal storage."
+    ],
+    "timber": [
+      "Logging roads and timber yards connect the settlement to nearby forests.",
+      "Sawmills, woodlots, and stacked lumber define the local economy."
+    ],
+    "stone": [
+      "Quarries and masonry yards support a settlement built around stone extraction.",
+      "Cut-stone depots and quarry roads are central to the settlement."
+    ],
+    "iron": [
+      "Ore carts, furnaces, and mine works mark this as an iron-producing settlement.",
+      "The local economy revolves around iron deposits, smelting, and heavy transport."
+    ],
+    "gold": [
+      "Money, precious-metal exchange, and guarded storehouses dominate local commerce.",
+      "The settlement is unusually wealthy, with trade houses and precious-metal dealers clustered near its center."
+    ],
+    "arcane_crystals": [
+      "Arcane workings, warded storehouses, and crystal prospectors shape the settlement.",
+      "The settlement grew around nearby Arcane Crystal deposits and the specialists who exploit them."
+    ],
+    "horses": [
+      "Pastures, paddocks, and horse markets spread beyond the settlement walls.",
+      "Breeding yards and mounted traffic make horses the settlement's defining trade."
+    ],
+    "crafting": [
+      "Workshops, guild halls, and specialist artisans dominate the settlement economy.",
+      "The settlement is known for skilled craftspeople and concentrated workshop districts."
+    ],
+    "trade": [
+      "Warehouses, caravan yards, and crowded markets make this a regional trade center.",
+      "Merchant houses and busy roads mark the settlement as a commercial crossroads."
+    ],
+    "fishing": [
+      "Docks, smokehouses, and fishing grounds support the settlement's food economy.",
+      "The settlement depends on nearby waters, with boats and fish markets central to daily life."
+    ]
+  },
+  "town_level_weights": {
+    "_comment": "NPC town growth Phase 7. BALANCE PLACEHOLDER. Relative odds of each starting Town level: mostly Settlements and Villages (about 45% and 30%), a few bigger Towns, so growth and the lockout ring shape the map.",
+    "1": 25, "2": 20, "3": 17, "4": 13, "5": 9, "6": 6, "7": 4, "8": 3, "9": 2, "10": 1
+  },
+  "town_population_ranges_by_level": {
+    "1": {
+      "min": 90,
+      "max": 180
+    },
+    "2": {
+      "min": 150,
+      "max": 210
+    },
+    "3": {
+      "min": 220,
+      "max": 320
+    },
+    "4": {
+      "min": 300,
+      "max": 390
+    },
+    "5": {
+      "min": 380,
+      "max": 450
+    },
+    "6": {
+      "min": 470,
+      "max": 560
+    },
+    "7": {
+      "min": 540,
+      "max": 630
+    },
+    "8": {
+      "min": 610,
+      "max": 700
+    },
+    "9": {
+      "min": 680,
+      "max": 760
+    },
+    "10": {
+      "min": 750,
+      "max": 820
+    }
+  },
+  "resource_site_family_content": {
+    "hide": {
+      "names": [
+        "Grazing Range",
+        "Hunters' Steppe",
+        "Herd Crossing",
+        "Wild Pasture"
+      ],
+      "descriptions": [
+        "Open range where herds and hunters both leave their tracks."
+      ]
+    },
+    "fiber": {
+      "names": [
+        "Flax Meadow",
+        "Webbed Thicket",
+        "Reed Flats",
+        "Silk Hollow"
+      ],
+      "descriptions": [
+        "Ground thick with plants (or webs) that can be spun into thread."
+      ]
+    },
+    "ceramic": {
+      "names": [
+        "Clay Banks",
+        "Kiln Earth Pits",
+        "Red Mud Bend",
+        "Potter's Bed"
+      ],
+      "descriptions": [
+        "Riverbanks of fine clay, ready to be dug and fired."
+      ]
+    },
+    "herb": {
+      "names": [
+        "Herb Glade",
+        "Bitterleaf Dell",
+        "Night Garden",
+        "Physic Slope"
+      ],
+      "descriptions": [
+        "A hollow where useful herbs grow thick in the shade."
+      ]
+    },
+    "gem": {
+      "names": [
+        "Gem Gravels",
+        "Glitter Seam",
+        "Jeweller's Cut",
+        "Geode Hollow"
+      ],
+      "descriptions": [
+        "Gravel and broken rock where rough gems catch the light."
+      ]
+    },
+    "binder": {
+      "names": [
+        "Resin Seep",
+        "Tar Springs",
+        "Limestone Kilnpits",
+        "Amber Weeps"
+      ],
+      "descriptions": [
+        "Sticky ground where resin, tar or lime can be gathered for binding."
+      ]
+    },
+    "bone": {
+      "names": [
+        "Bone Field",
+        "Old Kill Ground",
+        "Ossuary Flats",
+        "Antler Gully"
+      ],
+      "descriptions": [
+        "A scatter of old bones left by beasts and hunters."
+      ]
+    }
+  }
+}

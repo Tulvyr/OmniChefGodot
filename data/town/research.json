@@ -1,0 +1,389 @@
+{
+  "technologies": [
+    {
+      "id": "crop_rotation",
+      "name": "Crop Rotation",
+      "category": "agriculture",
+      "tier": 1,
+      "description": "Organize fields into rotating plantings that preserve soil fertility and improve food output.",
+      "duration_minutes": 1440,
+      "required_town_hall_level": 1,
+      "prerequisites": [],
+      "costs": {
+        "wood": 75
+      },
+      "treasury_cost_copper": 400000,
+      "effects": {
+        "resource_production_percent": {
+          "food": 10
+        }
+      }
+    },
+    {
+      "id": "irrigation_networks",
+      "name": "Irrigation Networks",
+      "category": "agriculture",
+      "tier": 2,
+      "description": "Coordinate canals, wells, and water storage to raise agricultural reliability and yield.",
+      "duration_minutes": 2880,
+      "required_town_hall_level": 2,
+      "prerequisites": [
+        "crop_rotation"
+      ],
+      "costs": {
+        "wood": 125,
+        "stone": 100
+      },
+      "treasury_cost_copper": 900000,
+      "effects": {
+        "resource_production_percent": {
+          "food": 10
+        }
+      }
+    },
+    {
+      "id": "drill_standards",
+      "name": "Drill Standards",
+      "category": "military",
+      "tier": 1,
+      "description": "Standardize basic drills, equipment checks, and instruction so new troops train more efficiently.",
+      "duration_minutes": 1440,
+      "required_town_hall_level": 1,
+      "prerequisites": [],
+      "costs": {
+        "food": 100,
+        "wood": 50
+      },
+      "treasury_cost_copper": 500000,
+      "effects": {
+        "training_time_reduction_percent": 10
+      }
+    },
+    {
+      "id": "formation_doctrine",
+      "name": "Formation Doctrine",
+      "category": "military",
+      "tier": 2,
+      "description": "Codify battlefield formations and command practices that improve army effectiveness.",
+      "duration_minutes": 2880,
+      "required_town_hall_level": 2,
+      "prerequisites": [
+        "drill_standards"
+      ],
+      "costs": {
+        "iron": 40
+      },
+      "treasury_cost_copper": 1200000,
+      "effects": {
+        "army_combat_percent": 5
+      }
+    },
+    {
+      "id": "improved_tools",
+      "name": "Improved Tools",
+      "category": "construction",
+      "tier": 1,
+      "description": "Standardize durable measuring, cutting, and lifting tools for Town construction crews.",
+      "duration_minutes": 1440,
+      "required_town_hall_level": 1,
+      "prerequisites": [],
+      "costs": {
+        "wood": 100,
+        "stone": 50
+      },
+      "treasury_cost_copper": 450000,
+      "effects": {
+        "construction_time_reduction_percent": 10
+      }
+    },
+    {
+      "id": "standardized_plans",
+      "name": "Standardized Plans",
+      "category": "construction",
+      "tier": 2,
+      "description": "Reuse proven plans, measurements, and work sequences to shorten major building projects.",
+      "duration_minutes": 2880,
+      "required_town_hall_level": 2,
+      "prerequisites": [
+        "improved_tools"
+      ],
+      "costs": {
+        "wood": 150,
+        "stone": 150,
+        "iron": 25
+      },
+      "treasury_cost_copper": 1000000,
+      "effects": {
+        "construction_time_reduction_percent": 10
+      }
+    },
+    {
+      "id": "crystal_refining",
+      "name": "Crystal Refining",
+      "category": "arcane",
+      "tier": 1,
+      "description": "Improve sorting and refinement of Arcane Crystals to increase usable crystal output.",
+      "duration_minutes": 2160,
+      "required_town_hall_level": 2,
+      "prerequisites": [],
+      "costs": {
+        "arcane_crystals": 20,
+        "stone": 75
+      },
+      "treasury_cost_copper": 700000,
+      "effects": {
+        "resource_production_percent": {
+          "arcane_crystals": 10
+        }
+      }
+    },
+    {
+      "id": "arcane_methodology",
+      "name": "Arcane Methodology",
+      "category": "arcane",
+      "tier": 2,
+      "description": "Formalize field procedures for magical investigation and strategic arcane work.",
+      "duration_minutes": 3600,
+      "required_town_hall_level": 3,
+      "prerequisites": [
+        "crystal_refining"
+      ],
+      "costs": {
+        "arcane_crystals": 50,
+        "iron": 30
+      },
+      "treasury_cost_copper": 1600000,
+      "effects": {
+        "mission_rating_bonus": {
+          "arcane_operations": 2
+        }
+      }
+    },
+    {
+      "id": "ledgerkeeping",
+      "name": "Ledgerkeeping",
+      "category": "economy",
+      "tier": 1,
+      "description": "Introduce consistent ledgers and audits that reduce waste in monetary production.",
+      "duration_minutes": 1440,
+      "required_town_hall_level": 1,
+      "prerequisites": [],
+      "costs": {
+        "wood": 50
+      },
+      "treasury_cost_copper": 400000,
+      "effects": {
+        "treasury_production_percent": 10
+      }
+    },
+    {
+      "id": "assay_standards",
+      "name": "Assay Standards",
+      "category": "economy",
+      "tier": 2,
+      "description": "Standardize weighing and assay practices to improve the realized value of mined wealth.",
+      "duration_minutes": 2880,
+      "required_town_hall_level": 2,
+      "prerequisites": [
+        "ledgerkeeping"
+      ],
+      "costs": {
+        "stone": 80,
+        "iron": 20
+      },
+      "treasury_cost_copper": 950000,
+      "effects": {
+        "treasury_production_percent": 10
+      }
+    },
+    {
+      "id": "surveying",
+      "name": "Surveying",
+      "category": "exploration",
+      "tier": 1,
+      "description": "Train route surveyors and standardize maps so armies spend less time navigating known terrain.",
+      "duration_minutes": 1440,
+      "required_town_hall_level": 1,
+      "prerequisites": [],
+      "costs": {
+        "wood": 75
+      },
+      "treasury_cost_copper": 450000,
+      "effects": {
+        "travel_time_reduction_percent": 10
+      }
+    },
+    {
+      "id": "fieldcraft",
+      "name": "Fieldcraft",
+      "category": "exploration",
+      "tier": 2,
+      "description": "Develop field observation and expedition practices that strengthen scouting assignments.",
+      "duration_minutes": 2880,
+      "required_town_hall_level": 2,
+      "prerequisites": [
+        "surveying"
+      ],
+      "costs": {
+        "food": 100,
+        "wood": 100
+      },
+      "treasury_cost_copper": 900000,
+      "effects": {
+        "mission_rating_bonus": {
+          "scouting": 2
+        }
+      }
+    },
+    {
+      "id": "terraced_fields",
+      "name": "Terraced Fields",
+      "category": "agriculture",
+      "tier": 3,
+      "description": "Cut hillsides into terraces to farm ground that was too steep to plough. (Phase 3d scaffold: BALANCE PLACEHOLDER costs, time and effect.)",
+      "duration_minutes": 5760,
+      "required_town_hall_level": 5,
+      "prerequisites": [
+        "irrigation_networks"
+      ],
+      "costs": {
+        "wood": 300,
+        "stone": 300,
+        "iron": 60,
+        "barley_flour": 60,
+        "limestone_masonry": 40
+      },
+      "treasury_cost_copper": 2500000,
+      "effects": {
+        "resource_production_percent": {
+          "food": 5
+        }
+      }
+    },
+    {
+      "id": "veteran_cadres",
+      "name": "Veteran Cadres",
+      "category": "military",
+      "tier": 3,
+      "description": "Keep a core of seasoned soldiers in every company to steady the recruits. (Phase 3d scaffold: BALANCE PLACEHOLDER costs, time and effect.)",
+      "duration_minutes": 5760,
+      "required_town_hall_level": 6,
+      "prerequisites": [
+        "formation_doctrine"
+      ],
+      "costs": {
+        "wood": 300,
+        "stone": 300,
+        "iron": 60,
+        "iron_ingot": 40,
+        "barley_rations": 40
+      },
+      "treasury_cost_copper": 2500000,
+      "effects": {
+        "army_combat_percent": 3
+      }
+    },
+    {
+      "id": "guild_charters",
+      "name": "Guild Charters",
+      "category": "economy",
+      "tier": 4,
+      "description": "Grant trade guilds written charters in exchange for a share of their profits. (Phase 3d scaffold: BALANCE PLACEHOLDER costs, time and effect.)",
+      "duration_minutes": 8640,
+      "required_town_hall_level": 7,
+      "prerequisites": [
+        "assay_standards",
+        "terraced_fields"
+      ],
+      "costs": {
+        "wood": 500,
+        "stone": 500,
+        "iron": 120,
+        "arcane_crystals": 40,
+        "oak_lumber": 80,
+        "quartz_glass": 20
+      },
+      "treasury_cost_copper": 5000000,
+      "effects": {
+        "treasury_production_percent": 5
+      }
+    },
+    {
+      "id": "master_builders",
+      "name": "Master Builders",
+      "category": "construction",
+      "tier": 4,
+      "description": "Train master builders who can run several work crews at once. (Phase 3d scaffold: BALANCE PLACEHOLDER costs, time and effect.)",
+      "duration_minutes": 8640,
+      "required_town_hall_level": 8,
+      "prerequisites": [
+        "standardized_plans",
+        "veteran_cadres"
+      ],
+      "costs": {
+        "wood": 500,
+        "stone": 500,
+        "iron": 120,
+        "arcane_crystals": 40,
+        "limestone_masonry": 120,
+        "oak_lumber": 80
+      },
+      "treasury_cost_copper": 5000000,
+      "effects": {
+        "construction_time_reduction_percent": 5
+      }
+    },
+    {
+      "id": "ley_cartography",
+      "name": "Ley Cartography",
+      "category": "exploration",
+      "tier": 5,
+      "description": "Chart the ley lines so that travellers can follow the quickest routes. (Phase 3d scaffold: BALANCE PLACEHOLDER costs, time and effect.)",
+      "duration_minutes": 11520,
+      "required_town_hall_level": 9,
+      "prerequisites": [
+        "fieldcraft",
+        "guild_charters"
+      ],
+      "costs": {
+        "wood": 800,
+        "stone": 800,
+        "iron": 200,
+        "arcane_crystals": 80,
+        "linen_cloth": 40,
+        "quartz_glass": 30
+      },
+      "treasury_cost_copper": 9000000,
+      "effects": {
+        "travel_time_reduction_percent": 5
+      }
+    },
+    {
+      "id": "crystal_resonance",
+      "name": "Crystal Resonance",
+      "category": "arcane",
+      "tier": 5,
+      "description": "Tune crystal seams to resonate, coaxing more crystal from each vein. (Phase 3d scaffold: BALANCE PLACEHOLDER costs, time and effect.)",
+      "duration_minutes": 11520,
+      "required_town_hall_level": 10,
+      "prerequisites": [
+        "arcane_methodology",
+        "master_builders"
+      ],
+      "costs": {
+        "wood": 800,
+        "stone": 800,
+        "iron": 200,
+        "arcane_crystals": 80,
+        "enchanted_quartz": 15,
+        "iron_ingot": 80
+      },
+      "treasury_cost_copper": 9000000,
+      "effects": {
+        "resource_production_percent": {
+          "arcane_crystals": 5
+        }
+      }
+    }
+  ]
+}

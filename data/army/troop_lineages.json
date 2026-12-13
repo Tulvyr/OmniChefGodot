@@ -1,0 +1,17 @@
+{
+  "redistributable_fraction_percent": 20,
+  "bound_spread_percentage_points": 10,
+  "quality_bonus_percent": {
+    "Common": 0,
+    "Uncommon": 0,
+    "Rare": 0,
+    "Epic": 0,
+    "Exotic": 4,
+    "Pearlescent": 10,
+    "Legendary": 16,
+    "Artifact": 23,
+    "Mythic": 32,
+    "Transcendent": 41,
+    "Divine": 50
+  }
+}

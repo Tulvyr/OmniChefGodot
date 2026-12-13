@@ -1,0 +1,725 @@
+{
+  "progression": {
+    "max_level": 100,
+    "army_capacity_per_command": 1,
+    "army_capacity_per_will": 1,
+    "army_capacity_per_level_after_first": 1,
+    "army_capacity_will_divisor": 2,
+    "army_capacity_levels_per_bonus": 5,
+    "npc_quality_bias_percent_per_town_level_after_first": 10
+  },
+  "qualities": [
+    {
+      "id": "common",
+      "name": "Common",
+      "weight": 463872,
+      "stat_bias_bonus": 0,
+      "trait_count": 0,
+      "secondary_stat_bonuses": {}
+    },
+    {
+      "id": "uncommon",
+      "name": "Uncommon",
+      "weight": 208742,
+      "stat_bias_bonus": 1,
+      "trait_count": 1,
+      "secondary_stat_bonuses": {
+        "Luck": 1
+      }
+    },
+    {
+      "id": "rare",
+      "name": "Rare",
+      "weight": 139161,
+      "stat_bias_bonus": 1,
+      "trait_count": 1,
+      "secondary_stat_bonuses": {
+        "Luck": 1
+      }
+    },
+    {
+      "id": "epic",
+      "name": "Epic",
+      "weight": 75906,
+      "stat_bias_bonus": 2,
+      "trait_count": 2,
+      "secondary_stat_bonuses": {
+        "Luck": 2
+      }
+    },
+    {
+      "id": "exotic",
+      "name": "Exotic",
+      "weight": 63255,
+      "stat_bias_bonus": 2,
+      "trait_count": 2,
+      "secondary_stat_bonuses": {
+        "Luck": 2
+      }
+    },
+    {
+      "id": "pearlescent",
+      "name": "Pearlescent",
+      "weight": 37953,
+      "stat_bias_bonus": 3,
+      "trait_count": 2,
+      "secondary_stat_bonuses": {
+        "Luck": 3
+      }
+    },
+    {
+      "id": "legendary",
+      "name": "Legendary",
+      "weight": 10000,
+      "stat_bias_bonus": 4,
+      "trait_count": 3,
+      "secondary_stat_bonuses": {
+        "Luck": 4
+      }
+    },
+    {
+      "id": "artifact",
+      "name": "Artifact",
+      "weight": 1000,
+      "stat_bias_bonus": 4,
+      "trait_count": 3,
+      "secondary_stat_bonuses": {
+        "Luck": 4
+      }
+    },
+    {
+      "id": "mythic",
+      "name": "Mythic",
+      "weight": 100,
+      "stat_bias_bonus": 5,
+      "trait_count": 3,
+      "secondary_stat_bonuses": {
+        "Luck": 5
+      }
+    },
+    {
+      "id": "transcendent",
+      "name": "Transcendent",
+      "weight": 10,
+      "stat_bias_bonus": 5,
+      "trait_count": 3,
+      "secondary_stat_bonuses": {
+        "Luck": 5
+      }
+    },
+    {
+      "id": "divine",
+      "name": "Divine",
+      "weight": 1,
+      "stat_bias_bonus": 6,
+      "trait_count": 4,
+      "secondary_stat_bonuses": {
+        "Luck": 6
+      }
+    }
+  ],
+  "strategic_roles": [
+    {
+      "id": "warlord",
+      "name": "Warlord",
+      "weight": 24,
+      "description": "A direct battlefield leader who favors physical power, endurance, and command.",
+      "stat_affinities": {
+        "Strength": 3,
+        "Agility": 0,
+        "Vitality": 2,
+        "Intellect": 0,
+        "Will": 1,
+        "Command": 3
+      }
+    },
+    {
+      "id": "guardian",
+      "name": "Guardian",
+      "weight": 20,
+      "description": "A disciplined protector who favors resilience, resolve, and dependable command.",
+      "stat_affinities": {
+        "Strength": 1,
+        "Agility": -1,
+        "Vitality": 3,
+        "Intellect": 0,
+        "Will": 2,
+        "Command": 2
+      }
+    },
+    {
+      "id": "scout",
+      "name": "Scout",
+      "weight": 20,
+      "description": "A mobile field leader skilled at scouting, positioning, reconnaissance, and opportunistic warfare.",
+      "stat_affinities": {
+        "Strength": 0,
+        "Agility": 3,
+        "Vitality": 0,
+        "Intellect": 2,
+        "Will": 1,
+        "Command": 0
+      }
+    },
+    {
+      "id": "arcanist",
+      "name": "Arcanist",
+      "weight": 16,
+      "description": "A magical specialist whose strength lies in intellect, will, and unusual battlefield solutions.",
+      "stat_affinities": {
+        "Strength": -2,
+        "Agility": 0,
+        "Vitality": -1,
+        "Intellect": 3,
+        "Will": 3,
+        "Command": 0
+      }
+    },
+    {
+      "id": "steward",
+      "name": "Steward",
+      "weight": 20,
+      "description": "An organizer and administrator who turns judgment, planning, and command into strength.",
+      "stat_affinities": {
+        "Strength": -1,
+        "Agility": 0,
+        "Vitality": 0,
+        "Intellect": 2,
+        "Will": 2,
+        "Command": 3
+      }
+    }
+  ],
+  "strategic_traits": [
+    {
+      "id": "inspiring",
+      "name": "Inspiring",
+      "description": "Troops readily rally around this champion.",
+      "army_capacity_bonus": 10,
+      "secondary_stat_bonuses": {
+        "Versatility": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "recruit_troops": 3
+        }
+      }
+    },
+    {
+      "id": "organizer",
+      "name": "Organizer",
+      "description": "Exceptional logistical discipline lets the Champion coordinate a larger formation.",
+      "army_capacity_bonus": 8,
+      "secondary_stat_bonuses": {
+        "Mastery": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "administer_town": 2,
+          "recruit_troops": 2
+        }
+      }
+    },
+    {
+      "id": "veteran",
+      "name": "Veteran",
+      "description": "Years of field experience improve the Champion's ability to manage troops.",
+      "army_capacity_bonus": 5,
+      "secondary_stat_bonuses": {
+        "Resilience": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "train_troops": 3
+        }
+      }
+    },
+    {
+      "id": "tactician",
+      "name": "Tactician",
+      "description": "A precise battlefield thinker who improves strategic combat performance.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Sense": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "guard_town": 2
+        }
+      }
+    },
+    {
+      "id": "stalwart",
+      "name": "Stalwart",
+      "description": "A steady presence under pressure.",
+      "army_capacity_bonus": 0,
+      "secondary_stat_bonuses": {
+        "Resilience": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "guard_town": 3
+        },
+        "recovery_percent": 25
+      }
+    },
+    {
+      "id": "pathfinder",
+      "name": "Pathfinder",
+      "description": "Experienced at finding efficient routes and reading terrain.",
+      "army_capacity_bonus": 0,
+      "secondary_stat_bonuses": {
+        "Sense": 2
+      },
+      "effects": {
+        "travel_percent": 15,
+        "mission_rating": {
+          "explore": 2
+        }
+      }
+    },
+    {
+      "id": "scholar",
+      "name": "Scholar",
+      "description": "An unusually learned champion with strong academic and magical instincts.",
+      "army_capacity_bonus": 0,
+      "secondary_stat_bonuses": {
+        "Mastery": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "study_arcane_site": 3,
+          "investigate_ruins": 2
+        },
+        "practice_per_success": 1
+      }
+    },
+    {
+      "id": "disciplinarian",
+      "name": "Disciplinarian",
+      "description": "Maintains strict standards that keep large formations coordinated under pressure.",
+      "army_capacity_bonus": 5,
+      "secondary_stat_bonuses": {
+        "Mastery": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "train_troops": 3
+        }
+      }
+    },
+    {
+      "id": "quartermaster",
+      "name": "Quartermaster",
+      "description": "Excels at supply organization, allocation, and keeping a larger force operational.",
+      "army_capacity_bonus": 6,
+      "secondary_stat_bonuses": {
+        "Versatility": 2
+      },
+      "effects": {
+        "supply_penalty_reduction_percent": 50,
+        "mission_rating": {
+          "escort_caravan": 2
+        }
+      }
+    },
+    {
+      "id": "standard_bearer",
+      "name": "Standard Bearer",
+      "description": "Provides a visible rallying point that steadies troops and preserves cohesion.",
+      "army_capacity_bonus": 4,
+      "secondary_stat_bonuses": {
+        "Resilience": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "guard_town": 2,
+          "recruit_troops": 1
+        }
+      }
+    },
+    {
+      "id": "charismatic",
+      "name": "Charismatic",
+      "description": "Wins cooperation quickly and keeps mixed groups working toward the same objective.",
+      "army_capacity_bonus": 4,
+      "secondary_stat_bonuses": {
+        "Versatility": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "negotiate": 2,
+          "recruit_troops": 2
+        }
+      }
+    },
+    {
+      "id": "drillmaster",
+      "name": "Drillmaster",
+      "description": "Turns repetition and discipline into reliable battlefield execution.",
+      "army_capacity_bonus": 5,
+      "secondary_stat_bonuses": {
+        "Mastery": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "train_troops": 4
+        }
+      }
+    },
+    {
+      "id": "aggressive",
+      "name": "Aggressive",
+      "description": "Presses advantages decisively and favors forceful offensive action.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Mastery": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "investigate_ruins": 1
+        }
+      }
+    },
+    {
+      "id": "bulwark",
+      "name": "Bulwark",
+      "description": "Builds plans around holding ground, absorbing pressure, and protecting the formation.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Resilience": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "guard_town": 2,
+          "escort_caravan": 1
+        }
+      }
+    },
+    {
+      "id": "duelist",
+      "name": "Duelist",
+      "description": "Reads openings precisely and brings practiced technical control to direct conflict.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Mastery": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "investigate_ruins": 2
+        }
+      }
+    },
+    {
+      "id": "iron_nerves",
+      "name": "Iron Nerves",
+      "description": "Remains composed when a plan breaks down or the enemy applies sudden pressure.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Resilience": 2
+      },
+      "effects": {
+        "recovery_percent": 20,
+        "mission_risk_reduction": [
+          "investigate_ruins"
+        ]
+      }
+    },
+    {
+      "id": "relentless",
+      "name": "Relentless",
+      "description": "Maintains momentum through fatigue, setbacks, and prolonged fighting.",
+      "army_capacity_bonus": 4,
+      "secondary_stat_bonuses": {
+        "Resilience": 2
+      },
+      "effects": {
+        "recovery_percent": 35
+      }
+    },
+    {
+      "id": "keen_eyed",
+      "name": "Keen-Eyed",
+      "description": "Notices distant movement, subtle terrain clues, and small changes others miss.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Sense": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "scout_region": 3
+        },
+        "mission_risk_reduction": [
+          "scout_region"
+        ]
+      }
+    },
+    {
+      "id": "trailblazer",
+      "name": "Trailblazer",
+      "description": "Finds practical routes through unfamiliar ground while adapting to obstacles on the move.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Sense": 1,
+        "Versatility": 1
+      },
+      "effects": {
+        "travel_percent": 10,
+        "mission_rating": {
+          "explore": 2
+        }
+      }
+    },
+    {
+      "id": "forager",
+      "name": "Forager",
+      "description": "Reads the land for safe paths, useful resources, and signs of nearby danger.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Sense": 1,
+        "Resilience": 1
+      },
+      "effects": {
+        "supply_penalty_reduction_percent": 25,
+        "mission_risk_reduction": [
+          "explore"
+        ]
+      }
+    },
+    {
+      "id": "elusive",
+      "name": "Elusive",
+      "description": "Moves carefully, conceals intentions, and avoids presenting an easy target.",
+      "army_capacity_bonus": 2,
+      "secondary_stat_bonuses": {
+        "Sense": 2
+      },
+      "effects": {
+        "mission_risk_reduction": [
+          "scout_region",
+          "investigate_ruins",
+          "explore"
+        ]
+      }
+    },
+    {
+      "id": "navigator",
+      "name": "Navigator",
+      "description": "Combines terrain awareness with disciplined route planning over long distances.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Sense": 1,
+        "Mastery": 1
+      },
+      "effects": {
+        "travel_percent": 10,
+        "mission_rating": {
+          "escort_caravan": 2
+        }
+      }
+    },
+    {
+      "id": "arcane_savant",
+      "name": "Arcane Savant",
+      "description": "Understands complex magical patterns with unusual speed and precision.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Mastery": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "study_arcane_site": 3,
+          "investigate_ruins": 1
+        }
+      }
+    },
+    {
+      "id": "ritualist",
+      "name": "Ritualist",
+      "description": "Excels at structured magical preparation and adapting formal techniques to practical needs.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Mastery": 1,
+        "Versatility": 1
+      },
+      "effects": {
+        "mission_rating": {
+          "study_arcane_site": 2
+        }
+      }
+    },
+    {
+      "id": "warder",
+      "name": "Warder",
+      "description": "Specializes in protective magical practice and maintaining defenses under pressure.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Mastery": 1,
+        "Resilience": 1
+      },
+      "effects": {
+        "mission_risk_reduction": [
+          "study_arcane_site",
+          "investigate_ruins"
+        ]
+      }
+    },
+    {
+      "id": "battle_caster",
+      "name": "Battle Caster",
+      "description": "Applies arcane technique aggressively in fast-moving battlefield conditions.",
+      "army_capacity_bonus": 3,
+      "secondary_stat_bonuses": {
+        "Mastery": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "study_arcane_site": 1
+        }
+      }
+    },
+    {
+      "id": "occult_analyst",
+      "name": "Occult Analyst",
+      "description": "Studies unfamiliar supernatural threats by combining observation with technical magical knowledge.",
+      "army_capacity_bonus": 2,
+      "secondary_stat_bonuses": {
+        "Sense": 1,
+        "Mastery": 1
+      },
+      "effects": {
+        "mission_rating": {
+          "investigate_ruins": 3,
+          "study_arcane_site": 1
+        }
+      }
+    },
+    {
+      "id": "logistician",
+      "name": "Logistician",
+      "description": "Coordinates people, schedules, and material flows across complex strategic operations.",
+      "army_capacity_bonus": 6,
+      "secondary_stat_bonuses": {
+        "Versatility": 2
+      },
+      "effects": {
+        "supply_penalty_reduction_percent": 50,
+        "mission_rating": {
+          "escort_caravan": 2,
+          "administer_town": 1
+        }
+      }
+    },
+    {
+      "id": "diplomat",
+      "name": "Diplomat",
+      "description": "Adapts language, presentation, and concessions to keep negotiations productive.",
+      "army_capacity_bonus": 4,
+      "secondary_stat_bonuses": {
+        "Versatility": 2
+      },
+      "effects": {
+        "mission_rating": {
+          "negotiate": 4
+        }
+      }
+    },
+    {
+      "id": "meticulous",
+      "name": "Meticulous",
+      "description": "Tracks details carefully and reduces mistakes in complex planning and administration.",
+      "army_capacity_bonus": 4,
+      "secondary_stat_bonuses": {
+        "Mastery": 1,
+        "Versatility": 1
+      },
+      "effects": {
+        "mission_rating": {
+          "administer_town": 3
+        }
+      }
+    },
+    {
+      "id": "provident",
+      "name": "Provident",
+      "description": "Plans for shortages and contingencies before they can become strategic crises.",
+      "army_capacity_bonus": 4,
+      "secondary_stat_bonuses": {
+        "Resilience": 1,
+        "Versatility": 1
+      },
+      "effects": {
+        "supply_penalty_reduction_percent": 25,
+        "mission_rating": {
+          "administer_town": 2
+        }
+      }
+    },
+    {
+      "id": "opportunist",
+      "name": "Opportunist",
+      "description": "Recognizes favorable openings quickly and adapts plans to exploit them before they disappear.",
+      "army_capacity_bonus": 6,
+      "secondary_stat_bonuses": {
+        "Luck": 1,
+        "Versatility": 1
+      },
+      "effects": {
+        "mission_rating": {
+          "investigate_ruins": 2,
+          "escort_caravan": 1
+        }
+      }
+    }
+  ],
+  "names": {
+    "first": [
+      "Alden",
+      "Branna",
+      "Cael",
+      "Daria",
+      "Edric",
+      "Fara",
+      "Garran",
+      "Helena",
+      "Ilyra",
+      "Joren",
+      "Kael",
+      "Lysa",
+      "Marek",
+      "Nadia",
+      "Orin",
+      "Petra",
+      "Quillan",
+      "Rhea",
+      "Soren",
+      "Talia",
+      "Ulric",
+      "Vera",
+      "Wren",
+      "Ysara"
+    ],
+    "last": [
+      "Ashford",
+      "Blackmere",
+      "Cinderhall",
+      "Dawnwatch",
+      "Emberfall",
+      "Frostmere",
+      "Greyward",
+      "Highfield",
+      "Ironwood",
+      "Kestrel",
+      "Longbrook",
+      "Mournvale",
+      "Northwind",
+      "Oakshield",
+      "Redwater",
+      "Stonebridge",
+      "Thornwall",
+      "Vale",
+      "Westmarch",
+      "Wyrmwood"
+    ]
+  }
+}

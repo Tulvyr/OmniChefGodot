@@ -1,0 +1,15 @@
+{
+  "_comment": "Champions gaps step 4 (docs/research/CHAMPIONS_GAPS_PLAN.md). NPC armies are led by an NPC Champion (or a generic captain, who adds nothing); grudges from Champions who left you push their town to war; NPC towns at war with you send armies by themselves. All numbers are BALANCE PLACEHOLDERS.",
+  "defeat_rivalry_points": 20,
+  "grudge": {
+    "every_days": 30,
+    "relation_drop_at_zero_loyalty": 5,
+    "relation_drop_at_leaving_threshold": 1,
+    "war_at_relation": -70
+  },
+  "attacks": {
+    "daily_chance_in": 30,
+    "grudge_daily_chance_in": 10,
+    "min_power_percent_of_defense": 50
+  }
+}

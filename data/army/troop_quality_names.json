@@ -1,0 +1,1876 @@
+{
+  "troops_by_name": {
+    "Militia": {
+      "shared": [
+        "Levy",
+        "Town Watch",
+        "Citizen Guard",
+        "Homestead Guard",
+        "Home Guard",
+        "Local Defenders",
+        "Mustered Folk",
+        "Freeholders",
+        "Shield Levy",
+        "Common Guard",
+        "Townsmen-at-Arms"
+      ],
+      "Epic": [
+        "High Muster",
+        "Iron Homeguard",
+        "Oathbound Citizens",
+        "Banner Watch",
+        "Crown Levy",
+        "Hundred-House Guard"
+      ],
+      "Exotic": [
+        "Emberwatch",
+        "Ivory Banner Muster",
+        "Cohors Civica",
+        "Agora Shield-Brothers",
+        "Red-Mon Ashigaru"
+      ],
+      "Pearlescent": [
+        "Pearlglow Watch",
+        "Opal Banner Muster",
+        "Nacre-Shield Citizens",
+        "Moon-Pearl Ashigaru",
+        "Shell-Bright Reef Guard"
+      ],
+      "Legendary": [
+        "The Unbroken Commons",
+        "The Last Bell Guard",
+        "Eaglebound Citizen Cohort",
+        "Torc-Oath Warband",
+        "Reef-Warden Taua"
+      ],
+      "Artifact": [
+        "The Reliquary Guard",
+        "The Old Bell Wardens",
+        "Keepers of the First Hearth",
+        "Bronze-Relic Cohort",
+        "Torc-Relic Commons"
+      ],
+      "Mythic": [
+        "The Host of Every Home",
+        "The People Unconquered",
+        "The Bronze Citizens of First Dawn",
+        "The Freeholds Beneath Eternal Sky",
+        "The Ashigaru of Heaven's Gate"
+      ],
+      "Transcendent": [
+        "The Ascended Commons",
+        "The Host Beyond the Stars",
+        "Citizens of the Celestial Polis",
+        "Star-Risen Freeholds",
+        "Ashigaru of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Hearths",
+        "The Chosen of Every Home",
+        "Hallowed Levy of the Sky-Father",
+        "Heaven-Anointed Citizenry",
+        "The Hearthfire Eternal"
+      ]
+    },
+    "Spearman": {
+      "shared": [
+        "Spear Guard",
+        "Spear Levy",
+        "Spearline",
+        "Spear Wall",
+        "Longspears",
+        "Shield Spears",
+        "Formation Guard",
+        "Lineholders",
+        "Horsebreakers",
+        "Chargebreakers",
+        "Steelpoints"
+      ],
+      "Epic": [
+        "Iron Spearline",
+        "High Horsebreakers",
+        "Crown Spears",
+        "Oathbound Spearmen",
+        "Bannered Phalanx",
+        "Thousand-Point Guard"
+      ],
+      "Exotic": [
+        "Nightspike Cohort",
+        "Thornwall Guard",
+        "Aspis Spear Phalanx",
+        "Cohors Hastata",
+        "Moon-Yari Ashigaru"
+      ],
+      "Pearlescent": [
+        "Pearlspike Cohort",
+        "Opal Spearline",
+        "Nacre-Aspis Phalanx",
+        "Shimmer-Yari Ashigaru",
+        "Shell-Bright Huata Guard"
+      ],
+      "Legendary": [
+        "The Unbroken Hedge",
+        "The Last Line",
+        "The Bronze Wall of the Poleis",
+        "Boar-Torc Spearhost",
+        "Huata Reef Guard"
+      ],
+      "Artifact": [
+        "The Relic Hedge",
+        "The Old Line Wardens",
+        "Hastati of the Buried Eagle",
+        "Spear-Keepers of the First Hill-Fort",
+        "Ancestor-Point Taua"
+      ],
+      "Mythic": [
+        "The Worldspine Phalanx",
+        "The Thousand Points of Dawn",
+        "Spears of the Eternal City",
+        "Spearhost of the First King",
+        "Heaven's Long-Gate Pikemen"
+      ],
+      "Transcendent": [
+        "The Ascended Spearline",
+        "The Points Beyond the Stars",
+        "Phalanx of the Celestial Polis",
+        "Star-Risen Spearhost",
+        "Yari of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Hedge",
+        "The Spears of the Sky-Father",
+        "Hallowed Phalanx of the Thunderer",
+        "Heaven-Anointed Yari Guard",
+        "The Spear Eternal"
+      ]
+    },
+    "Archer": {
+      "shared": [
+        "Bowmen",
+        "Longbowmen",
+        "Field Archers",
+        "Bow Guard",
+        "Bow Levy",
+        "Marksmen",
+        "Huntsmen",
+        "Forester Bows",
+        "Border Bowmen",
+        "Farshots",
+        "Grayfeathers"
+      ],
+      "Epic": [
+        "Greatwood Longbows",
+        "Crown Bowmen",
+        "Ironstring Guard",
+        "Banner Bows",
+        "Eagle-Eye Company",
+        "Blackfeather Archers"
+      ],
+      "Exotic": [
+        "Moonstring Company",
+        "Silverrain Archers",
+        "Toxotai of the Silver Owl",
+        "Horn-Bow Jaghun",
+        "Black-Yumi Ashigaru"
+      ],
+      "Pearlescent": [
+        "Pearlstring Company",
+        "Opalfeather Archers",
+        "Nacre-Bow Toxotai",
+        "Shimmer-Yumi Ashigaru",
+        "Moon-Pearl Bow Jaghun"
+      ],
+      "Legendary": [
+        "The Arrowstorm",
+        "The Far Horizon",
+        "Sagittarii of the Golden Eagle",
+        "Yew-Oath Fianna",
+        "Star-Path Bow Taua"
+      ],
+      "Artifact": [
+        "The Relic Bows",
+        "The Old Yew Wardens",
+        "Sagittarii of the Buried Eagle",
+        "Bow-Keepers of the First Grove",
+        "Ancestor-String Taua"
+      ],
+      "Mythic": [
+        "The Thousand-Fletched Wind",
+        "The Arrows Beyond the World",
+        "Farshots of the Sun Chariot",
+        "Ten Thousand Arrows Beneath Eternal Sky",
+        "Heaven-Piercing Yumi Guard"
+      ],
+      "Transcendent": [
+        "The Starfall Archers",
+        "The Ascended Fletch",
+        "Bows of the Celestial Hunt",
+        "Sky-Risen Jaghun",
+        "Archers of the Seventh Heaven"
+      ],
+      "Divine": [
+        "The Arrows of the Gods",
+        "The God-Drawn Bow",
+        "Farshots of the Sun-God",
+        "Heaven-Anointed Yumi Guard",
+        "The Hallowed Hunt"
+      ]
+    },
+    "Axeman": {
+      "shared": [
+        "Axe Guard",
+        "Shield Axes",
+        "War Axes",
+        "Hatchetmen",
+        "Hewers",
+        "Cleavers",
+        "Woodsmen",
+        "Assault Infantry",
+        "Linebreakers",
+        "Shieldbreakers",
+        "Broad-Axe Guard"
+      ],
+      "Epic": [
+        "Ironhew Guard",
+        "Red Shieldbreakers",
+        "Crown Hewers",
+        "Banner Axes",
+        "Thunder-Axe Guard",
+        "Black-Iron Cleavers"
+      ],
+      "Exotic": [
+        "Emberaxe Company",
+        "Stormbiter Guard",
+        "Axe-Bearers of the Eagle",
+        "Red Stag Warband",
+        "Black-Toki Taua"
+      ],
+      "Pearlescent": [
+        "Pearlcleaver Company",
+        "Opal-Edge Guard",
+        "Nacre-Labrys Bearers",
+        "Moon-Pearl Toki Taua",
+        "Shimmer-Stag Warband"
+      ],
+      "Legendary": [
+        "The King's Executioners",
+        "The Red Ruin",
+        "Labrys Guard of the Bronze Citadel",
+        "Oak-Cleaver Fianna",
+        "Oni-Mask Masakari Guard"
+      ],
+      "Artifact": [
+        "The Relic Executioners",
+        "The Old Ruin Wardens",
+        "Labrys-Keepers of the Buried Citadel",
+        "Oak-Relic Fianna",
+        "Ancestor-Masakari Guard"
+      ],
+      "Mythic": [
+        "The Axes at the End of All Things",
+        "The Worldtree Hewers",
+        "The First King's Oak-Sunderers",
+        "The Sky-Sundering Toki Host",
+        "Axes of the Thunder Gate"
+      ],
+      "Transcendent": [
+        "The Ascended Hewers",
+        "The Axes Beyond the Stars",
+        "Labrys Guard of the Celestial Citadel",
+        "Star-Risen Oak-Cleavers",
+        "Masakari of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Axes",
+        "The Hewers of the Sky-Father",
+        "Hallowed Labrys of the Thunderer",
+        "Heaven-Anointed Toki Host",
+        "The Axe Eternal"
+      ]
+    },
+    "Scout Rider": {
+      "shared": [
+        "Mounted Scouts",
+        "Light Horse",
+        "Outriders",
+        "Pathfinders",
+        "Trail Riders",
+        "Border Riders",
+        "Advance Riders",
+        "Mounted Rangers",
+        "Harriers",
+        "Flank Riders",
+        "Far Riders"
+      ],
+      "Epic": [
+        "Highroad Outriders",
+        "Crown Pathfinders",
+        "Gilded Spurs",
+        "Banner Scouts",
+        "Falcon Riders",
+        "Highroad Wardens"
+      ],
+      "Exotic": [
+        "Ghostroad Riders",
+        "Moonbridle Scouts",
+        "Blue-Wolf Arban",
+        "Hippeis Prodromoi",
+        "Exploratores of the Red Horse"
+      ],
+      "Pearlescent": [
+        "Pearlmist Riders",
+        "Opalbridle Scouts",
+        "Nacre-Wolf Arban",
+        "Shimmer-Hoof Prodromoi",
+        "Moon-Pearl Exploratores"
+      ],
+      "Legendary": [
+        "The Riders Beyond the Horizon",
+        "The Uncatchable Company",
+        "Keshig of the Far Horizon",
+        "Riders of the White Hart",
+        "Hatamoto of the Eight Roads"
+      ],
+      "Artifact": [
+        "The Relic Road Company",
+        "The Old Trail Wardens",
+        "Keshig of the Buried Horizon",
+        "Riders of the First Hart",
+        "Ancestor-Road Hatamoto"
+      ],
+      "Mythic": [
+        "The Wind That Cannot Be Bound",
+        "The Riders Beyond Sunset",
+        "Riders Beneath Eternal Blue Sky",
+        "Hippeis of the Sun Road",
+        "Horsemen of the Deathless Eagle"
+      ],
+      "Transcendent": [
+        "The Ascended Outriders",
+        "The Outriders Beyond the Stars",
+        "Hippeis of the Celestial Road",
+        "Star-Risen Arban",
+        "Scouts of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Roads",
+        "The Swift of the Sky-Father",
+        "Hallowed Riders of the Horse-God",
+        "Heaven-Anointed Keshig",
+        "The Wind Eternal"
+      ]
+    },
+    "Swordsman": {
+      "shared": [
+        "Sword Infantry",
+        "Blade Guard",
+        "Shield Swords",
+        "Men-at-Arms",
+        "Heavy Foot",
+        "Line Swords",
+        "Sword Company",
+        "Armored Infantry",
+        "Foot Blades",
+        "Warblades",
+        "Shieldbearers"
+      ],
+      "Epic": [
+        "Tempered Blades",
+        "Crown Swords",
+        "Ironshield Company",
+        "Banner Blades",
+        "Oathbound Infantry",
+        "Gilded Sword Guard"
+      ],
+      "Exotic": [
+        "Embersteel Company",
+        "Black Mantle Blades",
+        "Cohors Gladii",
+        "Xiphos Guard of the Bronze Shield",
+        "Crimson-Mon Tachi Guard"
+      ],
+      "Pearlescent": [
+        "Pearlsteel Company",
+        "Opal Mantle Blades",
+        "Nacre-Xiphos Guard",
+        "Shimmer-Mon Tachi Guard",
+        "Moon-Pearl Gladii"
+      ],
+      "Legendary": [
+        "The Unbroken Blades",
+        "The Swords of the High Throne",
+        "Torc-Sworn Swordhost",
+        "Tide-Crowned Blade Taua",
+        "Iron Saber Mingghan"
+      ],
+      "Artifact": [
+        "The Relic Blades",
+        "The Old Throne Wardens",
+        "Cohors of the Buried Gladius",
+        "Sword-Keepers of the First Torc",
+        "Ancestor-Saber Mingghan"
+      ],
+      "Mythic": [
+        "The Blades Before Which Kingdoms Fall",
+        "The Deathless Swordhost",
+        "Legio Ultima",
+        "The Nine Kings' Oathblades",
+        "Swords of the Eternal Dawn"
+      ],
+      "Transcendent": [
+        "The Ascended Blades",
+        "The Swords Beyond the Stars",
+        "Legio Caelestis",
+        "Star-Risen Swordhost",
+        "Tachi of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Blades",
+        "The Swords of the Sky-Father",
+        "Hallowed Gladii of the Thunderer",
+        "Heaven-Anointed Tachi Guard",
+        "The Blade Eternal"
+      ]
+    },
+    "Pikeman": {
+      "shared": [
+        "Pike Guard",
+        "Pike Infantry",
+        "Longpikes",
+        "Pike Block",
+        "Pike Square",
+        "Pike Wall",
+        "Braced Pikes",
+        "Formation Pikes",
+        "Line Pikemen",
+        "Steel Hedge",
+        "Deep-Rank Guard"
+      ],
+      "Epic": [
+        "Adamant Pike Block",
+        "Iron Pike Wall",
+        "Crown Pikemen",
+        "Bannered Pikes",
+        "Oathbound Formation",
+        "Gilded Steel Hedge"
+      ],
+      "Exotic": [
+        "Nightspire Pikemen",
+        "Argent Pike Wall",
+        "Sarissa Phalanx of the Bronze Sun",
+        "Nagae-Yari Ashigaru",
+        "Ashwood Pike Warband"
+      ],
+      "Pearlescent": [
+        "Pearlspire Pikemen",
+        "Opal Pike Wall",
+        "Nacre-Sarissa Phalanx",
+        "Shimmer-Nagae Ashigaru",
+        "Shell-Bright Pike Taua"
+      ],
+      "Legendary": [
+        "The Impassable Forest",
+        "The Wall of Ten Thousand Points",
+        "Silver Sarissas of the High Polis",
+        "Eagle-Standard Pike Cohort",
+        "Long-Spear Reef Taua"
+      ],
+      "Artifact": [
+        "The Relic Forest",
+        "The Old Wall Wardens",
+        "Sarissas of the Buried Polis",
+        "Pike-Keepers of the First Standard",
+        "Ancestor-Spear Reef Taua"
+      ],
+      "Mythic": [
+        "The Pikes That Bar the End",
+        "The Worldspine Formation",
+        "Phalanx of the First Titan",
+        "Spear-Forest of the Elder Kings",
+        "Heaven's Gatewall Pikemen"
+      ],
+      "Transcendent": [
+        "The Ascended Forest",
+        "The Pikes Beyond the Stars",
+        "Sarissa Phalanx of the Celestial Polis",
+        "Star-Risen Pike Cohort",
+        "Nagae-Yari of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Wall",
+        "The Pikes of the Sky-Father",
+        "Hallowed Sarissas of the Thunderer",
+        "Heaven-Anointed Gatewall",
+        "The Forest Eternal"
+      ]
+    },
+    "Crossbowman": {
+      "shared": [
+        "Arbalesters",
+        "Boltmen",
+        "Crossbow Guard",
+        "Heavy Shooters",
+        "Line Crossbows",
+        "Bolt Infantry",
+        "Steelbowmen",
+        "Windlass Guard",
+        "Quarrelmen",
+        "Siege Bows",
+        "Pavise Crossbows"
+      ],
+      "Epic": [
+        "Grand Arbalesters",
+        "Crown Crossbows",
+        "Ironbolt Company",
+        "Banner Boltmen",
+        "Gilded Windlass Guard",
+        "Black-Pavise Shooters"
+      ],
+      "Exotic": [
+        "Nightglass Arbalesters",
+        "Emberbolt Company",
+        "Gastraphetes Guild of the Silver Owl",
+        "Steppe-Wind Bolt Jaghun",
+        "Iron-Mon Crossbow Guard"
+      ],
+      "Pearlescent": [
+        "Pearlbolt Arbalesters",
+        "Opalglass Company",
+        "Nacre-Gastraphetes Guild",
+        "Shimmer-Bolt Jaghun",
+        "Moon-Pearl Crossbow Guard"
+      ],
+      "Legendary": [
+        "The King's Final Argument",
+        "The Black Rain Company",
+        "Scorpion-Bolt Cohort of the Eagle",
+        "Black-Yew Bolt Brotherhood",
+        "Thunder-Reef Bolt Taua"
+      ],
+      "Artifact": [
+        "The Relic Arbalests",
+        "The Old Rain Wardens",
+        "Scorpion-Keepers of the Buried Eagle",
+        "Bolt-Brothers of the First Yew",
+        "Ancestor-Bolt Taua"
+      ],
+      "Mythic": [
+        "The Bolts That Pierce Eternity",
+        "The Thousand Deaths Unseen",
+        "Thunderbolts of the Sky Citadel",
+        "The Great Khan's Horizon-Piercers",
+        "Crossbows of the Storm Gate"
+      ],
+      "Transcendent": [
+        "The Ascended Arbalesters",
+        "The Bolts Beyond the Stars",
+        "Gastraphetes of the Celestial Citadel",
+        "Star-Risen Bolt Jaghun",
+        "Crossbows of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Bolts",
+        "The Thunderbolts of the Sky-Father",
+        "Hallowed Scorpions of the Thunderer",
+        "Heaven-Anointed Crossbow Guard",
+        "The Last Argument Eternal"
+      ]
+    },
+    "Arcane Adept": {
+      "shared": [
+        "War Adepts",
+        "Combat Apprentices",
+        "Battle Initiates",
+        "Spell Initiates",
+        "Arcane Skirmishers",
+        "Spellwardens",
+        "Field Casters",
+        "Mage Cadre",
+        "Spell Cohort",
+        "Crystal Adepts",
+        "Conjurer Corps"
+      ],
+      "Epic": [
+        "Ascendant Adepts",
+        "Crown Warcasters",
+        "Runebound Cadre",
+        "Gilded Spell Corps",
+        "Banner Mages",
+        "Crimson Circle"
+      ],
+      "Exotic": [
+        "Emberglass Adepts",
+        "Rift-Touched Warcasters",
+        "Collegium Arcanum",
+        "Mystai of the Bronze Flame",
+        "Onmyoji Battle Circle"
+      ],
+      "Pearlescent": [
+        "Pearlglass Adepts",
+        "Opal-Touched Warcasters",
+        "Collegium Margaritae",
+        "Nacre-Flame Mystai",
+        "Moon-Pearl Onmyoji Circle"
+      ],
+      "Legendary": [
+        "The Sevenfold Circle",
+        "The Masters of Living Flame",
+        "Ogham-Fire Druids",
+        "Star-Reader Tohunga",
+        "Sky-Shaman Arban"
+      ],
+      "Artifact": [
+        "The Relic Circle",
+        "The Old Flame Wardens",
+        "Mystai of the Buried Flame",
+        "Ogham-Keepers of the First Grove",
+        "Ancestor-Chant Tohunga"
+      ],
+      "Mythic": [
+        "The First Circle of Magic",
+        "The Speakers of Creation's Tongue",
+        "Sibylline War College",
+        "Mystai of the Promethean Flame",
+        "Onmyoji of Heaven's Mandate"
+      ],
+      "Transcendent": [
+        "The Ascended Circle",
+        "The Adepts Beyond the Stars",
+        "Collegium Caeleste",
+        "Star-Risen Sky-Shamans",
+        "Onmyoji of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Circle",
+        "The Tongues of the Sky-Father",
+        "Hallowed Mystai of the Fire-Bringer",
+        "Heaven-Anointed Tohunga",
+        "The Flame Eternal"
+      ]
+    },
+    "Halberdier": {
+      "shared": [
+        "Halberd Guard",
+        "Poleaxe Guard",
+        "Heavy Polearms",
+        "Line Halberdiers",
+        "Armored Pole Guard",
+        "Axe-Spears",
+        "Hooked Blades",
+        "Bill Guard",
+        "Polearm Company",
+        "Gate Halberdiers",
+        "Heavy Line Guard"
+      ],
+      "Epic": [
+        "Highguard Halberdiers",
+        "Crown Poleaxes",
+        "Ironhook Guard",
+        "Banner Halberds",
+        "Gilded Polearm Company",
+        "Oathbound Gate Guard"
+      ],
+      "Exotic": [
+        "Blackspire Halberdiers",
+        "Moonhook Guard",
+        "Naginata Guard of the Red Mon",
+        "Raven-Poleaxe Warband",
+        "Tewhatewha Tide Guard"
+      ],
+      "Pearlescent": [
+        "Pearlhook Halberdiers",
+        "Opal Moonhook Guard",
+        "Shimmer-Mon Naginata Guard",
+        "Nacre-Raven Warband",
+        "Shell-Bright Tewhatewha Guard"
+      ],
+      "Legendary": [
+        "The Severing Wall",
+        "The Thousand Iron Hooks",
+        "Aquila Pole Guard",
+        "Bronze-Gate Axe-Spears",
+        "Naginata of the Shogun's Gate"
+      ],
+      "Artifact": [
+        "The Relic Severers",
+        "The Old Gate Wardens",
+        "Pole Guard of the Buried Eagle",
+        "Bronze-Relic Axe-Spears",
+        "Ancestor-Naginata Retainers"
+      ],
+      "Mythic": [
+        "The Blades That Reap Armies",
+        "The Wardens of the Final Gate",
+        "Raven Blades of the Elder Grove",
+        "Storm-Tewhatewha Taua",
+        "Naginata of the Heaven-Shorn Moon"
+      ],
+      "Transcendent": [
+        "The Ascended Severers",
+        "The Hooks Beyond the Stars",
+        "Aquila Pole Guard of the Celestial City",
+        "Star-Risen Tewhatewha Taua",
+        "Naginata of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Gate",
+        "The Reapers of the Sky-Father",
+        "Hallowed Poleaxes of the Thunderer",
+        "Heaven-Anointed Naginata Guard",
+        "The Severing Eternal"
+      ]
+    },
+    "Ranger": {
+      "shared": [
+        "Foresters",
+        "Border Rangers",
+        "Wildwardens",
+        "Trail Wardens",
+        "Woodland Archers",
+        "Trailwardens",
+        "Hunter Guard",
+        "March Wardens",
+        "Free Rangers",
+        "Roving Bows",
+        "Greencloaks"
+      ],
+      "Epic": [
+        "Graycloak Rangers",
+        "Crown Foresters",
+        "Ironwood Wardens",
+        "Banner Rangers",
+        "Oathbound Pathfinders",
+        "Gray Mantle Company"
+      ],
+      "Exotic": [
+        "Gloamwood Rangers",
+        "Ghostpath Wardens",
+        "Speculatores of the Green March",
+        "Peltasts of the Mountain Paths",
+        "Stag-Cloak Fianna"
+      ],
+      "Pearlescent": [
+        "Pearlmist Rangers",
+        "Opalpath Wardens",
+        "Nacre-Cloak Speculatores",
+        "Shimmer-Stag Fianna",
+        "Moon-Pearl Peltasts"
+      ],
+      "Legendary": [
+        "The Wardens Beyond the Map",
+        "The Unseen Company",
+        "Steppe-Hawk Trackers",
+        "Star-Wayfinder Taua",
+        "Deepwood Retainers of the Black Mon"
+      ],
+      "Artifact": [
+        "The Relic Wardens",
+        "The Old Map Company",
+        "Speculatores of the Buried March",
+        "Stag-Keepers of the First Wood",
+        "Ancestor-Path Wayfinders"
+      ],
+      "Mythic": [
+        "The Walkers of Every Road",
+        "The Hunters No Wall Can Bar",
+        "Fianna of the Otherwood",
+        "Star-Walkers of the First Shore",
+        "Wardens of the Spirit Road"
+      ],
+      "Transcendent": [
+        "The Ascended Wardens",
+        "The Walkers Beyond the Stars",
+        "Peltasts of the Celestial Paths",
+        "Star-Risen Wayfinder Taua",
+        "Retainers of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Paths",
+        "The Hunters of the Sky-Father",
+        "Hallowed Fianna of the Horned God",
+        "Heaven-Anointed Trackers",
+        "The Road Eternal"
+      ]
+    },
+    "Lancer": {
+      "shared": [
+        "Mounted Lancers",
+        "Lance Cavalry",
+        "Heavy Horse",
+        "Shock Riders",
+        "Charge Riders",
+        "Lance Guard",
+        "Charging Horsemen",
+        "Cavalry Spears",
+        "Banner Riders",
+        "Armored Lancers",
+        "Linebreak Riders"
+      ],
+      "Epic": [
+        "High Banner Lancers",
+        "Crown Cavalry",
+        "Gilded Lance Guard",
+        "Iron-Rein Riders",
+        "Bannered Horse",
+        "Oathbound Lancers"
+      ],
+      "Exotic": [
+        "Dawnlance Cavalry",
+        "Storm-Rein Riders",
+        "Equites Contarii of the Red Eagle",
+        "Xyston Hippeis",
+        "Red-Lance Jaghun"
+      ],
+      "Pearlescent": [
+        "Pearllance Cavalry",
+        "Opal-Rein Riders",
+        "Nacre-Xyston Hippeis",
+        "Shimmer-Lance Jaghun",
+        "Moon-Pearl Contarii"
+      ],
+      "Legendary": [
+        "The King's Thunder",
+        "The Charge That Breaks Kingdoms",
+        "Thunder Riders of the Ninth Eagle",
+        "White-Hart Lancers",
+        "Yari Horsemen of the Dawn Banner"
+      ],
+      "Artifact": [
+        "The Relic Thunder",
+        "The Old Charge Wardens",
+        "Contarii of the Buried Eagle",
+        "Lance-Keepers of the White Hart",
+        "Ancestor-Yari Horsemen"
+      ],
+      "Mythic": [
+        "The Cavalry at World's End",
+        "The Unstoppable Charge",
+        "Ten Thousand Lances Beneath Eternal Sky",
+        "Companions of the Sun Chariot",
+        "Heaven-Rending Lance Cavalry"
+      ],
+      "Transcendent": [
+        "The Ascended Charge",
+        "The Lances Beyond the Stars",
+        "Hippeis of the Celestial Chariot",
+        "Star-Risen Lance Jaghun",
+        "Yari Horsemen of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Charge",
+        "The Lances of the Sky-Father",
+        "Hallowed Companions of the Sun-God",
+        "Heaven-Anointed Lancers",
+        "The Charge Eternal"
+      ]
+    },
+    "Ward Mage": {
+      "shared": [
+        "Warders",
+        "Shield Mages",
+        "Battle Wardens",
+        "Arcane Defenders",
+        "Barrier Adepts",
+        "Spell Guards",
+        "Field Abjurers",
+        "Ward Casters",
+        "Aegis Mages",
+        "Protection Circle",
+        "Arcane Bulwarks"
+      ],
+      "Epic": [
+        "Grand Warders",
+        "Crown Abjurers",
+        "Runebound Defenders",
+        "Gilded Aegis Circle",
+        "Banner Wardens",
+        "Adamant Spell Guard"
+      ],
+      "Exotic": [
+        "Moonseal Warders",
+        "Glasswall Circle",
+        "Praesidium Arcanum",
+        "Aegis-Bearer Mystai",
+        "Ofuda Barrier Guard"
+      ],
+      "Pearlescent": [
+        "Pearlseal Warders",
+        "Opalwall Circle",
+        "Praesidium Margaritae",
+        "Nacre-Aegis Mystai",
+        "Shimmer-Ofuda Guard"
+      ],
+      "Legendary": [
+        "The Unbroken Circle",
+        "The Masters of the Seventh Seal",
+        "Ogham-Ward Druids",
+        "Carved-Reef Tohunga",
+        "Wardens Beneath Eternal Sky"
+      ],
+      "Artifact": [
+        "The Relic Seals",
+        "The Old Ward Keepers",
+        "Custodes of the Buried Seal",
+        "Ogham-Keepers of the First Ward",
+        "Ancestor-Carved Tohunga"
+      ],
+      "Mythic": [
+        "The Wall Between Worlds",
+        "The Keepers of the Final Seal",
+        "Custodes of the Eternal Ward",
+        "The Deathless Aegis",
+        "Seal-Keepers of Heaven's Gate"
+      ],
+      "Transcendent": [
+        "The Ascended Seals",
+        "The Wards Beyond the Stars",
+        "Praesidium Caeleste",
+        "Star-Risen Aegis Mystai",
+        "Seal-Keepers of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Seals",
+        "The Wardens of the Sky-Father",
+        "Hallowed Aegis of the Thunderer",
+        "Heaven-Anointed Ofuda Guard",
+        "The Ward Eternal"
+      ]
+    },
+    "Sapper": {
+      "shared": [
+        "Combat Engineers",
+        "Siege Engineers",
+        "Trenchers",
+        "Miners",
+        "Underminers",
+        "Breach Crew",
+        "Earthworkers",
+        "Pioneer Corps",
+        "Fieldwrights",
+        "Siege Hands",
+        "Wallbreakers"
+      ],
+      "Epic": [
+        "Deepwork Sappers",
+        "Crown Engineers",
+        "Ironspade Corps",
+        "Banner Pioneers",
+        "Master Breach Crew",
+        "Gilded Siegewrights"
+      ],
+      "Exotic": [
+        "Blackpowder Pioneers",
+        "Deepdelve Company",
+        "Fabri of the Iron Eagle",
+        "Engineers of the Bronze Polis",
+        "Black-Mon Siege Ashigaru"
+      ],
+      "Pearlescent": [
+        "Pearlpowder Pioneers",
+        "Opaldelve Company",
+        "Nacre-Pick Fabri",
+        "Shimmer-Mon Siege Ashigaru",
+        "Shell-Bright Pa-Breakers"
+      ],
+      "Legendary": [
+        "The Wall-Eaters",
+        "The Masters Beneath the Gate",
+        "Khan's Earth-Breaking Mingghan",
+        "Stone-Bane Warwrights",
+        "Pa-Breaker Taua"
+      ],
+      "Artifact": [
+        "The Relic Wall-Eaters",
+        "The Old Tunnel Wardens",
+        "Fabri of the Buried Eagle",
+        "Engineers of the First Polis",
+        "Ancestor-Stone Warwrights"
+      ],
+      "Mythic": [
+        "The Hands That Unmake Mountains",
+        "The Builders of Ruin",
+        "Engineers of the Last Siege",
+        "The Hundred Miners Beneath Heaven",
+        "Earth-Shakers of the First Shore"
+      ],
+      "Transcendent": [
+        "The Ascended Wall-Eaters",
+        "The Miners Beyond the Stars",
+        "Engineers of the Celestial Polis",
+        "Star-Risen Earth-Breakers",
+        "Siege Ashigaru of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Pioneers",
+        "The Hands of the Earth-Father",
+        "Hallowed Fabri of the Smith-God",
+        "Heaven-Anointed Pa-Breakers",
+        "The Siege Eternal"
+      ]
+    },
+    "Bound Beast": {
+      "shared": [
+        "War Beasts",
+        "Chained Beasts",
+        "Tamed Monsters",
+        "Battle Beasts",
+        "Beast Cohort",
+        "Handler Pack",
+        "War Pack",
+        "Shackled Horrors",
+        "Armored Beasts",
+        "Branded Pack",
+        "Beast Guard"
+      ],
+      "Epic": [
+        "Runebound Beasts",
+        "Crown Menagerie",
+        "Ironhide War Pack",
+        "Gilded Beast Cohort",
+        "Oath-Chained Monsters",
+        "Crimson-Fang Pack"
+      ],
+      "Exotic": [
+        "Riftmaw Pack",
+        "Moon-Chained Horrors",
+        "Beasts of the Imperial Arena",
+        "Torc-Bound War Hounds",
+        "Blue-Wolf Beast Arban"
+      ],
+      "Pearlescent": [
+        "Pearlmaw Pack",
+        "Opal-Chained Horrors",
+        "Nacre-Scaled Arena Beasts",
+        "Shimmer-Torc War Hounds",
+        "Moon-Pearl Taniwha Brood"
+      ],
+      "Legendary": [
+        "The King's Dread Menagerie",
+        "The Unbroken Chain",
+        "Chimera-Blood War Pack",
+        "Oni-Branded Beasts",
+        "Taniwha-Blood Guardians"
+      ],
+      "Artifact": [
+        "The Relic Menagerie",
+        "The Old Chain Keepers",
+        "Beasts of the Buried Arena",
+        "Hounds of the First Hunt",
+        "Ancestor-Branded Oni Beasts"
+      ],
+      "Mythic": [
+        "The Beasts Bound Before History",
+        "The Chained Hunger of the World",
+        "The Emperor's Deathless Menagerie",
+        "Hounds of the Otherworld Hunt",
+        "Fangs Beneath Eternal Sky"
+      ],
+      "Transcendent": [
+        "The Ascended Menagerie",
+        "The Beasts Beyond the Stars",
+        "Chimeras of the Celestial Arena",
+        "Star-Risen War Hounds",
+        "Wolves of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Menagerie",
+        "The Hounds of the Sky-Father",
+        "Hallowed Beasts of the Hunt-God",
+        "Heaven-Anointed Taniwha",
+        "The Hunger Eternal"
+      ]
+    },
+    "Lesser Flyer": {
+      "shared": [
+        "Winged Scouts",
+        "Flightlings",
+        "Winglings",
+        "Sky Skirmishers",
+        "Aerial Hunters",
+        "Winged Harriers",
+        "Lesser Drakes",
+        "Windclaws",
+        "Sky Talons",
+        "Cloud Hunters",
+        "Flight Guard"
+      ],
+      "Epic": [
+        "Highwind Flyers",
+        "Crown Wings",
+        "Ironfeather Flight",
+        "Banner Talons",
+        "Gilded Sky Guard",
+        "Stormwing Company"
+      ],
+      "Exotic": [
+        "Moonwing Flight",
+        "Riftfeather Harriers",
+        "Harpy-Wing Peltasts",
+        "Raven-Cloak Flight",
+        "Frigatebird Sky Taua"
+      ],
+      "Pearlescent": [
+        "Pearlwing Flight",
+        "Opalfeather Harriers",
+        "Nacre-Wing Harpies",
+        "Shimmer-Raven Flight",
+        "Moon-Pearl Frigatebird Taua"
+      ],
+      "Legendary": [
+        "The Talons Above the Storm",
+        "The Wings of the High Throne",
+        "Aquila Sky Cohort",
+        "Steppe-Eagle Jaghun",
+        "Tengu Wind Guard"
+      ],
+      "Artifact": [
+        "The Relic Talons",
+        "The Old Storm Wardens",
+        "Aquila Cohort of the Buried Standard",
+        "Raven-Keepers of the First Cairn",
+        "Ancestor-Wing Tengu"
+      ],
+      "Mythic": [
+        "The Wings That Eclipse the Sun",
+        "The First Children of the Sky",
+        "The Icarian Ascendants",
+        "Star-Wings of the First Horizon",
+        "Tengu of Heaven's Highest Gate"
+      ],
+      "Transcendent": [
+        "The Ascended Talons",
+        "The Wings Beyond the Stars",
+        "Harpies of the Celestial Peaks",
+        "Star-Risen Eagle Jaghun",
+        "Tengu of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Wings",
+        "The Talons of the Sky-Father",
+        "Hallowed Ravens of the All-Seer",
+        "Heaven-Anointed Tengu",
+        "The Wing Eternal"
+      ]
+    },
+    "Knight": {
+      "shared": [
+        "Mounted Knights",
+        "Heavy Cavalry",
+        "Armored Horse",
+        "Banner Knights",
+        "Household Knights",
+        "Shield Knights",
+        "War Riders",
+        "Noble Cavalry",
+        "Lance Knights",
+        "Mounted Men-at-Arms",
+        "Cavalier Guard"
+      ],
+      "Epic": [
+        "Grand Knights",
+        "Crown Cavaliers",
+        "Gilded Lances",
+        "Iron-Rein Brotherhood",
+        "Oathbound Riders",
+        "High Banner Knights"
+      ],
+      "Exotic": [
+        "Dawnmantle Knights",
+        "Argent-Rein Cavaliers",
+        "Auric Equites",
+        "Companions of the Bronze Shield",
+        "Crane-Mon Mounted Samurai"
+      ],
+      "Pearlescent": [
+        "Pearlmantle Knights",
+        "Opal-Rein Cavaliers",
+        "Nacre Equites",
+        "Shimmer-Mon Mounted Samurai",
+        "Moon-Pearl Companions"
+      ],
+      "Legendary": [
+        "The Knights of the High Throne",
+        "The Sovereign's Thunder",
+        "Keshig of the Iron Rein",
+        "Red-Branch Horse Knights",
+        "Hatamoto of the Seven Banners"
+      ],
+      "Artifact": [
+        "The Relic Knights",
+        "The Old Oath Wardens",
+        "Equites of the Buried Eagle",
+        "Red-Branch Relic Knights",
+        "Ancestor-Banner Hatamoto"
+      ],
+      "Mythic": [
+        "The Knights of the Final Dawn",
+        "The Deathless Cavalcade",
+        "Horsemen of the Eternal Eagle",
+        "Riders of the Sun Chariot",
+        "Knights of the Everwhite Hart"
+      ],
+      "Transcendent": [
+        "The Ascended Knights",
+        "The Knights Beyond the Stars",
+        "Companions of the Celestial Shield",
+        "Star-Risen Keshig",
+        "Mounted Samurai of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Knights",
+        "The Paladins of the Sky-Father",
+        "Hallowed Equites of the Thunderer",
+        "Heaven-Anointed Hatamoto",
+        "The Cavalcade Eternal"
+      ]
+    },
+    "Battle Mage": {
+      "shared": [
+        "War Mages",
+        "Combat Magi",
+        "Field Sorcerers",
+        "Warcasters",
+        "Arcane Artillery",
+        "Spell Corps",
+        "Destruction Mages",
+        "Siege Casters",
+        "War Wizards",
+        "Mage Company",
+        "Arcane Bombards"
+      ],
+      "Epic": [
+        "High War Mages",
+        "Crown Sorcerers",
+        "Runebound Artillery",
+        "Gilded Warcasters",
+        "Crimson Spell Corps",
+        "Storm Mantle Mages"
+      ],
+      "Exotic": [
+        "Riftfire Conclave",
+        "Voidglass Warcasters",
+        "Thunder-Eagle Arcane Cohort",
+        "War Mystai of the Bronze Flame",
+        "Onmyoji of the Crimson Mon"
+      ],
+      "Pearlescent": [
+        "Pearlfire Conclave",
+        "Opalglass Warcasters",
+        "Nacre-Flame War Mystai",
+        "Shimmer-Mon Onmyoji",
+        "Moon-Pearl Storm Tohunga"
+      ],
+      "Legendary": [
+        "The Sovereigns of the Burning Sky",
+        "The Seven Masters of Ruin",
+        "Druids of the Red Thunder",
+        "Storm-Tide Tohunga",
+        "Skyfire Shamans of the Great Khan"
+      ],
+      "Artifact": [
+        "The Relic Conclave",
+        "The Old Ruin Masters",
+        "Augurs of the Buried Thunder",
+        "Druids of the First Thunder",
+        "Ancestor-Fire Shamans"
+      ],
+      "Mythic": [
+        "The Mages Who Set Heaven Aflame",
+        "The Voices of the First Inferno",
+        "Augurs of the Last Thunder",
+        "Heirs of the Promethean Fire",
+        "Onmyoji of the Thousand Suns"
+      ],
+      "Transcendent": [
+        "The Ascended Conclave",
+        "The Fires Beyond the Stars",
+        "War Mystai of the Celestial Flame",
+        "Star-Risen Skyfire Shamans",
+        "Onmyoji of the Seventh Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Inferno",
+        "The Storm of the Sky-Father",
+        "Hallowed Augurs of the Thunderer",
+        "Heaven-Anointed Onmyoji",
+        "The Fire Eternal"
+      ]
+    },
+    "Royal Guard": {
+      "shared": [
+        "Crown Guard",
+        "Palace Guard",
+        "Household Guard",
+        "Throne Guard",
+        "King's Guard",
+        "Queen's Guard",
+        "Sovereign Guard",
+        "Honor Guard",
+        "Palace Sentinels",
+        "Royal Retainers",
+        "Crown Infantry"
+      ],
+      "Epic": [
+        "First Royal Guard",
+        "Gilded Sentinels",
+        "High Throne Guard",
+        "Oathbound Retainers",
+        "Crimson Mantle Guard",
+        "Adamant Crown Guard"
+      ],
+      "Exotic": [
+        "Ivory Throne Sentinels",
+        "Lion-Mantle Guard",
+        "Praetorian Cohort of the Crown",
+        "Agema of the Golden Palace",
+        "Golden-Mon Hatamoto"
+      ],
+      "Pearlescent": [
+        "Pearl Throne Sentinels",
+        "Opal-Mantle Guard",
+        "Nacre Praetorians",
+        "Shimmer-Mon Hatamoto",
+        "Moon-Pearl Agema"
+      ],
+      "Legendary": [
+        "The Unyielding Household",
+        "The Guard That Never Sleeps",
+        "Fianna of the High King",
+        "Sacred Guard of the Ali'i",
+        "Golden Keshig of the Great Khan"
+      ],
+      "Artifact": [
+        "The Relic Household",
+        "The Old Crown Wardens",
+        "Praetorians of the Buried Throne",
+        "Fianna of the First High King",
+        "Ancestor-Guard of the Ali'i"
+      ],
+      "Mythic": [
+        "The Deathless Throne Guard",
+        "The Last Defenders of Sovereignty",
+        "Custodes of the Eternal Throne",
+        "The Deathless Silver Shields",
+        "Guardians of Heaven's Empty Throne"
+      ],
+      "Transcendent": [
+        "The Ascended Household",
+        "The Guard Beyond the Stars",
+        "Agema of the Celestial Palace",
+        "Star-Risen Throne Keshig",
+        "Hatamoto of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Throne",
+        "The Guard of the Sky-Father",
+        "Hallowed Custodes of the Thunderer",
+        "Heaven-Anointed Silver Shields",
+        "The Throne Eternal"
+      ]
+    },
+    "Sharpshooter": {
+      "shared": [
+        "Master Marksmen",
+        "Deadeyes",
+        "Longsights",
+        "Eagle-Eyes",
+        "Longshots",
+        "Chosen Archers",
+        "Precision Guard",
+        "Chosen Bows",
+        "Master Crossbows",
+        "Hawk-Eye Company",
+        "Range Masters"
+      ],
+      "Epic": [
+        "Crown Sharpshooters",
+        "Gilded Farshots",
+        "Iron-Eye Marksmen",
+        "Blackfeather Masters",
+        "Banner Deadeyes",
+        "King's Longshots"
+      ],
+      "Exotic": [
+        "Moonsight Company",
+        "Rift-Eye Marksmen",
+        "Owl-Eye Toxotai",
+        "Falcon-Eye Jaghun",
+        "Hawk-Mon Yumi Masters"
+      ],
+      "Pearlescent": [
+        "Pearlsight Company",
+        "Opal-Eye Marksmen",
+        "Nacre-Eye Toxotai",
+        "Shimmer-Falcon Jaghun",
+        "Moon-Pearl Yumi Masters"
+      ],
+      "Legendary": [
+        "The Unerring Company",
+        "The Eyes Beyond the Horizon",
+        "Far-Eagle Sagittarii",
+        "Yew-Eye Fianna",
+        "Star-Sighted Hunters of the Reef"
+      ],
+      "Artifact": [
+        "The Relic Marksmen",
+        "The Old Horizon Wardens",
+        "Sagittarii of the Buried Owl",
+        "Eye-Keepers of the First Cairn",
+        "Ancestor-Sight Reef Hunters"
+      ],
+      "Mythic": [
+        "The Marksmen Who Cannot Miss",
+        "The Eyes at the Edge of Creation",
+        "Arrows of the Unsetting Sun",
+        "The All-Seeing Eyes Beneath Eternal Sky",
+        "Marksmen Who Pierce the Moon"
+      ],
+      "Transcendent": [
+        "The Ascended Marksmen",
+        "The Eyes Beyond the Stars",
+        "Toxotai of the Celestial Owl",
+        "Star-Risen Falcon Jaghun",
+        "Yumi Masters of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Eyes",
+        "The Sight of the Sky-Father",
+        "Hallowed Sagittarii of the Sun-God",
+        "Heaven-Anointed Yumi Masters",
+        "The Aim Eternal"
+      ]
+    },
+    "Cataphract": {
+      "shared": [
+        "Armored Cataphracts",
+        "Scale Cavalry",
+        "Iron Horse",
+        "Barded Cavalry",
+        "Heavy Horse Guard",
+        "Plate Riders",
+        "Ironclad Lancers",
+        "Steel-Rein Cavalry",
+        "Scale Riders",
+        "Fortress Cavalry",
+        "Mounted Bulwarks"
+      ],
+      "Epic": [
+        "Grand Cataphracts",
+        "Crown Cataphracts",
+        "Gilded Scale Riders",
+        "Adamant Horse Guard",
+        "Ironwall Cavalry",
+        "Oathbound Plate Riders"
+      ],
+      "Exotic": [
+        "Obsidian Cataphracts",
+        "Moonsteel Cavalry",
+        "Clibanarii of the Black Eagle",
+        "Bronze-Scale Hippeis",
+        "Iron-Lamellar Keshig"
+      ],
+      "Pearlescent": [
+        "Pearlscale Cataphracts",
+        "Opalsteel Cavalry",
+        "Nacre-Scale Clibanarii",
+        "Shimmer-Lamellar Keshig",
+        "Moon-Pearl Hippeis"
+      ],
+      "Legendary": [
+        "The Moving Fortress",
+        "The Cavalry No Spear Can Halt",
+        "Invictus Cataphract Cohort",
+        "Stone-Rein Horse Guard",
+        "Iron-Mon Mounted Samurai"
+      ],
+      "Artifact": [
+        "The Relic Fortress",
+        "The Old Iron Wardens",
+        "Clibanarii of the Buried Eagle",
+        "Stone-Relic Horse Guard",
+        "Ancestor-Mon Mounted Samurai"
+      ],
+      "Mythic": [
+        "The Unbreakable Cavalcade",
+        "The Riders Who Outlast the World",
+        "Armored Tumen Beneath Eternal Sky",
+        "Brazen Riders of the Earthshaker",
+        "Deathless Riders of Heaven's Gate"
+      ],
+      "Transcendent": [
+        "The Ascended Fortress",
+        "The Iron Host Beyond the Stars",
+        "Clibanarii of the Celestial Eagle",
+        "Star-Risen Armored Tumen",
+        "Iron Riders of the Seventh Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Fortress",
+        "The Iron of the Sky-Father",
+        "Hallowed Clibanarii of the Thunderer",
+        "Heaven-Anointed Iron Keshig",
+        "The Fortress Eternal"
+      ]
+    },
+    "Spellblade": {
+      "shared": [
+        "Mageblades",
+        "Spellsword Line",
+        "Arcane Swords",
+        "Spell Knights",
+        "Runeblades",
+        "Mystic Warriors",
+        "Battle Enchanters",
+        "Sword Mages",
+        "Hexblades",
+        "Ward Blades",
+        "Arcane Duelists"
+      ],
+      "Epic": [
+        "Ascendant Spellblades",
+        "Crown Mageblades",
+        "Gilded Runeblades",
+        "Crimson Spell Knights",
+        "Oathbound Warblades",
+        "Ironspell Guard"
+      ],
+      "Exotic": [
+        "Riftsteel Blades",
+        "Moonfire Sword Guard",
+        "Ensis Arcana Cohort",
+        "Xiphos Mystai",
+        "Onmyoji Blade Retainers"
+      ],
+      "Pearlescent": [
+        "Pearlrift Blades",
+        "Opalfire Sword Guard",
+        "Nacre Ensis Cohort",
+        "Shimmer-Xiphos Mystai",
+        "Moon-Pearl Blade Retainers"
+      ],
+      "Legendary": [
+        "The Sevenfold Blades",
+        "The Swords of Living Magic",
+        "Ogham-Blade Fianna",
+        "Mana-Blade Taua",
+        "Sky-Saber Keshig"
+      ],
+      "Artifact": [
+        "The Relic Spellblades",
+        "The Old Magic Swords",
+        "Custodes of the Buried Flame",
+        "Ogham-Relic Fianna",
+        "Ancestor-Mana Taua"
+      ],
+      "Mythic": [
+        "The Blades Between Worlds",
+        "The Swords That Cut Fate",
+        "Custodes of the First Flame",
+        "Promethean Xiphos Guard",
+        "Blades Between Heaven and Earth"
+      ],
+      "Transcendent": [
+        "The Ascended Spellblades",
+        "The Edges Beyond the Stars",
+        "Ensis Arcana of the Celestial Cohort",
+        "Star-Risen Sky-Saber Keshig",
+        "Blade Retainers of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Spellblades",
+        "The Fated Swords of the Sky-Father",
+        "Hallowed Xiphos of the Fire-Bringer",
+        "Heaven-Anointed Mana-Blades",
+        "The Spellblade Eternal"
+      ]
+    },
+    "Bombard Crew": {
+      "shared": [
+        "Artillery Crew",
+        "Gun Crew",
+        "Cannon Crew",
+        "Siege Gunners",
+        "Heavy Artillery",
+        "Bombardiers",
+        "Iron Gunners",
+        "Powder Crew",
+        "Gatecrackers",
+        "Siege Battery",
+        "Great-Gun Company"
+      ],
+      "Epic": [
+        "Grand Bombardiers",
+        "Crown Artillery",
+        "Gilded Gun Crew",
+        "Iron Thunder Battery",
+        "Banner Gunners",
+        "Master Siegewrights"
+      ],
+      "Exotic": [
+        "Embermouth Battery",
+        "Blackpowder Thunderers",
+        "Ballistarii of the Iron Eagle",
+        "Bronze-Thunder Engineers",
+        "Khan's Siege-Fire Mingghan"
+      ],
+      "Pearlescent": [
+        "Pearlmouth Battery",
+        "Opal Thunderers",
+        "Nacre Ballistarii",
+        "Shimmer-Thunder Engineers",
+        "Moon-Pearl Great-Gun Corps"
+      ],
+      "Legendary": [
+        "The King's Final Answer",
+        "The Voices That Break Walls",
+        "Dragon-Mouth Siege Company",
+        "Volcano-Maw Bombard Taua",
+        "Thunder-Mon Great-Gun Corps"
+      ],
+      "Artifact": [
+        "The Relic Battery",
+        "The Old Wall-Breakers",
+        "Ballistarii of the Buried Eagle",
+        "Dragon-Relic Siege Company",
+        "Ancestor-Fire Mingghan"
+      ],
+      "Mythic": [
+        "The Cannons at the End of the World",
+        "The Voices of Ruin",
+        "Engines of the Last Triumph",
+        "Thunder of the Titan Forge",
+        "Dragon-Mouthed Guns of Heaven"
+      ],
+      "Transcendent": [
+        "The Ascended Battery",
+        "The Thunder Beyond the Stars",
+        "Engines of the Celestial Forge",
+        "Star-Risen Siege-Fire Mingghan",
+        "Great Guns of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Guns",
+        "The Thunder of the Sky-Father",
+        "Hallowed Engines of the Smith-God",
+        "Heaven-Anointed Dragon-Mouths",
+        "The Ruin Eternal"
+      ]
+    },
+    "Arcane Cavalry": {
+      "shared": [
+        "Mage Riders",
+        "Spell Riders",
+        "Enchanted Horse",
+        "Runebound Cavalry",
+        "Mystic Lancers",
+        "Warcaster Riders",
+        "Spell-Rein Guard",
+        "Mounted Adepts",
+        "Arcane Horsemen",
+        "Hex Riders",
+        "Mana Cavalry"
+      ],
+      "Epic": [
+        "High Mage Riders",
+        "Crown Spell Cavalry",
+        "Gilded Rune Riders",
+        "Crimson-Rein Guard",
+        "Banner Warcasters",
+        "Storm-Saddle Lancers"
+      ],
+      "Exotic": [
+        "Rift-Rein Cavalry",
+        "Moonspell Riders",
+        "Rune-Saddle Jaghun",
+        "Equites Arcanum",
+        "Onmyoji Horse Guard"
+      ],
+      "Pearlescent": [
+        "Pearl-Rein Cavalry",
+        "Opalspell Riders",
+        "Nacre-Saddle Jaghun",
+        "Shimmer Equites Arcanum",
+        "Moon-Pearl Onmyoji Horse Guard"
+      ],
+      "Legendary": [
+        "The Riders of Living Lightning",
+        "The Sorcerous Cavalcade",
+        "Storm Mystai Companions",
+        "Ogham-Rein Horsehost",
+        "Skyfire Keshig"
+      ],
+      "Artifact": [
+        "The Relic Cavalcade",
+        "The Old Lightning Riders",
+        "Equites of the Buried Aether",
+        "Ogham-Relic Horsehost",
+        "Ancestor-Rune Keshig"
+      ],
+      "Mythic": [
+        "The Riders Between Realms",
+        "The Cavalry of the First Spell",
+        "Equites of the Eternal Aether",
+        "Spell-Riders Beneath Eternal Sky",
+        "Cavalry of the Thousand Seals"
+      ],
+      "Transcendent": [
+        "The Ascended Cavalcade",
+        "The Spell-Riders Beyond the Stars",
+        "Equites of the Celestial Aether",
+        "Star-Risen Rune Jaghun",
+        "Horse Guard of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Cavalcade",
+        "The Lightning of the Sky-Father",
+        "Hallowed Mystai of the Storm-Rider",
+        "Heaven-Anointed Skyfire Keshig",
+        "The Spell Eternal"
+      ]
+    },
+    "Greater Flyer": {
+      "shared": [
+        "Great Wings",
+        "War Wings",
+        "Great Drakes",
+        "War Drakes",
+        "Sky Beasts",
+        "Giant Eagles",
+        "Rocs",
+        "Griffins",
+        "Winged Horrors",
+        "Storm Hunters",
+        "Great Talons"
+      ],
+      "Epic": [
+        "Elder Great Wings",
+        "Crown Drakes",
+        "Gilded Griffins",
+        "Ironfeather Rocs",
+        "Standard Talons",
+        "Stormwing Beasts"
+      ],
+      "Exotic": [
+        "Riftwing Horrors",
+        "Mooncloud Rocs",
+        "Griffins of the Bronze Peaks",
+        "Great Ravens of the Torc Kings",
+        "Storm-Albatross Flight"
+      ],
+      "Pearlescent": [
+        "Pearlwing Rocs",
+        "Opalcloud Horrors",
+        "Nacre-Feather Griffins",
+        "Shimmer-Raven Great Wings",
+        "Moon-Pearl Albatross Flight"
+      ],
+      "Legendary": [
+        "The Sovereigns of the Upper Sky",
+        "The Wings Above the Tempest",
+        "Imperial Aquilae",
+        "Great Eagles of the Khan",
+        "Tengu of the Thunder Peaks"
+      ],
+      "Artifact": [
+        "The Relic Sovereigns of the Sky",
+        "The Old Tempest Wings",
+        "Griffins of the Buried Peaks",
+        "Great Ravens of the First Kings",
+        "Ancestor-Wing Thunder Tengu"
+      ],
+      "Mythic": [
+        "The Wings That Eclipse Creation",
+        "The Firstborn of the Open Sky",
+        "Titans of the Upper Air",
+        "Sky-Beasts of the First Horizon",
+        "Wings of the Celestial Dragon"
+      ],
+      "Transcendent": [
+        "The Ascended Sovereigns",
+        "The Great Wings Beyond the Stars",
+        "Aquilae of the Celestial Empire",
+        "Star-Risen Great Eagles",
+        "Tengu of the Seventh Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Sky",
+        "The Great Wings of the Sky-Father",
+        "Hallowed Rocs of the Thunderer",
+        "Heaven-Anointed Dragon Wings",
+        "The Sky Eternal"
+      ]
+    },
+    "Sky Cavalry": {
+      "shared": [
+        "Winged Cavalry",
+        "Sky Riders",
+        "Aerial Riders",
+        "Griffin Riders",
+        "Drake Riders",
+        "Eagle Riders",
+        "Winged Lancers",
+        "Cloud Cavalry",
+        "Airborne Knights",
+        "Skyborne Guard",
+        "Wind Riders"
+      ],
+      "Epic": [
+        "Highwind Sky Riders",
+        "Crown Skyriders",
+        "Gilded Griffin Guard",
+        "Ironfeather Cavalry",
+        "Banner Dragoons",
+        "Stormlance Riders"
+      ],
+      "Exotic": [
+        "Moonlance Sky Guard",
+        "Rift-Saddle Cavalry",
+        "Aquila-Rider Equites",
+        "Pegasus Hippeis",
+        "Eagle-Saddle Jaghun"
+      ],
+      "Pearlescent": [
+        "Pearlcloud Sky Guard",
+        "Opal-Saddle Cavalry",
+        "Nacre-Wing Pegasus Hippeis",
+        "Shimmer-Eagle Jaghun",
+        "Moon-Pearl Crane Samurai"
+      ],
+      "Legendary": [
+        "The Knights Above the Clouds",
+        "The Sovereign's Skyborne Thunder",
+        "Raven Riders of the High King",
+        "Star-Wayfinder Sky Taua",
+        "Crane-Mon Sky Samurai"
+      ],
+      "Artifact": [
+        "The Relic Skyknights",
+        "The Old Cloud Wardens",
+        "Aquila-Riders of the Buried Standard",
+        "Raven Riders of the First King",
+        "Ancestor-Star Sky Taua"
+      ],
+      "Mythic": [
+        "The Cavalry Beyond Heaven",
+        "The Riders of the Final Horizon",
+        "Lancers of the Sun Chariot",
+        "Riders Above Eternal Sky",
+        "Cavalry of the Celestial Dragon"
+      ],
+      "Transcendent": [
+        "The Ascended Skyknights",
+        "The Cavalry Beyond the Stars",
+        "Pegasus Hippeis of the Celestial Road",
+        "Star-Risen Sky Jaghun",
+        "Sky Samurai of the Ninth Heaven"
+      ],
+      "Divine": [
+        "The God-Kept Skyknights",
+        "The Riders of the Sky-Father",
+        "Hallowed Lancers of the Sun-God",
+        "Heaven-Anointed Sky Samurai",
+        "The Heavens Eternal"
+      ]
+    }
+  }
+}

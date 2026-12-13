@@ -1,0 +1,32 @@
+{
+  "terrain_travel_percent": {
+    "player_town": 100,
+    "npc_town": 100,
+    "forest": 130,
+    "resource_site": 105,
+    "ruins": 115,
+    "hostile_camp": 110,
+    "landmark": 100,
+    "dungeon": 120
+  },
+  "road_travel_percent": 70,
+  "road_cost_wood_per_map_unit": 18,
+  "road_cost_stone_per_map_unit": 10,
+  "road_cost_copper_per_map_unit": 75000,
+  "road_build_minutes_per_map_unit": 45,
+  "siege_preparation_minutes_base": 720,
+  "siege_preparation_minutes_per_town_level": 90,
+  "siege_wall_defense_base": 100,
+  "siege_wall_defense_per_town_level": 35,
+  "prepared_siege_wall_reduction_percent": 45,
+  "retreat_travel_percent": 80,
+  "retreat_casualty_percent": 5,
+  "interception_radius_map_units": 2.5,
+  "supply_disruption_attack_penalty_percent": 15,
+  "supply_disruption_travel_penalty_percent": 20,
+  "occupation_resistance_start": 100,
+  "occupation_resistance_loss_per_day": 10,
+  "occupation_control_threshold": 30,
+  "npc_army_strength_percent_of_town": 55,
+  "npc_army_minimum_combat_power": 150
+}

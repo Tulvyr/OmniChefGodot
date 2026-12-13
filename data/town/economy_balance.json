@@ -1,0 +1,11 @@
+{
+  "founding_reserve": {
+    "resources": {
+      "food": 150,
+      "wood": 500,
+      "stone": 250
+    },
+    "treasury_copper": 2500000
+  },
+  "promoted_town_food_headroom_percent": 110
+}

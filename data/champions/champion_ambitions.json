@@ -1,0 +1,31 @@
+{
+  "_note": "Champions Phase 6: short personal goals built from feats, ties and duties. Every number is a BALANCE PLACEHOLDER.",
+  "roll_every_days": 10,
+  "chance_percent": 40,
+  "days_to_fulfil": 60,
+  "reward": {"loyalty": 15, "renown": 50},
+  "penalty": {"loyalty": 10},
+  "_promise": "Gaps step 7: a new ambition waits answer_days for you to promise or refuse it. Refused: refuse_loyalty lost, dropped. Promised and kept: the usual reward plus its trait (or renown_if_known if they have it). Promised and broken: the penalty times broken_multiplier. Unanswered: runs as before.",
+  "promise": {"answer_days": 10, "refuse_loyalty": 5, "broken_multiplier": 2, "renown_if_known": 50},
+  "_measures": "career:<counter>, feats, ties:<kind>, renown, level. Progress = measure now - measure when the ambition began.",
+  "ambitions": [
+    {"id": "govern_a_town", "trait": "organizer", "name": "Govern a town", "measure": "career:days_governing", "target": 30,
+     "min_title": "Recognized", "personality": {"ambitious": 3, "honorable": 2}},
+    {"id": "lead_a_victory", "trait": "aggressive", "name": "Lead a victory", "measure": "career:battles_won", "target": 1,
+     "min_title": "Unknown", "personality": {"reckless": 3, "ambitious": 2, "zealous": 2}},
+    {"id": "earn_a_feat", "trait": "duelist", "name": "Earn a feat", "measure": "feats", "target": 1,
+     "min_title": "Unknown", "personality": {"zealous": 1, "ambitious": 1}},
+    {"id": "make_a_friend", "trait": "charismatic", "name": "Make a friend", "measure": "ties:friend", "target": 1,
+     "min_title": "Unknown", "personality": {"loyal": 2, "honorable": 2}},
+    {"id": "teach_a_student", "trait": "scholar", "name": "Teach a student", "measure": "career:days_mentoring", "target": 20,
+     "min_title": "Recognized", "personality": {"cautious": 2, "loyal": 2}},
+    {"id": "serve_on_staff", "trait": "logistician", "name": "Serve on an army staff", "measure": "career:days_on_staff", "target": 20,
+     "min_title": "Unknown", "personality": {"pragmatic": 2, "cautious": 2}},
+    {"id": "win_renown", "trait": "inspiring", "name": "Win renown", "measure": "renown", "target": 150,
+     "min_title": "Unknown", "personality": {"ambitious": 3, "greedy": 2, "zealous": 2}},
+    {"id": "grow_stronger", "trait": "relentless", "name": "Grow stronger", "measure": "level", "target": 1,
+     "min_title": "Unknown", "personality": {"reckless": 1, "pragmatic": 1}},
+    {"id": "succeed_at_missions", "trait": "opportunist", "name": "Succeed at missions", "measure": "career:missions_succeeded", "target": 3,
+     "min_title": "Unknown", "personality": {"greedy": 2, "pragmatic": 2}}
+  ]
+}

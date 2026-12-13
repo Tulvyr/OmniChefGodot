@@ -1,0 +1,143 @@
+{
+  "_comment": "NPC Town growth (Node system). Phase 1: tiers, Town types and plan focus. Every number is a BALANCE PLACEHOLDER.",
+  "tiers": [
+    {"id": "settlement", "name": "Settlement", "min_level": 1, "max_level": 2},
+    {"id": "village", "name": "Village", "min_level": 3, "max_level": 4},
+    {"id": "town", "name": "Town", "min_level": 5, "max_level": 6},
+    {"id": "city", "name": "City", "min_level": 7, "max_level": 8},
+    {"id": "metropolis", "name": "Metropolis", "min_level": 9, "max_level": 10}
+  ],
+  "growth": {
+    "_comment": "Phase 2 abstract growth, retuned in Phase 7 (a lone Town takes about 5-8 years from level 1 to 10). Checked on the monthly tick; promoted Towns earn the same XP and spend it on Town Hall upgrades. Map distances are in world grid units. Lockout rings keep their size while each Town has lockout_reference_area_per_town square units of the map, and shrink with the square root of the area below that.",
+    "monthly_xp": {"base": 60, "per_wealth": 8, "population_divisor": 20},
+    "level_up_xp": {"1": 150, "2": 300, "3": 450, "4": 600, "5": 850, "6": 1050, "7": 1400, "8": 1700, "9": 2200},
+    "zone_of_influence_radius": {"settlement": 3, "village": 4, "town": 5, "city": 6, "metropolis": 8},
+    "lockout_radius": {"settlement": 0, "village": 2, "town": 5, "city": 8, "metropolis": 12},
+    "lockout_reference_area_per_town": 60,
+    "activity_xp": {
+      "trade_pact_monthly": 40,
+      "friendly_outpost_monthly": 20,
+      "hostile_outpost_monthly": -20,
+      "mission_success": 25,
+      "location_cleared": 15,
+      "raid_on_town": -80
+    },
+    "hardship": {"grace_months": 2, "safe_months": 2}
+  },
+  "vassals": {
+    "_comment": "Phase 3 NPC vassalage (same faction only). claim_min_tier is a 1-based tier index (2 = Village).",
+    "claim_min_tier": 2,
+    "tribute_percent": 10,
+    "parent_defense_percent": 25
+  },
+  "player_realm": {
+    "_comment": "Phase 6, the player in the hierarchy. BALANCE PLACEHOLDER. NPC vassals pay the player npc_tribute_copper_per_level_wealth x level x wealth a month (a promoted vassal instead pays promoted_tribute_percent of a month of its Treasury production, from its Treasury) and lend vassal_aid_percent of their home force when NPC armies attack the player. As a vassal the player pays tribute_income_percent of a month of Treasury production plus tribute_balance_percent of the balance; a buy-out costs buyout_months of that. Offering vassalage needs an alliance and diplomacy_score_min. A fealty demand lasts demand_days; refusing costs refusal_relation_penalty and starts a rivalry, and that Town waits demand_cooldown_days before asking again.",
+    "npc_tribute_copper_per_level_wealth": 100000,
+    "promoted_tribute_percent": 10,
+    "vassal_aid_percent": 15,
+    "tribute_income_percent": 5,
+    "tribute_balance_percent": 5,
+    "buyout_months": 12,
+    "diplomacy_score_min": 75,
+    "demand_days": 30,
+    "demand_cooldown_days": 180,
+    "refusal_relation_penalty": 15
+  },
+  "succession": {
+    "_comment": "Phase 5. BALANCE PLACEHOLDER. The type before the ruler's loss picks the heir: Champions of the type's role first, ranked by its measure; ties fall back to renown, then command. measure is 'seniority' (first to join the council), or a sum of stats from primary stats, Command, level and renown. A runner-up of the same group scoring at least dispute_percent of the winner disputes the seat for dispute_days; growth pauses and the loser then leaves the council.",
+    "measures": {
+      "military": ["Strength", "Command"],
+      "economic": ["Intellect", "Command"],
+      "arcane": ["Intellect", "Will"],
+      "bastion": "seniority",
+      "frontier": ["renown", "Agility"]
+    },
+    "dispute_percent": 90,
+    "dispute_days": 7
+  },
+  "plan_focuses": ["food", "treasury", "storage", "town_hall", "defense", "military", "trade", "expansion", "arcana"],
+  "ruler_weight_percent": 50,
+  "town_types": [
+    {
+      "id": "military",
+      "name": "Military",
+      "strategic_role": "warlord",
+      "description": "Ruled by warlords: barracks, troops and raiding come first.",
+      "focus": {"food": 15, "treasury": 10, "storage": 5, "town_hall": 10, "defense": 15, "military": 35, "trade": 5, "expansion": 5, "arcana": 0}
+    },
+    {
+      "id": "bastion",
+      "name": "Bastion",
+      "strategic_role": "guardian",
+      "description": "Ruled by guardians: walls, garrison and deep food reserves.",
+      "focus": {"food": 20, "treasury": 5, "storage": 15, "town_hall": 10, "defense": 35, "military": 10, "trade": 0, "expansion": 0, "arcana": 5}
+    },
+    {
+      "id": "economic",
+      "name": "Economic",
+      "strategic_role": "steward",
+      "description": "Ruled by stewards: markets, storage, treasury and a fast Town Hall.",
+      "focus": {"food": 10, "treasury": 25, "storage": 15, "town_hall": 20, "defense": 5, "military": 5, "trade": 20, "expansion": 0, "arcana": 0}
+    },
+    {
+      "id": "arcane",
+      "name": "Arcane",
+      "strategic_role": "arcanist",
+      "description": "Ruled by arcanists: crystal mines, magic troops and research.",
+      "focus": {"food": 10, "treasury": 10, "storage": 10, "town_hall": 15, "defense": 10, "military": 10, "trade": 0, "expansion": 0, "arcana": 35}
+    },
+    {
+      "id": "frontier",
+      "name": "Frontier",
+      "strategic_role": "scout",
+      "description": "Ruled by scouts: outposts, resource sites and a wide Zone of Influence.",
+      "focus": {"food": 10, "treasury": 5, "storage": 10, "town_hall": 10, "defense": 5, "military": 10, "trade": 15, "expansion": 35, "arcana": 0}
+    }
+  ],
+  "specialty_fallback_types": {
+    "grain": "economic",
+    "fishing": "economic",
+    "timber": "frontier",
+    "stone": "bastion",
+    "iron": "military",
+    "gold": "economic",
+    "arcane_crystals": "arcane",
+    "horses": "military",
+    "crafting": "economic",
+    "trade": "economic"
+  },
+  "trait_focus_modifiers": {
+    "inspiring": {"military": 10},
+    "organizer": {"storage": 10},
+    "veteran": {"military": 10},
+    "tactician": {"military": 10},
+    "stalwart": {"defense": 10},
+    "pathfinder": {"expansion": 10},
+    "scholar": {"arcana": 10},
+    "disciplinarian": {"military": 10},
+    "quartermaster": {"storage": 10, "food": 5},
+    "standard_bearer": {"military": 5, "defense": 5},
+    "charismatic": {"trade": 10},
+    "drillmaster": {"military": 10},
+    "aggressive": {"military": 15, "defense": -5},
+    "bulwark": {"defense": 15},
+    "duelist": {"military": 5},
+    "iron_nerves": {"defense": 5},
+    "relentless": {"military": 5},
+    "keen_eyed": {"defense": 5, "expansion": 5},
+    "trailblazer": {"expansion": 10},
+    "forager": {"food": 10},
+    "elusive": {"expansion": 5},
+    "navigator": {"expansion": 5, "trade": 5},
+    "arcane_savant": {"arcana": 10},
+    "ritualist": {"arcana": 10},
+    "warder": {"defense": 10, "arcana": 5},
+    "battle_caster": {"arcana": 5, "military": 5},
+    "occult_analyst": {"arcana": 10},
+    "logistician": {"storage": 10, "trade": 5},
+    "diplomat": {"trade": 15},
+    "meticulous": {"storage": 5, "treasury": 5},
+    "provident": {"food": 10, "storage": 5},
+    "opportunist": {"trade": 10, "expansion": 5}
+  }
+}

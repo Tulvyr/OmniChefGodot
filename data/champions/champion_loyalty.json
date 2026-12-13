@@ -1,0 +1,49 @@
+{
+  "_note": "Champions Phase 6: unrest, departures (leave, defect, claim), gifts, retirement and Renown unlocks. Every number is a BALANCE PLACEHOLDER.",
+  "unrest": {
+    "_note": "At or below the leaving threshold a Champion warns you first; after warning_days they may go (guild leave_chance_percent per day).",
+    "warning_days": 7,
+    "recover_margin": 10
+  },
+  "departure": {
+    "weights": {"leave": 60, "defect": 30, "claim": 10},
+    "personality": {
+      "ambitious": {"claim": 40},
+      "loyal": {"leave": 30},
+      "cautious": {"leave": 20},
+      "reckless": {"claim": 10},
+      "pragmatic": {"defect": 20},
+      "zealous": {"defect": 10},
+      "greedy": {"defect": 30},
+      "honorable": {"leave": 30, "defect": -20}
+    },
+    "rival_in_service_defect": 25,
+    "player_rival_defect": 25,
+    "claim_relation_penalty": 25,
+    "departure_bond_points": 15
+  },
+  "claim": {
+    "_note": "Chance the claimant wins the disputed seat: base + Renown difference + level difference, clamped.",
+    "base_percent": 40,
+    "renown_per_percent": 100,
+    "percent_per_level": 3,
+    "min_percent": 10,
+    "max_percent": 80
+  },
+  "gift": {
+    "wage_days": 10,
+    "loyalty": 15,
+    "cooldown_days": 30
+  },
+  "retirement": {
+    "mentor_xp_percent": 150
+  },
+  "renown_unlocks": {
+    "_note": "Realm-wide, from your Renown title (the town owner's, else your most renowned Champion). Each title adds to those below it.",
+    "Recognized": {"tavern_offers": 1},
+    "Respected": {"champion_slots": 1},
+    "Renowned": {"join_percent": 10},
+    "Famous": {"tavern_quality_bias_percent": 15, "champion_slots": 1},
+    "Legendary": {"loyalty_ceiling": 15, "champion_slots": 1}
+  }
+}

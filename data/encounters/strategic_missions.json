@@ -1,0 +1,172 @@
+{
+  "rules": {
+    "roll_sides": 20,
+    "resolution_target_base": 10,
+    "low_success_max_successful_rolls": 7,
+    "moderate_success_max_successful_rolls": 13,
+    "location_threat_difficulty_divisor": 2,
+    "location_threat_difficulty_cap": 5,
+    "town_level_difficulty_divisor": 3,
+    "town_level_difficulty_cap": 3,
+    "risk_moderate_threat": 4,
+    "risk_high_threat": 8,
+    "risk_mitigation_margin": 4,
+    "moderate_failure_recovery_minutes": 360,
+    "high_failure_recovery_minutes": 720,
+    "repeat_discovery_renown_percent": 25
+  },
+  "missions": [
+    {
+      "id": "scout_region",
+      "name": "Scout Region",
+      "description": "Survey a known or suspected location and report what is there.",
+      "rating": "scouting",
+      "duration_minutes": 720,
+      "base_difficulty": 8,
+      "base_risk": 1,
+      "target_domain": "location",
+      "allowed_location_kinds": [],
+      "success_renown": 20,
+      "failure_renown": 0
+    },
+    {
+      "id": "guard_town",
+      "name": "Guard Town",
+      "description": "Take temporary strategic responsibility for a town's defense.",
+      "rating": "defensive_command",
+      "duration_minutes": 1440,
+      "base_difficulty": 9,
+      "base_risk": 1,
+      "target_domain": "town",
+      "allowed_location_kinds": [],
+      "success_renown": 20,
+      "failure_renown": 0
+    },
+    {
+      "id": "administer_town",
+      "name": "Administer Town",
+      "description": "Spend a day resolving administrative problems and coordinating local work.",
+      "rating": "administration",
+      "duration_minutes": 1440,
+      "base_difficulty": 9,
+      "base_risk": 1,
+      "target_domain": "town",
+      "allowed_location_kinds": [],
+      "success_renown": 20,
+      "failure_renown": 0
+    },
+    {
+      "id": "train_troops",
+      "name": "Train Troops",
+      "description": "Lead a focused training assignment for one troop type.",
+      "rating": "offensive_command",
+      "duration_minutes": 960,
+      "base_difficulty": 10,
+      "base_risk": 1,
+      "target_domain": "troop",
+      "allowed_location_kinds": [],
+      "success_renown": 20,
+      "failure_renown": 0
+    },
+    {
+      "id": "investigate_ruins",
+      "name": "Investigate Ruins",
+      "description": "Investigate dangerous ruins or a dungeon without resolving it as a full combat expedition.",
+      "rating": "scouting",
+      "duration_minutes": 1080,
+      "base_difficulty": 11,
+      "base_risk": 2,
+      "target_domain": "location",
+      "allowed_location_kinds": [
+        "ruins",
+        "dungeon"
+      ],
+      "success_renown": 30,
+      "failure_renown": 0
+    },
+    {
+      "id": "escort_caravan",
+      "name": "Escort Caravan",
+      "description": "Abstractly escort a caravan toward a destination; physical caravan simulation is deferred.",
+      "rating": "defensive_command",
+      "duration_minutes": 1080,
+      "base_difficulty": 10,
+      "base_risk": 2,
+      "target_domain": "location",
+      "allowed_location_kinds": [],
+      "success_renown": 25,
+      "failure_renown": 0
+    },
+    {
+      "id": "study_arcane_site",
+      "name": "Study Arcane Site",
+      "description": "Study a dangerous or explicitly arcane location for strategic knowledge.",
+      "rating": "arcane_operations",
+      "duration_minutes": 1440,
+      "base_difficulty": 11,
+      "base_risk": 2,
+      "target_domain": "arcane_location",
+      "allowed_location_kinds": [
+        "resource_site",
+        "ruins",
+        "dungeon"
+      ],
+      "success_renown": 30,
+      "failure_renown": 0
+    },
+    {
+      "id": "recruit_troops",
+      "name": "Recruit Troops",
+      "description": "Run a recruitment effort for one troop type; automatic free unit creation is deferred to balance/content work.",
+      "rating": "administration",
+      "duration_minutes": 1440,
+      "base_difficulty": 10,
+      "base_risk": 1,
+      "target_domain": "troop",
+      "allowed_location_kinds": [],
+      "success_renown": 20,
+      "failure_renown": 0
+    },
+    {
+      "id": "rescue_captives",
+      "name": "Rescue Captives",
+      "description": "Slip into an NPC town and free your Champions held captive there (Champions Phase 5).",
+      "rating": "scouting",
+      "duration_minutes": 1440,
+      "base_difficulty": 12,
+      "base_risk": 2,
+      "target_domain": "location",
+      "allowed_location_kinds": [
+        "npc_town"
+      ],
+      "success_renown": 30,
+      "failure_renown": 0
+    },
+    {
+      "id": "negotiate",
+      "name": "Negotiate",
+      "description": "Conduct a strategic negotiation with an NPC town or faction to improve diplomatic relations.",
+      "rating": "administration",
+      "duration_minutes": 1080,
+      "base_difficulty": 10,
+      "base_risk": 1,
+      "target_domain": "npc_town_or_faction",
+      "allowed_location_kinds": [],
+      "success_renown": 25,
+      "failure_renown": 0
+    },
+    {
+      "id": "explore",
+      "name": "Explore",
+      "description": "Undertake a broader exploratory assignment to reveal a location and establish a useful report.",
+      "rating": "scouting",
+      "duration_minutes": 1440,
+      "base_difficulty": 12,
+      "base_risk": 2,
+      "target_domain": "location",
+      "allowed_location_kinds": [],
+      "success_renown": 30,
+      "failure_renown": 0
+    }
+  ]
+}

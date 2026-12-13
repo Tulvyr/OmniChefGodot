@@ -1,0 +1,172 @@
+{
+  "version": 3,
+  "free_points_per_level_after_first": 1,
+  "trait_class_bias": {
+    "inspiring": {
+      "Bard": 6,
+      "Paladin": 3
+    },
+    "organizer": {
+      "Artificer": 6,
+      "Journeyman": 4
+    },
+    "veteran": {
+      "Fighter": 6,
+      "Barbarian": 3
+    },
+    "tactician": {
+      "Ranger": 4,
+      "Rogue": 4,
+      "Magus": 2
+    },
+    "stalwart": {
+      "Paladin": 6,
+      "Cleric": 3
+    },
+    "pathfinder": {
+      "Ranger": 8,
+      "Rogue": 3
+    },
+    "scholar": {
+      "Wizard": 8,
+      "Artificer": 5,
+      "Oracle": 4
+    },
+    "disciplinarian": {
+      "Fighter": 6,
+      "Paladin": 4
+    },
+    "quartermaster": {
+      "Artificer": 6,
+      "Journeyman": 5
+    },
+    "standard_bearer": {
+      "Paladin": 6,
+      "Bard": 4
+    },
+    "charismatic": {
+      "Bard": 7,
+      "Paladin": 3
+    },
+    "drillmaster": {
+      "Fighter": 7,
+      "Monk": 3
+    },
+    "aggressive": {
+      "Barbarian": 7,
+      "Fighter": 4
+    },
+    "bulwark": {
+      "Paladin": 7,
+      "Fighter": 4
+    },
+    "duelist": {
+      "Rogue": 6,
+      "Fighter": 4
+    },
+    "iron_nerves": {
+      "Monk": 6,
+      "Paladin": 4
+    },
+    "relentless": {
+      "Barbarian": 6,
+      "Fighter": 4
+    },
+    "keen_eyed": {
+      "Ranger": 7,
+      "Rogue": 4
+    },
+    "trailblazer": {
+      "Ranger": 6,
+      "Journeyman": 3
+    },
+    "forager": {
+      "Ranger": 5,
+      "Druid": 4
+    },
+    "elusive": {
+      "Rogue": 7,
+      "Ranger": 3
+    },
+    "navigator": {
+      "Ranger": 5,
+      "Artificer": 3
+    },
+    "arcane_savant": {
+      "Wizard": 7,
+      "Magus": 5
+    },
+    "ritualist": {
+      "Witch": 6,
+      "Occultist": 5
+    },
+    "warder": {
+      "Magus": 6,
+      "Paladin": 3
+    },
+    "battle_caster": {
+      "Magus": 7,
+      "Sorcerer": 4
+    },
+    "occult_analyst": {
+      "Occultist": 7,
+      "Oracle": 4
+    },
+    "logistician": {
+      "Artificer": 7,
+      "Journeyman": 5
+    },
+    "diplomat": {
+      "Bard": 7,
+      "Oracle": 4
+    },
+    "meticulous": {
+      "Artificer": 5,
+      "Wizard": 3
+    },
+    "provident": {
+      "Cleric": 5,
+      "Paladin": 3
+    },
+    "opportunist": {
+      "Rogue": 6,
+      "Bard": 4
+    }
+  },
+  "strategic_role_class_bias": {
+    "warlord": {
+      "Fighter": 30,
+      "Barbarian": 25,
+      "Paladin": 20,
+      "Journeyman": 10
+    },
+    "guardian": {
+      "Paladin": 30,
+      "Fighter": 25,
+      "Cleric": 20,
+      "Monk": 15
+    },
+    "arcanist": {
+      "Magus": 30,
+      "Wizard": 29,
+      "Sorcerer": 25,
+      "Witch": 20,
+      "Warlock": 20,
+      "Occultist": 20,
+      "Summoner": 18
+    },
+    "steward": {
+      "Artificer": 30,
+      "Bard": 28,
+      "Journeyman": 20,
+      "Oracle": 18,
+      "Cleric": 15
+    },
+    "scout": {
+      "Ranger": 35,
+      "Rogue": 25,
+      "Monk": 15,
+      "Journeyman": 10
+    }
+  }
+}

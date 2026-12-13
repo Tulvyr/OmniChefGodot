@@ -1,0 +1,111 @@
+{
+  "_balance_placeholder": "Phase 3d BALANCE PLACEHOLDER: upgrade_costs / upgrade_treasury_copper (cost of reaching that level, scaling with level) and delivery_dispatch_interval_minutes (how often an Outpost sends its stored output to the Town; each cart takes the straight-line travel time).",
+  "delivery_dispatch_interval_minutes": 240,
+  "levels": [
+    {
+      "level": 1,
+      "workers_required": 2,
+      "production_per_hour": 1,
+      "defense_combat_power": 10
+    },
+    {
+      "level": 2,
+      "workers_required": 4,
+      "production_per_hour": 3,
+      "defense_combat_power": 25,
+      "upgrade_costs": {
+        "wood": 120,
+        "stone": 80
+      },
+      "upgrade_treasury_copper": 100000
+    },
+    {
+      "level": 3,
+      "workers_required": 6,
+      "production_per_hour": 7,
+      "defense_combat_power": 50,
+      "upgrade_costs": {
+        "wood": 180,
+        "stone": 120
+      },
+      "upgrade_treasury_copper": 150000
+    },
+    {
+      "level": 4,
+      "workers_required": 9,
+      "production_per_hour": 12,
+      "defense_combat_power": 85,
+      "upgrade_costs": {
+        "wood": 240,
+        "stone": 160
+      },
+      "upgrade_treasury_copper": 200000
+    },
+    {
+      "level": 5,
+      "workers_required": 13,
+      "production_per_hour": 19,
+      "defense_combat_power": 135,
+      "upgrade_costs": {
+        "wood": 300,
+        "stone": 200
+      },
+      "upgrade_treasury_copper": 250000
+    },
+    {
+      "level": 6,
+      "workers_required": 18,
+      "production_per_hour": 28,
+      "defense_combat_power": 205,
+      "upgrade_costs": {
+        "wood": 360,
+        "stone": 240
+      },
+      "upgrade_treasury_copper": 300000
+    },
+    {
+      "level": 7,
+      "workers_required": 24,
+      "production_per_hour": 40,
+      "defense_combat_power": 300,
+      "upgrade_costs": {
+        "wood": 420,
+        "stone": 280
+      },
+      "upgrade_treasury_copper": 350000
+    },
+    {
+      "level": 8,
+      "workers_required": 31,
+      "production_per_hour": 55,
+      "defense_combat_power": 430,
+      "upgrade_costs": {
+        "wood": 480,
+        "stone": 320
+      },
+      "upgrade_treasury_copper": 400000
+    },
+    {
+      "level": 9,
+      "workers_required": 39,
+      "production_per_hour": 73,
+      "defense_combat_power": 600,
+      "upgrade_costs": {
+        "wood": 540,
+        "stone": 360
+      },
+      "upgrade_treasury_copper": 450000
+    },
+    {
+      "level": 10,
+      "workers_required": 48,
+      "production_per_hour": 95,
+      "defense_combat_power": 820,
+      "upgrade_costs": {
+        "wood": 600,
+        "stone": 400
+      },
+      "upgrade_treasury_copper": 500000
+    }
+  ]
+}

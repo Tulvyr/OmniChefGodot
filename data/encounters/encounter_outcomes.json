@@ -1,0 +1,67 @@
+{
+  "version": 1,
+  "personal_rewards": {
+    "drop_type_by_enemy_rank": {
+      "Minion": "normal",
+      "Standard": "normal",
+      "Elite": "elite",
+      "Boss": "boss"
+    },
+    "copper_pool_per_threat": 1000
+  },
+  "material_drops": {
+    "core_chance_percent_by_rank": {
+      "Minion": 10,
+      "Standard": 25,
+      "Elite": 60,
+      "Boss": 100
+    },
+    "part_chance_percent_by_rank": {
+      "Minion": 20,
+      "Standard": 40,
+      "Elite": 75,
+      "Boss": 100
+    },
+    "part_amount_by_rank": {
+      "Minion": 1,
+      "Standard": 1,
+      "Elite": 2,
+      "Boss": 4
+    },
+    "tier_offset_by_rank": {
+      "Minion": -2,
+      "Standard": -1,
+      "Elite": 0,
+      "Boss": 0
+    },
+    "grade_weights_by_rank": {
+      "Minion": [30, 60, 10, 0],
+      "Standard": [20, 65, 13, 2],
+      "Elite": [10, 60, 25, 5],
+      "Boss": [0, 45, 40, 15]
+    },
+    "boss_material_chance_percent": 25,
+    "boss_material_amount": 3
+  },
+  "champion_renown": {
+    "victory_base": 25,
+    "defeat_base": 0,
+    "abandoned_base": 0,
+    "per_threat": 3
+  },
+  "town_rewards": {
+    "kind_resource_per_threat": {
+      "hostile_camp": {
+        "food": 12
+      },
+      "ruins": {
+        "stone": 10
+      },
+      "dungeon": {
+        "arcane_crystals": 10
+      }
+    },
+    "treasury_copper_per_threat": 200000,
+    "treasury_variation_percent": 15
+  }
+}

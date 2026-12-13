@@ -1,0 +1,18 @@
+{
+  "_doc": "Resource overhaul Phase 5. Building level costs are family costs (wood = any natural raw timber, stone, iron = metal). From level 4 a share of each level's total (refined_percent_by_level, in raw units; 1 refined unit = 2 raw) is paid as refined goods (lumber, masonry, ingots; any Common variant pays), split between them by the building category's profile and capped per resource. Each family keeps its total. tools/apply_building_cost_profiles.py writes buildings.json from this file.",
+  "profiles": {
+    "arcane": {"wood": 0, "stone": 84, "iron": 16},
+    "civic": {"wood": 47, "stone": 43, "iron": 10},
+    "commerce": {"wood": 55, "stone": 38, "iron": 7},
+    "military": {"wood": 45, "stone": 44, "iron": 11},
+    "processing": {"wood": 45, "stone": 48, "iron": 7},
+    "production": {"wood": 50, "stone": 42, "iron": 8},
+    "research": {"wood": 52, "stone": 42, "iron": 6},
+    "residential": {"wood": 63, "stone": 34, "iron": 3},
+    "storage": {"wood": 38, "stone": 52, "iron": 10}
+  },
+  "refined_ids": {"wood": "oak_lumber", "stone": "limestone_masonry", "iron": "iron_ingot"},
+  "refined_raw_units": 2,
+  "refined_cap_per_resource": 600,
+  "refined_percent_by_level": {"4": 4, "5": 4, "6": 5, "7": 5, "8": 6, "9": 6, "10": 6}
+}

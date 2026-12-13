@@ -1,0 +1,1065 @@
+{
+  "troops": [
+    {
+      "id": "militia",
+      "name": "Militia",
+      "role": "light_infantry",
+      "description": "Quickly trained local infantry suitable for early defense and mass recruitment.",
+      "required_building": "barracks",
+      "required_building_level": 1,
+      "training_time_minutes": 8,
+      "housing_space": 1,
+      "costs": {
+        "food": 15
+      },
+      "treasury_cost_copper": 50000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 0,
+      "arcane_crystal_upkeep_per_day": 0,
+      "progression_tier": "basic",
+      "doctrine_ranks": {
+        "heavy infantry": 30,
+        "light infantry": 10,
+        "archery": 30,
+        "cavalry": 50,
+        "fortification": 40,
+        "battle magic": 50,
+        "skirmishing": 20
+      }
+    },
+    {
+      "id": "spearman",
+      "name": "Spearman",
+      "role": "anti_cavalry",
+      "description": "Disciplined infantry armed with long spears and trained to hold formation.",
+      "required_building": "barracks",
+      "required_building_level": 1,
+      "training_time_minutes": 12,
+      "housing_space": 1,
+      "costs": {
+        "food": 20,
+        "wood": 5
+      },
+      "treasury_cost_copper": 80000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 0,
+      "arcane_crystal_upkeep_per_day": 0,
+      "progression_tier": "basic",
+      "doctrine_ranks": {
+        "heavy infantry": 20,
+        "light infantry": 20,
+        "archery": 20,
+        "cavalry": 30,
+        "fortification": 10,
+        "battle magic": 40,
+        "skirmishing": 30
+      }
+    },
+    {
+      "id": "archer",
+      "name": "Archer",
+      "role": "ranged",
+      "capabilities": [
+        "anti_air"
+      ],
+      "description": "Ranged troops able to support infantry from behind the battle line.",
+      "required_building": "archery_range",
+      "required_building_level": 1,
+      "training_time_minutes": 15,
+      "housing_space": 1,
+      "costs": {
+        "food": 18,
+        "wood": 12
+      },
+      "treasury_cost_copper": 100000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 0,
+      "arcane_crystal_upkeep_per_day": 0,
+      "legacy_training_buildings": {
+        "barracks": 1
+      },
+      "progression_tier": "basic",
+      "doctrine_ranks": {
+        "heavy infantry": 40,
+        "light infantry": 30,
+        "archery": 10,
+        "cavalry": 40,
+        "fortification": 30,
+        "battle magic": 30,
+        "skirmishing": 10
+      }
+    },
+    {
+      "id": "swordsman",
+      "name": "Swordsman",
+      "role": "heavy_infantry",
+      "description": "Well-equipped professional infantry for sustained frontline fighting.",
+      "required_building": "barracks",
+      "required_building_level": 4,
+      "training_time_minutes": 25,
+      "housing_space": 1,
+      "costs": {
+        "food": 30,
+        "iron": 6
+      },
+      "treasury_cost_copper": 180000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 0,
+      "arcane_crystal_upkeep_per_day": 0,
+      "progression_tier": "professional",
+      "doctrine_ranks": {
+        "heavy infantry": 10,
+        "light infantry": 40,
+        "archery": 40,
+        "cavalry": 20,
+        "fortification": 20,
+        "battle magic": 20,
+        "skirmishing": 40
+      },
+      "material_requirements": [
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "knight",
+      "name": "Knight",
+      "role": "heavy_cavalry",
+      "description": "Elite mounted shock troops requiring substantial equipment and support.",
+      "required_building": "stables",
+      "required_building_level": 7,
+      "training_time_minutes": 75,
+      "housing_space": 3,
+      "costs": {
+        "food": 80,
+        "iron": 36
+      },
+      "treasury_cost_copper": 700000,
+      "food_upkeep_per_day": 2,
+      "treasury_upkeep_copper_per_day": 10000,
+      "arcane_crystal_upkeep_per_day": 0,
+      "legacy_training_buildings": {
+        "barracks": 3
+      },
+      "progression_tier": "elite",
+      "doctrine_ranks": {
+        "heavy infantry": 50,
+        "light infantry": 50,
+        "archery": 50,
+        "cavalry": 10,
+        "fortification": 50,
+        "battle magic": 60,
+        "skirmishing": 60
+      },
+      "material_requirements": [
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 6
+        }
+      ]
+    },
+    {
+      "id": "battle_mage",
+      "name": "Battle Mage",
+      "role": "arcane_ranged",
+      "capabilities": [
+        "anti_air"
+      ],
+      "description": "Specialized military spellcasters trained to support armies with destructive magic.",
+      "required_building": "mage_tower",
+      "required_building_level": 7,
+      "training_time_minutes": 60,
+      "housing_space": 2,
+      "costs": {
+        "food": 50,
+        "arcane_crystals": 15
+      },
+      "treasury_cost_copper": 600000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 0,
+      "arcane_crystal_upkeep_per_day": 1,
+      "legacy_training_buildings": {
+        "barracks": 3
+      },
+      "progression_tier": "elite",
+      "doctrine_ranks": {
+        "heavy infantry": 60,
+        "light infantry": 60,
+        "archery": 60,
+        "cavalry": 60,
+        "fortification": 60,
+        "battle magic": 10,
+        "skirmishing": 50
+      },
+      "material_requirements": [
+        {
+          "family": "crystal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "axeman",
+      "name": "Axeman",
+      "role": "assault_infantry",
+      "progression_tier": "basic",
+      "doctrine_ranks": {
+        "heavy infantry": 25,
+        "light infantry": 15,
+        "archery": 35,
+        "cavalry": 45,
+        "fortification": 35,
+        "battle magic": 55,
+        "skirmishing": 15
+      },
+      "description": "Aggressive light infantry carrying axes and shields, trading some staying power for a stronger charge than other basic foot troops.",
+      "required_building": "barracks",
+      "required_building_level": 1,
+      "training_time_minutes": 14,
+      "housing_space": 1,
+      "costs": {
+        "food": 22,
+        "iron": 3
+      },
+      "treasury_cost_copper": 130000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 0,
+      "arcane_crystal_upkeep_per_day": 0
+    },
+    {
+      "id": "pikeman",
+      "name": "Pikeman",
+      "role": "defensive_infantry",
+      "progression_tier": "professional",
+      "doctrine_ranks": {
+        "heavy infantry": 15,
+        "light infantry": 35,
+        "archery": 45,
+        "cavalry": 35,
+        "fortification": 5,
+        "battle magic": 45,
+        "skirmishing": 35
+      },
+      "description": "Professional formation infantry with long pikes, favoring disciplined defense over the Swordsman's balanced battlefield profile.",
+      "required_building": "barracks",
+      "required_building_level": 4,
+      "training_time_minutes": 28,
+      "housing_space": 1,
+      "costs": {
+        "food": 30,
+        "wood": 10,
+        "iron": 2
+      },
+      "treasury_cost_copper": 175000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 0,
+      "arcane_crystal_upkeep_per_day": 0,
+      "material_requirements": [
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 1
+        },
+        {
+          "family": "timber",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "crossbowman",
+      "name": "Crossbowman",
+      "role": "heavy_ranged",
+      "progression_tier": "professional",
+      "capabilities": [
+        "anti_air"
+      ],
+      "doctrine_ranks": {
+        "heavy infantry": 45,
+        "light infantry": 45,
+        "archery": 5,
+        "cavalry": 55,
+        "fortification": 25,
+        "battle magic": 35,
+        "skirmishing": 25
+      },
+      "description": "Professional ranged troops with powerful crossbows, delivering higher offensive density than Archers at the cost of slower training and metal equipment.",
+      "required_building": "archery_range",
+      "required_building_level": 4,
+      "training_time_minutes": 32,
+      "housing_space": 1,
+      "costs": {
+        "food": 25,
+        "wood": 15,
+        "iron": 4
+      },
+      "treasury_cost_copper": 220000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 0,
+      "arcane_crystal_upkeep_per_day": 0,
+      "material_requirements": [
+        {
+          "family": "timber",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 2
+        },
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "scout_rider",
+      "name": "Scout Rider",
+      "role": "light_cavalry",
+      "progression_tier": "basic",
+      "doctrine_ranks": {
+        "heavy infantry": 55,
+        "light infantry": 25,
+        "archery": 55,
+        "cavalry": 15,
+        "fortification": 55,
+        "battle magic": 65,
+        "skirmishing": 5
+      },
+      "description": "Light mounted troops that are cheaper and faster to replace than Knights, emphasizing offensive flexibility over heavy defensive power.",
+      "required_building": "stables",
+      "required_building_level": 1,
+      "training_time_minutes": 40,
+      "housing_space": 2,
+      "costs": {
+        "food": 50,
+        "iron": 10
+      },
+      "treasury_cost_copper": 320000,
+      "food_upkeep_per_day": 2,
+      "treasury_upkeep_copper_per_day": 2000,
+      "arcane_crystal_upkeep_per_day": 0
+    },
+    {
+      "id": "arcane_adept",
+      "name": "Arcane Adept",
+      "role": "arcane_skirmisher",
+      "progression_tier": "professional",
+      "capabilities": [
+        "anti_air"
+      ],
+      "doctrine_ranks": {
+        "heavy infantry": 65,
+        "light infantry": 55,
+        "archery": 65,
+        "cavalry": 65,
+        "fortification": 45,
+        "battle magic": 15,
+        "skirmishing": 45
+      },
+      "description": "Junior battlefield spellcasters trained for concentrated offense without the extreme power, upkeep, or fragility of full Battle Mages.",
+      "required_building": "mage_tower",
+      "required_building_level": 4,
+      "training_time_minutes": 35,
+      "housing_space": 1,
+      "costs": {
+        "food": 30,
+        "arcane_crystals": 5
+      },
+      "treasury_cost_copper": 300000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 0,
+      "arcane_crystal_upkeep_per_day": 0,
+      "material_requirements": [
+        {
+          "family": "crystal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 1
+        }
+      ]
+    },
+    {
+      "id": "halberdier",
+      "name": "Halberdier",
+      "role": "heavy_line_infantry",
+      "progression_tier": "professional",
+      "doctrine_ranks": {
+        "heavy infantry": 5,
+        "light infantry": 50,
+        "archery": 55,
+        "cavalry": 45,
+        "fortification": 15,
+        "battle magic": 50,
+        "skirmishing": 60
+      },
+      "description": "Late professional line infantry equipped with halberds and heavy armor, offering dense balanced combat power without the expense or formation space of elite cavalry.",
+      "required_building": "barracks",
+      "required_building_level": 4,
+      "training_time_minutes": 40,
+      "housing_space": 1,
+      "costs": {
+        "food": 40,
+        "iron": 12
+      },
+      "treasury_cost_copper": 340000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 1000,
+      "arcane_crystal_upkeep_per_day": 0,
+      "material_requirements": [
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "ranger",
+      "name": "Ranger",
+      "role": "mobile_ranged",
+      "progression_tier": "professional",
+      "capabilities": [
+        "anti_air"
+      ],
+      "doctrine_ranks": {
+        "heavy infantry": 55,
+        "light infantry": 12,
+        "archery": 8,
+        "cavalry": 45,
+        "fortification": 35,
+        "battle magic": 55,
+        "skirmishing": 3
+      },
+      "description": "Veteran ranged troops trained for flexible skirmishing, sacrificing some Crossbowman punch for better staying power and a broader battlefield profile.",
+      "required_building": "archery_range",
+      "required_building_level": 4,
+      "training_time_minutes": 42,
+      "housing_space": 1,
+      "costs": {
+        "food": 35,
+        "wood": 24,
+        "iron": 6
+      },
+      "treasury_cost_copper": 340000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 1000,
+      "arcane_crystal_upkeep_per_day": 0,
+      "material_requirements": [
+        {
+          "family": "timber",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "lancer",
+      "name": "Lancer",
+      "role": "shock_cavalry",
+      "progression_tier": "professional",
+      "doctrine_ranks": {
+        "heavy infantry": 45,
+        "light infantry": 45,
+        "archery": 65,
+        "cavalry": 12,
+        "fortification": 65,
+        "battle magic": 70,
+        "skirmishing": 18
+      },
+      "description": "Professional mounted shock troops focused on offensive charges, sitting between inexpensive Scout Riders and the heavier all-purpose Knight.",
+      "required_building": "stables",
+      "required_building_level": 4,
+      "training_time_minutes": 55,
+      "housing_space": 2,
+      "costs": {
+        "food": 65,
+        "iron": 22
+      },
+      "treasury_cost_copper": 500000,
+      "food_upkeep_per_day": 2,
+      "treasury_upkeep_copper_per_day": 3500,
+      "arcane_crystal_upkeep_per_day": 0,
+      "material_requirements": [
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 3
+        }
+      ]
+    },
+    {
+      "id": "ward_mage",
+      "name": "Ward Mage",
+      "role": "arcane_defender",
+      "progression_tier": "professional",
+      "capabilities": [
+        "anti_air"
+      ],
+      "doctrine_ranks": {
+        "heavy infantry": 35,
+        "light infantry": 50,
+        "archery": 60,
+        "cavalry": 70,
+        "fortification": 8,
+        "battle magic": 12,
+        "skirmishing": 55
+      },
+      "description": "Defensively trained military spellcasters who trade the Battle Mage's destructive peak for a sturdier one-space arcane formation.",
+      "required_building": "mage_tower",
+      "required_building_level": 4,
+      "training_time_minutes": 50,
+      "housing_space": 1,
+      "costs": {
+        "food": 40,
+        "arcane_crystals": 9
+      },
+      "treasury_cost_copper": 440000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 1500,
+      "arcane_crystal_upkeep_per_day": 0,
+      "material_requirements": [
+        {
+          "family": "crystal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "sapper",
+      "name": "Sapper",
+      "role": "siege_support",
+      "progression_tier": "professional",
+      "doctrine_ranks": {
+        "heavy infantry": 70,
+        "light infantry": 70,
+        "archery": 70,
+        "cavalry": 80,
+        "fortification": 65,
+        "battle magic": 75,
+        "skirmishing": 75
+      },
+      "description": "Combat engineers trained to prepare approaches, trenches, and breaching works. Individually weak in battle, each Sapper contributes to faster siege preparation.",
+      "required_building": "siege_workshop",
+      "required_building_level": 4,
+      "training_time_minutes": 36,
+      "housing_space": 1,
+      "costs": {
+        "food": 25,
+        "wood": 20,
+        "iron": 6
+      },
+      "treasury_cost_copper": 280000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 1000,
+      "arcane_crystal_upkeep_per_day": 0,
+      "siege_preparation_reduction_percent_per_unit": 1,
+      "material_requirements": [
+        {
+          "family": "timber",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "royal_guard",
+      "name": "Royal Guard",
+      "role": "elite_guard_infantry",
+      "progression_tier": "elite",
+      "doctrine_ranks": {
+        "heavy infantry": 4,
+        "light infantry": 24,
+        "archery": 48,
+        "cavalry": 42,
+        "fortification": 7,
+        "battle magic": 42,
+        "skirmishing": 52
+      },
+      "description": "Heavily equipped veteran infantry retained for decisive line fighting and defense, combining elite staying power with a substantial Treasury burden.",
+      "required_building": "barracks",
+      "required_building_level": 7,
+      "training_time_minutes": 70,
+      "housing_space": 2,
+      "costs": {
+        "food": 65,
+        "iron": 30
+      },
+      "treasury_cost_copper": 650000,
+      "food_upkeep_per_day": 2,
+      "treasury_upkeep_copper_per_day": 9000,
+      "arcane_crystal_upkeep_per_day": 0,
+      "material_requirements": [
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 5
+        }
+      ]
+    },
+    {
+      "id": "sharpshooter",
+      "name": "Sharpshooter",
+      "role": "elite_ranged",
+      "progression_tier": "elite",
+      "capabilities": [
+        "anti_air"
+      ],
+      "doctrine_ranks": {
+        "heavy infantry": 52,
+        "light infantry": 18,
+        "archery": 4,
+        "cavalry": 58,
+        "fortification": 34,
+        "battle magic": 48,
+        "skirmishing": 9
+      },
+      "description": "Elite marksmen equipped for deliberate long-range killing power, approaching Battle Mage offensive density without arcane upkeep but with heavier material and Treasury demands.",
+      "required_building": "archery_range",
+      "required_building_level": 7,
+      "training_time_minutes": 65,
+      "housing_space": 2,
+      "costs": {
+        "food": 55,
+        "wood": 32,
+        "iron": 12
+      },
+      "treasury_cost_copper": 600000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 8000,
+      "arcane_crystal_upkeep_per_day": 0,
+      "material_requirements": [
+        {
+          "family": "timber",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "id": "cataphract",
+      "name": "Cataphract",
+      "role": "elite_defensive_cavalry",
+      "progression_tier": "elite",
+      "doctrine_ranks": {
+        "heavy infantry": 38,
+        "light infantry": 42,
+        "archery": 62,
+        "cavalry": 9,
+        "fortification": 18,
+        "battle magic": 58,
+        "skirmishing": 36
+      },
+      "description": "Extremely heavily armored cavalry that sacrifices some of the Knight's offensive edge for the strongest defensive mounted formation in the current roster.",
+      "required_building": "stables",
+      "required_building_level": 7,
+      "training_time_minutes": 85,
+      "housing_space": 3,
+      "costs": {
+        "food": 90,
+        "iron": 42
+      },
+      "treasury_cost_copper": 850000,
+      "food_upkeep_per_day": 2,
+      "treasury_upkeep_copper_per_day": 13000,
+      "arcane_crystal_upkeep_per_day": 0,
+      "material_requirements": [
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 7
+        }
+      ]
+    },
+    {
+      "id": "spellblade",
+      "name": "Spellblade",
+      "role": "elite_arcane_shock",
+      "progression_tier": "elite",
+      "doctrine_ranks": {
+        "heavy infantry": 28,
+        "light infantry": 44,
+        "archery": 54,
+        "cavalry": 64,
+        "fortification": 14,
+        "battle magic": 11,
+        "skirmishing": 46
+      },
+      "description": "Elite arcane warriors combining destructive magic with armored close combat. Their versatility costs more time, metal, Treasury, and ongoing arcane support than a pure Battle Mage formation.",
+      "required_building": "mage_tower",
+      "required_building_level": 7,
+      "training_time_minutes": 75,
+      "housing_space": 2,
+      "costs": {
+        "food": 55,
+        "iron": 12,
+        "arcane_crystals": 18
+      },
+      "treasury_cost_copper": 700000,
+      "food_upkeep_per_day": 1,
+      "treasury_upkeep_copper_per_day": 5000,
+      "arcane_crystal_upkeep_per_day": 1,
+      "material_requirements": [
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 3
+        },
+        {
+          "family": "crystal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 2
+        }
+      ]
+    },
+    {
+      "id": "bombard_crew",
+      "name": "Bombard Crew",
+      "role": "elite_siege_artillery",
+      "progression_tier": "elite",
+      "doctrine_ranks": {
+        "heavy infantry": 72,
+        "light infantry": 78,
+        "archery": 72,
+        "cavalry": 88,
+        "fortification": 58,
+        "battle magic": 82,
+        "skirmishing": 90
+      },
+      "description": "Specialist artillery crews operating heavy bombards. They are inefficient as ordinary formation troops but combine meaningful ranged offense with faster siege preparation.",
+      "required_building": "siege_workshop",
+      "required_building_level": 7,
+      "training_time_minutes": 90,
+      "housing_space": 3,
+      "costs": {
+        "food": 60,
+        "wood": 45,
+        "stone": 20,
+        "iron": 30
+      },
+      "treasury_cost_copper": 900000,
+      "food_upkeep_per_day": 2,
+      "treasury_upkeep_copper_per_day": 11000,
+      "arcane_crystal_upkeep_per_day": 0,
+      "siege_preparation_reduction_percent_per_unit": 2,
+      "material_requirements": [
+        {
+          "family": "timber",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 6
+        },
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 4
+        },
+        {
+          "family": "stone",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 4
+        }
+      ]
+    },
+    {
+      "id": "bound_beast",
+      "name": "Bound Beast",
+      "role": "arcane_assault_beast",
+      "progression_tier": "professional",
+      "doctrine_ranks": {
+        "heavy infantry": 31,
+        "light infantry": 28,
+        "archery": 67,
+        "cavalry": 22,
+        "fortification": 45,
+        "battle magic": 18,
+        "skirmishing": 24
+      },
+      "description": "A magically bound war beast used as a fast, durable assault formation.",
+      "required_building": "stables",
+      "required_building_level": 4,
+      "additional_required_buildings": {
+        "mage_tower": 4
+      },
+      "training_time_minutes": 70,
+      "housing_space": 3,
+      "costs": {
+        "food": 75,
+        "iron": 8,
+        "arcane_crystals": 8
+      },
+      "treasury_cost_copper": 500000,
+      "food_upkeep_per_day": 3,
+      "treasury_upkeep_copper_per_day": 5000,
+      "arcane_crystal_upkeep_per_day": 1,
+      "other_upkeep_per_day": {
+        "rawhide_leather": 1
+      },
+      "material_requirements": [
+        {
+          "family": "hide",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 6
+        },
+        {
+          "family": "fiber",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 2
+        }
+      ],
+      "capabilities": [
+        "beast",
+        "wall_breacher"
+      ],
+      "strategic_attack": 30,
+      "strategic_defense": 25,
+      "strategic_hit_points": 35
+    },
+    {
+      "id": "lesser_flyer",
+      "name": "Lesser Flyer",
+      "role": "aerial_skirmisher",
+      "progression_tier": "professional",
+      "doctrine_ranks": {
+        "heavy infantry": 74,
+        "light infantry": 15,
+        "archery": 29,
+        "cavalry": 26,
+        "fortification": 70,
+        "battle magic": 25,
+        "skirmishing": 6
+      },
+      "description": "A riderless flying formation suited to scouting, harassment, and bypassing ground obstacles.",
+      "required_building": "stables",
+      "required_building_level": 4,
+      "additional_required_buildings": {
+        "watchtower": 4
+      },
+      "training_time_minutes": 65,
+      "housing_space": 2,
+      "costs": {
+        "food": 65,
+        "wood": 10,
+        "iron": 5
+      },
+      "treasury_cost_copper": 450000,
+      "food_upkeep_per_day": 3,
+      "treasury_upkeep_copper_per_day": 4500,
+      "arcane_crystal_upkeep_per_day": 0,
+      "other_upkeep_per_day": {},
+      "material_requirements": [
+        {
+          "family": "hide",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 8
+        },
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 3
+        }
+      ],
+      "capabilities": [
+        "flight"
+      ],
+      "strategic_attack": 26,
+      "strategic_defense": 14,
+      "strategic_hit_points": 22
+    },
+    {
+      "id": "arcane_cavalry",
+      "name": "Arcane Cavalry",
+      "role": "elite_arcane_cavalry",
+      "progression_tier": "elite",
+      "doctrine_ranks": {
+        "heavy infantry": 43,
+        "light infantry": 46,
+        "archery": 61,
+        "cavalry": 3,
+        "fortification": 33,
+        "battle magic": 5,
+        "skirmishing": 30
+      },
+      "description": "Elite heavy cavalry whose enchanted arms combine shock action with anti-air battle magic.",
+      "required_building": "stables",
+      "required_building_level": 7,
+      "additional_required_buildings": {
+        "mage_tower": 7
+      },
+      "training_time_minutes": 105,
+      "housing_space": 4,
+      "costs": {
+        "food": 110,
+        "iron": 45,
+        "arcane_crystals": 22
+      },
+      "treasury_cost_copper": 1200000,
+      "food_upkeep_per_day": 3,
+      "treasury_upkeep_copper_per_day": 16000,
+      "arcane_crystal_upkeep_per_day": 2,
+      "other_upkeep_per_day": {},
+      "material_requirements": [
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 12
+        },
+        {
+          "family": "crystal",
+          "quality": "Common",
+          "form": "component",
+          "amount": 6
+        }
+      ],
+      "capabilities": [
+        "anti_air",
+        "enchanted_charge"
+      ],
+      "strategic_attack": 52,
+      "strategic_defense": 34,
+      "strategic_hit_points": 38
+    },
+    {
+      "id": "greater_flyer",
+      "name": "Greater Flyer",
+      "role": "elite_aerial_assault",
+      "progression_tier": "elite",
+      "doctrine_ranks": {
+        "heavy infantry": 69,
+        "light infantry": 21,
+        "archery": 38,
+        "cavalry": 16,
+        "fortification": 64,
+        "battle magic": 17,
+        "skirmishing": 10
+      },
+      "description": "A massive riderless flying creature able to overfly walls and smash exposed formations.",
+      "required_building": "stables",
+      "required_building_level": 7,
+      "additional_required_buildings": {
+        "mage_tower": 7
+      },
+      "training_time_minutes": 120,
+      "housing_space": 5,
+      "costs": {
+        "food": 150,
+        "iron": 18,
+        "arcane_crystals": 20
+      },
+      "treasury_cost_copper": 1400000,
+      "food_upkeep_per_day": 5,
+      "treasury_upkeep_copper_per_day": 18000,
+      "arcane_crystal_upkeep_per_day": 2,
+      "other_upkeep_per_day": {
+        "rawhide_leather": 1
+      },
+      "material_requirements": [
+        {
+          "family": "hide",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 16
+        },
+        {
+          "family": "crystal",
+          "quality": "Common",
+          "form": "component",
+          "amount": 6
+        }
+      ],
+      "capabilities": [
+        "flight",
+        "wall_breacher"
+      ],
+      "strategic_attack": 58,
+      "strategic_defense": 32,
+      "strategic_hit_points": 48
+    },
+    {
+      "id": "sky_cavalry",
+      "name": "Sky Cavalry",
+      "role": "elite_aerial_cavalry",
+      "progression_tier": "elite",
+      "doctrine_ranks": {
+        "heavy infantry": 57,
+        "light infantry": 17,
+        "archery": 12,
+        "cavalry": 4,
+        "fortification": 49,
+        "battle magic": 14,
+        "skirmishing": 5
+      },
+      "description": "Elite mounted flyers combining aerial mobility with disciplined ranged and anti-air tactics.",
+      "required_building": "stables",
+      "required_building_level": 7,
+      "additional_required_buildings": {
+        "archery_range": 7,
+        "watchtower": 7
+      },
+      "training_time_minutes": 115,
+      "housing_space": 4,
+      "costs": {
+        "food": 125,
+        "wood": 20,
+        "iron": 35,
+        "arcane_crystals": 12
+      },
+      "treasury_cost_copper": 1300000,
+      "food_upkeep_per_day": 4,
+      "treasury_upkeep_copper_per_day": 17000,
+      "arcane_crystal_upkeep_per_day": 1,
+      "other_upkeep_per_day": {},
+      "material_requirements": [
+        {
+          "family": "metal",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 12
+        },
+        {
+          "family": "hide",
+          "quality": "Common",
+          "form": "refined",
+          "amount": 8
+        }
+      ],
+      "capabilities": [
+        "flight",
+        "anti_air"
+      ],
+      "strategic_attack": 50,
+      "strategic_defense": 42,
+      "strategic_hit_points": 40
+    }
+  ],
+  "_phase_3b_troop_gear": "Phase 5: material_requirements are each troop's role gear (refined goods; crystal components for arcane cavalry and flyers). Training pays them at the lineage's quality (a Rare lineage needs Rare goods), for every unit; basic troops pay raw goods only."
+}

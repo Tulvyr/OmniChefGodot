@@ -1,0 +1,6176 @@
+{
+  "schema_version": "1.3",
+  "source_file": "TrueWordRegistry_revised.txt",
+  "source_entry_count": 208,
+  "normalization_policy": {
+    "spoken_forms_preserved_exactly": true,
+    "unicode_diacritics_preserved": true,
+    "ambiguous_surface_forms_are_not_auto_resolved": true,
+    "internal_ids_are_unique": true,
+    "derived_effect_tags_note": "effect_tags are prototype inference metadata; word, pronunciation, level, meaning, category/family, and source_line come from the supplied registry.",
+    "duplicate_surface_policy": "All True Words now have unique canonical spoken forms; duplicate source forms were renamed."
+  },
+  "source_rules": {
+    "word_levels": [
+      1,
+      2,
+      3,
+      4,
+      5
+    ],
+    "max_true_words_per_verse": 3,
+    "every_verse_requires_true_word": true,
+    "prototype_word_mana_formula": "5 * level^2",
+    "original_mana_formula_preserved_in_source_only": "(sum word levels) * (true word count) * (lines) * 5"
+  },
+  "data_quality": {
+    "surface_collision_groups": 0,
+    "level_collision_groups": 0,
+    "entries_with_internal_space": [],
+    "collisions": [],
+    "prior_duplicate_surface_group_count": 21,
+    "duplicate_cleanup_complete": true,
+    "spelling_corrections": [
+      {
+        "from": "Sigrale th",
+        "to": "Sigraleth",
+        "family": "Growth",
+        "level": 3
+      }
+    ]
+  },
+  "entries": [
+    {
+      "word": "Koth",
+      "pronunciation": "koth",
+      "level": 1,
+      "meaning": "fire, flame",
+      "category": "Elemental / Material",
+      "family": "Fire",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Fire",
+      "section": "levels_1_3",
+      "source_line": 70,
+      "effect_tags": [
+        "damage",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.fire.koth.l1.line70",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "fire"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thrakoth",
+      "pronunciation": "thra-koth",
+      "level": 2,
+      "meaning": "greater fire, roaring blaze",
+      "category": "Elemental / Material",
+      "family": "Fire",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Fire",
+      "section": "levels_1_3",
+      "source_line": 71,
+      "effect_tags": [
+        "damage",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.fire.thrakoth.l2.line71",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "fire"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Kothrakel",
+      "pronunciation": "koth-ra-kel",
+      "level": 3,
+      "meaning": "extreme fire, all-consuming inferno",
+      "category": "Elemental / Material",
+      "family": "Fire",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Fire",
+      "section": "levels_1_3",
+      "source_line": 72,
+      "effect_tags": [
+        "damage",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.fire.kothrakel.l3.line72",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "fire"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thran",
+      "pronunciation": "thran",
+      "level": 1,
+      "meaning": "water, flow",
+      "category": "Elemental / Material",
+      "family": "Water",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Water",
+      "section": "levels_1_3",
+      "source_line": 75,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.water.thran.l1.line75",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "water"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Drathun",
+      "pronunciation": "dra-thun",
+      "level": 2,
+      "meaning": "greater water, heavy surge",
+      "category": "Elemental / Material",
+      "family": "Water",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Water",
+      "section": "levels_1_3",
+      "source_line": 76,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.water.drathun.l2.line76",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "water"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thranokul",
+      "pronunciation": "thra-no-kul",
+      "level": 3,
+      "meaning": "extreme water, crushing flood",
+      "category": "Elemental / Material",
+      "family": "Water",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Water",
+      "section": "levels_1_3",
+      "source_line": 77,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.water.thranokul.l3.line77",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "water"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Grol",
+      "pronunciation": "grol",
+      "level": 1,
+      "meaning": "earth, soil",
+      "category": "Elemental / Material",
+      "family": "Earth",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Earth",
+      "section": "levels_1_3",
+      "source_line": 80,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.earth.grol.l1.line80",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "earth"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Grolath",
+      "pronunciation": "gro-lath",
+      "level": 2,
+      "meaning": "greater earth, dense mass",
+      "category": "Elemental / Material",
+      "family": "Earth",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Earth",
+      "section": "levels_1_3",
+      "source_line": 81,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.earth.grolath.l2.line81",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "earth"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Tholgaron",
+      "pronunciation": "thol-ga-ron",
+      "level": 3,
+      "meaning": "extreme earth, living mountain",
+      "category": "Elemental / Material",
+      "family": "Earth",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Earth",
+      "section": "levels_1_3",
+      "source_line": 82,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.earth.tholgaron.l3.line82",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "earth"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Skir",
+      "pronunciation": "skir",
+      "level": 1,
+      "meaning": "wind, air",
+      "category": "Elemental / Material",
+      "family": "Air / Wind",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Air / Wind",
+      "section": "levels_1_3",
+      "source_line": 85,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.air_wind.skir.l1.line85",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "air"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Skirath",
+      "pronunciation": "ski-rath",
+      "level": 2,
+      "meaning": "greater wind, driving gale",
+      "category": "Elemental / Material",
+      "family": "Air / Wind",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Air / Wind",
+      "section": "levels_1_3",
+      "source_line": 86,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.air_wind.skirath.l2.line86",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "air"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Krashirun",
+      "pronunciation": "kra-shi-run",
+      "level": 3,
+      "meaning": "extreme wind, howling tempest",
+      "category": "Elemental / Material",
+      "family": "Air / Wind",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Air / Wind",
+      "section": "levels_1_3",
+      "source_line": 87,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.air_wind.krashirun.l3.line87",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "air"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thal",
+      "pronunciation": "thal",
+      "level": 1,
+      "meaning": "light",
+      "category": "Elemental / Material",
+      "family": "Light",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Light",
+      "section": "levels_1_3",
+      "source_line": 90,
+      "effect_tags": [
+        "damage",
+        "elemental",
+        "manifestation",
+        "perception"
+      ],
+      "entry_id": "elemental_material.light.thal.l1.line90",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "light"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thalor",
+      "pronunciation": "tha-lor",
+      "level": 2,
+      "meaning": "greater light, piercing radiance",
+      "category": "Elemental / Material",
+      "family": "Light",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Light",
+      "section": "levels_1_3",
+      "source_line": 91,
+      "effect_tags": [
+        "damage",
+        "elemental",
+        "manifestation",
+        "perception"
+      ],
+      "entry_id": "elemental_material.light.thalor.l2.line91",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "light"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thalokarn",
+      "pronunciation": "tha-lo-karn",
+      "level": 3,
+      "meaning": "extreme light, searing brilliance",
+      "category": "Elemental / Material",
+      "family": "Light",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Light",
+      "section": "levels_1_3",
+      "source_line": 92,
+      "effect_tags": [
+        "damage",
+        "elemental",
+        "manifestation",
+        "perception"
+      ],
+      "entry_id": "elemental_material.light.thalokarn.l3.line92",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "light"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Vesh",
+      "pronunciation": "vesh",
+      "level": 1,
+      "meaning": "shadow",
+      "category": "Elemental / Material",
+      "family": "Shadow",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Shadow",
+      "section": "levels_1_3",
+      "source_line": 95,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.shadow.vesh.l1.line95",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "shadow"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Veshir",
+      "pronunciation": "ve-shir",
+      "level": 2,
+      "meaning": "greater shadow, clinging dark",
+      "category": "Elemental / Material",
+      "family": "Shadow",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Shadow",
+      "section": "levels_1_3",
+      "source_line": 96,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.shadow.veshir.l2.line96",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "shadow"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Shulveshak",
+      "pronunciation": "shul-ve-shak",
+      "level": 3,
+      "meaning": "extreme shadow, devouring night",
+      "category": "Elemental / Material",
+      "family": "Shadow",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Shadow",
+      "section": "levels_1_3",
+      "source_line": 97,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.shadow.shulveshak.l3.line97",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "shadow"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Krath",
+      "pronunciation": "krath",
+      "level": 1,
+      "meaning": "ice, cold",
+      "category": "Elemental / Material",
+      "family": "Ice",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Ice",
+      "section": "levels_1_3",
+      "source_line": 100,
+      "effect_tags": [
+        "control",
+        "damage",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.ice.krath.l1.line100",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "ice"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Krathul",
+      "pronunciation": "kra-thul",
+      "level": 2,
+      "meaning": "greater ice, deep freeze",
+      "category": "Elemental / Material",
+      "family": "Ice",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Ice",
+      "section": "levels_1_3",
+      "source_line": 101,
+      "effect_tags": [
+        "control",
+        "damage",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.ice.krathul.l2.line101",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "ice"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thrakurul",
+      "pronunciation": "thra-ku-rul",
+      "level": 3,
+      "meaning": "extreme ice, killing frost",
+      "category": "Elemental / Material",
+      "family": "Ice",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Ice",
+      "section": "levels_1_3",
+      "source_line": 102,
+      "effect_tags": [
+        "control",
+        "damage",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.ice.thrakurul.l3.line102",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "ice"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Trak",
+      "pronunciation": "trak",
+      "level": 1,
+      "meaning": "lightning",
+      "category": "Elemental / Material",
+      "family": "Lightning",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Lightning",
+      "section": "levels_1_3",
+      "source_line": 105,
+      "effect_tags": [
+        "damage",
+        "elemental",
+        "manifestation",
+        "perception"
+      ],
+      "entry_id": "elemental_material.lightning.trak.l1.line105",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "lightning"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Trakorn",
+      "pronunciation": "tra-korn",
+      "level": 2,
+      "meaning": "greater lightning, chained bolt",
+      "category": "Elemental / Material",
+      "family": "Lightning",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Lightning",
+      "section": "levels_1_3",
+      "source_line": 106,
+      "effect_tags": [
+        "damage",
+        "elemental",
+        "manifestation",
+        "perception"
+      ],
+      "entry_id": "elemental_material.lightning.trakorn.l2.line106",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "lightning"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Grathrakel",
+      "pronunciation": "grath-ra-kel",
+      "level": 3,
+      "meaning": "extreme lightning, sky-rending strike",
+      "category": "Elemental / Material",
+      "family": "Lightning",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Lightning",
+      "section": "levels_1_3",
+      "source_line": 107,
+      "effect_tags": [
+        "damage",
+        "destruction",
+        "elemental",
+        "force",
+        "manifestation",
+        "perception"
+      ],
+      "entry_id": "elemental_material.lightning.grathrakel.l3.line107",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "lightning"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Khor",
+      "pronunciation": "khor",
+      "level": 1,
+      "meaning": "metal",
+      "category": "Elemental / Material",
+      "family": "Other Material",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Other Material",
+      "section": "levels_1_3",
+      "source_line": 110,
+      "effect_tags": [
+        "creation",
+        "manifestation",
+        "material"
+      ],
+      "entry_id": "elemental_material.other_material.khor.l1.line110",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Orun",
+      "pronunciation": "o-run",
+      "level": 1,
+      "meaning": "crystal",
+      "category": "Elemental / Material",
+      "family": "Other Material",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Other Material",
+      "section": "levels_1_3",
+      "source_line": 111,
+      "effect_tags": [
+        "creation",
+        "manifestation",
+        "material"
+      ],
+      "entry_id": "elemental_material.other_material.orun.l1.line111",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ilath",
+      "pronunciation": "i-lath",
+      "level": 1,
+      "meaning": "living wood",
+      "category": "Elemental / Material",
+      "family": "Other Material",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Other Material",
+      "section": "levels_1_3",
+      "source_line": 112,
+      "effect_tags": [
+        "creation",
+        "manifestation",
+        "material"
+      ],
+      "entry_id": "elemental_material.other_material.ilath.l1.line112",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Shulfen",
+      "pronunciation": "shul-fen",
+      "level": 1,
+      "meaning": "haze; suspended mist and fine dust",
+      "category": "Elemental / Material",
+      "family": "Haze",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Haze",
+      "section": "levels_1_3",
+      "source_line": 10001,
+      "effect_tags": [
+        "creation",
+        "manifestation",
+        "material"
+      ],
+      "entry_id": "elemental_material.haze.shulfen.l1.line10001",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Locally authored Haze lineage entry; source_line 10001 is reserved synthetic metadata."
+      ],
+      "semantic_domains": [
+        "mist",
+        "dust",
+        "haze",
+        "particulate"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Shulfenath",
+      "pronunciation": "shul-fe-nath",
+      "level": 2,
+      "meaning": "greater haze; a thick mingling of mist and dust",
+      "category": "Elemental / Material",
+      "family": "Haze",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Haze",
+      "section": "levels_1_3",
+      "source_line": 10002,
+      "effect_tags": [
+        "creation",
+        "manifestation",
+        "material"
+      ],
+      "entry_id": "elemental_material.haze.shulfenath.l2.line10002",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Locally authored Haze lineage entry; source_line 10002 is reserved synthetic metadata."
+      ],
+      "semantic_domains": [
+        "mist",
+        "dust",
+        "haze",
+        "particulate"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Shulfenar",
+      "pronunciation": "shul-fe-nar",
+      "level": 3,
+      "meaning": "the shrouding haze that blinds and scours",
+      "category": "Elemental / Material",
+      "family": "Haze",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Haze",
+      "section": "levels_1_3",
+      "source_line": 10003,
+      "effect_tags": [
+        "creation",
+        "manifestation",
+        "material",
+        "control",
+        "perception"
+      ],
+      "entry_id": "elemental_material.haze.shulfenar.l3.line10003",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Locally authored Haze lineage entry; source_line 10003 is reserved synthetic metadata."
+      ],
+      "semantic_domains": [
+        "mist",
+        "dust",
+        "haze",
+        "particulate"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Aveshulfen",
+      "pronunciation": "a-ve-shul-fen",
+      "level": 5,
+      "meaning": "the endless haze between earth and sky",
+      "category": "Elemental / Material",
+      "family": "Elemental / Material",
+      "source_category": "Elemental / Material",
+      "source_family": "Elemental / Material",
+      "section": "levels_4_5",
+      "source_line": 10004,
+      "effect_tags": [
+        "creation",
+        "manifestation",
+        "material",
+        "control",
+        "perception"
+      ],
+      "entry_id": "elemental_material.elemental_material.aveshulfen.l5.line10004",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Locally authored Haze lineage entry; source_line 10004 is reserved synthetic metadata."
+      ],
+      "semantic_domains": [
+        "mist",
+        "dust",
+        "haze",
+        "particulate"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Khorathen",
+      "pronunciation": "kho-ra-then",
+      "level": 2,
+      "meaning": "hardened forged metal",
+      "category": "Elemental / Material",
+      "family": "Other Material",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Other Material",
+      "section": "levels_1_3",
+      "source_line": 115,
+      "effect_tags": [
+        "creation",
+        "manifestation",
+        "material"
+      ],
+      "entry_id": "elemental_material.other_material.khorathen.l2.line115",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Tholgarun",
+      "pronunciation": "thol-ga-run",
+      "level": 2,
+      "meaning": "massive living stone",
+      "category": "Elemental / Material",
+      "family": "Other Material",
+      "source_category": "ELEMENTAL / MATERIAL",
+      "source_family": "Other Material",
+      "section": "levels_1_3",
+      "source_line": 116,
+      "effect_tags": [
+        "control",
+        "creation",
+        "manifestation",
+        "material"
+      ],
+      "entry_id": "elemental_material.other_material.tholgarun.l2.line116",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Grav",
+      "pronunciation": "grav",
+      "level": 1,
+      "meaning": "weight",
+      "category": "Motion / Force",
+      "family": "Weight",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Weight",
+      "section": "levels_1_3",
+      "source_line": 124,
+      "effect_tags": [
+        "control",
+        "damage",
+        "force"
+      ],
+      "entry_id": "motion_force.weight.grav.l1.line124",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "weight"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Gravoth",
+      "pronunciation": "gra-voth",
+      "level": 2,
+      "meaning": "crushing weight",
+      "category": "Motion / Force",
+      "family": "Weight",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Weight",
+      "section": "levels_1_3",
+      "source_line": 125,
+      "effect_tags": [
+        "control",
+        "damage",
+        "force"
+      ],
+      "entry_id": "motion_force.weight.gravoth.l2.line125",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "weight"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Egravothun",
+      "pronunciation": "e-gra-vo-thun",
+      "level": 3,
+      "meaning": "absolute crushing force",
+      "category": "Motion / Force",
+      "family": "Weight",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Weight",
+      "section": "levels_1_3",
+      "source_line": 126,
+      "effect_tags": [
+        "control",
+        "force"
+      ],
+      "entry_id": "motion_force.weight.egravothun.l3.line126",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "weight"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Dran",
+      "pronunciation": "dran",
+      "level": 1,
+      "meaning": "push",
+      "category": "Motion / Force",
+      "family": "Push",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Push",
+      "section": "levels_1_3",
+      "source_line": 129,
+      "effect_tags": [
+        "control",
+        "damage",
+        "force"
+      ],
+      "entry_id": "motion_force.push.dran.l1.line129",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "force"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Dranokar",
+      "pronunciation": "dra-no-kar",
+      "level": 2,
+      "meaning": "overwhelming push",
+      "category": "Motion / Force",
+      "family": "Push",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Push",
+      "section": "levels_1_3",
+      "source_line": 130,
+      "effect_tags": [
+        "control",
+        "damage",
+        "force"
+      ],
+      "entry_id": "motion_force.push.dranokar.l2.line130",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "force"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Adrinokul",
+      "pronunciation": "a-dri-no-kul",
+      "level": 3,
+      "meaning": "irresistible kinetic surge",
+      "category": "Motion / Force",
+      "family": "Push",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Push",
+      "section": "levels_1_3",
+      "source_line": 131,
+      "effect_tags": [
+        "control",
+        "damage",
+        "force"
+      ],
+      "entry_id": "motion_force.push.adrinokul.l3.line131",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "force"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Brath",
+      "pronunciation": "brath",
+      "level": 1,
+      "meaning": "speed",
+      "category": "Motion / Force",
+      "family": "Speed",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Speed",
+      "section": "levels_1_3",
+      "source_line": 134,
+      "effect_tags": [
+        "control",
+        "movement"
+      ],
+      "entry_id": "motion_force.speed.brath.l1.line134",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "speed"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Brathir",
+      "pronunciation": "bra-thir",
+      "level": 2,
+      "meaning": "blurring speed",
+      "category": "Motion / Force",
+      "family": "Speed",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Speed",
+      "section": "levels_1_3",
+      "source_line": 135,
+      "effect_tags": [
+        "control",
+        "movement"
+      ],
+      "entry_id": "motion_force.speed.brathir.l2.line135",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "speed"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Siraneloth",
+      "pronunciation": "si-ra-ne-loth",
+      "level": 3,
+      "meaning": "speed beyond sight",
+      "category": "Motion / Force",
+      "family": "Speed",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Speed",
+      "section": "levels_1_3",
+      "source_line": 136,
+      "effect_tags": [
+        "control",
+        "mind",
+        "movement",
+        "perception"
+      ],
+      "entry_id": "motion_force.speed.siraneloth.l3.line136",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "speed"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ghor",
+      "pronunciation": "ghor",
+      "level": 1,
+      "meaning": "stillness",
+      "category": "Motion / Force",
+      "family": "Stillness",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Stillness",
+      "section": "levels_1_3",
+      "source_line": 139,
+      "effect_tags": [
+        "control",
+        "force"
+      ],
+      "entry_id": "motion_force.stillness.ghor.l1.line139",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "stillness"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ghorun",
+      "pronunciation": "gho-run",
+      "level": 2,
+      "meaning": "absolute stillness",
+      "category": "Motion / Force",
+      "family": "Stillness",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Stillness",
+      "section": "levels_1_3",
+      "source_line": 140,
+      "effect_tags": [
+        "control",
+        "force"
+      ],
+      "entry_id": "motion_force.stillness.ghorun.l2.line140",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "stillness"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ilghorun",
+      "pronunciation": "il-gho-run",
+      "level": 3,
+      "meaning": "stillness that stops time’s edge",
+      "category": "Motion / Force",
+      "family": "Stillness",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Stillness",
+      "section": "levels_1_3",
+      "source_line": 141,
+      "effect_tags": [
+        "control",
+        "fate",
+        "force",
+        "time"
+      ],
+      "entry_id": "motion_force.stillness.ilghorun.l3.line141",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "fate",
+        "stillness",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thrak",
+      "pronunciation": "thrak",
+      "level": 1,
+      "meaning": "impact",
+      "category": "Motion / Force",
+      "family": "Impact",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Impact",
+      "section": "levels_1_3",
+      "source_line": 144,
+      "effect_tags": [
+        "damage",
+        "force"
+      ],
+      "entry_id": "motion_force.impact.thrak.l1.line144",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "impact"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thrakos",
+      "pronunciation": "thra-kos",
+      "level": 2,
+      "meaning": "shattering impact",
+      "category": "Motion / Force",
+      "family": "Impact",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Impact",
+      "section": "levels_1_3",
+      "source_line": 145,
+      "effect_tags": [
+        "damage",
+        "force"
+      ],
+      "entry_id": "motion_force.impact.thrakos.l2.line145",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "impact"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Anethrakel",
+      "pronunciation": "a-ne-thra-kel",
+      "level": 3,
+      "meaning": "world-cracking strike",
+      "category": "Motion / Force",
+      "family": "Impact",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Impact",
+      "section": "levels_1_3",
+      "source_line": 146,
+      "effect_tags": [
+        "damage",
+        "force"
+      ],
+      "entry_id": "motion_force.impact.anethrakel.l3.line146",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "impact"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Vreth",
+      "pronunciation": "vreth",
+      "level": 1,
+      "meaning": "flow",
+      "category": "Motion / Force",
+      "family": "Flow",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Flow",
+      "section": "levels_1_3",
+      "source_line": 149,
+      "effect_tags": [
+        "control",
+        "force"
+      ],
+      "entry_id": "motion_force.flow.vreth.l1.line149",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "flow"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Elaroth",
+      "pronunciation": "e-la-roth",
+      "level": 2,
+      "meaning": "powerful continuous flow",
+      "category": "Motion / Force",
+      "family": "Flow",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Flow",
+      "section": "levels_1_3",
+      "source_line": 150,
+      "effect_tags": [
+        "control",
+        "force"
+      ],
+      "entry_id": "motion_force.flow.elaroth.l2.line150",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "flow"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Sivelaroth",
+      "pronunciation": "si-ve-la-roth",
+      "level": 3,
+      "meaning": "endless living current",
+      "category": "Motion / Force",
+      "family": "Flow",
+      "source_category": "MOTION / FORCE",
+      "source_family": "Flow",
+      "section": "levels_1_3",
+      "source_line": 151,
+      "effect_tags": [
+        "control",
+        "force"
+      ],
+      "entry_id": "motion_force.flow.sivelaroth.l3.line151",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "flow"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thir",
+      "pronunciation": "thir",
+      "level": 1,
+      "meaning": "sight",
+      "category": "Perception / Mind",
+      "family": "Sight",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Sight",
+      "section": "levels_1_3",
+      "source_line": 159,
+      "effect_tags": [
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.sight.thir.l1.line159",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "sight"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thiran",
+      "pronunciation": "thi-ran",
+      "level": 2,
+      "meaning": "piercing vision",
+      "category": "Perception / Mind",
+      "family": "Sight",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Sight",
+      "section": "levels_1_3",
+      "source_line": 160,
+      "effect_tags": [
+        "perception"
+      ],
+      "entry_id": "perception_mind.sight.thiran.l2.line160",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "sight"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ithiralen",
+      "pronunciation": "i-thi-ra-len",
+      "level": 3,
+      "meaning": "sight that sees through all veils",
+      "category": "Perception / Mind",
+      "family": "Sight",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Sight",
+      "section": "levels_1_3",
+      "source_line": 161,
+      "effect_tags": [
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.sight.ithiralen.l3.line161",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "sight"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Shal",
+      "pronunciation": "shal",
+      "level": 1,
+      "meaning": "hearing",
+      "category": "Perception / Mind",
+      "family": "Hearing",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Hearing",
+      "section": "levels_1_3",
+      "source_line": 164,
+      "effect_tags": [
+        "perception"
+      ],
+      "entry_id": "perception_mind.hearing.shal.l1.line164",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "hearing"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Shalir",
+      "pronunciation": "sha-lir",
+      "level": 2,
+      "meaning": "distant hearing",
+      "category": "Perception / Mind",
+      "family": "Hearing",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Hearing",
+      "section": "levels_1_3",
+      "source_line": 165,
+      "effect_tags": [
+        "perception"
+      ],
+      "entry_id": "perception_mind.hearing.shalir.l2.line165",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "hearing"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Eshaloren",
+      "pronunciation": "e-sha-lo-ren",
+      "level": 3,
+      "meaning": "hearing the unspoken",
+      "category": "Perception / Mind",
+      "family": "Hearing",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Hearing",
+      "section": "levels_1_3",
+      "source_line": 166,
+      "effect_tags": [
+        "perception"
+      ],
+      "entry_id": "perception_mind.hearing.eshaloren.l3.line166",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "hearing"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ith",
+      "pronunciation": "ith",
+      "level": 1,
+      "meaning": "inner knowing",
+      "category": "Perception / Mind",
+      "family": "Knowledge",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Knowledge",
+      "section": "levels_1_3",
+      "source_line": 169,
+      "effect_tags": [
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.knowledge.ith.l1.line169",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "knowledge"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Veshak",
+      "pronunciation": "ve-shak",
+      "level": 2,
+      "meaning": "secret knowledge",
+      "category": "Perception / Mind",
+      "family": "Knowledge",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Knowledge",
+      "section": "levels_1_3",
+      "source_line": 170,
+      "effect_tags": [
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.knowledge.veshak.l2.line170",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "knowledge"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Oriveshak",
+      "pronunciation": "o-ri-ve-shak",
+      "level": 3,
+      "meaning": "forbidden deep knowledge",
+      "category": "Perception / Mind",
+      "family": "Knowledge",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Knowledge",
+      "section": "levels_1_3",
+      "source_line": 171,
+      "effect_tags": [
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.knowledge.oriveshak.l3.line171",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "knowledge"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thul",
+      "pronunciation": "thul",
+      "level": 1,
+      "meaning": "memory",
+      "category": "Perception / Mind",
+      "family": "Memory",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Memory",
+      "section": "levels_1_3",
+      "source_line": 174,
+      "effect_tags": [
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.memory.thul.l1.line174",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "memory"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thulran",
+      "pronunciation": "thul-ran",
+      "level": 2,
+      "meaning": "buried memory",
+      "category": "Perception / Mind",
+      "family": "Memory",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Memory",
+      "section": "levels_1_3",
+      "source_line": 175,
+      "effect_tags": [
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.memory.thulran.l2.line175",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "memory"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ilathrenor",
+      "pronunciation": "i-la-thre-nor",
+      "level": 3,
+      "meaning": "memory of ages",
+      "category": "Perception / Mind",
+      "family": "Memory",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Memory",
+      "section": "levels_1_3",
+      "source_line": 176,
+      "effect_tags": [
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.memory.ilathrenor.l3.line176",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "memory"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Skel",
+      "pronunciation": "skel",
+      "level": 1,
+      "meaning": "thought",
+      "category": "Perception / Mind",
+      "family": "Thought",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Thought",
+      "section": "levels_1_3",
+      "source_line": 179,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "perception_mind.thought.skel.l1.line179",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "thought"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Orunel",
+      "pronunciation": "o-ru-nel",
+      "level": 2,
+      "meaning": "clear thought",
+      "category": "Perception / Mind",
+      "family": "Thought",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Thought",
+      "section": "levels_1_3",
+      "source_line": 180,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "perception_mind.thought.orunel.l2.line180",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "thought"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Siralothen",
+      "pronunciation": "si-ra-lo-then",
+      "level": 3,
+      "meaning": "thought that reshapes reality",
+      "category": "Perception / Mind",
+      "family": "Thought",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Thought",
+      "section": "levels_1_3",
+      "source_line": 181,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "perception_mind.thought.siralothen.l3.line181",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "thought"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Zhir",
+      "pronunciation": "zhir",
+      "level": 1,
+      "meaning": "mental image",
+      "category": "Perception / Mind",
+      "family": "Vision / Dream",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Vision / Dream",
+      "section": "levels_1_3",
+      "source_line": 184,
+      "effect_tags": [
+        "control",
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.vision_dream.zhir.l1.line184",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "dream",
+        "vision"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Zhirak",
+      "pronunciation": "zhi-rak",
+      "level": 2,
+      "meaning": "forced vision",
+      "category": "Perception / Mind",
+      "family": "Vision / Dream",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Vision / Dream",
+      "section": "levels_1_3",
+      "source_line": 185,
+      "effect_tags": [
+        "control",
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.vision_dream.zhirak.l2.line185",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "dream",
+        "vision"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Aveshirak",
+      "pronunciation": "a-ve-shi-rak",
+      "level": 3,
+      "meaning": "vision that becomes real",
+      "category": "Perception / Mind",
+      "family": "Vision / Dream",
+      "source_category": "PERCEPTION / MIND",
+      "source_family": "Vision / Dream",
+      "section": "levels_1_3",
+      "source_line": 186,
+      "effect_tags": [
+        "control",
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.vision_dream.aveshirak.l3.line186",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "dream",
+        "vision"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Dral",
+      "pronunciation": "dral",
+      "level": 1,
+      "meaning": "life-force",
+      "category": "Life / Change",
+      "family": "Life-Force",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Life-Force",
+      "section": "levels_1_3",
+      "source_line": 194,
+      "effect_tags": [
+        "healing",
+        "life"
+      ],
+      "entry_id": "life_change.life_force.dral.l1.line194",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Dran' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "life"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 1,
+      "healing_capabilities": [
+        "ordinary_wounds",
+        "hp"
+      ],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Dranoth",
+      "pronunciation": "dra-noth",
+      "level": 2,
+      "meaning": "raging life-force",
+      "category": "Life / Change",
+      "family": "Life-Force",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Life-Force",
+      "section": "levels_1_3",
+      "source_line": 195,
+      "effect_tags": [
+        "healing",
+        "life"
+      ],
+      "entry_id": "life_change.life_force.dranoth.l2.line195",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "life"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 2,
+      "healing_capabilities": [
+        "ordinary_wounds",
+        "hp",
+        "serious_injury",
+        "poison"
+      ],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Eldranothun",
+      "pronunciation": "el-dra-no-thun",
+      "level": 3,
+      "meaning": "life-force that overflows the body",
+      "category": "Life / Change",
+      "family": "Life-Force",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Life-Force",
+      "section": "levels_1_3",
+      "source_line": 196,
+      "effect_tags": [
+        "healing",
+        "life"
+      ],
+      "entry_id": "life_change.life_force.eldranothun.l3.line196",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "life"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 3,
+      "healing_capabilities": [
+        "ordinary_wounds",
+        "hp",
+        "serious_injury",
+        "poison",
+        "major_injury",
+        "limb_restoration"
+      ],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Gral",
+      "pronunciation": "gral",
+      "level": 1,
+      "meaning": "growth",
+      "category": "Life / Change",
+      "family": "Growth",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Growth",
+      "section": "levels_1_3",
+      "source_line": 199,
+      "effect_tags": [
+        "life",
+        "transformation"
+      ],
+      "entry_id": "life_change.growth.gral.l1.line199",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "growth",
+        "life"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Graleth",
+      "pronunciation": "gra-leth",
+      "level": 2,
+      "meaning": "explosive growth",
+      "category": "Life / Change",
+      "family": "Growth",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Growth",
+      "section": "levels_1_3",
+      "source_line": 200,
+      "effect_tags": [
+        "life",
+        "transformation"
+      ],
+      "entry_id": "life_change.growth.graleth.l2.line200",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "growth",
+        "life"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Sigraleth",
+      "pronunciation": "si-gra-leth",
+      "level": 3,
+      "meaning": "growth that reshapes the land",
+      "category": "Life / Change",
+      "family": "Growth",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Growth",
+      "section": "levels_1_3",
+      "source_line": 201,
+      "effect_tags": [
+        "life",
+        "transformation"
+      ],
+      "entry_id": "life_change.growth.sigraleth.l3.line201",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "source_spelling_contains_internal_space",
+        "Spelling corrected from 'Sigrale th' to 'Sigraleth' by user request."
+      ],
+      "semantic_domains": [
+        "growth",
+        "life"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Keth",
+      "pronunciation": "keth",
+      "level": 1,
+      "meaning": "healing",
+      "category": "Life / Change",
+      "family": "Healing",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Healing",
+      "section": "levels_1_3",
+      "source_line": 204,
+      "effect_tags": [
+        "healing",
+        "life"
+      ],
+      "entry_id": "life_change.healing.keth.l1.line204",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "healing",
+        "life"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 1,
+      "healing_capabilities": [
+        "ordinary_wounds",
+        "hp"
+      ],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Kethar",
+      "pronunciation": "ke-thar",
+      "level": 2,
+      "meaning": "deep healing",
+      "category": "Life / Change",
+      "family": "Healing",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Healing",
+      "section": "levels_1_3",
+      "source_line": 205,
+      "effect_tags": [
+        "healing",
+        "life"
+      ],
+      "entry_id": "life_change.healing.kethar.l2.line205",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "healing",
+        "life"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 2,
+      "healing_capabilities": [
+        "ordinary_wounds",
+        "hp",
+        "serious_injury",
+        "poison"
+      ],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ilketharen",
+      "pronunciation": "il-ke-tha-ren",
+      "level": 3,
+      "meaning": "healing that rewrites injury",
+      "category": "Life / Change",
+      "family": "Healing",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Healing",
+      "section": "levels_1_3",
+      "source_line": 206,
+      "effect_tags": [
+        "healing",
+        "life"
+      ],
+      "entry_id": "life_change.healing.ilketharen.l3.line206",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "healing",
+        "life"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 3,
+      "healing_capabilities": [
+        "ordinary_wounds",
+        "hp",
+        "serious_injury",
+        "poison",
+        "major_injury",
+        "limb_restoration"
+      ],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Brak",
+      "pronunciation": "brak",
+      "level": 1,
+      "meaning": "change",
+      "category": "Life / Change",
+      "family": "Transformation",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Transformation",
+      "section": "levels_1_3",
+      "source_line": 209,
+      "effect_tags": [
+        "transformation"
+      ],
+      "entry_id": "life_change.transformation.brak.l1.line209",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "transformation"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Brakoth",
+      "pronunciation": "bra-koth",
+      "level": 2,
+      "meaning": "violent transformation",
+      "category": "Life / Change",
+      "family": "Transformation",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Transformation",
+      "section": "levels_1_3",
+      "source_line": 210,
+      "effect_tags": [
+        "transformation"
+      ],
+      "entry_id": "life_change.transformation.brakoth.l2.line210",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "transformation"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Amirakel",
+      "pronunciation": "a-mi-ra-kel",
+      "level": 3,
+      "meaning": "complete and permanent change",
+      "category": "Life / Change",
+      "family": "Transformation",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Transformation",
+      "section": "levels_1_3",
+      "source_line": 211,
+      "effect_tags": [
+        "transformation"
+      ],
+      "entry_id": "life_change.transformation.amirakel.l3.line211",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "transformation"
+      ],
+      "duration_permissions": [
+        "permanent"
+      ],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thorn",
+      "pronunciation": "thorn",
+      "level": 1,
+      "meaning": "withering",
+      "category": "Life / Change",
+      "family": "Decay",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Decay",
+      "section": "levels_1_3",
+      "source_line": 214,
+      "effect_tags": [
+        "damage",
+        "transformation"
+      ],
+      "entry_id": "life_change.decay.thorn.l1.line214",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "decay"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thornek",
+      "pronunciation": "thor-nek",
+      "level": 2,
+      "meaning": "rapid withering",
+      "category": "Life / Change",
+      "family": "Decay",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Decay",
+      "section": "levels_1_3",
+      "source_line": 215,
+      "effect_tags": [
+        "damage",
+        "transformation"
+      ],
+      "entry_id": "life_change.decay.thornek.l2.line215",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "decay"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Oshthornek",
+      "pronunciation": "osh-thor-nek",
+      "level": 3,
+      "meaning": "withering that unmakes",
+      "category": "Life / Change",
+      "family": "Decay",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Decay",
+      "section": "levels_1_3",
+      "source_line": 216,
+      "effect_tags": [
+        "damage",
+        "transformation"
+      ],
+      "entry_id": "life_change.decay.oshthornek.l3.line216",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "decay"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Osh",
+      "pronunciation": "osh",
+      "level": 1,
+      "meaning": "quiet renewal",
+      "category": "Life / Change",
+      "family": "Renewal",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Renewal",
+      "section": "levels_1_3",
+      "source_line": 219,
+      "effect_tags": [
+        "healing",
+        "transformation"
+      ],
+      "entry_id": "life_change.renewal.osh.l1.line219",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "life",
+        "renewal"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 1,
+      "healing_capabilities": [
+        "ordinary_wounds",
+        "hp"
+      ],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Rethol",
+      "pronunciation": "re-thol",
+      "level": 2,
+      "meaning": "complete renewal",
+      "category": "Life / Change",
+      "family": "Renewal",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Renewal",
+      "section": "levels_1_3",
+      "source_line": 220,
+      "effect_tags": [
+        "healing",
+        "transformation"
+      ],
+      "entry_id": "life_change.renewal.rethol.l2.line220",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "life",
+        "renewal"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 2,
+      "healing_capabilities": [
+        "ordinary_wounds",
+        "hp",
+        "serious_injury",
+        "poison"
+      ],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Elarenoth",
+      "pronunciation": "e-la-re-noth",
+      "level": 3,
+      "meaning": "renewal that brings new life",
+      "category": "Life / Change",
+      "family": "Renewal",
+      "source_category": "LIFE / CHANGE",
+      "source_family": "Renewal",
+      "section": "levels_1_3",
+      "source_line": 221,
+      "effect_tags": [
+        "healing",
+        "life",
+        "transformation"
+      ],
+      "entry_id": "life_change.renewal.elarenoth.l3.line221",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "life",
+        "renewal"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 4,
+      "healing_capabilities": [
+        "ordinary_wounds",
+        "hp",
+        "serious_injury",
+        "poison",
+        "major_injury",
+        "limb_restoration",
+        "restore_life"
+      ],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Shul",
+      "pronunciation": "shul",
+      "level": 1,
+      "meaning": "binding",
+      "category": "Binding / Naming",
+      "family": "Binding",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Binding",
+      "section": "levels_1_3",
+      "source_line": 229,
+      "effect_tags": [
+        "binding",
+        "control",
+        "naming"
+      ],
+      "entry_id": "binding_naming.binding.shul.l1.line229",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "binding",
+        "naming"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Shulak",
+      "pronunciation": "shu-lak",
+      "level": 2,
+      "meaning": "iron binding",
+      "category": "Binding / Naming",
+      "family": "Binding",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Binding",
+      "section": "levels_1_3",
+      "source_line": 230,
+      "effect_tags": [
+        "binding",
+        "control",
+        "naming"
+      ],
+      "entry_id": "binding_naming.binding.shulak.l2.line230",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "binding",
+        "naming"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ashuloren",
+      "pronunciation": "a-shu-lo-ren",
+      "level": 3,
+      "meaning": "binding that cannot be broken by force",
+      "category": "Binding / Naming",
+      "family": "Binding",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Binding",
+      "section": "levels_1_3",
+      "source_line": 231,
+      "effect_tags": [
+        "binding",
+        "control",
+        "naming"
+      ],
+      "entry_id": "binding_naming.binding.ashuloren.l3.line231",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "binding",
+        "naming"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thrul",
+      "pronunciation": "thrul",
+      "level": 1,
+      "meaning": "true name",
+      "category": "Binding / Naming",
+      "family": "True Name",
+      "source_category": "BINDING / NAMING",
+      "source_family": "True Name",
+      "section": "levels_1_3",
+      "source_line": 234,
+      "effect_tags": [
+        "binding",
+        "naming"
+      ],
+      "entry_id": "binding_naming.true_name.thrul.l1.line234",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "naming",
+        "true_name"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thrulon",
+      "pronunciation": "thru-lon",
+      "level": 2,
+      "meaning": "spoken true name",
+      "category": "Binding / Naming",
+      "family": "True Name",
+      "source_category": "BINDING / NAMING",
+      "source_family": "True Name",
+      "section": "levels_1_3",
+      "source_line": 235,
+      "effect_tags": [
+        "binding",
+        "naming"
+      ],
+      "entry_id": "binding_naming.true_name.thrulon.l2.line235",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "naming",
+        "true_name"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ithulokarn",
+      "pronunciation": "i-thu-lo-karn",
+      "level": 3,
+      "meaning": "true name of power",
+      "category": "Binding / Naming",
+      "family": "True Name",
+      "source_category": "BINDING / NAMING",
+      "source_family": "True Name",
+      "section": "levels_1_3",
+      "source_line": 236,
+      "effect_tags": [
+        "binding",
+        "naming"
+      ],
+      "entry_id": "binding_naming.true_name.ithulokarn.l3.line236",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "naming",
+        "true_name"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ash",
+      "pronunciation": "ash",
+      "level": 1,
+      "meaning": "soft seal",
+      "category": "Binding / Naming",
+      "family": "Seal / Bond",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Seal / Bond",
+      "section": "levels_1_3",
+      "source_line": 239,
+      "effect_tags": [
+        "binding",
+        "protection"
+      ],
+      "entry_id": "binding_naming.seal_bond.ash.l1.line239",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "bond",
+        "naming"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Orath",
+      "pronunciation": "o-rath",
+      "level": 2,
+      "meaning": "lasting bond",
+      "category": "Binding / Naming",
+      "family": "Seal / Bond",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Seal / Bond",
+      "section": "levels_1_3",
+      "source_line": 240,
+      "effect_tags": [
+        "binding",
+        "protection"
+      ],
+      "entry_id": "binding_naming.seal_bond.orath.l2.line240",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "bond",
+        "naming"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Siranethul",
+      "pronunciation": "si-ra-ne-thul",
+      "level": 3,
+      "meaning": "seal woven into fate",
+      "category": "Binding / Naming",
+      "family": "Seal / Bond",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Seal / Bond",
+      "section": "levels_1_3",
+      "source_line": 241,
+      "effect_tags": [
+        "binding",
+        "fate",
+        "protection",
+        "time"
+      ],
+      "entry_id": "binding_naming.seal_bond.siranethul.l3.line241",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "bond",
+        "fate",
+        "naming",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Var",
+      "pronunciation": "var",
+      "level": 1,
+      "meaning": "mastery",
+      "category": "Binding / Naming",
+      "family": "Mastery",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Mastery",
+      "section": "levels_1_3",
+      "source_line": 244,
+      "effect_tags": [
+        "binding",
+        "control"
+      ],
+      "entry_id": "binding_naming.mastery.var.l1.line244",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Khor' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "mastery",
+        "naming"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Varath",
+      "pronunciation": "va-rath",
+      "level": 2,
+      "meaning": "absolute mastery",
+      "category": "Binding / Naming",
+      "family": "Mastery",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Mastery",
+      "section": "levels_1_3",
+      "source_line": 245,
+      "effect_tags": [
+        "binding",
+        "control"
+      ],
+      "entry_id": "binding_naming.mastery.varath.l2.line245",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Khorath' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "mastery",
+        "naming"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Elvarathen",
+      "pronunciation": "el-va-ra-then",
+      "level": 3,
+      "meaning": "mastery that claims the soul",
+      "category": "Binding / Naming",
+      "family": "Mastery",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Mastery",
+      "section": "levels_1_3",
+      "source_line": 246,
+      "effect_tags": [
+        "binding",
+        "control"
+      ],
+      "entry_id": "binding_naming.mastery.elvarathen.l3.line246",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Elkhorathen' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "mastery",
+        "naming"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Throk",
+      "pronunciation": "throk",
+      "level": 1,
+      "meaning": "release",
+      "category": "Binding / Naming",
+      "family": "Release",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Release",
+      "section": "levels_1_3",
+      "source_line": 249,
+      "effect_tags": [
+        "control",
+        "release"
+      ],
+      "entry_id": "binding_naming.release.throk.l1.line249",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "naming",
+        "release"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Nirath",
+      "pronunciation": "ni-rath",
+      "level": 2,
+      "meaning": "gentle unbinding",
+      "category": "Binding / Naming",
+      "family": "Release",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Release",
+      "section": "levels_1_3",
+      "source_line": 250,
+      "effect_tags": [
+        "binding",
+        "control",
+        "naming",
+        "release"
+      ],
+      "entry_id": "binding_naming.release.nirath.l2.line250",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "naming",
+        "release"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Avelthrok",
+      "pronunciation": "a-vel-throk",
+      "level": 3,
+      "meaning": "release that frees even sealed things",
+      "category": "Binding / Naming",
+      "family": "Release",
+      "source_category": "BINDING / NAMING",
+      "source_family": "Release",
+      "section": "levels_1_3",
+      "source_line": 251,
+      "effect_tags": [
+        "control",
+        "release"
+      ],
+      "entry_id": "binding_naming.release.avelthrok.l3.line251",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "naming",
+        "release"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thrān",
+      "pronunciation": "thrān",
+      "level": 1,
+      "meaning": "time",
+      "category": "Time / Fate",
+      "family": "Time",
+      "source_category": "TIME / FATE",
+      "source_family": "Time",
+      "section": "levels_1_3",
+      "source_line": 259,
+      "effect_tags": [
+        "control",
+        "fate",
+        "time"
+      ],
+      "entry_id": "time_fate.time.thran.l1.line259",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "fate",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thrānos",
+      "pronunciation": "thrā-nos",
+      "level": 2,
+      "meaning": "deep time",
+      "category": "Time / Fate",
+      "family": "Time",
+      "source_category": "TIME / FATE",
+      "source_family": "Time",
+      "section": "levels_1_3",
+      "source_line": 260,
+      "effect_tags": [
+        "control",
+        "fate",
+        "time"
+      ],
+      "entry_id": "time_fate.time.thranos.l2.line260",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "fate",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thrānel",
+      "pronunciation": "thrā-nel",
+      "level": 3,
+      "meaning": "time made tangible",
+      "category": "Time / Fate",
+      "family": "Time",
+      "source_category": "TIME / FATE",
+      "source_family": "Time",
+      "section": "levels_1_3",
+      "source_line": 261,
+      "effect_tags": [
+        "control",
+        "fate",
+        "time"
+      ],
+      "entry_id": "time_fate.time.thranel.l3.line261",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Elarothen' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "fate",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ul",
+      "pronunciation": "ul",
+      "level": 1,
+      "meaning": "brief moment",
+      "category": "Time / Fate",
+      "family": "Moment",
+      "source_category": "TIME / FATE",
+      "source_family": "Moment",
+      "section": "levels_1_3",
+      "source_line": 264,
+      "effect_tags": [
+        "control",
+        "time"
+      ],
+      "entry_id": "time_fate.moment.ul.l1.line264",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "moment",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Skorath",
+      "pronunciation": "sko-rath",
+      "level": 2,
+      "meaning": "decisive moment",
+      "category": "Time / Fate",
+      "family": "Moment",
+      "source_category": "TIME / FATE",
+      "source_family": "Moment",
+      "section": "levels_1_3",
+      "source_line": 265,
+      "effect_tags": [
+        "control",
+        "time"
+      ],
+      "entry_id": "time_fate.moment.skorath.l2.line265",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "moment",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Anuloren",
+      "pronunciation": "a-nu-lo-ren",
+      "level": 3,
+      "meaning": "moment that changes everything",
+      "category": "Time / Fate",
+      "family": "Moment",
+      "source_category": "TIME / FATE",
+      "source_family": "Moment",
+      "section": "levels_1_3",
+      "source_line": 266,
+      "effect_tags": [
+        "control",
+        "time",
+        "transformation"
+      ],
+      "entry_id": "time_fate.moment.anuloren.l3.line266",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "moment",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Sen",
+      "pronunciation": "sen",
+      "level": 1,
+      "meaning": "quiet fate",
+      "category": "Time / Fate",
+      "family": "Fate",
+      "source_category": "TIME / FATE",
+      "source_family": "Fate",
+      "section": "levels_1_3",
+      "source_line": 269,
+      "effect_tags": [
+        "control",
+        "fate",
+        "time"
+      ],
+      "entry_id": "time_fate.fate.sen.l1.line269",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "fate",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Senor",
+      "pronunciation": "se-nor",
+      "level": 2,
+      "meaning": "fixed destiny",
+      "category": "Time / Fate",
+      "family": "Fate",
+      "source_category": "TIME / FATE",
+      "source_family": "Fate",
+      "section": "levels_1_3",
+      "source_line": 270,
+      "effect_tags": [
+        "control",
+        "fate"
+      ],
+      "entry_id": "time_fate.fate.senor.l2.line270",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Orath' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "fate"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Siralunor",
+      "pronunciation": "si-ra-lu-nor",
+      "level": 3,
+      "meaning": "fate spoken aloud",
+      "category": "Time / Fate",
+      "family": "Fate",
+      "source_category": "TIME / FATE",
+      "source_family": "Fate",
+      "section": "levels_1_3",
+      "source_line": 271,
+      "effect_tags": [
+        "control",
+        "fate",
+        "time"
+      ],
+      "entry_id": "time_fate.fate.siralunor.l3.line271",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "fate",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Reth",
+      "pronunciation": "reth",
+      "level": 1,
+      "meaning": "chance",
+      "category": "Time / Fate",
+      "family": "Chance",
+      "source_category": "TIME / FATE",
+      "source_family": "Chance",
+      "section": "levels_1_3",
+      "source_line": 274,
+      "effect_tags": [
+        "control",
+        "fate"
+      ],
+      "entry_id": "time_fate.chance.reth.l1.line274",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "chance",
+        "fate"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ilen",
+      "pronunciation": "i-len",
+      "level": 2,
+      "meaning": "turning fortune",
+      "category": "Time / Fate",
+      "family": "Chance",
+      "source_category": "TIME / FATE",
+      "source_family": "Chance",
+      "section": "levels_1_3",
+      "source_line": 275,
+      "effect_tags": [
+        "control",
+        "fate"
+      ],
+      "entry_id": "time_fate.chance.ilen.l2.line275",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "chance",
+        "fate"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Avelreth",
+      "pronunciation": "a-vel-reth",
+      "level": 3,
+      "meaning": "fortune bent by will",
+      "category": "Time / Fate",
+      "family": "Chance",
+      "source_category": "TIME / FATE",
+      "source_family": "Chance",
+      "section": "levels_1_3",
+      "source_line": 276,
+      "effect_tags": [
+        "control",
+        "fate",
+        "mind"
+      ],
+      "entry_id": "time_fate.chance.avelreth.l3.line276",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "chance",
+        "fate"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thulor",
+      "pronunciation": "thu-lor",
+      "level": 1,
+      "meaning": "the past",
+      "category": "Time / Fate",
+      "family": "Past",
+      "source_category": "TIME / FATE",
+      "source_family": "Past",
+      "section": "levels_1_3",
+      "source_line": 279,
+      "effect_tags": [
+        "perception",
+        "time"
+      ],
+      "entry_id": "time_fate.past.thulor.l1.line279",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "past",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thuloren",
+      "pronunciation": "thu-lo-ren",
+      "level": 2,
+      "meaning": "deep past",
+      "category": "Time / Fate",
+      "family": "Past",
+      "source_category": "TIME / FATE",
+      "source_family": "Past",
+      "section": "levels_1_3",
+      "source_line": 280,
+      "effect_tags": [
+        "perception",
+        "time"
+      ],
+      "entry_id": "time_fate.past.thuloren.l2.line280",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "past",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ilathuloren",
+      "pronunciation": "i-la-thu-lo-ren",
+      "level": 3,
+      "meaning": "past that can be walked",
+      "category": "Time / Fate",
+      "family": "Past",
+      "source_category": "TIME / FATE",
+      "source_family": "Past",
+      "section": "levels_1_3",
+      "source_line": 281,
+      "effect_tags": [
+        "perception",
+        "time"
+      ],
+      "entry_id": "time_fate.past.ilathuloren.l3.line281",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "past",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Veshon",
+      "pronunciation": "ve-shon",
+      "level": 1,
+      "meaning": "the future",
+      "category": "Time / Fate",
+      "family": "Future",
+      "source_category": "TIME / FATE",
+      "source_family": "Future",
+      "section": "levels_1_3",
+      "source_line": 284,
+      "effect_tags": [
+        "perception",
+        "time"
+      ],
+      "entry_id": "time_fate.future.veshon.l1.line284",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "future",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Veshonar",
+      "pronunciation": "ve-sho-nar",
+      "level": 2,
+      "meaning": "visible future",
+      "category": "Time / Fate",
+      "family": "Future",
+      "source_category": "TIME / FATE",
+      "source_family": "Future",
+      "section": "levels_1_3",
+      "source_line": 285,
+      "effect_tags": [
+        "perception",
+        "time"
+      ],
+      "entry_id": "time_fate.future.veshonar.l2.line285",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "future",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Oriveshon",
+      "pronunciation": "o-ri-ve-shon",
+      "level": 3,
+      "meaning": "future that can be seized",
+      "category": "Time / Fate",
+      "family": "Future",
+      "source_category": "TIME / FATE",
+      "source_family": "Future",
+      "section": "levels_1_3",
+      "source_line": 286,
+      "effect_tags": [
+        "perception",
+        "time"
+      ],
+      "entry_id": "time_fate.future.oriveshon.l3.line286",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "future",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Kral",
+      "pronunciation": "kral",
+      "level": 1,
+      "meaning": "place",
+      "category": "Space / Place",
+      "family": "Place",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Place",
+      "section": "levels_1_3",
+      "source_line": 294,
+      "effect_tags": [
+        "control",
+        "space"
+      ],
+      "entry_id": "space_place.place.kral.l1.line294",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "place",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Kraloth",
+      "pronunciation": "kra-loth",
+      "level": 2,
+      "meaning": "place of power",
+      "category": "Space / Place",
+      "family": "Place",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Place",
+      "section": "levels_1_3",
+      "source_line": 295,
+      "effect_tags": [
+        "control",
+        "space"
+      ],
+      "entry_id": "space_place.place.kraloth.l2.line295",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "place",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Elkralothen",
+      "pronunciation": "el-kra-lo-then",
+      "level": 3,
+      "meaning": "place that anchors reality",
+      "category": "Space / Place",
+      "family": "Place",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Place",
+      "section": "levels_1_3",
+      "source_line": 296,
+      "effect_tags": [
+        "control",
+        "space"
+      ],
+      "entry_id": "space_place.place.elkralothen.l3.line296",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "place",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thren",
+      "pronunciation": "thren",
+      "level": 1,
+      "meaning": "distance",
+      "category": "Space / Place",
+      "family": "Distance",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Distance",
+      "section": "levels_1_3",
+      "source_line": 299,
+      "effect_tags": [
+        "movement",
+        "space"
+      ],
+      "entry_id": "space_place.distance.thren.l1.line299",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "distance",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 1
+    },
+    {
+      "word": "Threnak",
+      "pronunciation": "thre-nak",
+      "level": 2,
+      "meaning": "vast distance",
+      "category": "Space / Place",
+      "family": "Distance",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Distance",
+      "section": "levels_1_3",
+      "source_line": 300,
+      "effect_tags": [
+        "movement",
+        "space"
+      ],
+      "entry_id": "space_place.distance.threnak.l2.line300",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "distance",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 2
+    },
+    {
+      "word": "Sithrenakor",
+      "pronunciation": "si-thre-na-kor",
+      "level": 3,
+      "meaning": "distance that folds",
+      "category": "Space / Place",
+      "family": "Distance",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Distance",
+      "section": "levels_1_3",
+      "source_line": 301,
+      "effect_tags": [
+        "movement",
+        "space"
+      ],
+      "entry_id": "space_place.distance.sithrenakor.l3.line301",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "distance",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 3
+    },
+    {
+      "word": "Vor",
+      "pronunciation": "vor",
+      "level": 1,
+      "meaning": "open threshold",
+      "category": "Space / Place",
+      "family": "Gate",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Gate",
+      "section": "levels_1_3",
+      "source_line": 304,
+      "effect_tags": [
+        "movement",
+        "space"
+      ],
+      "entry_id": "space_place.gate.vor.l1.line304",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Ash' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "gate",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 1
+    },
+    {
+      "word": "Vorun",
+      "pronunciation": "vo-run",
+      "level": 2,
+      "meaning": "distant gate",
+      "category": "Space / Place",
+      "family": "Gate",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Gate",
+      "section": "levels_1_3",
+      "source_line": 305,
+      "effect_tags": [
+        "movement",
+        "space"
+      ],
+      "entry_id": "space_place.gate.vorun.l2.line305",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Orun' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "gate",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 2
+    },
+    {
+      "word": "Avelorun",
+      "pronunciation": "a-ve-lo-run",
+      "level": 3,
+      "meaning": "gate that opens anywhere",
+      "category": "Space / Place",
+      "family": "Gate",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Gate",
+      "section": "levels_1_3",
+      "source_line": 306,
+      "effect_tags": [
+        "movement",
+        "space"
+      ],
+      "entry_id": "space_place.gate.avelorun.l3.line306",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "gate",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 3
+    },
+    {
+      "word": "Vel",
+      "pronunciation": "vel",
+      "level": 1,
+      "meaning": "unyielding barrier",
+      "category": "Space / Place",
+      "family": "Barrier",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Barrier",
+      "section": "levels_1_3",
+      "source_line": 309,
+      "effect_tags": [
+        "control",
+        "protection"
+      ],
+      "entry_id": "space_place.barrier.vel.l1.line309",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Grolath' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "barrier",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ivelath",
+      "pronunciation": "i-ve-lath",
+      "level": 2,
+      "meaning": "living barrier",
+      "category": "Space / Place",
+      "family": "Barrier",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Barrier",
+      "section": "levels_1_3",
+      "source_line": 310,
+      "effect_tags": [
+        "control",
+        "protection"
+      ],
+      "entry_id": "space_place.barrier.ivelath.l2.line310",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "barrier",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Shulivelath",
+      "pronunciation": "shu-li-ve-lath",
+      "level": 3,
+      "meaning": "barrier that judges",
+      "category": "Space / Place",
+      "family": "Barrier",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Barrier",
+      "section": "levels_1_3",
+      "source_line": 311,
+      "effect_tags": [
+        "control",
+        "protection"
+      ],
+      "entry_id": "space_place.barrier.shulivelath.l3.line311",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "barrier",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Nul",
+      "pronunciation": "nul",
+      "level": 1,
+      "meaning": "empty space",
+      "category": "Space / Place",
+      "family": "Void",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Void",
+      "section": "levels_1_3",
+      "source_line": 314,
+      "effect_tags": [
+        "damage",
+        "space"
+      ],
+      "entry_id": "space_place.void.nul.l1.line314",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "space",
+        "void"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Veshul",
+      "pronunciation": "ve-shul",
+      "level": 2,
+      "meaning": "true void",
+      "category": "Space / Place",
+      "family": "Void",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Void",
+      "section": "levels_1_3",
+      "source_line": 315,
+      "effect_tags": [
+        "control",
+        "damage",
+        "space"
+      ],
+      "entry_id": "space_place.void.veshul.l2.line315",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "space",
+        "void"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Veshulor",
+      "pronunciation": "ve-shu-lor",
+      "level": 3,
+      "meaning": "void that swallows meaning",
+      "category": "Space / Place",
+      "family": "Void",
+      "source_category": "SPACE / PLACE",
+      "source_family": "Void",
+      "section": "levels_1_3",
+      "source_line": 316,
+      "effect_tags": [
+        "control",
+        "damage",
+        "space"
+      ],
+      "entry_id": "space_place.void.veshulor.l3.line316",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Anuloren' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "space",
+        "void"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Rūth",
+      "pronunciation": "rūth",
+      "level": 1,
+      "meaning": "deep will",
+      "category": "Emotion / Will",
+      "family": "Will",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Will",
+      "section": "levels_1_3",
+      "source_line": 324,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.will.ruth.l1.line324",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "will"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Rūthak",
+      "pronunciation": "rū-thak",
+      "level": 2,
+      "meaning": "unbreakable will",
+      "category": "Emotion / Will",
+      "family": "Will",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Will",
+      "section": "levels_1_3",
+      "source_line": 325,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.will.ruthak.l2.line325",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "will"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Elrūthaken",
+      "pronunciation": "el-rū-tha-ken",
+      "level": 3,
+      "meaning": "will that rewrites the self",
+      "category": "Emotion / Will",
+      "family": "Will",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Will",
+      "section": "levels_1_3",
+      "source_line": 326,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.will.elruthaken.l3.line326",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "will"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Shir",
+      "pronunciation": "shir",
+      "level": 1,
+      "meaning": "fear",
+      "category": "Emotion / Will",
+      "family": "Fear",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Fear",
+      "section": "levels_1_3",
+      "source_line": 329,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.fear.shir.l1.line329",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "emotion",
+        "fear"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Shirak",
+      "pronunciation": "shi-rak",
+      "level": 2,
+      "meaning": "paralyzing fear",
+      "category": "Emotion / Will",
+      "family": "Fear",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Fear",
+      "section": "levels_1_3",
+      "source_line": 330,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.fear.shirak.l2.line330",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "emotion",
+        "fear"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Oshshirak",
+      "pronunciation": "osh-shi-rak",
+      "level": 3,
+      "meaning": "fear that unmakes courage",
+      "category": "Emotion / Will",
+      "family": "Fear",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Fear",
+      "section": "levels_1_3",
+      "source_line": 331,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.fear.oshshirak.l3.line331",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "emotion",
+        "fear"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Grath",
+      "pronunciation": "grath",
+      "level": 1,
+      "meaning": "wrath",
+      "category": "Emotion / Will",
+      "family": "Rage",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Rage",
+      "section": "levels_1_3",
+      "source_line": 334,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.rage.grath.l1.line334",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "emotion",
+        "rage"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Grathol",
+      "pronunciation": "gra-thol",
+      "level": 2,
+      "meaning": "consuming rage",
+      "category": "Emotion / Will",
+      "family": "Rage",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Rage",
+      "section": "levels_1_3",
+      "source_line": 335,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.rage.grathol.l2.line335",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "emotion",
+        "rage"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Gratharen",
+      "pronunciation": "gra-tha-ren",
+      "level": 3,
+      "meaning": "rage that burns the world",
+      "category": "Emotion / Will",
+      "family": "Rage",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Rage",
+      "section": "levels_1_3",
+      "source_line": 336,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.rage.gratharen.l3.line336",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Anethrakel' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "emotion",
+        "rage"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "El",
+      "pronunciation": "el",
+      "level": 1,
+      "meaning": "soft hope",
+      "category": "Emotion / Will",
+      "family": "Hope",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Hope",
+      "section": "levels_1_3",
+      "source_line": 339,
+      "effect_tags": [
+        "mind",
+        "support"
+      ],
+      "entry_id": "emotion_will.hope.el.l1.line339",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "emotion",
+        "hope"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thralen",
+      "pronunciation": "thra-len",
+      "level": 2,
+      "meaning": "fierce hope",
+      "category": "Emotion / Will",
+      "family": "Hope",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Hope",
+      "section": "levels_1_3",
+      "source_line": 340,
+      "effect_tags": [
+        "mind",
+        "support"
+      ],
+      "entry_id": "emotion_will.hope.thralen.l2.line340",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "emotion",
+        "hope"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Sirelaren",
+      "pronunciation": "si-re-la-ren",
+      "level": 3,
+      "meaning": "hope that becomes light",
+      "category": "Emotion / Will",
+      "family": "Hope",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Hope",
+      "section": "levels_1_3",
+      "source_line": 341,
+      "effect_tags": [
+        "damage",
+        "manifestation",
+        "mind",
+        "perception",
+        "support"
+      ],
+      "entry_id": "emotion_will.hope.sirelaren.l3.line341",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "emotion",
+        "hope"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ivel",
+      "pronunciation": "i-vel",
+      "level": 1,
+      "meaning": "quiet sorrow",
+      "category": "Emotion / Will",
+      "family": "Despair",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Despair",
+      "section": "levels_1_3",
+      "source_line": 344,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.despair.ivel.l1.line344",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "despair",
+        "emotion"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Veshiren",
+      "pronunciation": "ve-shi-ren",
+      "level": 2,
+      "meaning": "crushing despair",
+      "category": "Emotion / Will",
+      "family": "Despair",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Despair",
+      "section": "levels_1_3",
+      "source_line": 345,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.despair.veshiren.l2.line345",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "despair",
+        "emotion"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Oriveshiren",
+      "pronunciation": "o-ri-ve-shi-ren",
+      "level": 3,
+      "meaning": "despair that ends paths",
+      "category": "Emotion / Will",
+      "family": "Despair",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Despair",
+      "section": "levels_1_3",
+      "source_line": 346,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.despair.oriveshiren.l3.line346",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "despair",
+        "emotion"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Hroth",
+      "pronunciation": "hroth",
+      "level": 1,
+      "meaning": "courage",
+      "category": "Emotion / Will",
+      "family": "Courage",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Courage",
+      "section": "levels_1_3",
+      "source_line": 349,
+      "effect_tags": [
+        "control",
+        "mind",
+        "support"
+      ],
+      "entry_id": "emotion_will.courage.hroth.l1.line349",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "courage",
+        "emotion"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Hrothen",
+      "pronunciation": "hro-then",
+      "level": 2,
+      "meaning": "rising courage",
+      "category": "Emotion / Will",
+      "family": "Courage",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Courage",
+      "section": "levels_1_3",
+      "source_line": 350,
+      "effect_tags": [
+        "control",
+        "mind",
+        "support"
+      ],
+      "entry_id": "emotion_will.courage.hrothen.l2.line350",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Elarothen' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "courage",
+        "emotion"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ilhrotharen",
+      "pronunciation": "il-hro-tha-ren",
+      "level": 3,
+      "meaning": "courage that becomes legend",
+      "category": "Emotion / Will",
+      "family": "Courage",
+      "source_category": "EMOTION / WILL",
+      "source_family": "Courage",
+      "section": "levels_1_3",
+      "source_line": 351,
+      "effect_tags": [
+        "control",
+        "mind",
+        "support"
+      ],
+      "entry_id": "emotion_will.courage.ilhrotharen.l3.line351",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "courage",
+        "emotion"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Kran",
+      "pronunciation": "kran",
+      "level": 1,
+      "meaning": "to create",
+      "category": "Creation / Destruction",
+      "family": "Creation",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Creation",
+      "section": "levels_1_3",
+      "source_line": 359,
+      "effect_tags": [
+        "creation"
+      ],
+      "entry_id": "creation_destruction.creation.kran.l1.line359",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "creation"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Kranoth",
+      "pronunciation": "kra-noth",
+      "level": 2,
+      "meaning": "great creation",
+      "category": "Creation / Destruction",
+      "family": "Creation",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Creation",
+      "section": "levels_1_3",
+      "source_line": 360,
+      "effect_tags": [
+        "creation"
+      ],
+      "entry_id": "creation_destruction.creation.kranoth.l2.line360",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "creation"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Elarothun",
+      "pronunciation": "e-la-ro-thun",
+      "level": 3,
+      "meaning": "creation that lives",
+      "category": "Creation / Destruction",
+      "family": "Creation",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Creation",
+      "section": "levels_1_3",
+      "source_line": 361,
+      "effect_tags": [
+        "creation"
+      ],
+      "entry_id": "creation_destruction.creation.elarothun.l3.line361",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "creation"
+      ],
+      "duration_permissions": [
+        "self_sustaining"
+      ],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Nek",
+      "pronunciation": "nek",
+      "level": 1,
+      "meaning": "to destroy",
+      "category": "Creation / Destruction",
+      "family": "Destruction",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Destruction",
+      "section": "levels_1_3",
+      "source_line": 364,
+      "effect_tags": [
+        "damage",
+        "destruction"
+      ],
+      "entry_id": "creation_destruction.destruction.nek.l1.line364",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Thrak' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "destruction"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Nekor",
+      "pronunciation": "ne-kor",
+      "level": 2,
+      "meaning": "total destruction",
+      "category": "Creation / Destruction",
+      "family": "Destruction",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Destruction",
+      "section": "levels_1_3",
+      "source_line": 365,
+      "effect_tags": [
+        "damage",
+        "destruction"
+      ],
+      "entry_id": "creation_destruction.destruction.nekor.l2.line365",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Thrakos' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "destruction"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Siranekor",
+      "pronunciation": "si-ra-ne-kor",
+      "level": 3,
+      "meaning": "destruction that leaves silence",
+      "category": "Creation / Destruction",
+      "family": "Destruction",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Destruction",
+      "section": "levels_1_3",
+      "source_line": 366,
+      "effect_tags": [
+        "damage",
+        "destruction"
+      ],
+      "entry_id": "creation_destruction.destruction.siranekor.l3.line366",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "destruction"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Gor",
+      "pronunciation": "gor",
+      "level": 1,
+      "meaning": "to shape",
+      "category": "Creation / Destruction",
+      "family": "Shaping",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Shaping",
+      "section": "levels_1_3",
+      "source_line": 369,
+      "effect_tags": [
+        "creation",
+        "transformation"
+      ],
+      "entry_id": "creation_destruction.shaping.gor.l1.line369",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Grol' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "shaping"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Gorath",
+      "pronunciation": "go-rath",
+      "level": 2,
+      "meaning": "lasting shape",
+      "category": "Creation / Destruction",
+      "family": "Shaping",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Shaping",
+      "section": "levels_1_3",
+      "source_line": 370,
+      "effect_tags": [
+        "creation",
+        "transformation"
+      ],
+      "entry_id": "creation_destruction.shaping.gorath.l2.line370",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Orath' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "shaping"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ilgorathen",
+      "pronunciation": "il-go-ra-then",
+      "level": 3,
+      "meaning": "shaping that becomes permanent law",
+      "category": "Creation / Destruction",
+      "family": "Shaping",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Shaping",
+      "section": "levels_1_3",
+      "source_line": 371,
+      "effect_tags": [
+        "creation",
+        "transformation"
+      ],
+      "entry_id": "creation_destruction.shaping.ilgorathen.l3.line371",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "shaping"
+      ],
+      "duration_permissions": [
+        "permanent"
+      ],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Skarn",
+      "pronunciation": "skarn",
+      "level": 1,
+      "meaning": "to consume",
+      "category": "Creation / Destruction",
+      "family": "Consumption",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Consumption",
+      "section": "levels_1_3",
+      "source_line": 374,
+      "effect_tags": [
+        "damage",
+        "destruction"
+      ],
+      "entry_id": "creation_destruction.consumption.skarn.l1.line374",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "consumption"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Skarnul",
+      "pronunciation": "skar-nul",
+      "level": 2,
+      "meaning": "complete consumption",
+      "category": "Creation / Destruction",
+      "family": "Consumption",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Consumption",
+      "section": "levels_1_3",
+      "source_line": 375,
+      "effect_tags": [
+        "damage",
+        "destruction"
+      ],
+      "entry_id": "creation_destruction.consumption.skarnul.l2.line375",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "consumption"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Oshskarnul",
+      "pronunciation": "osh-skar-nul",
+      "level": 3,
+      "meaning": "consumption that feeds the void",
+      "category": "Creation / Destruction",
+      "family": "Consumption",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Consumption",
+      "section": "levels_1_3",
+      "source_line": 376,
+      "effect_tags": [
+        "control",
+        "damage",
+        "destruction",
+        "space"
+      ],
+      "entry_id": "creation_destruction.consumption.oshskarnul.l3.line376",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "consumption",
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thok",
+      "pronunciation": "thok",
+      "level": 1,
+      "meaning": "absolute erasure",
+      "category": "Creation / Destruction",
+      "family": "Erasure",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Erasure",
+      "section": "levels_1_3",
+      "source_line": 379,
+      "effect_tags": [
+        "damage",
+        "destruction"
+      ],
+      "entry_id": "creation_destruction.erasure.thok.l1.line379",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "erasure"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thokul",
+      "pronunciation": "tho-kul",
+      "level": 2,
+      "meaning": "unmaking",
+      "category": "Creation / Destruction",
+      "family": "Erasure",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Erasure",
+      "section": "levels_1_3",
+      "source_line": 380,
+      "effect_tags": [
+        "damage",
+        "destruction"
+      ],
+      "entry_id": "creation_destruction.erasure.thokul.l2.line380",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Nul' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "erasure"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Anthokaren",
+      "pronunciation": "an-tho-ka-ren",
+      "level": 3,
+      "meaning": "erasure from memory and reality",
+      "category": "Creation / Destruction",
+      "family": "Erasure",
+      "source_category": "CREATION / DESTRUCTION",
+      "source_family": "Erasure",
+      "section": "levels_1_3",
+      "source_line": 381,
+      "effect_tags": [
+        "damage",
+        "destruction"
+      ],
+      "entry_id": "creation_destruction.erasure.anthokaren.l3.line381",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Anuloren' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "erasure",
+        "memory"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Khel",
+      "pronunciation": "khel",
+      "level": 1,
+      "meaning": "protection",
+      "category": "Protection / Ward",
+      "family": "Protection",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Protection",
+      "section": "levels_1_3",
+      "source_line": 389,
+      "effect_tags": [
+        "protection"
+      ],
+      "entry_id": "protection_ward.protection.khel.l1.line389",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Khor' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "protection"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Khelath",
+      "pronunciation": "khe-lath",
+      "level": 2,
+      "meaning": "powerful protection",
+      "category": "Protection / Ward",
+      "family": "Protection",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Protection",
+      "section": "levels_1_3",
+      "source_line": 390,
+      "effect_tags": [
+        "protection"
+      ],
+      "entry_id": "protection_ward.protection.khelath.l2.line390",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Khorath' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "protection"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Kheloren",
+      "pronunciation": "khe-lo-ren",
+      "level": 3,
+      "meaning": "protection that claims the protected",
+      "category": "Protection / Ward",
+      "family": "Protection",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Protection",
+      "section": "levels_1_3",
+      "source_line": 391,
+      "effect_tags": [
+        "protection"
+      ],
+      "entry_id": "protection_ward.protection.kheloren.l3.line391",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Elkhorathen' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "protection"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Threl",
+      "pronunciation": "threl",
+      "level": 1,
+      "meaning": "shield",
+      "category": "Protection / Ward",
+      "family": "Shield",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Shield",
+      "section": "levels_1_3",
+      "source_line": 394,
+      "effect_tags": [
+        "protection"
+      ],
+      "entry_id": "protection_ward.shield.threl.l1.line394",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Thrul' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "protection",
+        "shield"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Threlon",
+      "pronunciation": "thre-lon",
+      "level": 2,
+      "meaning": "living shield",
+      "category": "Protection / Ward",
+      "family": "Shield",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Shield",
+      "section": "levels_1_3",
+      "source_line": 395,
+      "effect_tags": [
+        "protection"
+      ],
+      "entry_id": "protection_ward.shield.threlon.l2.line395",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Thrulon' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "protection",
+        "shield"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ithuloren",
+      "pronunciation": "i-thu-lo-ren",
+      "level": 3,
+      "meaning": "shield of true name",
+      "category": "Protection / Ward",
+      "family": "Shield",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Shield",
+      "section": "levels_1_3",
+      "source_line": 396,
+      "effect_tags": [
+        "binding",
+        "naming",
+        "protection"
+      ],
+      "entry_id": "protection_ward.shield.ithuloren.l3.line396",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "naming",
+        "protection",
+        "shield",
+        "true_name"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Sketh",
+      "pronunciation": "sketh",
+      "level": 1,
+      "meaning": "soft ward",
+      "category": "Protection / Ward",
+      "family": "Ward",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Ward",
+      "section": "levels_1_3",
+      "source_line": 399,
+      "effect_tags": [
+        "binding",
+        "protection"
+      ],
+      "entry_id": "protection_ward.ward.sketh.l1.line399",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Ash' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "protection",
+        "ward"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Skeloth",
+      "pronunciation": "ske-loth",
+      "level": 2,
+      "meaning": "unbreakable ward",
+      "category": "Protection / Ward",
+      "family": "Ward",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Ward",
+      "section": "levels_1_3",
+      "source_line": 400,
+      "effect_tags": [
+        "binding",
+        "protection"
+      ],
+      "entry_id": "protection_ward.ward.skeloth.l2.line400",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "protection",
+        "ward"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Sireloth",
+      "pronunciation": "si-re-loth",
+      "level": 3,
+      "meaning": "ward woven from whispered will",
+      "category": "Protection / Ward",
+      "family": "Ward",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Ward",
+      "section": "levels_1_3",
+      "source_line": 401,
+      "effect_tags": [
+        "binding",
+        "control",
+        "mind",
+        "protection"
+      ],
+      "entry_id": "protection_ward.ward.sireloth.l3.line401",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Siralunor' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "protection",
+        "ward"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Vrel",
+      "pronunciation": "vrel",
+      "level": 1,
+      "meaning": "soft repulsion",
+      "category": "Protection / Ward",
+      "family": "Repulsion",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Repulsion",
+      "section": "levels_1_3",
+      "source_line": 404,
+      "effect_tags": [
+        "control",
+        "force",
+        "protection"
+      ],
+      "entry_id": "protection_ward.repulsion.vrel.l1.line404",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Ivel' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "protection",
+        "repulsion"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Vreloth",
+      "pronunciation": "vre-loth",
+      "level": 2,
+      "meaning": "absolute repulsion",
+      "category": "Protection / Ward",
+      "family": "Repulsion",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Repulsion",
+      "section": "levels_1_3",
+      "source_line": 405,
+      "effect_tags": [
+        "control",
+        "force",
+        "protection"
+      ],
+      "entry_id": "protection_ward.repulsion.vreloth.l2.line405",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Grathol' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "protection",
+        "repulsion"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Avelgrathol",
+      "pronunciation": "a-vel-gra-thol",
+      "level": 3,
+      "meaning": "repulsion that turns force back",
+      "category": "Protection / Ward",
+      "family": "Repulsion",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Repulsion",
+      "section": "levels_1_3",
+      "source_line": 406,
+      "effect_tags": [
+        "control",
+        "force",
+        "protection"
+      ],
+      "entry_id": "protection_ward.repulsion.avelgrathol.l3.line406",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "protection",
+        "repulsion"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Nir",
+      "pronunciation": "nir",
+      "level": 1,
+      "meaning": "quiet absorption",
+      "category": "Protection / Ward",
+      "family": "Absorption",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Absorption",
+      "section": "levels_1_3",
+      "source_line": 409,
+      "effect_tags": [
+        "control",
+        "protection"
+      ],
+      "entry_id": "protection_ward.absorption.nir.l1.line409",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "absorption",
+        "protection"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Throkal",
+      "pronunciation": "thro-kal",
+      "level": 2,
+      "meaning": "deep absorption",
+      "category": "Protection / Ward",
+      "family": "Absorption",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Absorption",
+      "section": "levels_1_3",
+      "source_line": 410,
+      "effect_tags": [
+        "control",
+        "protection"
+      ],
+      "entry_id": "protection_ward.absorption.throkal.l2.line410",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "absorption",
+        "protection"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Elnirathen",
+      "pronunciation": "el-ni-ra-then",
+      "level": 3,
+      "meaning": "absorption that converts harm to strength",
+      "category": "Protection / Ward",
+      "family": "Absorption",
+      "source_category": "PROTECTION / WARD",
+      "source_family": "Absorption",
+      "section": "levels_1_3",
+      "source_line": 411,
+      "effect_tags": [
+        "control",
+        "protection"
+      ],
+      "entry_id": "protection_ward.absorption.elnirathen.l3.line411",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "absorption",
+        "protection"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Veyrakel",
+      "pronunciation": "vey-ra-kel",
+      "level": 4,
+      "meaning": "the ancient fire that remembers",
+      "category": "Elemental / Material",
+      "family": "Elemental / Material",
+      "source_category": "Elemental / Material",
+      "source_family": "Elemental / Material",
+      "section": "levels_4_5",
+      "source_line": 421,
+      "effect_tags": [
+        "damage",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.elemental_material.veyrakel.l4.line421",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "fire"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Akaroth",
+      "pronunciation": "a-ka-roth",
+      "level": 5,
+      "meaning": "the first flame, the fire that cannot die",
+      "category": "Elemental / Material",
+      "family": "Elemental / Material",
+      "source_category": "Elemental / Material",
+      "source_family": "Elemental / Material",
+      "section": "levels_4_5",
+      "source_line": 422,
+      "effect_tags": [
+        "damage",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.elemental_material.akaroth.l5.line422",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "fire"
+      ],
+      "duration_permissions": [
+        "permanent"
+      ],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thalunor",
+      "pronunciation": "tha-lu-nor",
+      "level": 4,
+      "meaning": "the deep water that holds memory",
+      "category": "Elemental / Material",
+      "family": "Elemental / Material",
+      "source_category": "Elemental / Material",
+      "source_family": "Elemental / Material",
+      "section": "levels_4_5",
+      "source_line": 423,
+      "effect_tags": [
+        "control",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.elemental_material.thalunor.l4.line423",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "memory",
+        "water"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Goraleth",
+      "pronunciation": "go-ra-leth",
+      "level": 5,
+      "meaning": "the living stone that was never shaped",
+      "category": "Elemental / Material",
+      "family": "Elemental / Material",
+      "source_category": "Elemental / Material",
+      "source_family": "Elemental / Material",
+      "section": "levels_4_5",
+      "source_line": 424,
+      "effect_tags": [
+        "control",
+        "manifestation",
+        "material"
+      ],
+      "entry_id": "elemental_material.elemental_material.goraleth.l5.line424",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ithalor",
+      "pronunciation": "i-tha-lor",
+      "level": 4,
+      "meaning": "the light that reveals what should remain hidden",
+      "category": "Elemental / Material",
+      "family": "Elemental / Material",
+      "source_category": "Elemental / Material",
+      "source_family": "Elemental / Material",
+      "section": "levels_4_5",
+      "source_line": 425,
+      "effect_tags": [
+        "damage",
+        "manifestation",
+        "perception"
+      ],
+      "entry_id": "elemental_material.elemental_material.ithalor.l4.line425",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Veshakar",
+      "pronunciation": "ve-sha-kar",
+      "level": 5,
+      "meaning": "the shadow that existed before light",
+      "category": "Elemental / Material",
+      "family": "Elemental / Material",
+      "source_category": "Elemental / Material",
+      "source_family": "Elemental / Material",
+      "section": "levels_4_5",
+      "source_line": 426,
+      "effect_tags": [
+        "control",
+        "damage",
+        "manifestation",
+        "perception"
+      ],
+      "entry_id": "elemental_material.elemental_material.veshakar.l5.line426",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Trakonyr",
+      "pronunciation": "tra-ko-nyr",
+      "level": 4,
+      "meaning": "the storm that speaks",
+      "category": "Elemental / Material",
+      "family": "Elemental / Material",
+      "source_category": "Elemental / Material",
+      "source_family": "Elemental / Material",
+      "section": "levels_4_5",
+      "source_line": 427,
+      "effect_tags": [
+        "damage",
+        "elemental",
+        "manifestation"
+      ],
+      "entry_id": "elemental_material.elemental_material.trakonyr.l4.line427",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "lightning"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Gravunel",
+      "pronunciation": "gra-vu-nel",
+      "level": 4,
+      "meaning": "the weight that pulls even spirits down",
+      "category": "Motion / Force",
+      "family": "Motion / Force",
+      "source_category": "Motion / Force",
+      "source_family": "Motion / Force",
+      "section": "levels_4_5",
+      "source_line": 430,
+      "effect_tags": [
+        "control",
+        "damage",
+        "force"
+      ],
+      "entry_id": "motion_force.motion_force.gravunel.l4.line430",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Anetharok",
+      "pronunciation": "a-ne-tha-rok",
+      "level": 5,
+      "meaning": "the strike that ends eras",
+      "category": "Motion / Force",
+      "family": "Motion / Force",
+      "source_category": "Motion / Force",
+      "source_family": "Motion / Force",
+      "section": "levels_4_5",
+      "source_line": 431,
+      "effect_tags": [
+        "control",
+        "damage",
+        "force"
+      ],
+      "entry_id": "motion_force.motion_force.anetharok.l5.line431",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Itharenul",
+      "pronunciation": "i-tha-re-nul",
+      "level": 5,
+      "meaning": "the sight that sees the true shape of all things",
+      "category": "Perception / Mind",
+      "family": "Perception / Mind",
+      "source_category": "Perception / Mind",
+      "source_family": "Perception / Mind",
+      "section": "levels_4_5",
+      "source_line": 434,
+      "effect_tags": [
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.perception_mind.itharenul.l5.line434",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Orivashen",
+      "pronunciation": "o-ri-va-shen",
+      "level": 4,
+      "meaning": "the knowledge that burns the mind that holds it",
+      "category": "Perception / Mind",
+      "family": "Perception / Mind",
+      "source_category": "Perception / Mind",
+      "source_family": "Perception / Mind",
+      "section": "levels_4_5",
+      "source_line": 435,
+      "effect_tags": [
+        "mind",
+        "perception"
+      ],
+      "entry_id": "perception_mind.perception_mind.orivashen.l4.line435",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Eldranor",
+      "pronunciation": "el-dra-nor",
+      "level": 5,
+      "meaning": "the original life that still moves beneath the world",
+      "category": "Life / Change",
+      "family": "Life / Change",
+      "source_category": "Life / Change",
+      "source_family": "Life / Change",
+      "section": "levels_4_5",
+      "source_line": 438,
+      "effect_tags": [
+        "healing",
+        "life",
+        "transformation"
+      ],
+      "entry_id": "life_change.life_change.eldranor.l5.line438",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "life"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 5,
+      "healing_capabilities": [
+        "ordinary_wounds",
+        "hp",
+        "serious_injury",
+        "poison",
+        "major_injury",
+        "limb_restoration",
+        "restore_life",
+        "primordial_life"
+      ],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Amirathen",
+      "pronunciation": "a-mi-ra-then",
+      "level": 4,
+      "meaning": "the change that cannot be reversed",
+      "category": "Life / Change",
+      "family": "Life / Change",
+      "source_category": "Life / Change",
+      "source_family": "Life / Change",
+      "section": "levels_4_5",
+      "source_line": 439,
+      "effect_tags": [
+        "life",
+        "transformation"
+      ],
+      "entry_id": "life_change.life_change.amirathen.l4.line439",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "life"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ashulorak",
+      "pronunciation": "a-shu-lo-rak",
+      "level": 4,
+      "meaning": "the binding that holds even gods",
+      "category": "Binding / Naming",
+      "family": "Binding / Naming",
+      "source_category": "Binding / Naming",
+      "source_family": "Binding / Naming",
+      "section": "levels_4_5",
+      "source_line": 442,
+      "effect_tags": [
+        "binding",
+        "naming"
+      ],
+      "entry_id": "binding_naming.binding_naming.ashulorak.l4.line442",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "naming"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ithulorak",
+      "pronunciation": "i-thu-lo-rak",
+      "level": 5,
+      "meaning": "the name that was spoken only once",
+      "category": "Binding / Naming",
+      "family": "Binding / Naming",
+      "source_category": "Binding / Naming",
+      "source_family": "Binding / Naming",
+      "section": "levels_4_5",
+      "source_line": 443,
+      "effect_tags": [
+        "binding",
+        "naming"
+      ],
+      "entry_id": "binding_naming.binding_naming.ithulorak.l5.line443",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "naming"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Thrānorak",
+      "pronunciation": "thrā-no-rak",
+      "level": 5,
+      "meaning": "the time that watches all other times",
+      "category": "Time / Fate",
+      "family": "Time / Fate",
+      "source_category": "Time / Fate",
+      "source_family": "Time / Fate",
+      "section": "levels_4_5",
+      "source_line": 446,
+      "effect_tags": [
+        "fate",
+        "time"
+      ],
+      "entry_id": "time_fate.time_fate.thranorak.l5.line446",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [
+        "Renamed from 'Elarothun' during duplicate True Word cleanup."
+      ],
+      "semantic_domains": [
+        "fate",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Siraluneth",
+      "pronunciation": "si-ra-lu-neth",
+      "level": 4,
+      "meaning": "the fate that was written before the first word",
+      "category": "Time / Fate",
+      "family": "Time / Fate",
+      "source_category": "Time / Fate",
+      "source_family": "Time / Fate",
+      "section": "levels_4_5",
+      "source_line": 447,
+      "effect_tags": [
+        "fate",
+        "time"
+      ],
+      "entry_id": "time_fate.time_fate.siraluneth.l4.line447",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "fate",
+        "time"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Elkralun",
+      "pronunciation": "el-kra-lun",
+      "level": 4,
+      "meaning": "the place that cannot be left",
+      "category": "Space / Place",
+      "family": "Space / Place",
+      "source_category": "Space / Place",
+      "source_family": "Space / Place",
+      "section": "levels_4_5",
+      "source_line": 450,
+      "effect_tags": [
+        "control",
+        "space"
+      ],
+      "entry_id": "space_place.space_place.elkralun.l4.line450",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Anulorak",
+      "pronunciation": "a-nu-lo-rak",
+      "level": 5,
+      "meaning": "the void that hungers for meaning",
+      "category": "Space / Place",
+      "family": "Space / Place",
+      "source_category": "Space / Place",
+      "source_family": "Space / Place",
+      "section": "levels_4_5",
+      "source_line": 451,
+      "effect_tags": [
+        "control",
+        "space"
+      ],
+      "entry_id": "space_place.space_place.anulorak.l5.line451",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "space"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Elrūthoren",
+      "pronunciation": "el-rū-tho-ren",
+      "level": 5,
+      "meaning": "the will that bent the first darkness",
+      "category": "Emotion / Will",
+      "family": "Emotion / Will",
+      "source_category": "Emotion / Will",
+      "source_family": "Emotion / Will",
+      "section": "levels_4_5",
+      "source_line": 454,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.emotion_will.elruthoren.l5.line454",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Anetharun",
+      "pronunciation": "a-ne-tha-run",
+      "level": 4,
+      "meaning": "the rage that still burns in the deep",
+      "category": "Emotion / Will",
+      "family": "Emotion / Will",
+      "source_category": "Emotion / Will",
+      "source_family": "Emotion / Will",
+      "section": "levels_4_5",
+      "source_line": 455,
+      "effect_tags": [
+        "control",
+        "mind"
+      ],
+      "entry_id": "emotion_will.emotion_will.anetharun.l4.line455",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Elarothen",
+      "pronunciation": "e-la-ro-then",
+      "level": 4,
+      "meaning": "the creation that continues itself",
+      "category": "Creation / Destruction",
+      "family": "Creation / Destruction",
+      "source_category": "Creation / Destruction",
+      "source_family": "Creation / Destruction",
+      "section": "levels_4_5",
+      "source_line": 458,
+      "effect_tags": [
+        "creation",
+        "destruction"
+      ],
+      "entry_id": "creation_destruction.creation_destruction.elarothen.l4.line458",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [
+        "self_sustaining"
+      ],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Siranekar",
+      "pronunciation": "si-ra-ne-kar",
+      "level": 5,
+      "meaning": "the ending that leaves nothing to name",
+      "category": "Creation / Destruction",
+      "family": "Creation / Destruction",
+      "source_category": "Creation / Destruction",
+      "source_family": "Creation / Destruction",
+      "section": "levels_4_5",
+      "source_line": 459,
+      "effect_tags": [
+        "binding",
+        "creation",
+        "damage",
+        "destruction",
+        "naming"
+      ],
+      "entry_id": "creation_destruction.creation_destruction.siranekar.l5.line459",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [
+        "naming"
+      ],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Elkhorun",
+      "pronunciation": "el-kho-run",
+      "level": 4,
+      "meaning": "the protection that claims what it guards",
+      "category": "Protection / Ward",
+      "family": "Protection / Ward",
+      "source_category": "Protection / Ward",
+      "source_family": "Protection / Ward",
+      "section": "levels_4_5",
+      "source_line": 462,
+      "effect_tags": [
+        "protection"
+      ],
+      "entry_id": "protection_ward.protection_ward.elkhorun.l4.line462",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    },
+    {
+      "word": "Ithulorath",
+      "pronunciation": "i-thu-lo-rath",
+      "level": 5,
+      "meaning": "the shield that was raised against the first night",
+      "category": "Protection / Ward",
+      "family": "Protection / Ward",
+      "source_category": "Protection / Ward",
+      "source_family": "Protection / Ward",
+      "section": "levels_4_5",
+      "source_line": 463,
+      "effect_tags": [
+        "protection"
+      ],
+      "entry_id": "protection_ward.protection_ward.ithulorath.l5.line463",
+      "surface_collision": false,
+      "surface_collision_count": 1,
+      "level_collision": false,
+      "data_notes": [],
+      "semantic_domains": [],
+      "duration_permissions": [],
+      "healing_capability_tier": 0,
+      "healing_capabilities": [],
+      "remote_range_tier": 0
+    }
+  ],
+  "revision_notes": [
+    "Resolved every duplicate spoken True Word into a unique canonical surface.",
+    "Corrected 'Sigrale th' to 'Sigraleth'.",
+    "No semantic meanings or levels were changed.",
+    "OmniChef cleanup: normalized resolved-collision metadata."
+  ],
+  "mechanics_metadata": {
+    "duration_permissions": "Explicit per-word; no longer inferred from descriptive substrings.",
+    "semantic_domains": "Used for extraordinary-domain co-requisite checks.",
+    "healing_capability_tier": "Hard healing capability permission.",
+    "remote_range_tier": "Distance/Gate authority for remote delivery."
+  }
+}

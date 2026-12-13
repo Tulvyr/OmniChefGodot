@@ -1,0 +1,1074 @@
+{
+  "version": 1,
+  "occupations": [
+    {
+      "id": "merchant",
+      "name": "Merchant",
+      "category": "commerce",
+      "description": "Buys, sells, and brokers goods between settlements.",
+      "weight": 8,
+      "service_tags": [
+        "merchant",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "recover a missing caravan",
+        "source a scarce commodity"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "trade": 10,
+        "gold": 5
+      },
+      "government_affinities": {
+        "merchant council": 8
+      },
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "caravan_master",
+      "name": "Caravan Master",
+      "category": "commerce",
+      "description": "Organizes long-distance caravans, guards, routes, and contracts.",
+      "weight": 5,
+      "service_tags": [
+        "merchant",
+        "officer",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "escort a caravan",
+        "investigate a broken trade route"
+      ],
+      "strategic_role_affinities": {
+        "steward": 4,
+        "scout": 3
+      },
+      "town_specialty_affinities": {
+        "trade": 8,
+        "horses": 4
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "guild_factor",
+      "name": "Guild Factor",
+      "category": "commerce",
+      "description": "Represents a merchant guild in negotiations, credit, and procurement.",
+      "weight": 4,
+      "service_tags": [
+        "merchant",
+        "official",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "settle a guild dispute",
+        "secure a trade concession"
+      ],
+      "strategic_role_affinities": {
+        "steward": 5
+      },
+      "town_specialty_affinities": {
+        "trade": 7,
+        "crafting": 3
+      },
+      "government_affinities": {
+        "merchant council": 8
+      },
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "scholar",
+      "name": "Scholar",
+      "category": "knowledge",
+      "description": "Studies history, natural philosophy, and difficult texts.",
+      "weight": 7,
+      "service_tags": [
+        "scholar",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "recover a lost manuscript",
+        "investigate an ancient ruin"
+      ],
+      "strategic_role_affinities": {
+        "arcanist": 5,
+        "steward": 2
+      },
+      "town_specialty_affinities": {
+        "arcane_crystals": 4
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "archivist",
+      "name": "Archivist",
+      "category": "knowledge",
+      "description": "Maintains records, charters, genealogies, and old maps.",
+      "weight": 4,
+      "service_tags": [
+        "scholar",
+        "official",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "find a missing civic record",
+        "verify an old territorial claim"
+      ],
+      "strategic_role_affinities": {
+        "steward": 5
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {
+        "elder council": 4,
+        "free commune": 3
+      },
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "alchemist",
+      "name": "Alchemist",
+      "category": "knowledge",
+      "description": "Experiments with reagents, minerals, and magical compounds.",
+      "weight": 4,
+      "service_tags": [
+        "scholar",
+        "craftsman",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "obtain a rare reagent",
+        "contain a failed experiment"
+      ],
+      "strategic_role_affinities": {
+        "arcanist": 7
+      },
+      "town_specialty_affinities": {
+        "arcane_crystals": 7,
+        "iron": 2
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "blacksmith",
+      "name": "Blacksmith",
+      "category": "craft",
+      "description": "Forges tools, fittings, weapons, and repairs for the town.",
+      "weight": 7,
+      "service_tags": [
+        "craftsman",
+        "artisan",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "secure quality ore",
+        "repair damaged militia equipment"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "iron": 9,
+        "crafting": 7
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "carpenter",
+      "name": "Carpenter",
+      "category": "craft",
+      "description": "Builds and repairs timber structures, carts, and fittings.",
+      "weight": 6,
+      "service_tags": [
+        "craftsman",
+        "artisan",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "find seasoned timber",
+        "repair a damaged bridge"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "timber": 9,
+        "crafting": 5
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "mason",
+      "name": "Mason",
+      "category": "craft",
+      "description": "Cuts stone and maintains walls, roads, and civic buildings.",
+      "weight": 5,
+      "service_tags": [
+        "craftsman",
+        "artisan",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "survey a cracked foundation",
+        "obtain dressed stone"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "stone": 9,
+        "crafting": 4
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "artificer",
+      "name": "Artificer",
+      "category": "craft",
+      "description": "Combines precise craft with arcane technique to create unusual devices.",
+      "weight": 3,
+      "service_tags": [
+        "craftsman",
+        "scholar",
+        "artisan",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "recover a prototype",
+        "acquire arcane components"
+      ],
+      "strategic_role_affinities": {
+        "arcanist": 6
+      },
+      "town_specialty_affinities": {
+        "crafting": 7,
+        "arcane_crystals": 6
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "priest",
+      "name": "Priest",
+      "category": "faith",
+      "description": "Leads rites, counsels townsfolk, and tends local religious obligations.",
+      "weight": 6,
+      "service_tags": [
+        "priest",
+        "healer",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "aid a troubled family",
+        "investigate a desecrated shrine"
+      ],
+      "strategic_role_affinities": {
+        "guardian": 3,
+        "steward": 2
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {
+        "temple administration": 10
+      },
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "temple_keeper",
+      "name": "Temple Keeper",
+      "category": "faith",
+      "description": "Maintains sacred property, offerings, relics, and daily observances.",
+      "weight": 4,
+      "service_tags": [
+        "priest",
+        "official",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "recover a stolen relic",
+        "prepare for a holy festival"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {},
+      "government_affinities": {
+        "temple administration": 9
+      },
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "physician",
+      "name": "Physician",
+      "category": "care",
+      "description": "Treats wounds and disease using practical medicine and careful observation.",
+      "weight": 5,
+      "service_tags": [
+        "healer",
+        "scholar",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "gather medicinal supplies",
+        "trace the source of an illness"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {},
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "guard_captain",
+      "name": "Guard Captain",
+      "category": "military",
+      "description": "Commands the town watch and coordinates local defense.",
+      "weight": 6,
+      "service_tags": [
+        "officer",
+        "official",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "break up a smuggling ring",
+        "strengthen a vulnerable watch post"
+      ],
+      "strategic_role_affinities": {
+        "guardian": 7,
+        "warlord": 5
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {},
+      "military_doctrine_affinities": {
+        "fortification": 6,
+        "heavy infantry": 4
+      }
+    },
+    {
+      "id": "militia_officer",
+      "name": "Militia Officer",
+      "category": "military",
+      "description": "Drills citizen soldiers and organizes emergency musters.",
+      "weight": 6,
+      "service_tags": [
+        "officer",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "train a militia company",
+        "locate missing weapons"
+      ],
+      "strategic_role_affinities": {
+        "warlord": 6,
+        "guardian": 5
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {},
+      "military_doctrine_affinities": {
+        "light infantry": 4,
+        "heavy infantry": 4
+      }
+    },
+    {
+      "id": "scoutmaster",
+      "name": "Scoutmaster",
+      "category": "military",
+      "description": "Coordinates scouts, messengers, guides, and frontier patrols.",
+      "weight": 5,
+      "service_tags": [
+        "officer",
+        "guide",
+        "adventurer",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "map a dangerous route",
+        "locate a hostile camp"
+      ],
+      "strategic_role_affinities": {
+        "scout": 8
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {},
+      "military_doctrine_affinities": {
+        "skirmishing": 7,
+        "archery": 4
+      }
+    },
+    {
+      "id": "adventurer",
+      "name": "Adventurer",
+      "category": "expedition",
+      "description": "Takes dangerous contracts beyond the safety of settled roads.",
+      "weight": 7,
+      "service_tags": [
+        "adventurer",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "clear a dangerous site",
+        "recover a lost expedition"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {},
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "relic_hunter",
+      "name": "Relic Hunter",
+      "category": "expedition",
+      "description": "Searches ruins and old battlefields for valuable or important artifacts.",
+      "weight": 4,
+      "service_tags": [
+        "adventurer",
+        "scholar",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "explore forgotten ruins",
+        "recover a named relic"
+      ],
+      "strategic_role_affinities": {
+        "scout": 4,
+        "arcanist": 3
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "bounty_agent",
+      "name": "Bounty Agent",
+      "category": "expedition",
+      "description": "Tracks wanted criminals, raiders, and dangerous fugitives.",
+      "weight": 4,
+      "service_tags": [
+        "adventurer",
+        "officer",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "capture a wanted raider",
+        "track a fugitive"
+      ],
+      "strategic_role_affinities": {
+        "scout": 5,
+        "warlord": 3
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "innkeeper",
+      "name": "Innkeeper",
+      "category": "hospitality",
+      "description": "Runs a gathering place for travelers, laborers, and local rumor.",
+      "weight": 7,
+      "service_tags": [
+        "merchant",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "follow up on a traveler rumor",
+        "find a missing patron"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "trade": 4
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "stablemaster",
+      "name": "Stablemaster",
+      "category": "husbandry",
+      "description": "Breeds, boards, and trains riding and draft animals.",
+      "weight": 5,
+      "service_tags": [
+        "craftsman",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "recover stolen horses",
+        "find quality fodder"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "horses": 10
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "farmer",
+      "name": "Farmer",
+      "category": "production",
+      "description": "Manages fields, harvest labor, and local food stores.",
+      "weight": 8,
+      "service_tags": [
+        "laborer",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "protect a harvest",
+        "solve a crop problem"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "grain": 10
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "fisher",
+      "name": "Fisher",
+      "category": "production",
+      "description": "Works rivers or coastlines and understands local waters.",
+      "weight": 6,
+      "service_tags": [
+        "laborer",
+        "guide",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "investigate empty fishing grounds",
+        "recover a lost boat"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "fishing": 10
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "forester",
+      "name": "Forester",
+      "category": "production",
+      "description": "Manages woodland cutting, trails, and sustainable timber harvests.",
+      "weight": 6,
+      "service_tags": [
+        "laborer",
+        "guide",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "mark a safe logging route",
+        "drive off woodland threats"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "timber": 10
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "miner",
+      "name": "Miner",
+      "category": "production",
+      "description": "Works pits and shafts and knows the dangers of unstable ground.",
+      "weight": 6,
+      "service_tags": [
+        "laborer",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "reopen a collapsed shaft",
+        "locate a richer vein"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "stone": 5,
+        "iron": 9,
+        "arcane_crystals": 3
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "horse_breeder",
+      "name": "Horse Breeder",
+      "category": "husbandry",
+      "description": "Raises hardy mounts and selects bloodlines for work and war.",
+      "weight": 4,
+      "service_tags": [
+        "craftsman",
+        "merchant",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "find a missing breeding animal",
+        "secure pasture rights"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "horses": 10
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "scribe",
+      "name": "Scribe",
+      "category": "civic",
+      "description": "Writes contracts, petitions, inventories, and correspondence.",
+      "weight": 6,
+      "service_tags": [
+        "scholar",
+        "official",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "deliver sensitive correspondence",
+        "resolve a forged document"
+      ],
+      "strategic_role_affinities": {
+        "steward": 5
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "magistrate",
+      "name": "Magistrate",
+      "category": "civic",
+      "description": "Arbitrates disputes and enforces local civil authority.",
+      "weight": 4,
+      "service_tags": [
+        "official",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "mediate a property dispute",
+        "investigate official corruption"
+      ],
+      "strategic_role_affinities": {
+        "steward": 7
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {
+        "free commune": 4,
+        "elder council": 5
+      },
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "councilor",
+      "name": "Councilor",
+      "category": "civic",
+      "description": "Represents local interests in policy, taxation, and public works.",
+      "weight": 4,
+      "service_tags": [
+        "official",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "build support for a civic project",
+        "settle a factional dispute"
+      ],
+      "strategic_role_affinities": {
+        "steward": 6
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {
+        "elder council": 8,
+        "merchant council": 5,
+        "free commune": 6
+      },
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "quartermaster",
+      "name": "Quartermaster",
+      "category": "military",
+      "description": "Manages stores, equipment, and supply for soldiers and officials.",
+      "weight": 4,
+      "service_tags": [
+        "officer",
+        "official",
+        "merchant",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "replace missing supplies",
+        "audit a suspicious depot"
+      ],
+      "strategic_role_affinities": {
+        "steward": 6,
+        "warlord": 3
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {},
+      "military_doctrine_affinities": {
+        "heavy infantry": 3
+      }
+    },
+    {
+      "id": "chaplain",
+      "name": "Chaplain",
+      "category": "faith",
+      "description": "Ministers to soldiers, travelers, and families during hardship.",
+      "weight": 3,
+      "service_tags": [
+        "priest",
+        "healer",
+        "officer",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "support a wounded patrol",
+        "recover a battlefield token"
+      ],
+      "strategic_role_affinities": {
+        "guardian": 4
+      },
+      "town_specialty_affinities": {},
+      "government_affinities": {
+        "temple administration": 4
+      },
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "arcane_tutor",
+      "name": "Arcane Tutor",
+      "category": "knowledge",
+      "description": "Teaches magical fundamentals and supervises dangerous study.",
+      "weight": 3,
+      "service_tags": [
+        "scholar",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "mentor an unstable apprentice",
+        "recover a teaching focus"
+      ],
+      "strategic_role_affinities": {
+        "arcanist": 9
+      },
+      "town_specialty_affinities": {
+        "arcane_crystals": 5
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    },
+    {
+      "id": "engineer",
+      "name": "Engineer",
+      "category": "craft",
+      "description": "Plans fortifications, roads, waterworks, and complex construction.",
+      "weight": 4,
+      "service_tags": [
+        "craftsman",
+        "scholar",
+        "official",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "inspect a failing bridge",
+        "survey a defensive work"
+      ],
+      "strategic_role_affinities": {
+        "steward": 4
+      },
+      "town_specialty_affinities": {
+        "crafting": 6,
+        "stone": 4
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {
+        "fortification": 5
+      }
+    },
+    {
+      "id": "hunter",
+      "name": "Hunter",
+      "category": "frontier",
+      "description": "Tracks game and dangerous beasts beyond settled fields.",
+      "weight": 6,
+      "service_tags": [
+        "guide",
+        "adventurer",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "hunt a dangerous beast",
+        "find a missing woodsman"
+      ],
+      "strategic_role_affinities": {
+        "scout": 5
+      },
+      "town_specialty_affinities": {
+        "grain": 2,
+        "timber": 4
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {
+        "skirmishing": 4
+      }
+    },
+    {
+      "id": "herbalist",
+      "name": "Herbalist",
+      "category": "care",
+      "description": "Collects and prepares medicinal plants and practical remedies.",
+      "weight": 5,
+      "service_tags": [
+        "healer",
+        "scholar",
+        "quest_giver"
+      ],
+      "quest_hooks": [
+        "gather a rare herb",
+        "identify a strange poison"
+      ],
+      "strategic_role_affinities": {},
+      "town_specialty_affinities": {
+        "timber": 3,
+        "grain": 2
+      },
+      "government_affinities": {},
+      "military_doctrine_affinities": {}
+    }
+  ],
+  "personalities": [
+    {
+      "id": "warm",
+      "name": "Warm",
+      "description": "They are approachable and quick to offer reassurance.",
+      "weight": 6,
+      "strategic_trait_affinities": {
+        "charismatic": 4,
+        "inspiring": 3
+      }
+    },
+    {
+      "id": "reserved",
+      "name": "Reserved",
+      "description": "They choose words carefully and reveal little without reason.",
+      "weight": 6,
+      "strategic_trait_affinities": {
+        "meticulous": 2
+      }
+    },
+    {
+      "id": "pragmatic",
+      "name": "Pragmatic",
+      "description": "They prefer workable solutions over ceremony or theory.",
+      "weight": 7,
+      "strategic_trait_affinities": {
+        "logistician": 3,
+        "provident": 2
+      }
+    },
+    {
+      "id": "idealistic",
+      "name": "Idealistic",
+      "description": "They judge choices against strongly held principles.",
+      "weight": 4,
+      "strategic_trait_affinities": {
+        "standard_bearer": 3,
+        "inspiring": 2
+      }
+    },
+    {
+      "id": "stern",
+      "name": "Stern",
+      "description": "They value discipline and expect others to meet clear standards.",
+      "weight": 5,
+      "strategic_trait_affinities": {
+        "disciplinarian": 5,
+        "drillmaster": 4
+      }
+    },
+    {
+      "id": "curious",
+      "name": "Curious",
+      "description": "They ask persistent questions and pursue unfamiliar ideas.",
+      "weight": 6,
+      "strategic_trait_affinities": {
+        "scholar": 5,
+        "arcane_savant": 4,
+        "occult_analyst": 3
+      }
+    },
+    {
+      "id": "wary",
+      "name": "Wary",
+      "description": "They assume danger is possible and prefer to verify before trusting.",
+      "weight": 6,
+      "strategic_trait_affinities": {
+        "warder": 2,
+        "keen_eyed": 3
+      }
+    },
+    {
+      "id": "bold",
+      "name": "Bold",
+      "description": "They act quickly when an opening appears and dislike hesitation.",
+      "weight": 5,
+      "strategic_trait_affinities": {
+        "aggressive": 4,
+        "relentless": 3
+      }
+    },
+    {
+      "id": "patient",
+      "name": "Patient",
+      "description": "They tolerate delays and prefer deliberate preparation.",
+      "weight": 6,
+      "strategic_trait_affinities": {
+        "meticulous": 3,
+        "ritualist": 2
+      }
+    },
+    {
+      "id": "cheerful",
+      "name": "Cheerful",
+      "description": "They use humor and optimism to keep difficult work moving.",
+      "weight": 5,
+      "strategic_trait_affinities": {
+        "charismatic": 3
+      }
+    },
+    {
+      "id": "gruff",
+      "name": "Gruff",
+      "description": "Their manner is blunt, practical, and rarely ornamental.",
+      "weight": 5,
+      "strategic_trait_affinities": {
+        "veteran": 3,
+        "stalwart": 2
+      }
+    },
+    {
+      "id": "ambitious",
+      "name": "Ambitious",
+      "description": "They actively seek influence, opportunity, and advancement.",
+      "weight": 5,
+      "strategic_trait_affinities": {
+        "opportunist": 5
+      }
+    },
+    {
+      "id": "dutiful",
+      "name": "Dutiful",
+      "description": "They put obligation and assigned responsibility ahead of comfort.",
+      "weight": 6,
+      "strategic_trait_affinities": {
+        "standard_bearer": 3,
+        "organizer": 2
+      }
+    },
+    {
+      "id": "compassionate",
+      "name": "Compassionate",
+      "description": "They notice hardship quickly and are inclined to help.",
+      "weight": 5,
+      "strategic_trait_affinities": {
+        "charismatic": 2,
+        "stalwart": 2
+      }
+    },
+    {
+      "id": "skeptical",
+      "name": "Skeptical",
+      "description": "They demand evidence and dislike claims that cannot be tested.",
+      "weight": 5,
+      "strategic_trait_affinities": {
+        "occult_analyst": 4,
+        "meticulous": 3
+      }
+    },
+    {
+      "id": "superstitious",
+      "name": "Superstitious",
+      "description": "They read signs, omens, and old customs into uncertain events.",
+      "weight": 3,
+      "strategic_trait_affinities": {
+        "ritualist": 3
+      }
+    },
+    {
+      "id": "methodical",
+      "name": "Methodical",
+      "description": "They break problems into ordered steps and keep careful records.",
+      "weight": 7,
+      "strategic_trait_affinities": {
+        "organizer": 4,
+        "meticulous": 5
+      }
+    },
+    {
+      "id": "restless",
+      "name": "Restless",
+      "description": "They prefer movement, new work, and changing horizons.",
+      "weight": 4,
+      "strategic_trait_affinities": {
+        "trailblazer": 4,
+        "pathfinder": 3
+      }
+    },
+    {
+      "id": "protective",
+      "name": "Protective",
+      "description": "They instinctively look after people and places under their care.",
+      "weight": 5,
+      "strategic_trait_affinities": {
+        "bulwark": 4,
+        "stalwart": 3
+      }
+    },
+    {
+      "id": "competitive",
+      "name": "Competitive",
+      "description": "They measure themselves against capable rivals and push for an edge.",
+      "weight": 4,
+      "strategic_trait_affinities": {
+        "duelist": 4,
+        "aggressive": 2
+      }
+    },
+    {
+      "id": "diplomatic",
+      "name": "Diplomatic",
+      "description": "They search for language that preserves cooperation without surrendering leverage.",
+      "weight": 5,
+      "strategic_trait_affinities": {
+        "diplomat": 6,
+        "charismatic": 3
+      }
+    },
+    {
+      "id": "secretive",
+      "name": "Secretive",
+      "description": "They compartmentalize information and dislike exposing unfinished plans.",
+      "weight": 4,
+      "strategic_trait_affinities": {
+        "elusive": 4,
+        "occult_analyst": 2
+      }
+    },
+    {
+      "id": "resourceful",
+      "name": "Resourceful",
+      "description": "They improvise effectively with whatever materials and people are available.",
+      "weight": 6,
+      "strategic_trait_affinities": {
+        "forager": 3,
+        "provident": 3
+      }
+    },
+    {
+      "id": "unyielding",
+      "name": "Unyielding",
+      "description": "They are difficult to intimidate and slow to abandon a chosen course.",
+      "weight": 4,
+      "strategic_trait_affinities": {
+        "iron_nerves": 5,
+        "relentless": 3
+      }
+    }
+  ]
+}

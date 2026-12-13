@@ -1,0 +1,18 @@
+{
+  "_comment": "Champions gaps step 5 (docs/research/CHAMPIONS_GAPS_PLAN.md): light loyalty for NPC councillors toward their ruler (the ruler has none). Each town takes stock every every_days (a seeded day per town): a rival tie with the ruler costs rival_base + strength / rival_per_strength, a friend tie gives friend, a sworn tie sworn; a month with no setback gives quiet_month up to quiet_ceiling. Setbacks (your raid won, an NPC battle lost) cost every councillor setback; losing an election or a succession costs passed_over. At the leaving threshold or below, a councillor acts with act_percent chance: defect to another town with a seat or offer to join you, weighted by the numbers below. All numbers are BALANCE PLACEHOLDERS.",
+  "every_days": 30,
+  "rival_base": 1,
+  "rival_per_strength": 20,
+  "friend": 2,
+  "sworn": 4,
+  "quiet_month": 1,
+  "quiet_ceiling": 60,
+  "setback": 2,
+  "passed_over": 5,
+  "act_percent": 25,
+  "defect_weight": 50,
+  "join_you_weight": 30,
+  "join_you_renown_per_weight": 100,
+  "join_you_renown_max_weight": 30,
+  "join_you_friend_weight": 40
+}

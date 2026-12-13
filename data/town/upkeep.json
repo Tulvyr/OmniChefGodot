@@ -1,0 +1,12 @@
+{
+  "tick_minutes": 1440,
+  "population_food_per_day": 1,
+  "sustained_shortage_after_minutes": 1440,
+  "severe_shortage_after_minutes": 4320,
+  "sustained_production_percent": 75,
+  "severe_production_percent": 50,
+  "sustained_military_percent": 90,
+  "severe_military_percent": 75,
+  "advanced_unit_unpaid_military_percent": 75,
+  "severe_population_loss_per_tick": 1
+}

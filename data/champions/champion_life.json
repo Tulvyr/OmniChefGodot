@@ -1,0 +1,87 @@
+{
+  "_comment": "Champions Phase 0 (docs/research/CHAMPIONS_PLAN.md). Every number here is a BALANCE PLACEHOLDER.",
+  "personalities": [
+    {"id": "ambitious", "name": "Ambitious", "description": "Wants rank, renown and a town of their own."},
+    {"id": "loyal", "name": "Loyal", "description": "Slow to warm, slower to leave."},
+    {"id": "cautious", "name": "Cautious", "description": "Weighs every risk; dislikes reckless orders."},
+    {"id": "reckless", "name": "Reckless", "description": "Charges first and counts the cost later."},
+    {"id": "pragmatic", "name": "Pragmatic", "description": "Follows whoever pays and wins."},
+    {"id": "zealous", "name": "Zealous", "description": "Driven by a cause bigger than any ruler."},
+    {"id": "greedy", "name": "Greedy", "description": "Loyalty is measured in coin."},
+    {"id": "honorable", "name": "Honorable", "description": "Keeps their word and expects the same."}
+  ],
+  "loyalty": {
+    "default": 60,
+    "high_threshold": 70,
+    "leaving_threshold": 20,
+    "_summoned": "Gaps step 2: a summoned Champion's loyalty gains are scaled by summoned_gain_percent and its losses by summoned_loss_percent (rounded down, but a loss is never under 1).",
+    "summoned_gain_percent": 200,
+    "summoned_loss_percent": 50
+  },
+  "wages": {
+    "_comment": "Daily wage in copper: base for the Champion's quality plus per_level for each level after the first.",
+    "per_level_copper": 100,
+    "base_copper_by_quality": {
+      "common": 1000,
+      "uncommon": 1500,
+      "rare": 2500,
+      "epic": 4000,
+      "exotic": 6000,
+      "pearlescent": 8500,
+      "legendary": 12000,
+      "artifact": 16000,
+      "mythic": 21000,
+      "transcendent": 27000,
+      "divine": 35000
+    }
+  },
+  "practice": {
+    "_comment": "Use-based growth counters per strategic rating; each is capped.",
+    "cap_per_rating": 100
+  },
+  "chronicle": {
+    "ordinary_keep": 30,
+    "kinds": [
+      "recruited",
+      "joined",
+      "mission",
+      "battle",
+      "duty",
+      "wounded",
+      "captured",
+      "released",
+      "tie",
+      "level",
+      "status",
+      "note",
+      "feat",
+      "trait",
+      "flaw",
+      "death",
+      "legend",
+      "ransomed",
+      "rescued",
+      "turned",
+      "conquest"
+    ]
+  },
+  "ties": {
+    "_comment": "max_per_champion counts ties of that kind on one Champion. Mentor counts each direction (one mentor, one student).",
+    "kinds": {
+      "rival": {"max_per_champion": 3, "directed": false},
+      "friend": {"max_per_champion": 5, "directed": false},
+      "mentor": {"max_per_champion": 1, "directed": true},
+      "sworn": {"max_per_champion": 1, "directed": false}
+    },
+    "strength_min": 1,
+    "strength_max": 100,
+    "default_strength": 25
+  },
+  "duty_experience": {
+    "_comment": "Character XP awarded for city duties (the Champion's one shared level).",
+    "mission_success": 120,
+    "mission_failure": 40,
+    "command_day": 10,
+    "governing_day": 10
+  }
+}

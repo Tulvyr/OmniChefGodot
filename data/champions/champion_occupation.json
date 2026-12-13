@@ -1,0 +1,17 @@
+{
+  "_note": "Champions gaps step 6: occupation policies and joiners' former homes. Every number is a BALANCE PLACEHOLDER.",
+  "policies": {
+    "_note": "resistance_per_day: extra resistance lost each day (negative = kept). join_percent: added to that town's join odds. refuser_weights: added to the refuser fate weights (never under 0). plunder_copper_per_town_level: coin taken each day. relation_drop: lost with that town every relation_every_days.",
+    "lenient": {"resistance_per_day": -3, "join_percent": 15, "refuser_weights": {"stay": 20, "free": -10, "flee": -10},
+                "plunder_copper_per_town_level": 0, "relation_drop": 0},
+    "standard": {"resistance_per_day": 0, "join_percent": 0, "refuser_weights": {},
+                 "plunder_copper_per_town_level": 0, "relation_drop": 0},
+    "harsh": {"resistance_per_day": 3, "join_percent": -20, "refuser_weights": {"stay": -20, "free": 10, "flee": 10},
+              "plunder_copper_per_town_level": 500, "relation_drop": 5}
+  },
+  "relation_every_days": 30,
+  "former_home": {
+    "defect_weight": 50,
+    "raid_loyalty": 3
+  }
+}

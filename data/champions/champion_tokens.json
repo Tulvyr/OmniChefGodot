@@ -1,0 +1,8 @@
+{
+  "_comment": "Champions gaps step 2 (docs/research/CHAMPIONS_GAPS_PLAN.md). Every number here is a BALANCE PLACEHOLDER.",
+  "keeper": {
+    "_comment": "While a building token's Champion serves at home, their building makes production_percent more of what it produces and counts quality_tiers higher for processing and crafting.",
+    "production_percent": 10,
+    "quality_tiers": 1
+  }
+}

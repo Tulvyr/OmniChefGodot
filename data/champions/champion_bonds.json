@@ -1,0 +1,61 @@
+{
+  "_comment": "Champions Phase 3 (Ties). All numbers are BALANCE PLACEHOLDERS. Events add affinity between two people with no tie yet (positive toward friends, negative toward rivals); at +/-threshold a tie forms. Events on an existing tie add to (same direction) or take from (opposite direction) its strength; a tie at 0 strength ends. Personality multiplies points in its direction. Every fade period affinity drifts back by decay_per_fade, friend/rival ties lose fade.amount, and NPC councils warm (council_fellowship) or, for an Ambitious member and their ruler, sour (council_ambition).",
+  "affinity": {
+    "threshold": 20,
+    "decay_per_fade": 1,
+    "new_tie_strength": 25
+  },
+  "events": {
+    "team_success": 6,
+    "team_failure": 3,
+    "adventure_victory": 6,
+    "adventure_setback": 3,
+    "raid_rivalry": 8,
+    "capture_rivalry": 15,
+    "dispute_rivalry": 40,
+    "council_fellowship": 3,
+    "council_ambition": 4
+  },
+  "personality_percent": {
+    "loyal": {"friend": 50},
+    "honorable": {"friend": 25},
+    "pragmatic": {"friend": 0},
+    "ambitious": {"rival": 50},
+    "reckless": {"rival": 25},
+    "zealous": {"rival": 25},
+    "greedy": {"rival": 25},
+    "cautious": {"friend": 25}
+  },
+  "fade": {
+    "every_days": 10,
+    "amount": 1,
+    "kinds": ["friend", "rival"]
+  },
+  "team": {
+    "friend_rating": 2,
+    "sworn_rating": 5,
+    "mentor_rating": 1,
+    "rival_rating": -3,
+    "rival_refuses_at_strength": 60
+  },
+  "loyalty": {
+    "together_daily": 1,
+    "together_ceiling": 80,
+    "friend_harmed": 5,
+    "sworn_harmed": 15
+  },
+  "sworn": {
+    "min_friend_strength": 60
+  },
+  "mentoring": {
+    "base_xp_per_day": 30,
+    "xp_per_level_gap": 5,
+    "trait_every_days": 30
+  },
+  "succession_percent": {
+    "friend": 10,
+    "sworn": 25,
+    "mentor": 10,
+    "rival": -15
+  }
+}

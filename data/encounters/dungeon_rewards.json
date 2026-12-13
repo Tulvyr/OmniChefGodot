@@ -1,0 +1,2461 @@
+{
+  "profiles": [
+    {
+      "id": "common_flooded_mine",
+      "quality": "Common",
+      "theme": "flooded_mine",
+      "first_clear_rewards": {
+        "iron_ore": 40,
+        "iron_ingot": 60,
+        "spirit_grit": 10,
+        "rich_loam": 5
+      },
+      "repeat_rewards": {
+        "iron_ore": 12,
+        "iron_ingot": 8,
+        "spirit_grit": 3,
+        "rich_loam": 1
+      }
+    },
+    {
+      "id": "uncommon_cobalt_warren",
+      "quality": "Uncommon",
+      "theme": "cobalt_warren",
+      "first_clear_rewards": {
+        "cobalt_ore": 60,
+        "cedar_logs": 40,
+        "cobalt_ingot": 60,
+        "spirit_pebble": 10,
+        "black_earth": 5
+      },
+      "repeat_rewards": {
+        "cobalt_ore": 15,
+        "cedar_logs": 10,
+        "cobalt_ingot": 8,
+        "spirit_pebble": 3,
+        "black_earth": 1
+      }
+    },
+    {
+      "id": "rare_mithril_vault",
+      "quality": "Rare",
+      "theme": "ancient_forge",
+      "first_clear_rewards": {
+        "mithril_ore": 40,
+        "mithril_ingot": 60,
+        "spirit_stone": 10,
+        "spirit_soil": 5
+      },
+      "repeat_rewards": {
+        "mithril_ore": 12,
+        "mithril_ingot": 8,
+        "spirit_stone": 3,
+        "spirit_soil": 1
+      }
+    },
+    {
+      "id": "epic_obsidian_halls",
+      "quality": "Epic",
+      "theme": "obsidian_halls",
+      "first_clear_rewards": {
+        "adamantite_ore": 60,
+        "obsidian_blocks": 40,
+        "adamantite_ingot": 60,
+        "spirit_jade": 10,
+        "ley_loam": 5
+      },
+      "repeat_rewards": {
+        "adamantite_ore": 15,
+        "obsidian_blocks": 10,
+        "adamantite_ingot": 8,
+        "spirit_jade": 3,
+        "ley_loam": 1
+      }
+    },
+    {
+      "id": "exotic_aether_spire",
+      "quality": "Exotic",
+      "theme": "aether_spire",
+      "first_clear_rewards": {
+        "orichalcum_ore": 60,
+        "aether_crystal_raw": 40,
+        "orichalcum_ingot": 60,
+        "spirit_crystal": 10,
+        "star_loam": 5
+      },
+      "repeat_rewards": {
+        "orichalcum_ore": 15,
+        "aether_crystal_raw": 10,
+        "orichalcum_ingot": 8,
+        "spirit_crystal": 3,
+        "star_loam": 1
+      }
+    },
+    {
+      "id": "pearlescent_pearl_grotto",
+      "quality": "Pearlescent",
+      "theme": "pearl_grotto",
+      "first_clear_rewards": {
+        "pearlstone_nodules": 40,
+        "pearlstone_blocks": 100,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "pearlstone_nodules": 12,
+        "pearlstone_blocks": 30,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "legendary_dragon_vault",
+      "quality": "Legendary",
+      "theme": "dragon_forge",
+      "first_clear_rewards": {
+        "dragonsteel_ore": 40,
+        "dragonsteel_ingot": 100,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "dragonsteel_ore": 12,
+        "dragonsteel_ingot": 30,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "artifact_sealed_reliquary",
+      "quality": "Artifact",
+      "theme": "sealed_reliquary",
+      "first_clear_rewards": {
+        "relicwood_logs": 40,
+        "relicwood_lumber": 100,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "relicwood_logs": 12,
+        "relicwood_lumber": 30,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "mythic_worldheart_sanctum",
+      "quality": "Mythic",
+      "theme": "worldheart",
+      "first_clear_rewards": {
+        "worldheart_shard": 30,
+        "worldheart_core": 100,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "worldheart_shard": 9,
+        "worldheart_core": 30,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_skyfall_crater",
+      "quality": "Transcendent",
+      "theme": "skyfall_crater",
+      "first_clear_rewards": {
+        "celestium_ore": 30,
+        "celestium_ingot": 100,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "celestium_ore": 9,
+        "celestium_ingot": 30,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "divine_godspark_sanctum",
+      "quality": "Divine",
+      "theme": "godspark_sanctum",
+      "first_clear_rewards": {
+        "godspark_shard": 30,
+        "godspark_core": 100,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "godspark_shard": 9,
+        "godspark_core": 30,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "pearlescent_temperate_grove",
+      "quality": "Pearlescent",
+      "theme": "temperate_grove",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "mistwillow_logs": 20,
+        "mistwillow_lumber": 40,
+        "dreamlotus_herbs": 20,
+        "dreamlotus_extract": 40,
+        "dreamsilk_fiber": 20,
+        "dreamsilk_cloth": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "mistwillow_logs": 6,
+        "mistwillow_lumber": 12,
+        "dreamlotus_herbs": 6,
+        "dreamlotus_extract": 12,
+        "dreamsilk_fiber": 6,
+        "dreamsilk_cloth": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "pearlescent_temperate_forge",
+      "quality": "Pearlescent",
+      "theme": "temperate_forge",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "nacresteel_ore": 20,
+        "nacresteel_ingot": 40,
+        "pearlstone_nodules": 20,
+        "pearlstone_blocks": 40,
+        "nacreclay_raw": 20,
+        "nacreclay_ceramic": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "nacresteel_ore": 6,
+        "nacresteel_ingot": 12,
+        "pearlstone_nodules": 6,
+        "pearlstone_blocks": 12,
+        "nacreclay_raw": 6,
+        "nacreclay_ceramic": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "pearlescent_temperate_vault",
+      "quality": "Pearlescent",
+      "theme": "temperate_vault",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "prismshard_raw": 20,
+        "prismshard_cut": 40,
+        "mermaids_tear_rough": 20,
+        "mermaids_tear_cut": 40,
+        "nacre_glue_raw": 20,
+        "nacre_glue_refined": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "prismshard_raw": 6,
+        "prismshard_cut": 12,
+        "mermaids_tear_rough": 6,
+        "mermaids_tear_cut": 12,
+        "nacre_glue_raw": 6,
+        "nacre_glue_refined": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "pearlescent_temperate_den",
+      "quality": "Pearlescent",
+      "theme": "temperate_den",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "dewgrain_crop": 20,
+        "dewgrain_flour": 40,
+        "moonfox_pelts": 20,
+        "moonfox_leather": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "dewgrain_crop": 6,
+        "dewgrain_flour": 12,
+        "moonfox_pelts": 6,
+        "moonfox_leather": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "pearlescent_upland_grove",
+      "quality": "Pearlescent",
+      "theme": "upland_grove",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "thunderoak_logs": 20,
+        "thunderoak_lumber": 40,
+        "stormbloom_herbs": 20,
+        "stormbloom_extract": 40,
+        "rimesilk_fiber": 20,
+        "rimesilk_cloth": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "thunderoak_logs": 6,
+        "thunderoak_lumber": 12,
+        "stormbloom_herbs": 6,
+        "stormbloom_extract": 12,
+        "rimesilk_fiber": 6,
+        "rimesilk_cloth": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "pearlescent_upland_forge",
+      "quality": "Pearlescent",
+      "theme": "upland_forge",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "thunderiron_ore": 20,
+        "thunderiron_ingot": 40,
+        "moonmarble_blocks": 20,
+        "moonmarble_masonry": 40,
+        "glacierclay_raw": 20,
+        "glacierclay_ceramic": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "thunderiron_ore": 6,
+        "thunderiron_ingot": 12,
+        "moonmarble_blocks": 6,
+        "moonmarble_masonry": 12,
+        "glacierclay_raw": 6,
+        "glacierclay_ceramic": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "pearlescent_upland_vault",
+      "quality": "Pearlescent",
+      "theme": "upland_vault",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "frostprism_raw": 20,
+        "frostprism_cut": 40,
+        "ice_diamond_rough": 20,
+        "ice_diamond_cut": 40,
+        "glacier_lime_raw": 20,
+        "glacier_lime_refined": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "frostprism_raw": 6,
+        "frostprism_cut": 12,
+        "ice_diamond_rough": 6,
+        "ice_diamond_cut": 12,
+        "glacier_lime_raw": 6,
+        "glacier_lime_refined": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "pearlescent_upland_den",
+      "quality": "Pearlescent",
+      "theme": "upland_den",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "thundercorn_crop": 20,
+        "thundercorn_flour": 40,
+        "stormwolf_pelts": 20,
+        "stormwolf_leather": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "thundercorn_crop": 6,
+        "thundercorn_flour": 12,
+        "stormwolf_pelts": 6,
+        "stormwolf_leather": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "pearlescent_wild_grove",
+      "quality": "Pearlescent",
+      "theme": "wild_grove",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "ghostwood_logs": 20,
+        "ghostwood_lumber": 40,
+        "ghost_orchid_herbs": 20,
+        "ghost_orchid_extract": 40,
+        "wraithsilk_fiber": 20,
+        "wraithsilk_cloth": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "ghostwood_logs": 6,
+        "ghostwood_lumber": 12,
+        "ghost_orchid_herbs": 6,
+        "ghost_orchid_extract": 12,
+        "wraithsilk_fiber": 6,
+        "wraithsilk_cloth": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "pearlescent_wild_forge",
+      "quality": "Pearlescent",
+      "theme": "wild_forge",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "ghostsilver_ore": 20,
+        "ghostsilver_ingot": 40,
+        "wraithstone_blocks": 20,
+        "wraithstone_masonry": 40,
+        "soulclay_raw": 20,
+        "soulclay_ceramic": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "ghostsilver_ore": 6,
+        "ghostsilver_ingot": 12,
+        "wraithstone_blocks": 6,
+        "wraithstone_masonry": 12,
+        "soulclay_raw": 6,
+        "soulclay_ceramic": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "pearlescent_wild_vault",
+      "quality": "Pearlescent",
+      "theme": "wild_vault",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "soulcrystal_raw": 20,
+        "soulcrystal_cut": 40,
+        "spirit_opal_rough": 20,
+        "spirit_opal_cut": 40,
+        "ghost_resin_raw": 20,
+        "ghost_resin_refined": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "soulcrystal_raw": 6,
+        "soulcrystal_cut": 12,
+        "spirit_opal_rough": 6,
+        "spirit_opal_cut": 12,
+        "ghost_resin_raw": 6,
+        "ghost_resin_refined": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "pearlescent_wild_den",
+      "quality": "Pearlescent",
+      "theme": "wild_den",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "dreamwheat_crop": 20,
+        "dreamwheat_flour": 40,
+        "nightmare_pelts": 20,
+        "nightmare_leather": 40,
+        "spirit_pearl": 10,
+        "nacre_silt": 5
+      },
+      "repeat_rewards": {
+        "dreamwheat_crop": 6,
+        "dreamwheat_flour": 12,
+        "nightmare_pelts": 6,
+        "nightmare_leather": 12,
+        "spirit_pearl": 3,
+        "nacre_silt": 1
+      }
+    },
+    {
+      "id": "legendary_temperate_grove",
+      "quality": "Legendary",
+      "theme": "temperate_grove",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "solwood_logs": 20,
+        "solwood_lumber": 40,
+        "purple_cloud_lily_herbs": 20,
+        "purple_cloud_lily_extract": 40,
+        "sunsilk_fiber": 20,
+        "sunsilk_cloth": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "solwood_logs": 6,
+        "solwood_lumber": 12,
+        "purple_cloud_lily_herbs": 6,
+        "purple_cloud_lily_extract": 12,
+        "sunsilk_fiber": 6,
+        "sunsilk_cloth": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "legendary_temperate_forge",
+      "quality": "Legendary",
+      "theme": "temperate_forge",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "brightsteel_ore": 20,
+        "brightsteel_ingot": 40,
+        "sunmarble_blocks": 20,
+        "sunmarble_masonry": 40,
+        "sunclay_raw": 20,
+        "sunclay_ceramic": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "brightsteel_ore": 6,
+        "brightsteel_ingot": 12,
+        "sunmarble_blocks": 6,
+        "sunmarble_masonry": 12,
+        "sunclay_raw": 6,
+        "sunclay_ceramic": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "legendary_temperate_vault",
+      "quality": "Legendary",
+      "theme": "temperate_vault",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "dawnheart_raw": 20,
+        "dawnheart_cut": 40,
+        "dragon_pearl_rough": 20,
+        "dragon_pearl_cut": 40,
+        "goldresin_raw": 20,
+        "goldresin_refined": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "dawnheart_raw": 6,
+        "dawnheart_cut": 12,
+        "dragon_pearl_rough": 6,
+        "dragon_pearl_cut": 12,
+        "goldresin_raw": 6,
+        "goldresin_refined": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "legendary_temperate_den",
+      "quality": "Legendary",
+      "theme": "temperate_den",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "lifegrain_crop": 20,
+        "lifegrain_flour": 40,
+        "leviathan_pelts": 20,
+        "leviathan_leather": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "lifegrain_crop": 6,
+        "lifegrain_flour": 12,
+        "leviathan_pelts": 6,
+        "leviathan_leather": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "legendary_upland_grove",
+      "quality": "Legendary",
+      "theme": "upland_grove",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "wyrmwood_logs": 20,
+        "wyrmwood_lumber": 40,
+        "snow_ginseng_herbs": 20,
+        "snow_ginseng_extract": 40,
+        "giantwool_fiber": 20,
+        "giantwool_cloth": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "wyrmwood_logs": 6,
+        "wyrmwood_lumber": 12,
+        "snow_ginseng_herbs": 6,
+        "snow_ginseng_extract": 12,
+        "giantwool_fiber": 6,
+        "giantwool_cloth": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "legendary_upland_forge",
+      "quality": "Legendary",
+      "theme": "upland_forge",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "titanite_ore": 20,
+        "titanite_ingot": 40,
+        "titanstone_blocks": 20,
+        "titanstone_masonry": 40,
+        "titanclay_raw": 20,
+        "titanclay_ceramic": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "titanite_ore": 6,
+        "titanite_ingot": 12,
+        "titanstone_blocks": 6,
+        "titanstone_masonry": 12,
+        "titanclay_raw": 6,
+        "titanclay_ceramic": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "legendary_upland_vault",
+      "quality": "Legendary",
+      "theme": "upland_vault",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "stormheart_raw": 20,
+        "stormheart_cut": 40,
+        "kunlun_jade_rough": 20,
+        "kunlun_jade_cut": 40,
+        "titan_mortar_raw": 20,
+        "titan_mortar_refined": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "stormheart_raw": 6,
+        "stormheart_cut": 12,
+        "kunlun_jade_rough": 6,
+        "kunlun_jade_cut": 12,
+        "titan_mortar_raw": 6,
+        "titan_mortar_refined": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "legendary_upland_den",
+      "quality": "Legendary",
+      "theme": "upland_den",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "titanwheat_crop": 20,
+        "titanwheat_flour": 40,
+        "behemoth_pelts": 20,
+        "behemoth_leather": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "titanwheat_crop": 6,
+        "titanwheat_flour": 12,
+        "behemoth_pelts": 6,
+        "behemoth_leather": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "legendary_wild_grove",
+      "quality": "Legendary",
+      "theme": "wild_grove",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "shadowyew_logs": 20,
+        "shadowyew_lumber": 40,
+        "phoenix_flower_herbs": 20,
+        "phoenix_flower_extract": 40,
+        "dragonsilk_fiber": 20,
+        "dragonsilk_cloth": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "shadowyew_logs": 6,
+        "shadowyew_lumber": 12,
+        "phoenix_flower_herbs": 6,
+        "phoenix_flower_extract": 12,
+        "dragonsilk_fiber": 6,
+        "dragonsilk_cloth": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "legendary_wild_forge",
+      "quality": "Legendary",
+      "theme": "wild_forge",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "dragonsteel_ore": 20,
+        "dragonsteel_ingot": 40,
+        "wyrmstone_blocks": 20,
+        "wyrmstone_masonry": 40,
+        "dragonclay_raw": 20,
+        "dragonclay_ceramic": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "dragonsteel_ore": 6,
+        "dragonsteel_ingot": 12,
+        "wyrmstone_blocks": 6,
+        "wyrmstone_masonry": 12,
+        "dragonclay_raw": 6,
+        "dragonclay_ceramic": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "legendary_wild_vault",
+      "quality": "Legendary",
+      "theme": "wild_vault",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "dragonheart_raw": 20,
+        "dragonheart_cut": 40,
+        "phoenix_ruby_rough": 20,
+        "phoenix_ruby_cut": 40,
+        "drake_pitch_raw": 20,
+        "drake_pitch_refined": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "dragonheart_raw": 6,
+        "dragonheart_cut": 12,
+        "phoenix_ruby_rough": 6,
+        "phoenix_ruby_cut": 12,
+        "drake_pitch_raw": 6,
+        "drake_pitch_refined": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "legendary_wild_den",
+      "quality": "Legendary",
+      "theme": "wild_den",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "phoenix_millet_crop": 20,
+        "phoenix_millet_flour": 40,
+        "drake_pelts": 20,
+        "drake_leather": 40,
+        "spirit_marrow": 10,
+        "dragon_loam": 5
+      },
+      "repeat_rewards": {
+        "phoenix_millet_crop": 6,
+        "phoenix_millet_flour": 12,
+        "drake_pelts": 6,
+        "drake_leather": 12,
+        "spirit_marrow": 3,
+        "dragon_loam": 1
+      }
+    },
+    {
+      "id": "artifact_temperate_grove",
+      "quality": "Artifact",
+      "theme": "temperate_grove",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "elderroot_logs": 20,
+        "elderroot_lumber": 40,
+        "ancient_fleeceflower_herbs": 20,
+        "ancient_fleeceflower_extract": 40,
+        "fatesilk_fiber": 20,
+        "fatesilk_cloth": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "elderroot_logs": 6,
+        "elderroot_lumber": 12,
+        "ancient_fleeceflower_herbs": 6,
+        "ancient_fleeceflower_extract": 12,
+        "fatesilk_fiber": 6,
+        "fatesilk_cloth": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "artifact_temperate_forge",
+      "quality": "Artifact",
+      "theme": "temperate_forge",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "runesilver_ore": 20,
+        "runesilver_ingot": 40,
+        "templestone_blocks": 20,
+        "templestone_masonry": 40,
+        "templeclay_raw": 20,
+        "templeclay_ceramic": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "runesilver_ore": 6,
+        "runesilver_ingot": 12,
+        "templestone_blocks": 6,
+        "templestone_masonry": 12,
+        "templeclay_raw": 6,
+        "templeclay_ceramic": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "artifact_temperate_vault",
+      "quality": "Artifact",
+      "theme": "temperate_vault",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "memory_crystal_raw": 20,
+        "memory_crystal_cut": 40,
+        "abyssal_pearl_rough": 20,
+        "abyssal_pearl_cut": 40,
+        "temple_lime_raw": 20,
+        "temple_lime_refined": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "memory_crystal_raw": 6,
+        "memory_crystal_cut": 12,
+        "abyssal_pearl_rough": 6,
+        "abyssal_pearl_cut": 12,
+        "temple_lime_raw": 6,
+        "temple_lime_refined": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "artifact_temperate_den",
+      "quality": "Artifact",
+      "theme": "temperate_den",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "ancestor_rice_crop": 20,
+        "ancestor_rice_flour": 40,
+        "qilin_pelts": 20,
+        "qilin_leather": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "ancestor_rice_crop": 6,
+        "ancestor_rice_flour": 12,
+        "qilin_pelts": 6,
+        "qilin_leather": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "artifact_upland_grove",
+      "quality": "Artifact",
+      "theme": "upland_grove",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "titanpine_logs": 20,
+        "titanpine_lumber": 40,
+        "runeleaf_herbs": 20,
+        "runeleaf_extract": 40,
+        "runewool_fiber": 20,
+        "runewool_cloth": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "titanpine_logs": 6,
+        "titanpine_lumber": 12,
+        "runeleaf_herbs": 6,
+        "runeleaf_extract": 12,
+        "runewool_fiber": 6,
+        "runewool_cloth": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "artifact_upland_forge",
+      "quality": "Artifact",
+      "theme": "upland_forge",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "giantiron_ore": 20,
+        "giantiron_ingot": 40,
+        "runestone_blocks": 20,
+        "runestone_masonry": 40,
+        "runeclay_raw": 20,
+        "runeclay_ceramic": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "giantiron_ore": 6,
+        "giantiron_ingot": 12,
+        "runestone_blocks": 6,
+        "runestone_masonry": 12,
+        "runeclay_raw": 6,
+        "runeclay_ceramic": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "artifact_upland_vault",
+      "quality": "Artifact",
+      "theme": "upland_vault",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "runecrystal_raw": 20,
+        "runecrystal_cut": 40,
+        "emperor_jade_rough": 20,
+        "emperor_jade_cut": 40,
+        "rune_mortar_raw": 20,
+        "rune_mortar_refined": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "runecrystal_raw": 6,
+        "runecrystal_cut": 12,
+        "emperor_jade_rough": 6,
+        "emperor_jade_cut": 12,
+        "rune_mortar_raw": 6,
+        "rune_mortar_refined": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "artifact_upland_den",
+      "quality": "Artifact",
+      "theme": "upland_den",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "runewheat_crop": 20,
+        "runewheat_flour": 40,
+        "mammoth_pelts": 20,
+        "mammoth_leather": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "runewheat_crop": 6,
+        "runewheat_flour": 12,
+        "mammoth_pelts": 6,
+        "mammoth_leather": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "artifact_wild_grove",
+      "quality": "Artifact",
+      "theme": "wild_grove",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "relicwood_logs": 20,
+        "relicwood_lumber": 40,
+        "elder_lotus_herbs": 20,
+        "elder_lotus_extract": 40,
+        "elderweb_fiber": 20,
+        "elderweb_cloth": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "relicwood_logs": 6,
+        "relicwood_lumber": 12,
+        "elder_lotus_herbs": 6,
+        "elder_lotus_extract": 12,
+        "elderweb_fiber": 6,
+        "elderweb_cloth": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "artifact_wild_forge",
+      "quality": "Artifact",
+      "theme": "wild_forge",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "hihiirokane_ore": 20,
+        "hihiirokane_ingot": 40,
+        "elderstone_blocks": 20,
+        "elderstone_masonry": 40,
+        "golemclay_raw": 20,
+        "golemclay_ceramic": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "hihiirokane_ore": 6,
+        "hihiirokane_ingot": 12,
+        "elderstone_blocks": 6,
+        "elderstone_masonry": 12,
+        "golemclay_raw": 6,
+        "golemclay_ceramic": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "artifact_wild_vault",
+      "quality": "Artifact",
+      "theme": "wild_vault",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "ancestral_crystal_raw": 20,
+        "ancestral_crystal_cut": 40,
+        "primeval_amber_rough": 20,
+        "primeval_amber_cut": 40,
+        "fossil_resin_raw": 20,
+        "fossil_resin_refined": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "ancestral_crystal_raw": 6,
+        "ancestral_crystal_cut": 12,
+        "primeval_amber_rough": 6,
+        "primeval_amber_cut": 12,
+        "fossil_resin_raw": 6,
+        "fossil_resin_refined": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "artifact_wild_den",
+      "quality": "Artifact",
+      "theme": "wild_den",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "firstseed_crop": 20,
+        "firstseed_flour": 40,
+        "nemean_lion_pelts": 20,
+        "nemean_lion_leather": 40,
+        "elder_spirit_stone": 10,
+        "ancestral_earth": 5,
+        "relic_shard": 5
+      },
+      "repeat_rewards": {
+        "firstseed_crop": 6,
+        "firstseed_flour": 12,
+        "nemean_lion_pelts": 6,
+        "nemean_lion_leather": 12,
+        "elder_spirit_stone": 3,
+        "ancestral_earth": 1,
+        "relic_shard": 1
+      }
+    },
+    {
+      "id": "mythic_temperate_grove",
+      "quality": "Mythic",
+      "theme": "temperate_grove",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "moon_cassia_logs": 20,
+        "moon_cassia_lumber": 40,
+        "immortal_peach_herbs": 20,
+        "immortal_peach_extract": 40,
+        "cloudsilk_fiber": 20,
+        "cloudsilk_cloth": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "moon_cassia_logs": 6,
+        "moon_cassia_lumber": 12,
+        "immortal_peach_herbs": 6,
+        "immortal_peach_extract": 12,
+        "cloudsilk_fiber": 6,
+        "cloudsilk_cloth": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "mythic_temperate_forge",
+      "quality": "Mythic",
+      "theme": "temperate_forge",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "leviathan_gold_ore": 20,
+        "leviathan_gold_ingot": 40,
+        "abyssite_blocks": 20,
+        "abyssite_masonry": 40,
+        "abyssal_clay_raw": 20,
+        "abyssal_clay_ceramic": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "leviathan_gold_ore": 6,
+        "leviathan_gold_ingot": 12,
+        "abyssite_blocks": 6,
+        "abyssite_masonry": 12,
+        "abyssal_clay_raw": 6,
+        "abyssal_clay_ceramic": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "mythic_temperate_vault",
+      "quality": "Mythic",
+      "theme": "temperate_vault",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "tideheart_raw": 20,
+        "tideheart_cut": 40,
+        "nightshine_pearl_rough": 20,
+        "nightshine_pearl_cut": 40,
+        "mermaid_wax_raw": 20,
+        "mermaid_wax_refined": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "tideheart_raw": 6,
+        "tideheart_cut": 12,
+        "nightshine_pearl_rough": 6,
+        "nightshine_pearl_cut": 12,
+        "mermaid_wax_raw": 6,
+        "mermaid_wax_refined": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "mythic_temperate_den",
+      "quality": "Mythic",
+      "theme": "temperate_den",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "jade_rice_crop": 20,
+        "jade_rice_flour": 40,
+        "tidewyrm_pelts": 20,
+        "tidewyrm_leather": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "jade_rice_crop": 6,
+        "jade_rice_flour": 12,
+        "tidewyrm_pelts": 6,
+        "tidewyrm_leather": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "mythic_upland_grove",
+      "quality": "Mythic",
+      "theme": "upland_grove",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "skyspire_logs": 20,
+        "skyspire_lumber": 40,
+        "cloud_ginseng_herbs": 20,
+        "cloud_ginseng_extract": 40,
+        "skywool_fiber": 20,
+        "skywool_cloth": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "skyspire_logs": 6,
+        "skyspire_lumber": 12,
+        "cloud_ginseng_herbs": 6,
+        "cloud_ginseng_extract": 12,
+        "skywool_fiber": 6,
+        "skywool_cloth": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "mythic_upland_forge",
+      "quality": "Mythic",
+      "theme": "upland_forge",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "skyiron_ore": 20,
+        "skyiron_ingot": 40,
+        "skystone_blocks": 20,
+        "skystone_masonry": 40,
+        "skyclay_raw": 20,
+        "skyclay_ceramic": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "skyiron_ore": 6,
+        "skyiron_ingot": 12,
+        "skystone_blocks": 6,
+        "skystone_masonry": 12,
+        "skyclay_raw": 6,
+        "skyclay_ceramic": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "mythic_upland_vault",
+      "quality": "Mythic",
+      "theme": "upland_vault",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "skyheart_raw": 20,
+        "skyheart_cut": 40,
+        "thunder_jade_rough": 20,
+        "thunder_jade_cut": 40,
+        "skypitch_raw": 20,
+        "skypitch_refined": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "skyheart_raw": 6,
+        "skyheart_cut": 12,
+        "thunder_jade_rough": 6,
+        "thunder_jade_cut": 12,
+        "skypitch_raw": 6,
+        "skypitch_refined": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "mythic_upland_den",
+      "quality": "Mythic",
+      "theme": "upland_den",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "cloudbarley_crop": 20,
+        "cloudbarley_flour": 40,
+        "thunderbeast_pelts": 20,
+        "thunderbeast_leather": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "cloudbarley_crop": 6,
+        "cloudbarley_flour": 12,
+        "thunderbeast_pelts": 6,
+        "thunderbeast_leather": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "mythic_wild_grove",
+      "quality": "Mythic",
+      "theme": "wild_grove",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "phoenixwood_logs": 20,
+        "phoenixwood_lumber": 40,
+        "worldroot_herbs": 20,
+        "worldroot_extract": 40,
+        "worldweb_fiber": 20,
+        "worldweb_cloth": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "phoenixwood_logs": 6,
+        "phoenixwood_lumber": 12,
+        "worldroot_herbs": 6,
+        "worldroot_extract": 12,
+        "worldweb_fiber": 6,
+        "worldweb_cloth": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "mythic_wild_forge",
+      "quality": "Mythic",
+      "theme": "wild_forge",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "starfall_iron_ore": 20,
+        "starfall_iron_ingot": 40,
+        "starstone_blocks": 20,
+        "starstone_masonry": 40,
+        "firstclay_raw": 20,
+        "firstclay_ceramic": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "starfall_iron_ore": 6,
+        "starfall_iron_ingot": 12,
+        "starstone_blocks": 6,
+        "starstone_masonry": 12,
+        "firstclay_raw": 6,
+        "firstclay_ceramic": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "mythic_wild_vault",
+      "quality": "Mythic",
+      "theme": "wild_vault",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "worldheart_shard": 20,
+        "worldheart_cut": 40,
+        "philosophers_stone_rough": 20,
+        "philosophers_stone_cut": 40,
+        "worldsap_raw": 20,
+        "worldsap_refined": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "worldheart_shard": 6,
+        "worldheart_cut": 12,
+        "philosophers_stone_rough": 6,
+        "philosophers_stone_cut": 12,
+        "worldsap_raw": 6,
+        "worldsap_refined": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "mythic_wild_den",
+      "quality": "Mythic",
+      "theme": "wild_den",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "nectarseed_crop": 20,
+        "nectarseed_flour": 40,
+        "nine_tailed_fox_pelts": 20,
+        "nine_tailed_fox_leather": 40,
+        "immortal_spirit_stone": 10,
+        "xirang": 5,
+        "myth_shard": 5
+      },
+      "repeat_rewards": {
+        "nectarseed_crop": 6,
+        "nectarseed_flour": 12,
+        "nine_tailed_fox_pelts": 6,
+        "nine_tailed_fox_leather": 12,
+        "immortal_spirit_stone": 3,
+        "xirang": 1,
+        "myth_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_temperate_grove",
+      "quality": "Transcendent",
+      "theme": "temperate_grove",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "fusang_logs": 20,
+        "fusang_lumber": 40,
+        "halo_lotus_herbs": 20,
+        "halo_lotus_extract": 40,
+        "halosilk_fiber": 20,
+        "halosilk_cloth": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "fusang_logs": 6,
+        "fusang_lumber": 12,
+        "halo_lotus_herbs": 6,
+        "halo_lotus_extract": 12,
+        "halosilk_fiber": 6,
+        "halosilk_cloth": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_temperate_forge",
+      "quality": "Transcendent",
+      "theme": "temperate_forge",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "aurorium_ore": 20,
+        "aurorium_ingot": 40,
+        "halostone_blocks": 20,
+        "halostone_masonry": 40,
+        "haloclay_raw": 20,
+        "haloclay_ceramic": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "aurorium_ore": 6,
+        "aurorium_ingot": 12,
+        "halostone_blocks": 6,
+        "halostone_masonry": 12,
+        "haloclay_raw": 6,
+        "haloclay_ceramic": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_temperate_vault",
+      "quality": "Transcendent",
+      "theme": "temperate_vault",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "halo_crystal_raw": 20,
+        "halo_crystal_cut": 40,
+        "lunar_tear_rough": 20,
+        "lunar_tear_cut": 40,
+        "halo_resin_raw": 20,
+        "halo_resin_refined": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "halo_crystal_raw": 6,
+        "halo_crystal_cut": 12,
+        "lunar_tear_rough": 6,
+        "lunar_tear_cut": 12,
+        "halo_resin_raw": 6,
+        "halo_resin_refined": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_temperate_den",
+      "quality": "Transcendent",
+      "theme": "temperate_den",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "haloseed_crop": 20,
+        "haloseed_flour": 40,
+        "jade_hare_pelts": 20,
+        "jade_hare_leather": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "haloseed_crop": 6,
+        "haloseed_flour": 12,
+        "jade_hare_pelts": 6,
+        "jade_hare_leather": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_upland_grove",
+      "quality": "Transcendent",
+      "theme": "upland_grove",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "aurora_fir_logs": 20,
+        "aurora_fir_lumber": 40,
+        "aurora_orchid_herbs": 20,
+        "aurora_orchid_extract": 40,
+        "aurorasilk_fiber": 20,
+        "aurorasilk_cloth": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "aurora_fir_logs": 6,
+        "aurora_fir_lumber": 12,
+        "aurora_orchid_herbs": 6,
+        "aurora_orchid_extract": 12,
+        "aurorasilk_fiber": 6,
+        "aurorasilk_cloth": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_upland_forge",
+      "quality": "Transcendent",
+      "theme": "upland_forge",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "seraphite_ore": 20,
+        "seraphite_ingot": 40,
+        "aurorite_blocks": 20,
+        "aurorite_masonry": 40,
+        "auroraclay_raw": 20,
+        "auroraclay_ceramic": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "seraphite_ore": 6,
+        "seraphite_ingot": 12,
+        "aurorite_blocks": 6,
+        "aurorite_masonry": 12,
+        "auroraclay_raw": 6,
+        "auroraclay_ceramic": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_upland_vault",
+      "quality": "Transcendent",
+      "theme": "upland_vault",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "aurora_crystal_raw": 20,
+        "aurora_crystal_cut": 40,
+        "aurora_opal_rough": 20,
+        "aurora_opal_cut": 40,
+        "aurora_lacquer_raw": 20,
+        "aurora_lacquer_refined": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "aurora_crystal_raw": 6,
+        "aurora_crystal_cut": 12,
+        "aurora_opal_rough": 6,
+        "aurora_opal_cut": 12,
+        "aurora_lacquer_raw": 6,
+        "aurora_lacquer_refined": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_upland_den",
+      "quality": "Transcendent",
+      "theme": "upland_den",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "auroracorn_crop": 20,
+        "auroracorn_flour": 40,
+        "aurora_wolf_pelts": 20,
+        "aurora_wolf_leather": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "auroracorn_crop": 6,
+        "auroracorn_flour": 12,
+        "aurora_wolf_pelts": 6,
+        "aurora_wolf_leather": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_wild_grove",
+      "quality": "Transcendent",
+      "theme": "wild_grove",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "voidwood_logs": 20,
+        "voidwood_lumber": 40,
+        "starroot_herbs": 20,
+        "starroot_extract": 40,
+        "voidsilk_fiber": 20,
+        "voidsilk_cloth": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "voidwood_logs": 6,
+        "voidwood_lumber": 12,
+        "starroot_herbs": 6,
+        "starroot_extract": 12,
+        "voidsilk_fiber": 6,
+        "voidsilk_cloth": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_wild_forge",
+      "quality": "Transcendent",
+      "theme": "wild_forge",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "celestium_ore": 20,
+        "celestium_ingot": 40,
+        "astralite_blocks": 20,
+        "astralite_masonry": 40,
+        "voidclay_raw": 20,
+        "voidclay_ceramic": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "celestium_ore": 6,
+        "celestium_ingot": 12,
+        "astralite_blocks": 6,
+        "astralite_masonry": 12,
+        "voidclay_raw": 6,
+        "voidclay_ceramic": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_wild_vault",
+      "quality": "Transcendent",
+      "theme": "wild_vault",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "voidcrystal_raw": 20,
+        "voidcrystal_cut": 40,
+        "starfall_diamond_rough": 20,
+        "starfall_diamond_cut": 40,
+        "void_tar_raw": 20,
+        "void_tar_refined": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "voidcrystal_raw": 6,
+        "voidcrystal_cut": 12,
+        "starfall_diamond_rough": 6,
+        "starfall_diamond_cut": 12,
+        "void_tar_raw": 6,
+        "void_tar_refined": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "transcendent_wild_den",
+      "quality": "Transcendent",
+      "theme": "wild_den",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "astral_rice_crop": 20,
+        "astral_rice_flour": 40,
+        "starstag_pelts": 20,
+        "starstag_leather": 40,
+        "heavenly_spirit_stone": 10,
+        "heaven_soil": 5,
+        "ascendant_shard": 5
+      },
+      "repeat_rewards": {
+        "astral_rice_crop": 6,
+        "astral_rice_flour": 12,
+        "starstag_pelts": 6,
+        "starstag_leather": 12,
+        "heavenly_spirit_stone": 3,
+        "heaven_soil": 1,
+        "ascendant_shard": 1
+      }
+    },
+    {
+      "id": "divine_temperate_grove",
+      "quality": "Divine",
+      "theme": "temperate_grove",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "jianmu_logs": 20,
+        "jianmu_lumber": 40,
+        "edenleaf_herbs": 20,
+        "edenleaf_extract": 40,
+        "heavensilk_fiber": 20,
+        "heavensilk_cloth": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "jianmu_logs": 6,
+        "jianmu_lumber": 12,
+        "edenleaf_herbs": 6,
+        "edenleaf_extract": 12,
+        "heavensilk_fiber": 6,
+        "heavensilk_cloth": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "divine_temperate_forge",
+      "quality": "Divine",
+      "theme": "temperate_forge",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "eternium_ore": 20,
+        "eternium_ingot": 40,
+        "edenstone_blocks": 20,
+        "edenstone_masonry": 40,
+        "edenclay_raw": 20,
+        "edenclay_ceramic": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "eternium_ore": 6,
+        "eternium_ingot": 12,
+        "edenstone_blocks": 6,
+        "edenstone_masonry": 12,
+        "edenclay_raw": 6,
+        "edenclay_ceramic": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "divine_temperate_vault",
+      "quality": "Divine",
+      "theme": "temperate_vault",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "edenshard_raw": 20,
+        "edenshard_cut": 40,
+        "pearl_of_creation_rough": 20,
+        "pearl_of_creation_cut": 40,
+        "eden_sap_raw": 20,
+        "eden_sap_refined": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "edenshard_raw": 6,
+        "edenshard_cut": 12,
+        "pearl_of_creation_rough": 6,
+        "pearl_of_creation_cut": 12,
+        "eden_sap_raw": 6,
+        "eden_sap_refined": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "divine_temperate_den",
+      "quality": "Divine",
+      "theme": "temperate_den",
+      "biomes": [
+        "forest",
+        "plains",
+        "wetlands",
+        "coast"
+      ],
+      "first_clear_rewards": {
+        "ambrosia_crop": 20,
+        "ambrosia_flour": 40,
+        "heaven_lion_pelts": 20,
+        "heaven_lion_leather": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "ambrosia_crop": 6,
+        "ambrosia_flour": 12,
+        "heaven_lion_pelts": 6,
+        "heaven_lion_leather": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "divine_upland_grove",
+      "quality": "Divine",
+      "theme": "upland_grove",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "heavenspire_logs": 20,
+        "heavenspire_lumber": 40,
+        "heaven_ginseng_herbs": 20,
+        "heaven_ginseng_extract": 40,
+        "seraphwool_fiber": 20,
+        "seraphwool_cloth": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "heavenspire_logs": 6,
+        "heavenspire_lumber": 12,
+        "heaven_ginseng_herbs": 6,
+        "heaven_ginseng_extract": 12,
+        "seraphwool_fiber": 6,
+        "seraphwool_cloth": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "divine_upland_forge",
+      "quality": "Divine",
+      "theme": "upland_forge",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "primordium_ore": 20,
+        "primordium_ingot": 40,
+        "firmament_blocks": 20,
+        "firmament_masonry": 40,
+        "heavenclay_raw": 20,
+        "heavenclay_ceramic": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "primordium_ore": 6,
+        "primordium_ingot": 12,
+        "firmament_blocks": 6,
+        "firmament_masonry": 12,
+        "heavenclay_raw": 6,
+        "heavenclay_ceramic": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "divine_upland_vault",
+      "quality": "Divine",
+      "theme": "upland_vault",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "heavenlight_raw": 20,
+        "heavenlight_cut": 40,
+        "everlasting_jade_rough": 20,
+        "everlasting_jade_cut": 40,
+        "heaven_lacquer_raw": 20,
+        "heaven_lacquer_refined": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "heavenlight_raw": 6,
+        "heavenlight_cut": 12,
+        "everlasting_jade_rough": 6,
+        "everlasting_jade_cut": 12,
+        "heaven_lacquer_raw": 6,
+        "heaven_lacquer_refined": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "divine_upland_den",
+      "quality": "Divine",
+      "theme": "upland_den",
+      "biomes": [
+        "hills",
+        "mountains",
+        "tundra",
+        "desert"
+      ],
+      "first_clear_rewards": {
+        "manna_crop": 20,
+        "manna_flour": 40,
+        "celestial_ox_pelts": 20,
+        "celestial_ox_leather": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "manna_crop": 6,
+        "manna_flour": 12,
+        "celestial_ox_pelts": 6,
+        "celestial_ox_leather": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "divine_wild_grove",
+      "quality": "Divine",
+      "theme": "wild_grove",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "everbloom_logs": 20,
+        "everbloom_lumber": 40,
+        "godbloom_herbs": 20,
+        "godbloom_extract": 40,
+        "godthread_fiber": 20,
+        "godthread_cloth": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "everbloom_logs": 6,
+        "everbloom_lumber": 12,
+        "godbloom_herbs": 6,
+        "godbloom_extract": 12,
+        "godthread_fiber": 6,
+        "godthread_cloth": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "divine_wild_forge",
+      "quality": "Divine",
+      "theme": "wild_forge",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "genesis_gold_ore": 20,
+        "genesis_gold_ingot": 40,
+        "worldstone_blocks": 20,
+        "worldstone_masonry": 40,
+        "nuwa_clay_raw": 20,
+        "nuwa_clay_ceramic": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "genesis_gold_ore": 6,
+        "genesis_gold_ingot": 12,
+        "worldstone_blocks": 6,
+        "worldstone_masonry": 12,
+        "nuwa_clay_raw": 6,
+        "nuwa_clay_ceramic": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "divine_wild_vault",
+      "quality": "Divine",
+      "theme": "wild_vault",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "godspark_shard": 20,
+        "godspark_cut": 40,
+        "primordial_diamond_rough": 20,
+        "primordial_diamond_cut": 40,
+        "primordial_tar_raw": 20,
+        "primordial_tar_refined": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "godspark_shard": 6,
+        "godspark_cut": 12,
+        "primordial_diamond_rough": 6,
+        "primordial_diamond_cut": 12,
+        "primordial_tar_raw": 6,
+        "primordial_tar_refined": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    },
+    {
+      "id": "divine_wild_den",
+      "quality": "Divine",
+      "theme": "wild_den",
+      "biomes": [
+        "volcanic",
+        "leylands",
+        "astral",
+        "primeval"
+      ],
+      "first_clear_rewards": {
+        "soma_crop": 20,
+        "soma_flour": 40,
+        "white_tiger_pelts": 20,
+        "white_tiger_leather": 40,
+        "chaos_spirit_stone": 10,
+        "primordial_soil": 5,
+        "god_shard": 5
+      },
+      "repeat_rewards": {
+        "soma_crop": 6,
+        "soma_flour": 12,
+        "white_tiger_pelts": 6,
+        "white_tiger_leather": 12,
+        "chaos_spirit_stone": 3,
+        "primordial_soil": 1,
+        "god_shard": 1
+      }
+    }
+  ]
+}

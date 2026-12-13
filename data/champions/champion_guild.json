@@ -1,0 +1,55 @@
+{
+  "_comment": "Champions Phase 1 (docs/research/CHAMPIONS_PLAN.md). Every number here is a BALANCE PLACEHOLDER.",
+  "tavern": {
+    "_comment": "Offers per Tavern level (index 0 = level 1). Offers are rolled for each refresh period and change when the period ends.",
+    "offers_by_level": [1, 2, 2, 2, 3, 3, 3, 3, 4, 4],
+    "quality_bias_percent_per_level": 10,
+    "refresh_minutes": 4320,
+    "npc_offers_by_town_level": [1, 1, 1, 2, 2, 2, 3, 3, 3, 3],
+    "npc_quality_bias_percent_per_town_level": 10,
+    "free_champion_radius": 6
+  },
+  "hire_price_copper_by_quality": {
+    "common": 300000,
+    "uncommon": 450000,
+    "rare": 700000,
+    "epic": 1100000,
+    "exotic": 1600000,
+    "pearlescent": 2300000,
+    "legendary": 3200000,
+    "artifact": 4400000,
+    "mythic": 6000000,
+    "transcendent": 8000000,
+    "divine": 11000000
+  },
+  "poaching_relation_penalty": 6,
+  "flaw_chance_percent_by_quality": {
+    "common": 35,
+    "uncommon": 25,
+    "rare": 15,
+    "epic": 5
+  },
+  "teams": {
+    "max_size": 3,
+    "helper_rating_percent": 50
+  },
+  "wages": {
+    "debt_days_before_loyalty_loss": 7,
+    "unpaid_loyalty_loss_new": 5,
+    "unpaid_loyalty_loss_debt": 2,
+    "paid_loyalty_gain": 1,
+    "paid_loyalty_gain_ceiling": 75,
+    "leave_chance_percent": 25
+  },
+  "mission_effects": {
+    "guard_defense_percent": 10,
+    "guard_minutes": 4320,
+    "administer_treasury_copper_per_town_level": 25000,
+    "train_combat_percent": 5,
+    "train_minutes": 4320,
+    "escort_treasury_copper_per_threat": 10000,
+    "escort_min_treasury_copper": 10000,
+    "recruit_troops_base": 1,
+    "recruit_troops_per_rating": 4
+  }
+}

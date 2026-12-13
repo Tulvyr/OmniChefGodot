@@ -1,0 +1,30 @@
+{
+  "flight_capability": "flight",
+  "anti_air_capability": "anti_air",
+  "aerial_travel_percent": 75,
+  "ignored_terrain_penalty_kinds": [
+    "forest",
+    "resource_site",
+    "ruins",
+    "hostile_camp",
+    "dungeon"
+  ],
+  "weather_travel_percent": {
+    "clear": 100,
+    "rain": 115,
+    "high_winds": 145,
+    "storm": 190
+  },
+  "wall_defense_percent": {
+    "ground": 100,
+    "mixed": 100,
+    "aerial": 25
+  },
+  "anti_air_unit_bonus_percent": 25,
+  "anti_air_building_bonus_percent_per_level": {
+    "watchtower": 5,
+    "archery_range": 2,
+    "mage_tower": 4
+  },
+  "maximum_anti_air_building_bonus_percent": 50
+}

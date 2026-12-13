@@ -1,0 +1,14 @@
+{
+  "levels": [
+    {"level": 1, "title": "Settlement", "developed_plots": 8, "represented_population_ceiling": 100, "administrative_capacity": 2, "town_hall_housing_capacity": 5, "population_growth_percent": 0, "footprint_radius": 2},
+    {"level": 2, "title": "Hamlet", "developed_plots": 12, "represented_population_ceiling": 250, "administrative_capacity": 3, "town_hall_housing_capacity": 10, "population_growth_percent": 2, "footprint_radius": 3},
+    {"level": 3, "title": "Village", "developed_plots": 20, "represented_population_ceiling": 500, "administrative_capacity": 4, "town_hall_housing_capacity": 20, "population_growth_percent": 4, "footprint_radius": 4},
+    {"level": 4, "title": "Small Town", "developed_plots": 32, "represented_population_ceiling": 1000, "administrative_capacity": 6, "town_hall_housing_capacity": 35, "population_growth_percent": 7, "footprint_radius": 5},
+    {"level": 5, "title": "Town", "developed_plots": 50, "represented_population_ceiling": 2000, "administrative_capacity": 8, "town_hall_housing_capacity": 55, "population_growth_percent": 10, "footprint_radius": 6},
+    {"level": 6, "title": "Large Town", "developed_plots": 75, "represented_population_ceiling": 4000, "administrative_capacity": 11, "town_hall_housing_capacity": 80, "population_growth_percent": 14, "footprint_radius": 8},
+    {"level": 7, "title": "Small City", "developed_plots": 110, "represented_population_ceiling": 8000, "administrative_capacity": 15, "town_hall_housing_capacity": 115, "population_growth_percent": 18, "footprint_radius": 10},
+    {"level": 8, "title": "City", "developed_plots": 160, "represented_population_ceiling": 15000, "administrative_capacity": 20, "town_hall_housing_capacity": 160, "population_growth_percent": 23, "footprint_radius": 12},
+    {"level": 9, "title": "Great City", "developed_plots": 230, "represented_population_ceiling": 30000, "administrative_capacity": 26, "town_hall_housing_capacity": 220, "population_growth_percent": 29, "footprint_radius": 15},
+    {"level": 10, "title": "Grand Capital", "developed_plots": 320, "represented_population_ceiling": 60000, "administrative_capacity": 35, "town_hall_housing_capacity": 300, "population_growth_percent": 36, "footprint_radius": 18}
+  ]
+}

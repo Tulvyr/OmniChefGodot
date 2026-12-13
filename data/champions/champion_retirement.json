@@ -1,0 +1,11 @@
+{
+  "_note": "Champions gaps step 7: Champions who ask to retire. Every number is a BALANCE PLACEHOLDER. A Champion may ask after service_days in your service (career days_served) or after wounds wounds; every check_every_days an eligible Champion asks with chance_percent. You answer within answer_days; refusing (or not answering) costs refuse_loyalty and they ask again after ask_again_days. Accepting retires them with accept_bond toward you.",
+  "service_days": 1095,
+  "wounds": 5,
+  "check_every_days": 30,
+  "chance_percent": 20,
+  "answer_days": 10,
+  "refuse_loyalty": 10,
+  "ask_again_days": 180,
+  "accept_bond": 20
+}

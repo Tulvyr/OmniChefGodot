@@ -1,0 +1,66 @@
+{
+  "_note": "Champions Phase 5: battle risk, captives and conquest joins. Every number is a BALANCE PLACEHOLDER.",
+  "fate": {
+    "_note": "Weights out of their total. Badness 0-100 = how badly the loser was outmatched (0 = a close loss).",
+    "base": {"unharmed": 55, "wounded": 30, "captured": 10, "killed": 5},
+    "per_10_badness": {"unharmed": -6, "wounded": 2, "captured": 3, "killed": 1},
+    "protection_base_rating": 15,
+    "protection_per_rating_point": 1,
+    "trait_protection": {"stalwart": 10, "bulwark": 10, "elusive": 15, "iron_nerves": 5, "warder": 5},
+    "personality_protection": {"cautious": 10, "reckless": -10}
+  },
+  "wounds": {
+    "min_days": 3,
+    "days_per_10_badness": 1,
+    "max_days": 14,
+    "rpg_injury_days": 5,
+    "_rpg_defeat": "Gaps step 6: after a lost RPG battle each Champion rolls the fate table as if this badly outmatched.",
+    "rpg_defeat_badness": 30
+  },
+  "ransom": {
+    "_note": "Price = by quality + per level. An NPC town can pay up to its level x budget_per_town_level.",
+    "base_copper_by_quality": {
+      "common": 20000, "uncommon": 40000, "rare": 80000, "epic": 150000, "exotic": 250000,
+      "pearlescent": 400000, "legendary": 600000, "artifact": 900000, "mythic": 1300000,
+      "transcendent": 1800000, "divine": 2500000
+    },
+    "copper_per_level": 5000,
+    "npc_budget_copper_per_town_level": 60000
+  },
+  "release": {
+    "relation_goodwill": 15,
+    "bond_points": 20
+  },
+  "turning": {
+    "min_days": 10,
+    "every_days": 5
+  },
+  "joins": {
+    "_note": "Percent chance = base + renown + loyalty to the old ruler + personality + treatment, clamped.",
+    "max_per_ruler_death": 2,
+    "base_percent": 25,
+    "renown_per_percent": 100,
+    "renown_max_percent": 25,
+    "old_ruler_tie_percent": {"friend": -15, "sworn": -30, "mentor": -10, "rival": 20},
+    "personality_percent": {
+      "ambitious": 10, "loyal": -20, "cautious": 0, "reckless": 5,
+      "pragmatic": 15, "zealous": -10, "greedy": 5, "honorable": -10
+    },
+    "treatment": {
+      "per_raid_percent": -5,
+      "raid_max_percent": -25,
+      "per_10_days_occupied_percent": -2,
+      "occupation_max_percent": -20,
+      "quick_vassal_days": 30,
+      "quick_vassal_percent": 15
+    },
+    "min_percent": 0,
+    "max_percent": 90,
+    "offer_days": 10
+  },
+  "refusers": {
+    "_note": "Weights for council members who did not join. Captive needs your army at the town.",
+    "weights": {"stay": 60, "free": 20, "flee": 10, "captive": 10},
+    "rival_points": 15
+  }
+}

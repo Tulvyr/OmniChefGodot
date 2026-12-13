@@ -1,0 +1,281 @@
+{
+  "troops": {
+    "militia": {
+      "attack": 6,
+      "defense": 7,
+      "health": 8
+    },
+    "spearman": {
+      "attack": 6,
+      "defense": 11,
+      "health": 8
+    },
+    "archer": {
+      "attack": 15,
+      "defense": 2,
+      "health": 8
+    },
+    "swordsman": {
+      "attack": 9,
+      "defense": 12,
+      "health": 12
+    },
+    "knight": {
+      "attack": 42,
+      "defense": 42,
+      "health": 34
+    },
+    "battle_mage": {
+      "attack": 47,
+      "defense": 3,
+      "health": 20
+    },
+    "axeman": {
+      "attack": 12,
+      "defense": 4,
+      "health": 10
+    },
+    "pikeman": {
+      "attack": 7,
+      "defense": 15,
+      "health": 10
+    },
+    "crossbowman": {
+      "attack": 18,
+      "defense": 4,
+      "health": 10
+    },
+    "scout_rider": {
+      "attack": 24,
+      "defense": 14,
+      "health": 18
+    },
+    "arcane_adept": {
+      "attack": 22,
+      "defense": 1,
+      "health": 8
+    },
+    "halberdier": {
+      "attack": 11,
+      "defense": 16,
+      "health": 10
+    },
+    "ranger": {
+      "attack": 17,
+      "defense": 8,
+      "health": 10
+    },
+    "lancer": {
+      "attack": 31,
+      "defense": 14,
+      "health": 20
+    },
+    "ward_mage": {
+      "attack": 13,
+      "defense": 15,
+      "health": 10
+    },
+    "sapper": {
+      "attack": 8,
+      "defense": 7,
+      "health": 10
+    },
+    "royal_guard": {
+      "attack": 23,
+      "defense": 38,
+      "health": 24
+    },
+    "sharpshooter": {
+      "attack": 42,
+      "defense": 9,
+      "health": 18
+    },
+    "cataphract": {
+      "attack": 36,
+      "defense": 50,
+      "health": 36
+    },
+    "spellblade": {
+      "attack": 34,
+      "defense": 27,
+      "health": 22
+    },
+    "bombard_crew": {
+      "attack": 46,
+      "defense": 6,
+      "health": 22
+    },
+    "bound_beast": {
+      "attack": 30,
+      "defense": 25,
+      "health": 35
+    },
+    "lesser_flyer": {
+      "attack": 26,
+      "defense": 14,
+      "health": 22
+    },
+    "arcane_cavalry": {
+      "attack": 52,
+      "defense": 34,
+      "health": 38
+    },
+    "greater_flyer": {
+      "attack": 58,
+      "defense": 32,
+      "health": 48
+    },
+    "sky_cavalry": {
+      "attack": 50,
+      "defense": 42,
+      "health": 40
+    }
+  },
+  "location_base_defense": {
+    "ruins": 200,
+    "hostile_camp": 300,
+    "dungeon": 500
+  },
+  "threat_power_per_rating": 110,
+  "building_defense": {
+    "town_hall": [
+      40,
+      90,
+      160,
+      163,
+      165,
+      168,
+      171,
+      174,
+      176,
+      179
+    ],
+    "barracks": [
+      20,
+      45,
+      80,
+      81,
+      83,
+      84,
+      86,
+      87,
+      89,
+      90
+    ],
+    "walls": [
+      150,
+      350,
+      450,
+      480,
+      510,
+      540,
+      570,
+      600,
+      640,
+      690
+    ],
+    "mage_tower": [
+      55,
+      130,
+      132,
+      134,
+      136,
+      138,
+      139,
+      141,
+      143,
+      145
+    ],
+    "watchtower": [
+      60,
+      150,
+      280,
+      285,
+      290,
+      295,
+      299,
+      304,
+      309,
+      314
+    ]
+  },
+  "champion_trait_attack_percent": {
+    "veteran": 4,
+    "tactician": 8,
+    "inspiring": 2,
+    "disciplinarian": 2,
+    "standard_bearer": 2,
+    "charismatic": 1,
+    "drillmaster": 4,
+    "aggressive": 6,
+    "duelist": 4,
+    "iron_nerves": 1,
+    "relentless": 5,
+    "keen_eyed": 2,
+    "trailblazer": 1,
+    "elusive": 1,
+    "navigator": 2,
+    "arcane_savant": 3,
+    "ritualist": 1,
+    "warder": 1,
+    "battle_caster": 5,
+    "occult_analyst": 2,
+    "logistician": 1,
+    "meticulous": 1,
+    "opportunist": 4
+  },
+  "champion_trait_defense_percent": {
+    "veteran": 4,
+    "stalwart": 10,
+    "inspiring": 4,
+    "disciplinarian": 2,
+    "quartermaster": 1,
+    "standard_bearer": 4,
+    "charismatic": 2,
+    "drillmaster": 2,
+    "bulwark": 7,
+    "duelist": 2,
+    "iron_nerves": 6,
+    "relentless": 2,
+    "keen_eyed": 1,
+    "trailblazer": 2,
+    "forager": 3,
+    "elusive": 4,
+    "navigator": 1,
+    "arcane_savant": 1,
+    "ritualist": 2,
+    "warder": 5,
+    "battle_caster": 1,
+    "occult_analyst": 2,
+    "logistician": 2,
+    "diplomat": 2,
+    "meticulous": 3,
+    "provident": 4,
+    "opportunist": 2
+  },
+  "battle_variation_percent": 10,
+  "minimum_casualty_percent": 3,
+  "maximum_casualty_percent": 90,
+  "npc_town_specialty_resource_per_wealth": 15,
+  "npc_town_wealth_loss_on_raid": 1,
+  "town_defeat_plunder_percent": 10,
+  "champion_renown_victory_base": 25,
+  "champion_renown_defeat_base": 0,
+  "champion_renown_per_threat": 3,
+  "town_specialty_resources": {
+    "grain": "food",
+    "timber": "wood",
+    "stone": "stone",
+    "iron": "iron",
+    "gold": "treasury",
+    "arcane_crystals": "arcane_crystals",
+    "horses": "food",
+    "crafting": "treasury",
+    "trade": "treasury",
+    "fishing": "food"
+  },
+  "npc_town_treasury_copper_per_wealth": 300000,
+  "hostile_loot_treasury_copper_per_threat": 250000,
+  "victory_casualty_multiplier_percent": 45,
+  "defeat_casualty_multiplier_percent": 95
+}

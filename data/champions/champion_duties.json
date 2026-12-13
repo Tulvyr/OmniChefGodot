@@ -1,0 +1,48 @@
+{
+  "_comment": "Champions Phase 4 (Duties). All numbers are BALANCE PLACEHOLDERS. Each bonus is rating x percent_per_rating, capped at max. A governor's bonus grows from 0 to full over settle_days whole days in office. Role decides what a governor or warden focuses on.",
+  "governor": {
+    "settle_days": 10,
+    "focus_by_role": {
+      "steward": "economy",
+      "scout": "economy",
+      "arcanist": "economy",
+      "guardian": "defense",
+      "warlord": "defense"
+    },
+    "economy": {"rating": "administration", "percent_per_rating": 1, "max": 25},
+    "defense": {"rating": "defensive_command", "percent_per_rating": 1, "max": 25},
+    "growth": {"rating": "administration", "percent_per_rating": 2, "max": 50},
+    "vassal_tribute": {"rating": "administration", "percent_per_rating": 2, "max": 50},
+    "_focus": "Gaps step 6: you may choose any focus; one that differs from the role's own focus gives off_role_percent of the bonus.",
+    "off_role_percent": 50,
+    "_military": "Gaps step 6: a governor of a town you occupy makes resistance fall up to max percent faster and adds join_percent to its council's join odds.",
+    "military": {"rating": "defensive_command", "percent_per_rating": 2, "max": 50},
+    "military_join_percent": 10,
+    "replaced_rivalry": 12
+  },
+  "_passed_over": "Gaps step 6: the most senior free Champion passed over for a post loses loyalty and resents the appointee (rivalry points). Rivals at rival_refuses_at_strength (champion_bonds.json team) refuse to serve together on an army.",
+  "passed_over": {"loyalty": 3, "rivalry": 12},
+  "staff": {
+    "scout": {"rating": "scouting", "percent_per_rating": 2, "max": 30, "effect": "travel"},
+    "quartermaster": {"rating": "administration", "percent_per_rating": 3, "max": 60, "effect": "supply"},
+    "arcanist": {"rating": "arcane_operations", "percent_per_rating": 1, "max": 20, "effect": "attack"},
+    "fellowship_every_days": 10,
+    "fellowship_points": 3
+  },
+  "warden": {
+    "focus_by_role": {
+      "steward": "production",
+      "arcanist": "production",
+      "guardian": "defense",
+      "warlord": "defense",
+      "scout": "discovery"
+    },
+    "production": {"rating": "administration", "percent_per_rating": 2, "max": 40},
+    "defense": {"rating": "defensive_command", "percent_per_rating": 3, "max": 60},
+    "discovery_every_days": 7
+  },
+  "experience": {
+    "staff_day": 8,
+    "warden_day": 8
+  }
+}

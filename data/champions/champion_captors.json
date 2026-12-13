@@ -1,0 +1,12 @@
+{
+  "_comment": "Champions gaps step 5 (docs/research/CHAMPIONS_GAPS_PLAN.md): what an NPC town does with one of your Champions it holds. A ransom offer opens offer_after_days into captivity and every offer_every_days after that, each open for offer_days; you can pay only while one is open. While no offer is open (after the first one lapses) the captor checks every check_every_days: execution first (execute_percent, harsh_execute_percent when its ruler has a harsh personality), then turning: (turn_loyalty_ceiling - loyalty to you) / turn_divisor percent. All numbers are BALANCE PLACEHOLDERS.",
+  "offer_after_days": 3,
+  "offer_days": 10,
+  "offer_every_days": 30,
+  "check_every_days": 5,
+  "execute_percent": 1,
+  "harsh_execute_percent": 3,
+  "harsh_personalities": ["zealous", "reckless"],
+  "turn_loyalty_ceiling": 60,
+  "turn_divisor": 4
+}

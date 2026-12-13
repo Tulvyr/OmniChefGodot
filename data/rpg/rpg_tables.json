@@ -1,0 +1,2864 @@
+{
+ "omnichef_neutral_unique_effects": {
+  "limited_word_immunity": {
+   "effect_id": "limited_word_immunity",
+   "name": "Limited Word Immunity",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "Ignore direct hostile/detection magic whose highest True Word is at least two tiers below the granting book."
+  },
+  "magic_resistance": {
+   "effect_id": "magic_resistance",
+   "name": "Magic Resistance",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "15% less magical damage and 15% stronger hostile magical resistance."
+  },
+  "physical_resistance": {
+   "effect_id": "physical_resistance",
+   "name": "Physical Resistance",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "15% less physical damage and 15% greater physical stability."
+  },
+  "death_defiance": {
+   "effect_id": "death_defiance",
+   "name": "Death Defiance",
+   "qualities": [
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "Lethal damage instead heals/sets you to 10% max HP and grants 3 seconds of damage immunity; re-arms after 60 seconds and recovery above 50% HP."
+  },
+  "spell_reflection": {
+   "effect_id": "spell_reflection",
+   "name": "Spell Reflection",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "25% chance to reflect a fully resisted single-target hostile spell at 75% power."
+  },
+  "intercession": {
+   "effect_id": "intercession",
+   "name": "Intercession",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "Intercept a single-target hostile hit aimed at an ally within 15 ft; reduce raw damage by average equipped weapon damage. 3-second cooldown."
+  },
+  "selective_casting": {
+   "effect_id": "selective_casting",
+   "name": "Selective Casting",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "Exclude up to ten creatures from your own multi-target/area spell without reducing target-load budgeting."
+  },
+  "overchannel": {
+   "effect_id": "overchannel",
+   "name": "Overchannel",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "Spend 10-50% extra mana in 10% steps for half that percentage as additional spell power, to +25%."
+  },
+  "life_steal": {
+   "effect_id": "life_steal",
+   "name": "Life Steal",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "Heal 15% of post-mitigation damage actually dealt, capped at 15% max HP per cast."
+  },
+  "mana_shield": {
+   "effect_id": "mana_shield",
+   "name": "Mana Shield",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "When toggled on, 1 mana absorbs 2 post-mitigation damage, capped at 25% max mana per incoming effect."
+  },
+  "blood_magic": {
+   "effect_id": "blood_magic",
+   "name": "Blood Magic",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "Pay missing spell mana with HP at 2 HP per mana; cannot reduce HP below 1 or trigger Death Defiance."
+  },
+  "arcane_absorption": {
+   "effect_id": "arcane_absorption",
+   "name": "Arcane Absorption",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "When hostile magic successfully affects you, restore 20% of its mana-equivalent cost, capped at 10% max mana per spell."
+  },
+  "barrier_dividend": {
+   "effect_id": "barrier_dividend",
+   "name": "Barrier Dividend",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "When your barrier is fully broken by hostile damage, refund 25% of its original mana cost, capped at 10% max mana."
+  },
+  "arcane_ward": {
+   "effect_id": "arcane_ward",
+   "name": "Arcane Ward",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "A successful mana-spending cast creates/reinforces a personal barrier equal to 25% mana spent, capped at 20% max HP."
+  },
+  "stable_casting": {
+   "effect_id": "stable_casting",
+   "name": "Stable Casting",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "20% stronger concentration score."
+  },
+  "efficient_sustain": {
+   "effect_id": "efficient_sustain",
+   "name": "Efficient Sustain",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "25% lower sustained-spell mana upkeep, minimum 1."
+  },
+  "spell_leech": {
+   "effect_id": "spell_leech",
+   "name": "Spell Leech",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "Destroying/suppressing hostile persistent magic restores 20% of its mana-equivalent cost, capped at 10% max mana."
+  },
+  "adaptive_resistance": {
+   "effect_id": "adaptive_resistance",
+   "name": "Adaptive Resistance",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "After taking a typed hit, take 20% less of that same damage type for 8 seconds; newest type replaces the old one."
+  },
+  "executioner": {
+   "effect_id": "executioner",
+   "name": "Executioner",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "Deal 15% more final damage to targets at or below 20% max HP."
+  },
+  "unstoppable": {
+   "effect_id": "unstoppable",
+   "name": "Unstoppable",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "When hostile control ends on you, gain 50% stronger resistance to that category for 6 seconds."
+  },
+  "spellbreaker": {
+   "effect_id": "spellbreaker",
+   "name": "Spellbreaker",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "25% more effective power against barriers, wards, magical constructs, and persistent magic."
+  },
+  "fortification": {
+   "effect_id": "fortification",
+   "name": "Fortification",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "Final damage reduction rises as HP falls: 5% at <=50%, 10% at <=25%, 15% at <=10%."
+  },
+  "overflowing_recovery": {
+   "effect_id": "overflowing_recovery",
+   "name": "Overflowing Recovery",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "True Word overhealing becomes a strongest-only barrier capped at 15% max HP."
+  },
+  "retaliation": {
+   "effect_id": "retaliation",
+   "name": "Retaliation",
+   "qualities": [
+    "Legendary",
+    "Artifact",
+    "Mythic",
+    "Transcendent",
+    "Divine"
+   ],
+   "implemented": true,
+   "description": "Barriers on you return 15% of absorbed hostile damage; returned damage cannot recurse or trigger Life Steal."
+  }
+ },
+ "omnichef_lineage_unique_effects": {
+  "fire": {
+   "effect_id": "avatar_fire",
+   "name": "Fire Avatar",
+   "implemented": true,
+   "description": "Activate for 15% max mana: +15% Strength, +10% outgoing damage, and Fire retaliation against melee attackers."
+  },
+  "water": {
+   "effect_id": "avatar_water",
+   "name": "Water Avatar",
+   "implemented": true,
+   "description": "Activate for 15% max mana: +20% Versatility, smooth very large hits, and reduce forced movement."
+  },
+  "earth": {
+   "effect_id": "avatar_earth",
+   "name": "Earth Avatar",
+   "implemented": true,
+   "description": "Activate for 15% max mana: +20% Armor, +15% Vitality, +15% Strength, +25% physical stability."
+  },
+  "light": {
+   "effect_id": "avatar_light",
+   "name": "Light Avatar",
+   "implemented": true,
+   "description": "Activate for 15% max mana: +20% Sense, +15% Will, +15% healing done, +25% perception power."
+  },
+  "shadow": {
+   "effect_id": "avatar_shadow",
+   "name": "Shadow Avatar",
+   "implemented": true,
+   "description": "Activate for 15% max mana: +15% Sense, +15% Agility, 10% magical damage reduction, and 15 seconds of invisibility."
+  },
+  "lightning": {
+   "effect_id": "avatar_lightning",
+   "name": "Lightning Avatar",
+   "implemented": true,
+   "description": "Activate for 15% max mana: +20% Agility, +15% Intellect; Lightning damage has a 20% chance to stun for 1 second."
+  },
+  "weight": {
+   "effect_id": "singularity",
+   "name": "Singularity",
+   "implemented": true,
+   "description": "Targets held by your persistent Weight magic have 25% lower physical stability against your Weight/Force effects."
+  },
+  "impact": {
+   "effect_id": "telekinetic_armament",
+   "name": "Telekinetic Armament",
+   "implemented": true,
+   "description": "Telekinetically wield one weapon within 20 ft using its normal damage and attack rules; this grants reach, not extra attacks."
+  },
+  "knowledge": {
+   "effect_id": "perfect_analysis",
+   "name": "Perfect Analysis",
+   "implemented": true,
+   "description": "Analyze a creature to reveal complete combat statistics; afterward your attacks ignore 15% of that creature's applicable mitigation."
+  },
+  "sight": {
+   "effect_id": "true_sight",
+   "name": "True Sight",
+   "implemented": true,
+   "description": "See all invisibility, illusions, magical disguises, false forms, possession overlays, and similar deception exactly as they truly are. Nothing can block or interfere with this trait."
+  },
+  "transformation": {
+   "effect_id": "adaptive_form",
+   "name": "Adaptive Form",
+   "implemented": true,
+   "description": "When you transform yourself, gain +25% to a chosen Strength/Agility/Vitality stat and +10% to a different one while the form remains."
+  },
+  "life_force": {
+   "effect_id": "ultimate_regeneration",
+   "name": "Ultimate Regeneration",
+   "implemented": true,
+   "description": "Restore 1% of your maximum HP and 1% of your maximum Mana per second."
+  },
+  "binding": {
+   "effect_id": "suppressing_chains",
+   "name": "Suppressing Chains",
+   "implemented": true,
+   "description": "Creatures held by your Binding suffer -20% effective Strength, Agility, and hostile magical resistance while the Binding remains active."
+  },
+  "true_name": {
+   "effect_id": "name_of_power",
+   "name": "Name of Power",
+   "implemented": true,
+   "description": "Deal 35% more final damage to a creature whose True Name you know. Attempt a 10% magical reveal; failure locks that creature out for 24 hours."
+  },
+  "fate": {
+   "effect_id": "twist_fate",
+   "name": "Twist Fate",
+   "implemented": true,
+   "description": "Each failed percentage-based effect gains +10 percentage points on its next attempt; success resets that effect to its base chance."
+  },
+  "time": {
+   "effect_id": "accelerated_casting",
+   "name": "Accelerated Casting",
+   "implemented": true,
+   "description": "True Word casting time is 25% shorter; your damage-over-time True Word spells deal 25% more damage."
+  },
+  "place": {
+   "effect_id": "spatial_lock",
+   "name": "Spatial Lock",
+   "implemented": true,
+   "description": "Activate a stationary barrier up to 100 ft radius. No creature can exit by any means without your permission; hostiles inside move 20% slower. Ends immediately on your deactivation."
+  },
+  "void": {
+   "effect_id": "void_limited_magic_immunity",
+   "name": "Limited Magic Immunity",
+   "implemented": true,
+   "description": "Ignore direct hostile/detection magic whose highest True Word is Tier 1-3 unless you allow it."
+  },
+  "rage": {
+   "effect_id": "berserker",
+   "name": "Berserker",
+   "implemented": true,
+   "description": "Missing HP smoothly increases outgoing damage, up to +20% at 20% HP or lower."
+  },
+  "will": {
+   "effect_id": "unbreakable_will",
+   "name": "Unbreakable Will",
+   "implemented": true,
+   "description": "Immune to fear, charm, domination, possession, magical compulsion, and effects whose purpose is forcing thought, feeling, or action against your will."
+  },
+  "creation": {
+   "effect_id": "living_arsenal",
+   "name": "Living Arsenal",
+   "implemented": true,
+   "description": "Create a temporary CHIGS weapon/shield/combat item whose item level equals your character level and quality equals the granting book."
+  },
+  "destruction": {
+   "effect_id": "disintegration",
+   "name": "Disintegration",
+   "implemented": true,
+   "description": "Double damage against barriers, magical constructs, summoned objects, and persistent magical creations; Destruction-lineage True Word damage is also 10% stronger."
+  },
+  "protection": {
+   "effect_id": "guardian_bond",
+   "name": "Guardian Bond",
+   "implemented": true,
+   "description": "Bind yourself to an ally; 20% of post-mitigation damage they take is redirected to you. Redirected damage cannot redirect again."
+  },
+  "shield": {
+   "effect_id": "bulwark",
+   "name": "Bulwark",
+   "implemented": true,
+   "description": "When a barrier/shield you created is penetrated, reduce overflow damage by 10% of your equipped weapon's average base damage before normal mitigation."
+  }
+ },
+ "base_stat_budget": {
+  "1-5": {
+   "Uncommon": [
+    0,
+    1
+   ],
+   "Rare": [
+    0,
+    1
+   ],
+   "Epic": [
+    1,
+    1
+   ],
+   "Exotic": [
+    1,
+    1
+   ],
+   "Pearlescent": [
+    2,
+    2
+   ],
+   "Legendary": [
+    2,
+    3
+   ],
+   "Artifact": [
+    2,
+    3
+   ],
+   "Mythic": [
+    3,
+    3
+   ],
+   "Transcendent": [
+    3,
+    3
+   ],
+   "Divine": [
+    3,
+    4
+   ]
+  },
+  "6-10": {
+   "Uncommon": [
+    0,
+    1
+   ],
+   "Rare": [
+    0,
+    1
+   ],
+   "Epic": [
+    1,
+    2
+   ],
+   "Exotic": [
+    1,
+    2
+   ],
+   "Pearlescent": [
+    2,
+    2
+   ],
+   "Legendary": [
+    2,
+    3
+   ],
+   "Artifact": [
+    2,
+    3
+   ],
+   "Mythic": [
+    3,
+    3
+   ],
+   "Transcendent": [
+    3,
+    3
+   ],
+   "Divine": [
+    3,
+    4
+   ]
+  },
+  "11-15": {
+   "Uncommon": [
+    1,
+    1
+   ],
+   "Rare": [
+    1,
+    1
+   ],
+   "Epic": [
+    1,
+    2
+   ],
+   "Exotic": [
+    1,
+    2
+   ],
+   "Pearlescent": [
+    2,
+    3
+   ],
+   "Legendary": [
+    3,
+    3
+   ],
+   "Artifact": [
+    3,
+    3
+   ],
+   "Mythic": [
+    3,
+    4
+   ],
+   "Transcendent": [
+    3,
+    4
+   ],
+   "Divine": [
+    4,
+    5
+   ]
+  },
+  "16-20": {
+   "Uncommon": [
+    1,
+    1
+   ],
+   "Rare": [
+    1,
+    2
+   ],
+   "Epic": [
+    2,
+    3
+   ],
+   "Exotic": [
+    2,
+    3
+   ],
+   "Pearlescent": [
+    3,
+    4
+   ],
+   "Legendary": [
+    4,
+    4
+   ],
+   "Artifact": [
+    4,
+    4
+   ],
+   "Mythic": [
+    4,
+    5
+   ],
+   "Transcendent": [
+    4,
+    5
+   ],
+   "Divine": [
+    5,
+    6
+   ]
+  },
+  "21-25": {
+   "Uncommon": [
+    1,
+    1
+   ],
+   "Rare": [
+    1,
+    2
+   ],
+   "Epic": [
+    2,
+    3
+   ],
+   "Exotic": [
+    2,
+    3
+   ],
+   "Pearlescent": [
+    3,
+    4
+   ],
+   "Legendary": [
+    4,
+    5
+   ],
+   "Artifact": [
+    4,
+    5
+   ],
+   "Mythic": [
+    5,
+    6
+   ],
+   "Transcendent": [
+    5,
+    6
+   ],
+   "Divine": [
+    6,
+    7
+   ]
+  },
+  "26-30": {
+   "Uncommon": [
+    1,
+    2
+   ],
+   "Rare": [
+    1,
+    3
+   ],
+   "Epic": [
+    2,
+    4
+   ],
+   "Exotic": [
+    2,
+    4
+   ],
+   "Pearlescent": [
+    3,
+    5
+   ],
+   "Legendary": [
+    4,
+    5
+   ],
+   "Artifact": [
+    4,
+    5
+   ],
+   "Mythic": [
+    5,
+    6
+   ],
+   "Transcendent": [
+    5,
+    6
+   ],
+   "Divine": [
+    5,
+    7
+   ]
+  },
+  "31-35": {
+   "Uncommon": [
+    1,
+    2
+   ],
+   "Rare": [
+    2,
+    3
+   ],
+   "Epic": [
+    3,
+    4
+   ],
+   "Exotic": [
+    3,
+    4
+   ],
+   "Pearlescent": [
+    4,
+    5
+   ],
+   "Legendary": [
+    5,
+    6
+   ],
+   "Artifact": [
+    5,
+    6
+   ],
+   "Mythic": [
+    5,
+    7
+   ],
+   "Transcendent": [
+    5,
+    7
+   ],
+   "Divine": [
+    6,
+    8
+   ]
+  },
+  "36-40": {
+   "Uncommon": [
+    1,
+    2
+   ],
+   "Rare": [
+    2,
+    4
+   ],
+   "Epic": [
+    3,
+    5
+   ],
+   "Exotic": [
+    3,
+    5
+   ],
+   "Pearlescent": [
+    4,
+    6
+   ],
+   "Legendary": [
+    5,
+    7
+   ],
+   "Artifact": [
+    5,
+    7
+   ],
+   "Mythic": [
+    6,
+    8
+   ],
+   "Transcendent": [
+    6,
+    8
+   ],
+   "Divine": [
+    7,
+    9
+   ]
+  },
+  "41-45": {
+   "Uncommon": [
+    2,
+    3
+   ],
+   "Rare": [
+    3,
+    5
+   ],
+   "Epic": [
+    4,
+    6
+   ],
+   "Exotic": [
+    4,
+    6
+   ],
+   "Pearlescent": [
+    5,
+    7
+   ],
+   "Legendary": [
+    6,
+    8
+   ],
+   "Artifact": [
+    6,
+    8
+   ],
+   "Mythic": [
+    7,
+    9
+   ],
+   "Transcendent": [
+    7,
+    9
+   ],
+   "Divine": [
+    8,
+    10
+   ]
+  },
+  "46-50": {
+   "Uncommon": [
+    2,
+    4
+   ],
+   "Rare": [
+    3,
+    6
+   ],
+   "Epic": [
+    5,
+    7
+   ],
+   "Exotic": [
+    5,
+    7
+   ],
+   "Pearlescent": [
+    6,
+    8
+   ],
+   "Legendary": [
+    7,
+    9
+   ],
+   "Artifact": [
+    7,
+    10
+   ],
+   "Mythic": [
+    8,
+    11
+   ],
+   "Transcendent": [
+    9,
+    12
+   ],
+   "Divine": [
+    10,
+    13
+   ]
+  },
+  "51-55": {
+   "Uncommon": [
+    2,
+    4
+   ],
+   "Rare": [
+    4,
+    6
+   ],
+   "Epic": [
+    5,
+    8
+   ],
+   "Exotic": [
+    6,
+    8
+   ],
+   "Pearlescent": [
+    7,
+    9
+   ],
+   "Legendary": [
+    8,
+    10
+   ],
+   "Artifact": [
+    8,
+    11
+   ],
+   "Mythic": [
+    9,
+    12
+   ],
+   "Transcendent": [
+    9,
+    13
+   ],
+   "Divine": [
+    10,
+    14
+   ]
+  },
+  "56-60": {
+   "Uncommon": [
+    2,
+    4
+   ],
+   "Rare": [
+    4,
+    7
+   ],
+   "Epic": [
+    6,
+    8
+   ],
+   "Exotic": [
+    6,
+    9
+   ],
+   "Pearlescent": [
+    7,
+    10
+   ],
+   "Legendary": [
+    8,
+    11
+   ],
+   "Artifact": [
+    9,
+    11
+   ],
+   "Mythic": [
+    10,
+    13
+   ],
+   "Transcendent": [
+    10,
+    14
+   ],
+   "Divine": [
+    11,
+    15
+   ]
+  },
+  "61-65": {
+   "Uncommon": [
+    3,
+    4
+   ],
+   "Rare": [
+    5,
+    7
+   ],
+   "Epic": [
+    6,
+    9
+   ],
+   "Exotic": [
+    7,
+    9
+   ],
+   "Pearlescent": [
+    8,
+    10
+   ],
+   "Legendary": [
+    9,
+    11
+   ],
+   "Artifact": [
+    9,
+    12
+   ],
+   "Mythic": [
+    11,
+    13
+   ],
+   "Transcendent": [
+    11,
+    14
+   ],
+   "Divine": [
+    12,
+    16
+   ]
+  },
+  "66-70": {
+   "Uncommon": [
+    3,
+    5
+   ],
+   "Rare": [
+    5,
+    8
+   ],
+   "Epic": [
+    7,
+    9
+   ],
+   "Exotic": [
+    7,
+    10
+   ],
+   "Pearlescent": [
+    8,
+    11
+   ],
+   "Legendary": [
+    9,
+    12
+   ],
+   "Artifact": [
+    10,
+    12
+   ],
+   "Mythic": [
+    11,
+    14
+   ],
+   "Transcendent": [
+    12,
+    15
+   ],
+   "Divine": [
+    13,
+    17
+   ]
+  },
+  "71-75": {
+   "Uncommon": [
+    4,
+    5
+   ],
+   "Rare": [
+    6,
+    8
+   ],
+   "Epic": [
+    8,
+    10
+   ],
+   "Exotic": [
+    9,
+    11
+   ],
+   "Pearlescent": [
+    10,
+    12
+   ],
+   "Legendary": [
+    11,
+    13
+   ],
+   "Artifact": [
+    11,
+    14
+   ],
+   "Mythic": [
+    13,
+    15
+   ],
+   "Transcendent": [
+    14,
+    16
+   ],
+   "Divine": [
+    15,
+    18
+   ]
+  },
+  "76-80": {
+   "Uncommon": [
+    4,
+    5
+   ],
+   "Rare": [
+    7,
+    9
+   ],
+   "Epic": [
+    8,
+    11
+   ],
+   "Exotic": [
+    10,
+    12
+   ],
+   "Pearlescent": [
+    11,
+    13
+   ],
+   "Legendary": [
+    12,
+    14
+   ],
+   "Artifact": [
+    12,
+    15
+   ],
+   "Mythic": [
+    14,
+    16
+   ],
+   "Transcendent": [
+    15,
+    17
+   ],
+   "Divine": [
+    16,
+    19
+   ]
+  },
+  "81-85": {
+   "Uncommon": [
+    4,
+    5
+   ],
+   "Rare": [
+    8,
+    10
+   ],
+   "Epic": [
+    9,
+    11
+   ],
+   "Exotic": [
+    11,
+    13
+   ],
+   "Pearlescent": [
+    12,
+    14
+   ],
+   "Legendary": [
+    13,
+    15
+   ],
+   "Artifact": [
+    13,
+    16
+   ],
+   "Mythic": [
+    15,
+    18
+   ],
+   "Transcendent": [
+    16,
+    19
+   ],
+   "Divine": [
+    17,
+    21
+   ]
+  },
+  "86-90": {
+   "Uncommon": [
+    4,
+    6
+   ],
+   "Rare": [
+    8,
+    11
+   ],
+   "Epic": [
+    10,
+    12
+   ],
+   "Exotic": [
+    12,
+    14
+   ],
+   "Pearlescent": [
+    13,
+    16
+   ],
+   "Legendary": [
+    14,
+    17
+   ],
+   "Artifact": [
+    15,
+    17
+   ],
+   "Mythic": [
+    16,
+    19
+   ],
+   "Transcendent": [
+    17,
+    20
+   ],
+   "Divine": [
+    19,
+    22
+   ]
+  },
+  "91-95": {
+   "Uncommon": [
+    5,
+    6
+   ],
+   "Rare": [
+    9,
+    11
+   ],
+   "Epic": [
+    11,
+    13
+   ],
+   "Exotic": [
+    13,
+    15
+   ],
+   "Pearlescent": [
+    14,
+    17
+   ],
+   "Legendary": [
+    15,
+    18
+   ],
+   "Artifact": [
+    16,
+    19
+   ],
+   "Mythic": [
+    18,
+    21
+   ],
+   "Transcendent": [
+    19,
+    22
+   ],
+   "Divine": [
+    20,
+    24
+   ]
+  },
+  "96-100": {
+   "Uncommon": [
+    5,
+    7
+   ],
+   "Rare": [
+    10,
+    12
+   ],
+   "Epic": [
+    12,
+    15
+   ],
+   "Exotic": [
+    14,
+    17
+   ],
+   "Pearlescent": [
+    16,
+    19
+   ],
+   "Legendary": [
+    18,
+    21
+   ],
+   "Artifact": [
+    20,
+    23
+   ],
+   "Mythic": [
+    21,
+    24
+   ],
+   "Transcendent": [
+    23,
+    26
+   ],
+   "Divine": [
+    25,
+    28
+   ]
+  }
+ },
+ "price_bands_silver": {
+  "1-15": {
+   "Common": [
+    5,
+    40
+   ],
+   "Uncommon": [
+    11,
+    46
+   ],
+   "Rare": [
+    20,
+    64
+   ],
+   "Epic": [
+    35,
+    106
+   ],
+   "Exotic": [
+    64,
+    192
+   ],
+   "Pearlescent": [
+    100,
+    300
+   ],
+   "Legendary": [
+    160,
+    420
+   ],
+   "Artifact": [
+    240,
+    580
+   ],
+   "Mythic": [
+    360,
+    820
+   ],
+   "Transcendent": [
+    520,
+    1140
+   ],
+   "Divine": [
+    700,
+    1500
+   ]
+  },
+  "16-30": {
+   "Common": [
+    20,
+    100
+   ],
+   "Uncommon": [
+    44,
+    148
+   ],
+   "Rare": [
+    78,
+    224
+   ],
+   "Epic": [
+    132,
+    356
+   ],
+   "Exotic": [
+    250,
+    720
+   ],
+   "Pearlescent": [
+    400,
+    1200
+   ],
+   "Legendary": [
+    640,
+    1680
+   ],
+   "Artifact": [
+    880,
+    2200
+   ],
+   "Mythic": [
+    1120,
+    2800
+   ],
+   "Transcendent": [
+    1600,
+    3800
+   ],
+   "Divine": [
+    2200,
+    5000
+   ]
+  },
+  "31-45": {
+   "Common": [
+    50,
+    300
+   ],
+   "Uncommon": [
+    140,
+    480
+   ],
+   "Rare": [
+    260,
+    760
+   ],
+   "Epic": [
+    440,
+    1240
+   ],
+   "Exotic": [
+    780,
+    2240
+   ],
+   "Pearlescent": [
+    1200,
+    3500
+   ],
+   "Legendary": [
+    1800,
+    4700
+   ],
+   "Artifact": [
+    2460,
+    6000
+   ],
+   "Mythic": [
+    3240,
+    7500
+   ],
+   "Transcendent": [
+    4500,
+    10400
+   ],
+   "Divine": [
+    6000,
+    14000
+   ]
+  },
+  "46-60": {
+   "Common": [
+    150,
+    800
+   ],
+   "Uncommon": [
+    420,
+    1220
+   ],
+   "Rare": [
+    780,
+    2000
+   ],
+   "Epic": [
+    1320,
+    3500
+   ],
+   "Exotic": [
+    2500,
+    6000
+   ],
+   "Pearlescent": [
+    4000,
+    9000
+   ],
+   "Legendary": [
+    5800,
+    13200
+   ],
+   "Artifact": [
+    7600,
+    17800
+   ],
+   "Mythic": [
+    9400,
+    23200
+   ],
+   "Transcendent": [
+    13200,
+    31000
+   ],
+   "Divine": [
+    18000,
+    40000
+   ]
+  },
+  "61-75": {
+   "Common": [
+    400,
+    2000
+   ],
+   "Uncommon": [
+    1060,
+    2900
+   ],
+   "Rare": [
+    2000,
+    4600
+   ],
+   "Epic": [
+    3500,
+    7900
+   ],
+   "Exotic": [
+    6400,
+    15400
+   ],
+   "Pearlescent": [
+    10000,
+    25000
+   ],
+   "Legendary": [
+    14800,
+    34000
+   ],
+   "Artifact": [
+    20400,
+    46000
+   ],
+   "Mythic": [
+    27600,
+    64000
+   ],
+   "Transcendent": [
+    38000,
+    90000
+   ],
+   "Divine": [
+    50000,
+    120000
+   ]
+  },
+  "76-90": {
+   "Common": [
+    1000,
+    5000
+   ],
+   "Uncommon": [
+    2500,
+    6800
+   ],
+   "Rare": [
+    4600,
+    10000
+   ],
+   "Epic": [
+    7900,
+    16000
+   ],
+   "Exotic": [
+    15400,
+    34800
+   ],
+   "Pearlescent": [
+    25000,
+    60000
+   ],
+   "Legendary": [
+    37000,
+    84000
+   ],
+   "Artifact": [
+    52000,
+    110000
+   ],
+   "Mythic": [
+    73000,
+    140000
+   ],
+   "Transcendent": [
+    96000,
+    190000
+   ],
+   "Divine": [
+    120000,
+    250000
+   ]
+  },
+  "91-100": {
+   "Common": [
+    2000,
+    10000
+   ],
+   "Uncommon": [
+    5000,
+    13000
+   ],
+   "Rare": [
+    8600,
+    20000
+   ],
+   "Epic": [
+    13400,
+    35000
+   ],
+   "Exotic": [
+    33000,
+    72000
+   ],
+   "Pearlescent": [
+    60000,
+    120000
+   ],
+   "Legendary": [
+    84000,
+    168000
+   ],
+   "Artifact": [
+    110000,
+    220000
+   ],
+   "Mythic": [
+    140000,
+    280000
+   ],
+   "Transcendent": [
+    190000,
+    380000
+   ],
+   "Divine": [
+    250000,
+    500000
+   ]
+  }
+ },
+ "item_names": {
+  "onehand": [
+   "Longsword",
+   "Short Sword",
+   "Saber",
+   "Rapier",
+   "Scimitar",
+   "Cutlass",
+   "Gladius",
+   "Broadsword",
+   "Falchion",
+   "Hand Axe",
+   "War Axe",
+   "Hatchet",
+   "Cleaver",
+   "Tomahawk",
+   "Mace",
+   "Morningstar",
+   "Warhammer",
+   "Club",
+   "Flanged Mace",
+   "Dagger",
+   "Wand",
+   "Scepter"
+  ],
+  "twohand": [
+   "Greatsword",
+   "Claymore",
+   "Zweihander",
+   "Executioner Sword",
+   "Greataxe",
+   "Battleaxe",
+   "Executioner's Axe",
+   "Double-bladed Axe",
+   "Maul",
+   "Greatmace",
+   "War Maul",
+   "Thunder Hammer",
+   "Spear",
+   "Halberd",
+   "Glaive",
+   "Poleaxe",
+   "Trident",
+   "Pike",
+   "Staff",
+   "Quarterstaff",
+   "Greatbow",
+   "Longbow",
+   "Crossbow",
+   "Scythe"
+  ],
+  "helmet": [
+   "Helm",
+   "Greathelm",
+   "Hood",
+   "Cowl",
+   "Circlet",
+   "Crown",
+   "Mask",
+   "Visored Helm"
+  ],
+  "necklace": [
+   "Amulet",
+   "Necklace",
+   "Pendant",
+   "Choker",
+   "Collar",
+   "Medallion"
+  ],
+  "chest": [
+   "Chestpiece",
+   "Breastplate",
+   "Cuirass",
+   "Chestguard",
+   "Tunic",
+   "Robe",
+   "Chainmail",
+   "Vest",
+   "Warplate"
+  ],
+  "gloves": [
+   "Gloves",
+   "Gauntlets",
+   "Handguards",
+   "Handwraps",
+   "Mitts"
+  ],
+  "belt": [
+   "Belt",
+   "Girdle",
+   "Waistguard",
+   "Sash",
+   "Cord",
+   "Waistplate",
+   "Clasp"
+  ],
+  "pants": [
+   "Leggings",
+   "Greaves",
+   "Legplates",
+   "Legguards",
+   "Pants",
+   "Kilt",
+   "Legwraps"
+  ],
+  "shoes": [
+   "Boots",
+   "Sabatons",
+   "Greaves",
+   "Treads",
+   "Footpads",
+   "Warboots",
+   "Slippers"
+  ],
+  "back": [
+   "Cloak",
+   "Cape",
+   "Mantle",
+   "Shroud",
+   "Drape",
+   "Wrap",
+   "Greatcloak"
+  ],
+  "ring": [
+   "Ring",
+   "Band",
+   "Loop",
+   "Signet",
+   "Seal"
+  ]
+ },
+ "gear_perks": {
+  "_doc": "Gear perks (Update 15). value = (base + per_level * item_level) * tier_scale[quality] * a roll in 1 +/- roll_spread. Flat perks round to whole numbers (at least 1). Counts: base perks plus extra_chance of one more; Mythic and higher add one capstone. Caps are hard limits on the combined value from gear and class passives.",
+  "tier_scale": {
+   "Common": 1.0,
+   "Uncommon": 1.3,
+   "Rare": 1.6,
+   "Epic": 2.0,
+   "Exotic": 2.4,
+   "Pearlescent": 2.8,
+   "Legendary": 3.3,
+   "Artifact": 3.8,
+   "Mythic": 4.4,
+   "Transcendent": 5.0,
+   "Divine": 5.8
+  },
+  "roll_spread": 0.15,
+  "count_by_quality": {
+   "Common": {
+    "base": 0,
+    "extra_chance": 0.03
+   },
+   "Uncommon": {
+    "base": 0,
+    "extra_chance": 0.08
+   },
+   "Rare": {
+    "base": 1,
+    "extra_chance": 0.0
+   },
+   "Epic": {
+    "base": 1,
+    "extra_chance": 0.25
+   },
+   "Exotic": {
+    "base": 2,
+    "extra_chance": 0.0
+   },
+   "Pearlescent": {
+    "base": 2,
+    "extra_chance": 0.25
+   },
+   "Legendary": {
+    "base": 3,
+    "extra_chance": 0.0
+   },
+   "Artifact": {
+    "base": 3,
+    "extra_chance": 0.0
+   },
+   "Mythic": {
+    "base": 3,
+    "extra_chance": 0.0,
+    "capstones": 1
+   },
+   "Transcendent": {
+    "base": 3,
+    "extra_chance": 0.0,
+    "capstones": 1
+   },
+   "Divine": {
+    "base": 3,
+    "extra_chance": 0.0,
+    "capstones": 1
+   }
+  },
+  "caps": {
+   "dodge": 50,
+   "block": 60,
+   "parry": 60,
+   "damage_taken": 60,
+   "crit_chance": 75,
+   "daze_chance": 25,
+   "thorns": 50,
+   "mana_cost": 50,
+   "affliction_resist": 75,
+   "crit_damage_taken": 75
+  },
+  "catalyst_boost": 5,
+  "catalyst_tags": {
+   "fire": {"boost": ["brutal", "keen", "berserkers", "deadly"], "block": []},
+   "frost": {"boost": ["warded", "unflinching", "staggering", "steadfast"], "block": ["berserkers"]},
+   "storm": {"boost": ["swift", "hastened", "deadly", "staggering"], "block": []},
+   "earth": {"boost": ["fortified", "bulwark", "steadfast", "sturdy", "of_the_ox"], "block": ["swift", "evasive"]},
+   "water": {"boost": ["deep_well", "flowing", "thrifty", "siphoning"], "block": []},
+   "light": {"boost": ["barrier_bound", "purifying", "mending", "warded"], "block": ["hexing", "venomous"]},
+   "shadow": {"boost": ["evasive", "deadly", "opportunist", "hexing"], "block": ["barrier_bound", "purifying"]},
+   "life": {"boost": ["hale", "mending", "sturdy", "of_the_ox"], "block": ["venomous"]},
+   "arcane": {"boost": ["arcane", "adept", "deep_well", "of_the_owl", "versatile"], "block": []},
+   "primal": {"boost": ["of_the_bear", "of_the_wolf", "brutal", "thorns"], "block": []},
+   "beast": {"boost": ["of_the_bear", "of_the_fox", "brutal"], "block": []},
+   "reptile": {"boost": ["thorns", "fortified", "venomous"], "block": []},
+   "avian": {"boost": ["swift", "evasive", "of_the_fox"], "block": []},
+   "insect": {"boost": ["venomous", "hexing", "opportunist"], "block": []},
+   "undead": {"boost": ["vampiric", "reaper", "hexing"], "block": ["mending", "hale"]},
+   "elemental": {"boost": ["arcane", "warded", "siphoning"], "block": []},
+   "construct": {"boost": ["fortified", "bulwark", "steadfast"], "block": ["vampiric"]},
+   "spirit": {"boost": ["barrier_bound", "flowing", "deep_well"], "block": []},
+   "demon": {"boost": ["berserkers", "vampiric", "hexing"], "block": ["purifying"]},
+   "dragon": {"boost": ["giant_slayer", "keen", "of_the_bear"], "block": []},
+   "celestial": {"boost": ["barrier_bound", "purifying", "scholars"], "block": ["hexing", "vampiric"]},
+   "aquatic": {"boost": ["flowing", "siphoning", "deep_well"], "block": []},
+   "plant": {"boost": ["mending", "hale", "thorns"], "block": []},
+   "fungal": {"boost": ["venomous", "purifying", "alchemist"], "block": []}
+  },
+  "weapon_style_chance": {
+   "Common": 0.1,
+   "Uncommon": 0.1
+  },
+  "perks": {
+   "sturdy": {
+    "name": "Sturdy",
+    "effect": "max_hp",
+    "base": 2.0,
+    "slots": [
+     "chest",
+     "belt",
+     "pants"
+    ],
+    "text": "+{value} max HP",
+    "per_level": 0.25,
+    "flat": true
+   },
+   "deep_well": {
+    "name": "Deep Well",
+    "effect": "max_mana",
+    "base": 2.0,
+    "slots": [
+     "helmet",
+     "necklace",
+     "focus"
+    ],
+    "text": "+{value} max mana",
+    "per_level": 0.3,
+    "flat": true
+   },
+   "of_the_bear": {
+    "name": "of the Bear",
+    "effect": "stat:Strength",
+    "base": 0.5,
+    "slots": [
+     "helmet",
+     "chest",
+     "gloves",
+     "belt",
+     "pants",
+     "shoes",
+     "back",
+     "necklace",
+     "ring",
+     "shield"
+    ],
+    "text": "+{value} Strength",
+    "per_level": 0.03,
+    "flat": true
+   },
+   "of_the_fox": {
+    "name": "of the Fox",
+    "effect": "stat:Agility",
+    "base": 0.5,
+    "slots": [
+     "helmet",
+     "chest",
+     "gloves",
+     "belt",
+     "pants",
+     "shoes",
+     "back",
+     "necklace",
+     "ring",
+     "shield"
+    ],
+    "text": "+{value} Agility",
+    "per_level": 0.03,
+    "flat": true
+   },
+   "of_the_ox": {
+    "name": "of the Ox",
+    "effect": "stat:Vitality",
+    "base": 0.5,
+    "slots": [
+     "helmet",
+     "chest",
+     "gloves",
+     "belt",
+     "pants",
+     "shoes",
+     "back",
+     "necklace",
+     "ring",
+     "shield"
+    ],
+    "text": "+{value} Vitality",
+    "per_level": 0.03,
+    "flat": true
+   },
+   "of_the_owl": {
+    "name": "of the Owl",
+    "effect": "stat:Intellect",
+    "base": 0.5,
+    "slots": [
+     "helmet",
+     "chest",
+     "gloves",
+     "belt",
+     "pants",
+     "shoes",
+     "back",
+     "necklace",
+     "ring",
+     "shield"
+    ],
+    "text": "+{value} Intellect",
+    "per_level": 0.03,
+    "flat": true
+   },
+   "of_the_wolf": {
+    "name": "of the Wolf",
+    "effect": "stat:Will",
+    "base": 0.5,
+    "slots": [
+     "helmet",
+     "chest",
+     "gloves",
+     "belt",
+     "pants",
+     "shoes",
+     "back",
+     "necklace",
+     "ring",
+     "shield"
+    ],
+    "text": "+{value} Will",
+    "per_level": 0.03,
+    "flat": true
+   },
+   "attuned_versatility": {
+    "name": "Attuned",
+    "effect": "stat:Versatility",
+    "base": 0.5,
+    "slots": [
+     "necklace",
+     "ring"
+    ],
+    "text": "+{value} Versatility",
+    "per_level": 0.03,
+    "flat": true
+   },
+   "attuned_resilience": {
+    "name": "Attuned",
+    "effect": "stat:Resilience",
+    "base": 0.5,
+    "slots": [
+     "necklace",
+     "ring"
+    ],
+    "text": "+{value} Resilience",
+    "per_level": 0.03,
+    "flat": true
+   },
+   "attuned_sense": {
+    "name": "Attuned",
+    "effect": "stat:Sense",
+    "base": 0.5,
+    "slots": [
+     "necklace",
+     "ring"
+    ],
+    "text": "+{value} Sense",
+    "per_level": 0.03,
+    "flat": true
+   },
+   "attuned_luck": {
+    "name": "Attuned",
+    "effect": "stat:Luck",
+    "base": 0.5,
+    "slots": [
+     "necklace",
+     "ring"
+    ],
+    "text": "+{value} Luck",
+    "per_level": 0.03,
+    "flat": true
+   },
+   "attuned_mastery": {
+    "name": "Attuned",
+    "effect": "stat:Mastery",
+    "base": 0.5,
+    "slots": [
+     "necklace",
+     "ring"
+    ],
+    "text": "+{value} Mastery",
+    "per_level": 0.03,
+    "flat": true
+   },
+   "swift": {
+    "name": "Swift",
+    "effect": "initiative",
+    "base": 0.8,
+    "slots": [
+     "shoes",
+     "back"
+    ],
+    "text": "+{value} initiative",
+    "flat": true
+   },
+   "hastened": {
+    "name": "Hastened",
+    "effect": "skill_cooldown",
+    "base": 0.35,
+    "slots": [
+     "gloves",
+     "ring"
+    ],
+    "text": "-{value} round(s) on combat skill cooldowns",
+    "flat": true,
+    "min_quality": "Epic"
+   },
+   "hale": {
+    "name": "Hale",
+    "effect": "max_hp_pct",
+    "base": 1.5,
+    "slots": [
+     "chest",
+     "back"
+    ],
+    "text": "+{value}% max HP"
+   },
+   "brutal": {
+    "name": "Brutal",
+    "effect": "weapon_damage",
+    "base": 2.0,
+    "slots": [
+     "onehand",
+     "twohand",
+     "gloves"
+    ],
+    "text": "+{value}% weapon damage"
+   },
+   "arcane": {
+    "name": "Arcane",
+    "effect": "spell_damage",
+    "base": 2.0,
+    "slots": [
+     "focus",
+     "ring",
+     "helmet"
+    ],
+    "text": "+{value}% True Word spell damage"
+   },
+   "keen": {
+    "name": "Keen",
+    "effect": "crit_damage_pct",
+    "base": 2.2,
+    "slots": [
+     "onehand",
+     "twohand",
+     "gloves",
+     "ring"
+    ],
+    "text": "+{value}% critical damage"
+   },
+   "deadly": {
+    "name": "Deadly",
+    "effect": "crit_chance",
+    "base": 1.0,
+    "slots": [
+     "onehand",
+     "twohand",
+     "gloves"
+    ],
+    "text": "+{value}% critical chance"
+   },
+   "fortified": {
+    "name": "Fortified",
+    "effect": "armor_pct",
+    "base": 2.0,
+    "slots": [
+     "chest",
+     "pants",
+     "back",
+     "shield"
+    ],
+    "text": "+{value}% armor and Resilience"
+   },
+   "bulwark": {
+    "name": "Bulwark",
+    "effect": "damage_taken",
+    "base": 1.0,
+    "slots": [
+     "chest",
+     "shield"
+    ],
+    "text": "-{value}% damage taken"
+   },
+   "evasive": {
+    "name": "Evasive",
+    "effect": "dodge",
+    "base": 1.0,
+    "slots": [
+     "shoes",
+     "pants",
+     "back"
+    ],
+    "text": "+{value}% dodge chance"
+   },
+   "steadfast": {
+    "name": "Steadfast",
+    "effect": "block",
+    "base": 2.0,
+    "slots": [
+     "shield"
+    ],
+    "text": "+{value}% block chance"
+   },
+   "parrying": {
+    "name": "Parrying",
+    "effect": "parry",
+    "base": 1.5,
+    "slots": [
+     "onehand",
+     "twohand"
+    ],
+    "text": "+{value}% parry chance"
+   },
+   "vampiric": {
+    "name": "Vampiric",
+    "effect": "drain",
+    "base": 1.0,
+    "slots": [
+     "onehand",
+     "twohand",
+     "ring"
+    ],
+    "text": "Heal {value}% of weapon damage dealt"
+   },
+   "siphoning": {
+    "name": "Siphoning",
+    "effect": "mana_on_hit",
+    "base": 0.6,
+    "slots": [
+     "onehand",
+     "twohand",
+     "focus"
+    ],
+    "text": "Restore {value}% max mana on a weapon hit"
+   },
+   "reaper": {
+    "name": "Reaper",
+    "effect": "kill_heal",
+    "base": 2.0,
+    "slots": [
+     "onehand",
+     "twohand",
+     "necklace"
+    ],
+    "text": "Heal {value}% max HP on a kill"
+   },
+   "mending": {
+    "name": "Mending",
+    "effect": "turn_hp",
+    "base": 0.5,
+    "slots": [
+     "belt",
+     "necklace"
+    ],
+    "text": "Regenerate {value}% max HP each turn"
+   },
+   "flowing": {
+    "name": "Flowing",
+    "effect": "turn_mana",
+    "base": 0.8,
+    "slots": [
+     "helmet",
+     "focus"
+    ],
+    "text": "Regenerate {value}% max mana each turn"
+   },
+   "alchemist": {
+    "name": "Alchemist",
+    "effect": "consumable_bonus",
+    "base": 5.0,
+    "slots": [
+     "belt"
+    ],
+    "text": "+{value}% HP and mana from potions"
+   },
+   "venomous": {
+    "name": "Venomous",
+    "effect": "poison_chance",
+    "base": 4.0,
+    "slots": [
+     "onehand",
+     "twohand"
+    ],
+    "text": "{value}% chance for a weapon hit to poison"
+   },
+   "hexing": {
+    "name": "Hexing",
+    "effect": "hex",
+    "base": 1.5,
+    "slots": [
+     "onehand",
+     "twohand",
+     "gloves"
+    ],
+    "text": "Weapon hits make the target take +{value}% damage"
+   },
+   "staggering": {
+    "name": "Staggering",
+    "effect": "daze_chance",
+    "base": 1.0,
+    "slots": [
+     "twohand",
+     "gloves"
+    ],
+    "text": "{value}% chance for a weapon hit to daze"
+   },
+   "thorns": {
+    "name": "Thorns",
+    "effect": "thorns",
+    "base": 3.0,
+    "slots": [
+     "chest",
+     "shield"
+    ],
+    "text": "Reflect {value}% of weapon damage taken"
+   },
+   "purifying": {
+    "name": "Purifying",
+    "effect": "affliction_resist",
+    "base": 4.0,
+    "slots": [
+     "helmet",
+     "back"
+    ],
+    "text": "-{value}% damage from bleed, burn and poison"
+   },
+   "unflinching": {
+    "name": "Unflinching",
+    "effect": "crit_damage_taken",
+    "base": 4.0,
+    "slots": [
+     "helmet",
+     "chest"
+    ],
+    "text": "-{value}% extra damage from critical hits taken"
+   },
+   "warded": {
+    "name": "Warded",
+    "effect": "magic_dr",
+    "base": 1.5,
+    "slots": [
+     "helmet",
+     "back",
+     "necklace"
+    ],
+    "text": "+{value}% magic damage reduction"
+   },
+   "barrier_bound": {
+    "name": "Barrier-Bound",
+    "effect": "barrier",
+    "base": 4.0,
+    "slots": [
+     "focus",
+     "necklace"
+    ],
+    "text": "+{value}% True Word barrier strength"
+   },
+   "thrifty": {
+    "name": "Thrifty",
+    "effect": "mana_cost",
+    "base": 2.0,
+    "slots": [
+     "focus",
+     "ring"
+    ],
+    "text": "-{value}% True Word mana cost"
+   },
+   "scholars": {
+    "name": "Scholar's",
+    "effect": "xp_gain",
+    "base": 3.0,
+    "slots": [
+     "necklace"
+    ],
+    "text": "+{value}% experience from battles"
+   },
+   "prospectors": {
+    "name": "Prospector's",
+    "effect": "coin_find",
+    "base": 4.0,
+    "slots": [
+     "ring"
+    ],
+    "text": "+{value}% coin from encounters"
+   },
+   "giant_slayer": {
+    "name": "Giant-Slayer",
+    "effect": "vs_elite",
+    "base": 3.0,
+    "slots": [
+     "onehand",
+     "twohand"
+    ],
+    "text": "+{value}% damage against Elites and Bosses"
+   },
+   "berserkers": {
+    "name": "Berserker's",
+    "effect": "rage_damage",
+    "base": 3.0,
+    "slots": [
+     "onehand",
+     "twohand",
+     "belt"
+    ],
+    "text": "+{value}% weapon damage below half HP"
+   },
+   "opportunist": {
+    "name": "Opportunist",
+    "effect": "vs_afflicted",
+    "base": 2.5,
+    "slots": [
+     "onehand",
+     "twohand",
+     "gloves"
+    ],
+    "text": "+{value}% damage against bleeding, burning, poisoned or dazed targets"
+   },
+   "versatile": {
+    "name": "Versatile",
+    "effect": "highest_secondary_pct",
+    "base": 2.0,
+    "slots": [
+     "necklace",
+     "ring"
+    ],
+    "text": "+{value}% effect from your highest secondary stat"
+   },
+   "adept": {
+    "name": "Adept",
+    "effect": "mastery_pct",
+    "base": 3.0,
+    "slots": [
+     "necklace",
+     "ring",
+     "focus"
+    ],
+    "text": "Skills gain +{value}% Mastery effectiveness"
+   },
+   "last_stand": {
+    "name": "Last Stand",
+    "effect": "last_stand",
+    "base": 0.0,
+    "slots": [],
+    "text": "Once per combat, survive a lethal hit at 1 HP",
+    "min_quality": "Mythic",
+    "capstone": true
+   },
+   "primacy": {
+    "name": "Primacy",
+    "effect": "highest_primary_pct",
+    "base": 2.27,
+    "slots": [],
+    "text": "Your highest primary stat counts as +{value}% higher",
+    "min_quality": "Mythic",
+    "capstone": true
+   },
+   "ascendancy": {
+    "name": "Ascendancy",
+    "effect": "highest_secondary_pct",
+    "base": 4.55,
+    "slots": [],
+    "text": "Your highest secondary stat counts as +{value}% higher",
+    "min_quality": "Mythic",
+    "capstone": true
+   },
+   "mighty": {
+    "name": "Mighty",
+    "effect": "weapon_damage",
+    "base": 3.0,
+    "slots": [],
+    "text": "Mighty: weapon damage scales with Strength, +{value}% weapon damage",
+    "min_quality": "Common"
+   }
+  }
+ },
+ "rarity_weights": {
+  "normal": {
+   "Common": 34.2511,
+   "Uncommon": 20.5443,
+   "Rare": 17.9829,
+   "Epic": 11.5582,
+   "Exotic": 9.4201,
+   "Pearlescent": 5.1334,
+   "Legendary": 1.0,
+   "Artifact": 0.1,
+   "Mythic": 0.01
+  },
+  "poi": {
+   "Common": 25.8779,
+   "Uncommon": 18.4858,
+   "Rare": 18.0259,
+   "Epic": 15.244,
+   "Exotic": 12.9333,
+   "Pearlescent": 8.3231,
+   "Legendary": 1.0,
+   "Artifact": 0.1,
+   "Mythic": 0.01
+  },
+  "elite": {
+   "Common": 21.7528,
+   "Uncommon": 16.8159,
+   "Rare": 17.0651,
+   "Epic": 17.0533,
+   "Exotic": 15.0833,
+   "Pearlescent": 11.1196,
+   "Legendary": 1.0,
+   "Artifact": 0.1,
+   "Mythic": 0.01
+  },
+  "boss": {
+   "Common": 16.1671,
+   "Uncommon": 14.8199,
+   "Rare": 16.1671,
+   "Epic": 19.4006,
+   "Exotic": 17.7838,
+   "Pearlescent": 14.5504,
+   "Legendary": 1.0,
+   "Artifact": 0.1,
+   "Mythic": 0.01,
+   "Transcendent": 0.001,
+   "Divine": 0.0001
+  }
+ },
+ "true_word_lineage_associated_stats": {
+  "Absorption": [
+   "Resilience",
+   "Vitality",
+   "Will"
+  ],
+  "Air / Wind": [
+   "Agility",
+   "Versatility",
+   "Intellect"
+  ],
+  "Barrier": [
+   "Resilience",
+   "Will",
+   "Intellect"
+  ],
+  "Binding": [
+   "Will",
+   "Mastery"
+  ],
+  "Chance": [
+   "Luck"
+  ],
+  "Consumption": [
+   "Will",
+   "Strength",
+   "Intellect"
+  ],
+  "Courage": [
+   "Will",
+   "Vitality"
+  ],
+  "Creation": [
+   "Intellect",
+   "Mastery"
+  ],
+  "Crystal": [
+   "Resilience",
+   "Sense",
+   "Intellect"
+  ],
+  "Decay": [
+   "Will",
+   "Intellect"
+  ],
+  "Despair": [
+   "Will",
+   "Mastery"
+  ],
+  "Destruction": [
+   "Strength",
+   "Intellect",
+   "Mastery"
+  ],
+  "Distance": [
+   "Sense",
+   "Intellect"
+  ],
+  "Earth": [
+   "Vitality",
+   "Resilience",
+   "Intellect"
+  ],
+  "Erasure": [
+   "Mastery",
+   "Will",
+   "Intellect"
+  ],
+  "Fate": [
+   "Luck",
+   "Will",
+   "Mastery"
+  ],
+  "Fear": [
+   "Will",
+   "Mastery"
+  ],
+  "Fire": [
+   "Strength",
+   "Intellect"
+  ],
+  "Flow": [
+   "Versatility",
+   "Agility",
+   "Intellect"
+  ],
+  "Future": [
+   "Sense",
+   "Luck",
+   "Intellect"
+  ],
+  "Gate": [
+   "Intellect",
+   "Mastery"
+  ],
+  "Growth": [
+   "Vitality",
+   "Will"
+  ],
+  "Healing": [
+   "Will"
+  ],
+  "Hearing": [
+   "Sense"
+  ],
+  "Hope": [
+   "Will",
+   "Vitality"
+  ],
+  "Ice": [
+   "Resilience",
+   "Intellect"
+  ],
+  "Impact": [
+   "Strength",
+   "Agility"
+  ],
+  "Knowledge": [
+   "Intellect"
+  ],
+  "Life-Force": [
+   "Vitality",
+   "Will"
+  ],
+  "Light": [
+   "Sense",
+   "Will",
+   "Intellect"
+  ],
+  "Lightning": [
+   "Agility",
+   "Intellect"
+  ],
+  "Living Stone": [
+   "Vitality",
+   "Resilience",
+   "Intellect"
+  ],
+  "Living Wood": [
+   "Vitality",
+   "Will",
+   "Intellect"
+  ],
+  "Mastery": [
+   "Mastery",
+   "Intellect"
+  ],
+  "Memory": [
+   "Intellect",
+   "Sense"
+  ],
+  "Metal": [
+   "Strength",
+   "Resilience",
+   "Intellect"
+  ],
+  "Haze": [
+   "Intellect",
+   "Agility",
+   "Sense"
+  ],
+  "Moment": [
+   "Sense",
+   "Agility",
+   "Luck"
+  ],
+  "Past": [
+   "Intellect",
+   "Sense"
+  ],
+  "Place": [
+   "Resilience",
+   "Intellect"
+  ],
+  "Protection": [
+   "Will",
+   "Resilience"
+  ],
+  "Push": [
+   "Strength",
+   "Intellect"
+  ],
+  "Rage": [
+   "Strength",
+   "Will"
+  ],
+  "Release": [
+   "Will",
+   "Versatility",
+   "Mastery"
+  ],
+  "Renewal": [
+   "Will",
+   "Vitality"
+  ],
+  "Repulsion": [
+   "Strength",
+   "Resilience",
+   "Intellect"
+  ],
+  "Seal / Bond": [
+   "Will",
+   "Resilience",
+   "Mastery"
+  ],
+  "Shadow": [
+   "Sense",
+   "Will",
+   "Intellect"
+  ],
+  "Shaping": [
+   "Mastery",
+   "Intellect",
+   "Versatility"
+  ],
+  "Shield": [
+   "Resilience",
+   "Strength",
+   "Intellect"
+  ],
+  "Sight": [
+   "Sense"
+  ],
+  "Speed": [
+   "Agility",
+   "Intellect"
+  ],
+  "Stillness": [
+   "Resilience",
+   "Will",
+   "Intellect"
+  ],
+  "Thought": [
+   "Intellect",
+   "Will"
+  ],
+  "Time": [
+   "Intellect",
+   "Mastery"
+  ],
+  "Transformation": [
+   "Versatility",
+   "Vitality",
+   "Intellect"
+  ],
+  "True Name": [
+   "Mastery",
+   "Sense",
+   "Intellect"
+  ],
+  "Vision / Dream": [
+   "Sense",
+   "Will"
+  ],
+  "Void": [
+   "Will",
+   "Intellect"
+  ],
+  "Ward": [
+   "Resilience",
+   "Mastery",
+   "Will"
+  ],
+  "Water": [
+   "Versatility",
+   "Intellect"
+  ],
+  "Weight": [
+   "Strength",
+   "Resilience",
+   "Intellect"
+  ],
+  "Will": [
+   "Will"
+  ]
+ },
+ "true_word_lineage_overrides": {
+  "Khor": "Metal",
+  "Khorathen": "Metal",
+  "Orun": "Crystal",
+  "Ilath": "Living Wood",
+  "Aveshulfen": "Haze",
+  "Tholgarun": "Living Stone",
+  "Veyrakel": "Fire",
+  "Akaroth": "Fire",
+  "Thalunor": "Water",
+  "Goraleth": "Earth",
+  "Ithalor": "Light",
+  "Veshakar": "Shadow",
+  "Trakonyr": "Lightning",
+  "Gravunel": "Weight",
+  "Anetharok": "Impact",
+  "Orivashen": "Knowledge",
+  "Itharenul": "Sight",
+  "Amirathen": "Transformation",
+  "Eldranor": "Life-Force",
+  "Ashulorak": "Binding",
+  "Ithulorak": "True Name",
+  "Siraluneth": "Fate",
+  "Thrānorak": "Time",
+  "Elkralun": "Place",
+  "Anulorak": "Void",
+  "Anetharun": "Rage",
+  "Elrūthoren": "Will",
+  "Elarothen": "Creation",
+  "Siranekar": "Destruction",
+  "Elkhorun": "Protection",
+  "Ithulorath": "Shield"
+ },
+ "enemy_rank_profiles": {
+  "Minion": {
+   "stat_multiplier": 0.85,
+   "hp_multiplier": 0.6,
+   "mana_multiplier": 0.8,
+   "armor_multiplier": 0.9,
+   "quality_weights": {
+    "Common": 47.4672,
+    "Uncommon": 25.7114,
+    "Rare": 20.7669,
+    "Epic": 2.9667,
+    "Exotic": 1.9778,
+    "Legendary": 1.0,
+    "Artifact": 0.1,
+    "Mythic": 0.01
+   }
+  },
+  "Standard": {
+   "stat_multiplier": 1.0,
+   "hp_multiplier": 1.0,
+   "mana_multiplier": 1.0,
+   "armor_multiplier": 1.0,
+   "quality_weights": {
+    "Uncommon": 16.1453,
+    "Rare": 24.218,
+    "Epic": 30.2724,
+    "Exotic": 22.1998,
+    "Pearlescent": 6.0545,
+    "Legendary": 1.0,
+    "Artifact": 0.1,
+    "Mythic": 0.01
+   }
+  },
+  "Elite": {
+   "stat_multiplier": 1.12,
+   "hp_multiplier": 1.5,
+   "mana_multiplier": 1.1,
+   "armor_multiplier": 1.08,
+   "quality_weights": {
+    "Epic": 32.9634,
+    "Exotic": 32.9633,
+    "Pearlescent": 32.9633,
+    "Legendary": 1.0,
+    "Artifact": 0.1,
+    "Mythic": 0.01
+   }
+  },
+  "Boss": {
+   "stat_multiplier": 1.25,
+   "hp_multiplier": 3.0,
+   "mana_multiplier": 1.25,
+   "armor_multiplier": 1.15,
+   "quality_weights": {
+    "Exotic": 24.7222,
+    "Pearlescent": 74.1667,
+    "Legendary": 1.0,
+    "Artifact": 0.1,
+    "Mythic": 0.01,
+    "Transcendent": 0.001,
+    "Divine": 0.0001
+   }
+  }
+ }
+}

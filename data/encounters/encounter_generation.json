@@ -1,0 +1,179 @@
+{
+  "version": 1,
+  "supported_location_kinds": [
+    "hostile_camp",
+    "ruins",
+    "dungeon"
+  ],
+  "enemy_types_by_kind": {
+    "hostile_camp": [
+      "Soldier",
+      "Skirmisher",
+      "Rogue",
+      "Brute"
+    ],
+    "ruins": [
+      "Controller",
+      "Caster",
+      "Soldier",
+      "Rogue"
+    ],
+    "dungeon": [
+      "Brute",
+      "Tank",
+      "Caster",
+      "Controller",
+      "Rogue"
+    ]
+  },
+  "min_enemy_level": 1,
+  "max_enemy_level": 100,
+  "base_count_by_threat": [
+    0,
+    2,
+    2,
+    2,
+    3,
+    3,
+    3,
+    4,
+    4,
+    5,
+    5
+  ],
+  "enemy_level_per_threat": 10,
+  "elite_threat_rating": 7,
+  "boss_threat_rating": 10,
+  "creature_kinds_by_biome": {
+    "forest": {
+      "humanoid": 30,
+      "beast": 25,
+      "plant": 12,
+      "insect": 10,
+      "avian": 8,
+      "fungal": 6,
+      "spirit": 6,
+      "undead": 3
+    },
+    "plains": {
+      "humanoid": 40,
+      "beast": 20,
+      "avian": 12,
+      "insect": 8,
+      "undead": 5,
+      "reptile": 5,
+      "construct": 3,
+      "spirit": 3
+    },
+    "hills": {
+      "humanoid": 32,
+      "beast": 20,
+      "avian": 10,
+      "reptile": 8,
+      "construct": 8,
+      "undead": 7,
+      "elemental": 5
+    },
+    "mountains": {
+      "humanoid": 22,
+      "beast": 15,
+      "avian": 14,
+      "construct": 12,
+      "elemental": 12,
+      "reptile": 8,
+      "undead": 6,
+      "dragon": 5
+    },
+    "wetlands": {
+      "humanoid": 18,
+      "reptile": 20,
+      "insect": 15,
+      "aquatic": 12,
+      "fungal": 12,
+      "plant": 10,
+      "undead": 8
+    },
+    "coast": {
+      "humanoid": 25,
+      "aquatic": 35,
+      "avian": 15,
+      "reptile": 10,
+      "undead": 5,
+      "elemental": 5
+    },
+    "desert": {
+      "humanoid": 25,
+      "reptile": 20,
+      "insect": 18,
+      "undead": 15,
+      "elemental": 12,
+      "construct": 6,
+      "dragon": 2
+    },
+    "tundra": {
+      "humanoid": 20,
+      "beast": 25,
+      "undead": 15,
+      "elemental": 15,
+      "spirit": 10,
+      "avian": 8
+    },
+    "volcanic": {
+      "humanoid": 12,
+      "elemental": 30,
+      "reptile": 18,
+      "demon": 15,
+      "dragon": 10,
+      "construct": 8
+    },
+    "leylands": {
+      "humanoid": 15,
+      "spirit": 25,
+      "elemental": 20,
+      "construct": 15,
+      "fungal": 8,
+      "celestial": 7,
+      "demon": 5
+    },
+    "astral": {
+      "humanoid": 8,
+      "celestial": 25,
+      "spirit": 20,
+      "demon": 20,
+      "elemental": 15,
+      "construct": 7,
+      "dragon": 5
+    },
+    "primeval": {
+      "humanoid": 10,
+      "beast": 25,
+      "plant": 20,
+      "reptile": 12,
+      "dragon": 10,
+      "spirit": 10,
+      "insect": 8,
+      "fungal": 5
+    }
+  },
+  "creature_kind_bias_by_location_kind": {
+    "hostile_camp": {
+      "humanoid": 4
+    },
+    "ruins": {
+      "undead": 3,
+      "construct": 2.5,
+      "spirit": 2
+    },
+    "dungeon": {
+      "humanoid": 0.5,
+      "undead": 1.5,
+      "demon": 1.5,
+      "dragon": 1.5
+    }
+  },
+  "creature_kind_min_threat": {
+    "demon": 6,
+    "celestial": 7,
+    "dragon": 8
+  }
+}

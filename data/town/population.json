@@ -1,0 +1,19 @@
+{
+  "starting_population": 5,
+  "base_housing_capacity": 10,
+  "base_builder_slots": 1,
+  "growth_per_day": 1,
+  "growth_per_day_by_town_hall": {
+    "0": 1,
+    "1": 1,
+    "2": 2,
+    "3": 3,
+    "4": 4,
+    "5": 5,
+    "6": 7,
+    "7": 9,
+    "8": 12,
+    "9": 16,
+    "10": 21
+  }
+}

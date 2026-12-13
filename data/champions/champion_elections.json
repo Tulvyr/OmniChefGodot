@@ -1,0 +1,37 @@
+{
+  "_comment": "Champions gaps step 3 (docs/research/CHAMPIONS_GAPS_PLAN.md). Every number here is a BALANCE PLACEHOLDER. method: none, tournament, pledge, deeds or vote. measure: stats summed to rank candidates (primary stats, Command, level, renown).",
+  "governments": {
+    "hereditary lordship": {"method": "none"},
+    "military prefecture": {"method": "tournament", "interval_days": 1095, "measure": ["Strength", "Command"]},
+    "merchant council": {"method": "pledge", "interval_days": 365, "measure": ["renown", "Intellect"]},
+    "temple administration": {"method": "deeds", "interval_days": 1095, "counter": "missions_succeeded", "measure": ["Will", "Intellect"]},
+    "elder council": {"method": "vote", "interval_days": 365, "measure": ["Intellect", "Will"]},
+    "free commune": {"method": "vote", "interval_days": 365, "measure": ["renown"], "townsfolk": true}
+  },
+  "size": {
+    "_comment": "Each town size tier above first_counted_tier (tiers count from 1: settlement 1, village 2) adds days_per_tier between elections.",
+    "first_counted_tier": 2,
+    "days_per_tier": 182
+  },
+  "tournament": {
+    "_comment": "The entrants strongest by the measure meet in single elimination; each match is won by the first to win bouts_to_win real duels. A player-controlled Character who does not fight within forfeit_days loses that match.",
+    "entrants": 4,
+    "bouts_to_win": 2,
+    "max_rounds": 200,
+    "forfeit_days": 3
+  },
+  "pledge": {
+    "_comment": "Percent of their own purse an NPC candidate pledges, by personality.",
+    "default_percent": 40,
+    "personality_percent": {"greedy": 20, "cautious": 25, "ambitious": 70, "zealous": 50}
+  },
+  "townsfolk": {
+    "_comment": "Free commune: the townsfolk cast as many votes as the council; top_share_percent of them (rounded up) go to the highest renown, the rest to the next.",
+    "top_share_percent": 60
+  },
+  "player": {
+    "default_government": "hereditary lordship",
+    "change_cooldown_days": 365,
+    "change_loyalty": -3
+  }
+}
