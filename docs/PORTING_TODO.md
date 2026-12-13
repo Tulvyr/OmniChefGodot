@@ -237,10 +237,24 @@ building it:
 - [ ] The army battle scene on the 26×26 grid uses the step 2 rules [B2].
 - [ ] Army upkeep.
 
-**Open questions:**
-- Does a troop take 1 slot?
-- What happens to a commander's army when the commander dies?
-- How do auto-resolved battles work for NPC-vs-NPC fights and for players who skip a battle?
+**Decided (your "all yes" to the 7 step 4 questions):**
+1. **Troops:** a troop is one regiment. It takes 1 army slot and stands on 1 hex. How many soldiers
+   it has depends on its type and is set in data: roughly archers 120, infantry 80, cavalry 40.
+2. **Troop stats:** a troop combat table in data, by role and tier (basic, professional, elite):
+   HP per soldier, damage, armour, reach (melee, or ranged up to 4) and speed. `troops.json`,
+   `troop_lineages.json` and `troop_progression.json` keep the costs, rarity and training time.
+3. **Speed:** infantry and archers 2, cavalry 4, siege and very heavy troops 1. The default of 1 is
+   the fallback. All of it is in data.
+4. **Commander dies:** the next hero in the army takes command, and the army's Leadership becomes
+   the highest left. With no hero left, the army is leaderless: it fights on with Leadership 0 and
+   afterwards can only march home until it gets a new commander (a flag that step 5 enforces).
+5. **Skipped and NPC battles:** the same grid battle runs in the background with the AI playing
+   both sides.
+6. **Heroes:** every hero (Champion, Adventurer, player) gets their own token with their own stats
+   and skills, and gives the whole army a small buff (a data setting). Champions act like Total War
+   lords: strong single units with abilities and army buffs, and they gain XP.
+7. **Test battle:** your commander and 6 troops against a goblin warband on the 26×26 grid, played
+   with F5.
 
 ### Step 5: World map
 
