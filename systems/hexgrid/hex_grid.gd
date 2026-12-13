@@ -148,13 +148,14 @@ static func line(a: Vector2i, b: Vector2i, nudge: int = 1) -> Array[Vector2i]:
 	var eps: float = 1e-6 * nudge
 	var start: Vector2i = to_axial(a)
 	var finish: Vector2i = to_axial(b)
-	# Cube coordinates x = q, z = r, y = -q - r, each nudged slightly so ties break one way.
+	# Cube coordinates x = q, z = r, y = -q - r, nudged by unequal amounts (1, -3, 2) so every
+	# kind of tie breaks the same way whichever end the line starts from.
 	var ax: float = start.x + eps
-	var az: float = start.y + eps
-	var ay: float = -start.x - start.y - 2.0 * eps
+	var az: float = start.y + 2.0 * eps
+	var ay: float = -start.x - start.y - 3.0 * eps
 	var bx: float = finish.x + eps
-	var bz: float = finish.y + eps
-	var by: float = -finish.x - finish.y - 2.0 * eps
+	var bz: float = finish.y + 2.0 * eps
+	var by: float = -finish.x - finish.y - 3.0 * eps
 	for i: int in range(1, n + 1):
 		var t: float = float(i) / float(n)
 		result.append(from_axial(_cube_round(lerpf(ax, bx, t), lerpf(ay, by, t), lerpf(az, bz, t))))
