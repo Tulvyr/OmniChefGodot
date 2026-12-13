@@ -42,39 +42,39 @@
   },
   "STATS": {
     "infantry": {
-      "basic": {"hp_per_soldier": 10, "damage_per_soldier": 1.0, "armour_percent": 20},
-      "professional": {"hp_per_soldier": 13, "damage_per_soldier": 1.3, "armour_percent": 30},
-      "elite": {"hp_per_soldier": 17, "damage_per_soldier": 1.7, "armour_percent": 40}
+      "basic": {"hp_per_soldier": 10, "damage_per_soldier": 2.0, "armour_percent": 20},
+      "professional": {"hp_per_soldier": 13, "damage_per_soldier": 2.6, "armour_percent": 30},
+      "elite": {"hp_per_soldier": 17, "damage_per_soldier": 3.4, "armour_percent": 40}
     },
     "ranged": {
-      "basic": {"hp_per_soldier": 7, "damage_per_soldier": 0.8, "armour_percent": 5},
-      "professional": {"hp_per_soldier": 9, "damage_per_soldier": 1.0, "armour_percent": 10},
-      "elite": {"hp_per_soldier": 12, "damage_per_soldier": 1.3, "armour_percent": 15}
+      "basic": {"hp_per_soldier": 7, "damage_per_soldier": 1.6, "armour_percent": 5},
+      "professional": {"hp_per_soldier": 9, "damage_per_soldier": 2.0, "armour_percent": 10},
+      "elite": {"hp_per_soldier": 12, "damage_per_soldier": 2.6, "armour_percent": 15}
     },
     "cavalry": {
-      "basic": {"hp_per_soldier": 20, "damage_per_soldier": 2.4, "armour_percent": 25},
-      "professional": {"hp_per_soldier": 26, "damage_per_soldier": 3.0, "armour_percent": 35},
-      "elite": {"hp_per_soldier": 34, "damage_per_soldier": 3.8, "armour_percent": 45}
+      "basic": {"hp_per_soldier": 20, "damage_per_soldier": 4.8, "armour_percent": 25},
+      "professional": {"hp_per_soldier": 26, "damage_per_soldier": 6.0, "armour_percent": 35},
+      "elite": {"hp_per_soldier": 34, "damage_per_soldier": 7.6, "armour_percent": 45}
     },
     "flyer": {
-      "basic": {"hp_per_soldier": 25, "damage_per_soldier": 2.5, "armour_percent": 15},
-      "professional": {"hp_per_soldier": 32, "damage_per_soldier": 3.0, "armour_percent": 25},
-      "elite": {"hp_per_soldier": 40, "damage_per_soldier": 3.8, "armour_percent": 35}
+      "basic": {"hp_per_soldier": 25, "damage_per_soldier": 5.0, "armour_percent": 15},
+      "professional": {"hp_per_soldier": 32, "damage_per_soldier": 6.0, "armour_percent": 25},
+      "elite": {"hp_per_soldier": 40, "damage_per_soldier": 7.6, "armour_percent": 35}
     },
     "sappers": {
-      "basic": {"hp_per_soldier": 10, "damage_per_soldier": 0.8, "armour_percent": 15},
-      "professional": {"hp_per_soldier": 12, "damage_per_soldier": 1.0, "armour_percent": 20},
-      "elite": {"hp_per_soldier": 15, "damage_per_soldier": 1.3, "armour_percent": 25}
+      "basic": {"hp_per_soldier": 10, "damage_per_soldier": 1.6, "armour_percent": 15},
+      "professional": {"hp_per_soldier": 12, "damage_per_soldier": 2.0, "armour_percent": 20},
+      "elite": {"hp_per_soldier": 15, "damage_per_soldier": 2.6, "armour_percent": 25}
     },
     "siege": {
-      "basic": {"hp_per_soldier": 15, "damage_per_soldier": 5.0, "armour_percent": 5},
-      "professional": {"hp_per_soldier": 18, "damage_per_soldier": 6.0, "armour_percent": 10},
-      "elite": {"hp_per_soldier": 22, "damage_per_soldier": 7.5, "armour_percent": 15}
+      "basic": {"hp_per_soldier": 15, "damage_per_soldier": 10.0, "armour_percent": 5},
+      "professional": {"hp_per_soldier": 18, "damage_per_soldier": 12.0, "armour_percent": 10},
+      "elite": {"hp_per_soldier": 22, "damage_per_soldier": 15.0, "armour_percent": 15}
     },
     "beast": {
-      "basic": {"hp_per_soldier": 120, "damage_per_soldier": 8.0, "armour_percent": 35},
-      "professional": {"hp_per_soldier": 150, "damage_per_soldier": 10.0, "armour_percent": 40},
-      "elite": {"hp_per_soldier": 190, "damage_per_soldier": 13.0, "armour_percent": 50}
+      "basic": {"hp_per_soldier": 120, "damage_per_soldier": 16.0, "armour_percent": 35},
+      "professional": {"hp_per_soldier": 150, "damage_per_soldier": 20.0, "armour_percent": 40},
+      "elite": {"hp_per_soldier": 190, "damage_per_soldier": 26.0, "armour_percent": 50}
     }
   },
   "_role_bonus_vs": "Extra damage in percent a role deals to a combat type (spears against horses, horses against archers).",

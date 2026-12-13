@@ -37,7 +37,7 @@ func test_tier_and_quality_raise_the_stats() -> void:
 	assert_float(float(professional["armour_percent"])).is_greater(float(basic["armour_percent"]))
 	var legendary: Dictionary = TroopCatalog.combat_stats("militia", "Legendary")
 	assert_int(int(legendary["hp_per_soldier"])).is_equal(12)  # +16%, rounded
-	assert_float(float(legendary["damage_per_soldier"])).is_equal_approx(1.16, 0.0001)
+	assert_float(float(legendary["damage_per_soldier"])).is_equal_approx(2.32, 0.0001)
 
 
 func test_spears_beat_horses() -> void:

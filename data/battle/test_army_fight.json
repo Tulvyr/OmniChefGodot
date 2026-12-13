@@ -1,0 +1,61 @@
+{
+  "_about": "The step 4 test army battle on the 26×26 grid: your commander and 6 troops against a goblin warband. Rows are 1-based; the front row is the one nearest the middle. Melee troops stand in the front row, ranged troops behind them, heroes behind those. Troops use data/army/troops.json ids; 'soldiers_percent' makes a regiment bigger or smaller than usual. Heroes use the same fields as the party heroes in test_fight.json, plus 'kind' (player, champion, adventurer, generic) and 'building' for a generic commander.",
+  "PLAYER_ROWS": [22, 24],
+  "ENEMY_ROWS": [3, 5],
+  "DEPLOY_SPACING": 2,
+  "TERRAIN_ROWS": [7, 20],
+  "ROUGH_TILES": [40, 70],
+  "BLOCKING_TILES": [12, 24],
+  "PLAYER_ARMY": {
+    "name": "Your Army",
+    "heroes": [
+      {
+        "name": "Hero",
+        "kind": "player",
+        "class": "Fighter",
+        "level": 5,
+        "gear_quality": "Uncommon",
+        "stats": {"Leadership": 40},
+        "weapon": {"name": "Iron Longsword", "slot": "onehand", "weapon_type": "Longsword", "damage_type": "physical"},
+        "shield": true,
+        "armor_type": "plate",
+        "skill": ["Heavy Swing", "Strength"]
+      }
+    ],
+    "troops": [
+      {"troop": "swordsman"},
+      {"troop": "spearman"},
+      {"troop": "militia"},
+      {"troop": "archer"},
+      {"troop": "archer"},
+      {"troop": "scout_rider"}
+    ]
+  },
+  "ENEMY_ARMY": {
+    "name": "Goblin Warband",
+    "heroes": [
+      {
+        "name": "Goblin Warchief",
+        "kind": "generic",
+        "building": "barracks",
+        "class": "Barbarian",
+        "level": 4,
+        "gear_quality": "Common",
+        "stats": {"Leadership": 15},
+        "weapon": {"name": "Jagged Axe", "slot": "onehand", "weapon_type": "War Axe", "damage_type": "physical"},
+        "shield": true,
+        "armor_type": "leather",
+        "skill": ["Wild Swing", "Strength"]
+      }
+    ],
+    "troops": [
+      {"troop": "militia", "name": "Goblin Rabble"},
+      {"troop": "militia", "name": "Goblin Rabble"},
+      {"troop": "axeman", "name": "Goblin Axes"},
+      {"troop": "spearman", "name": "Goblin Spears"},
+      {"troop": "archer", "name": "Goblin Archers", "soldiers_percent": 85},
+      {"troop": "archer", "name": "Goblin Archers", "soldiers_percent": 85},
+      {"troop": "scout_rider", "name": "Wolf Riders"}
+    ]
+  }
+}

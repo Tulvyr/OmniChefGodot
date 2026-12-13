@@ -12,8 +12,8 @@ static func _data() -> GameDataStore:
 	return GameDataStore.shared()
 
 
-static func _span(key: String) -> Vector2i:
-	var pair: Array = _data().array_value(TABLE, key)
+static func _span(key: String, table: String = TABLE) -> Vector2i:
+	var pair: Array = _data().array_value(table, key)
 	return Vector2i(int(pair[0]), int(pair[1]))
 
 
@@ -59,10 +59,11 @@ static func _start_cells(map: HexMap, rows: Vector2i, count: int, rng: GameRng) 
 	return result
 
 
-## Scatter ROUGH_TILES and BLOCKING_TILES on TERRAIN_ROWS, then check every start tile can reach
-## every other over passable ground; if not, try again (and give up to open ground after 50 tries).
-static func scatter_terrain(map: HexMap, rng: GameRng, starts: Array[Vector2i]) -> void:
-	var rows: Vector2i = _span("TERRAIN_ROWS")
+## Scatter ROUGH_TILES and BLOCKING_TILES on TERRAIN_ROWS (read from [param table]), then check
+## every start tile can reach every other over passable ground; if not, try again (and give up to
+## open ground after 50 tries).
+static func scatter_terrain(map: HexMap, rng: GameRng, starts: Array[Vector2i], table: String = TABLE) -> void:
+	var rows: Vector2i = _span("TERRAIN_ROWS", table)
 	var cells: Array = []
 	for row: int in range(rows.x - 1, rows.y):
 		for col: int in range(map.grid.columns):
@@ -71,8 +72,8 @@ static func scatter_terrain(map: HexMap, rng: GameRng, starts: Array[Vector2i]) 
 		for cell: Variant in cells:
 			map.set_terrain(cell as Vector2i, HexMap.default_terrain())
 		var shuffled: Array = rng.shuffled(cells)
-		var rough: int = rng.roll_int(_span("ROUGH_TILES").x, _span("ROUGH_TILES").y)
-		var blocking: int = rng.roll_int(_span("BLOCKING_TILES").x, _span("BLOCKING_TILES").y)
+		var rough: int = rng.roll_int(_span("ROUGH_TILES", table).x, _span("ROUGH_TILES", table).y)
+		var blocking: int = rng.roll_int(_span("BLOCKING_TILES", table).x, _span("BLOCKING_TILES", table).y)
 		for i: int in range(mini(shuffled.size(), rough + blocking)):
 			map.set_terrain(shuffled[i] as Vector2i, "blocking" if i < blocking else "rough")
 		if all_connected(map, starts):
@@ -102,10 +103,15 @@ static func all_connected(map: HexMap, cells: Array[Vector2i]) -> bool:
 
 ## A party member from one PARTY entry: rolled stats, class, one combat skill (its stat gets the
 ## free points from levelling to PARTY_LEVEL), weapon (and shield), a chest piece and some potions.
+## The entry may set its own "level" and "gear_quality", and "stats" to add to the rolled ones
+## (such as Leadership for a commander).
 static func make_hero(spec: Dictionary, rng: GameRng, errors: Array[String] = []) -> CharacterState:
 	var hero: CharacterState = CharacterState.new(str(spec.get("name", "Hero")))
 	hero.character_id = str(spec.get("name", "Hero")).to_lower().replace(" ", "_")
 	hero.roll_primary_stats(rng)
+	var extra: Dictionary = spec.get("stats", {}) as Dictionary
+	for stat: Variant in extra:
+		hero.base_stats[str(stat)] = int(hero.base_stats.get(str(stat), 0)) + int(extra[stat])
 	var class_result: ActionResult = hero.set_class(str(spec.get("class", "")))
 	if not class_result.ok:
 		errors.append(class_result.message)
@@ -116,12 +122,12 @@ static func make_hero(spec: Dictionary, rng: GameRng, errors: Array[String] = []
 		if not learned.ok:
 			errors.append(learned.message)
 			return null
-	var level: int = _data().int_value(TABLE, "PARTY_LEVEL")
+	var level: int = int(spec.get("level", _data().int_value(TABLE, "PARTY_LEVEL")))
 	if level > 1:
 		hero.level_up(level - 1)
 	if skill.size() >= 2 and hero.free_points > 0:
 		hero.spend_free_points({str(skill[1]): hero.free_points})
-	var quality: String = _data().string_value(TABLE, "GEAR_QUALITY")
+	var quality: String = str(spec.get("gear_quality", _data().string_value(TABLE, "GEAR_QUALITY")))
 	var weapon_spec: Dictionary = spec.get("weapon", {}) as Dictionary
 	var twohand: bool = str(weapon_spec.get("slot", "onehand")) == "twohand"
 	var damage: Vector2i = ItemGenerator.weapon_damage(level, quality, twohand)
