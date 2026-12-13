@@ -54,8 +54,6 @@ open ones are listed per step.
 - [ ] Move **Renown** into the character model as a status, not a spendable stat [S3].
 - [ ] Classes, skills and techniques.
 - [ ] Items, equipment, gear perks, consumables and loot.
-- [ ] True Words magic: casting, skill books and unique effects (about 280 KB of Python; may split off
-      into its own step).
 - [ ] Enemies and creatures.
 - [ ] Rebuild the key stat and level tests from the Python suite as gdUnit4 tests.
 
@@ -69,6 +67,18 @@ open ones are listed per step.
 - Leadership is raised by putting free stat points into it, like strength or luck.
 - Every commander has a Leadership score. A troop's flee check uses the **highest Leadership in its
   army** (details in step 4).
+
+**Decided (2026-12-12, your OK on all five):**
+1. Port the Python stats and formulas as-is: 5 primary and 6 secondary stats (Leadership is the
+   sixth), primaries rolled 1 to 6 at the start, and the same HP, mana and damage maths. Tune later.
+2. Gear can roll Leadership, but only on helmets, necklaces and capes (the `back` slot). Leadership
+   does nothing in party fights for now; it's for armies.
+3. Leadership replaces the Champions' separate "command" rating. Their other ratings (scouting,
+   administration and so on) stay until step 8.
+4. Everyone has Renown: the player, Adventurers and Champions. It's earned, never spent, and uses
+   the six ranks Unknown, Recognized, Respected, Renowned, Famous, Legendary. It's separate from noble
+   titles (Commoner up to King or Queen).
+5. True Words magic becomes its own step, 3b, after the 12x12 test fight.
 
 ### Step 2: Hex grid core (shared by both battle sizes)
 
@@ -106,6 +116,11 @@ open ones are listed per step.
   - turn and HP display.
 - [ ] Battle results feed back into the character: XP, injuries, loot.
 - [ ] **Checkpoint:** you play it and judge the feel before we go further.
+
+### Step 3b: True Words magic
+
+- [ ] True Words magic: casting, skill books and unique effects (about 280 KB of Python). Moved out of
+      step 1 so the 12x12 test fight comes sooner; it uses weapons, skills, techniques and potions.
 
 ### Step 4: Armies and army combat on 26×26
 
