@@ -56,11 +56,9 @@ open ones are listed per step.
   step 4 army battles.
 - **Renown** is a status, not a stat you spend.
 - Neither is a priority yet.
-
-**Open questions:**
-- How is Leadership raised?
-- Whose Leadership counts when a troop rolls to flee: the commander's, the troop's, or both?
-- How big a loss from one attack triggers the roll, and what's the base chance?
+- Leadership is raised by putting free stat points into it, like strength or luck.
+- Every commander has a Leadership score. A troop's flee check uses the **highest Leadership in its
+  army** (details in step 4).
 
 ### Step 2: Hex grid core (shared by both battle sizes)
 
@@ -122,8 +120,12 @@ open ones are listed per step.
   - they gain XP.
 - [ ] Every troop and commander has its own HP bar [R7].
 - [ ] Damage kills a share of a troop's units [R8], and injured troops fight weaker [R10].
-- [ ] A troop that loses many units to one attack may flee; higher Leadership lowers that chance
-      [S2].
+- [ ] **Fleeing [S2]:** a troop that loses 50% or more of its units to a single attack may flee.
+  - Higher Leadership lowers the chance. The check uses the highest Leadership in the army, and
+    every commander has a Leadership score.
+  - The 50% is a data setting, not written into the code, so it can be changed later. For example,
+    `flee_loss_threshold: 0.5` in `data/army/army_rules.json`.
+  - Still open: the base flee chance, and how much each point of Leadership lowers it.
 - [ ] Dead commanders and troops are removed from the army [R11].
 - [ ] Healing comes from commander abilities or from being stationed in a town [R12].
 - [ ] Refill losses at a town that can train that troop type at equal or higher rarity. The cost and
