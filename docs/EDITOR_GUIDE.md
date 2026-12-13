@@ -34,8 +34,8 @@ Godot starts in the **Project Manager**, a list of your projects.
 The first opening takes a little longer, because Godot builds a hidden cache folder called `.godot`.
 That's normal.
 
-Right now the game is only a placeholder screen that says "OmniChef". Press **F5** and you should see
-it in its own window. That confirms everything works.
+Press **F5** and the step 3 test battle opens in its own window (see "The party battle" in
+section 4). That confirms everything works.
 
 **The hex grid debug view (step 2).** In the FileSystem panel, open `scenes/hexgrid/` and
 double-click `hex_grid_debug.tscn`, then press **F6** (run this scene). You'll see the 12×12 party
@@ -78,6 +78,50 @@ It's only a test view of the rules, not the real battle screen; that comes in st
 | **F8** | Stop the game. You can also just close the game window. |
 
 The game opens in its own window. When you close it, you're back in the editor.
+
+### The party battle (step 3)
+
+**F5** starts the test fight (`scenes/battle/party_battle.tscn` is the main scene for now): your
+party of three at the bottom of the 12×12 grid against 3-5 goblins at the top. Each fight has a
+seed (shown top left); a new one is picked every time you start.
+
+- **Turn order** runs along the top, the fighter acting now first. It's 60% Sense + 40% Agility,
+  worked out once at the start. New characters have 0 Sense, so Agility decides at first.
+- **Your turn** (the glowing blue token): blue tiles are where you can still walk (3 tiles; rough
+  ground costs 2; walking next to an enemy stops you). Click one to move. You can move in several
+  hops.
+- **Then one action**, which ends the turn:
+  - **Attack:** click an enemy with a red ring. Swords and staffs reach the next tile; Wren's bow
+    reaches 4 tiles if nothing dark (blocked) is in the way.
+  - **Skill:** pick a combat skill from the list, then click a red-ringed enemy. Heavy Swing hits
+    hard; Twin Shot fires twice; Second Breath heals Brother Aldo at once. Skills then cool down.
+  - **Item:** pick a potion, then click yourself or an ally on the next tile (green ring).
+  - **Defend:** half damage until your next turn, and a better shield block.
+  - **Flee:** only from a tile on the map's edge. If everyone left standing gets away, the battle
+    ends as "escaped".
+  - **End turn:** do nothing more.
+  - **Esc** cancels a Skill or Item choice.
+- **Clicking a token** without attacking shows its HP, mana, skills and potions on the right.
+- The **goblins** play themselves, with a short pause each. Melee goblins close in, the crossbow
+  goblin keeps its distance, and they go for whoever is weakest that they can reach.
+- On a token, the green bar is HP, a purple dot means bleeding, burning or poisoned, and a "z" means
+  dazed (it loses its next turn).
+- The **combat log** on the right lists every roll's result: hits, dodges, blocks, parries, crits.
+- At the end you get Victory, Defeat or You escaped, with the XP, loot and injuries. **Restart**
+  starts a new fight.
+
+**Tuning the fight** (open the file, change a number, save, press F5 again):
+
+| File | What's in it |
+|---|---|
+| `data/battle/test_fight.json` | the test fight: party level, gear quality, each hero's class, weapon, skill and potions, the goblin list (type, rank, crossbow), how many goblins, how much rough and blocked ground |
+| `data/battle/battle_grid.json` | turn order weights (`INITIATIVE_WEIGHTS`), speed (`UNIT_SPEED`), flee from the edge only, spell and item reach, how far ranged goblins like to stay |
+| `data/rpg/battle.json` | combat numbers: crit, dodge, block and parry chances, defend, afflictions, skill moves, enemy techniques, flee chance |
+| `data/rpg/battle_ai.json` | when the AI drinks potions, heals, guards or uses its tricks |
+| `data/hexgrid/hex_rules.json` | terrain costs, melee and ranged reach |
+
+If you have the project open in the editor while Claude changes `project.godot`, Godot may ask to
+reload it; pick **Reload**, or the main scene may go back to the old one.
 
 ## 5. Changing things safely
 

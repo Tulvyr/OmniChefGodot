@@ -10,7 +10,7 @@
   "GEAR_QUALITY": "Uncommon",
   "PARTY": [
     {
-      "name": "You",
+      "name": "Hero",
       "class": "Fighter",
       "weapon": {"name": "Iron Longsword", "weapon_type": "Longsword", "slot": "onehand", "damage_type": "physical"},
       "shield": true,

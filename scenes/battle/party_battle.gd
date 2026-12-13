@@ -1,0 +1,447 @@
+extends Node2D
+## The playable step 3 battle: your party against goblins on the 12×12 grid. Press F5.
+##
+## This screen only shows the battle and passes your clicks on; every rule lives in
+## systems/battle (PartyBattle, BattleAI, TestFight). How to play is in docs/EDITOR_GUIDE.md.
+##
+## - On your turn, blue tiles are where the glowing unit can move: click one to walk there.
+## - Enemies you can hit have a red ring: click one to attack it.
+## - Skill and Item open a list; then click the target (an enemy for striking skills, yourself or
+##   a neighbouring ally for items). Defend, Flee (edge tiles only) and End turn act at once.
+## - Esc cancels a Skill or Item choice. Restart on the end screen starts a new fight.
+
+const MAP_ORIGIN: Vector2 = Vector2(18.0, 74.0)
+const HEX_SIZE: float = 33.0
+const PANEL_LEFT: float = 790.0
+const AI_DELAY: float = 0.55
+const TERRAIN_COLORS: Dictionary = {
+	"open": Color(0.32, 0.44, 0.30),
+	"rough": Color(0.52, 0.40, 0.22),
+	"blocking": Color(0.14, 0.14, 0.16),
+}
+const PARTY_COLOR: Color = Color(0.28, 0.55, 0.95)
+const FOE_COLOR: Color = Color(0.85, 0.30, 0.25)
+
+var battle: PartyBattle
+var seed_value: int = 1
+## "" (move or attack), "skill:<name>" or "item:<id>".
+var mode: String = ""
+var _busy: bool = false
+
+var _turn_label: Label
+var _info_label: Label
+var _hint_label: Label
+var _log: RichTextLabel
+var _buttons: Dictionary = {}
+var _skill_menu: PopupMenu
+var _item_menu: PopupMenu
+var _end_panel: PanelContainer
+var _end_title: Label
+var _end_text: Label
+
+
+func _ready() -> void:
+	_build_ui()
+	_start(int(Time.get_unix_time_from_system()) % 100000)
+
+
+# ----- setting up -----
+
+
+func _start(new_seed: int) -> void:
+	seed_value = new_seed
+	var errors: Array[String] = []
+	battle = TestFight.build(seed_value, {}, errors)
+	_log.clear()
+	_end_panel.visible = false
+	mode = ""
+	if battle == null:
+		_hint_label.text = "The test fight couldn't be built: " + " ".join(errors)
+		return
+	battle.event_logged.connect(_on_event)
+	for event: Dictionary in battle.events:
+		_on_event(event)
+	_refresh()
+	_run_ai()
+
+
+func _build_ui() -> void:
+	var layer: CanvasLayer = CanvasLayer.new()
+	add_child(layer)
+	var panel: PanelContainer = PanelContainer.new()
+	panel.position = Vector2(PANEL_LEFT, 10.0)
+	panel.size = Vector2(1270.0 - PANEL_LEFT, 700.0)
+	layer.add_child(panel)
+	var column: VBoxContainer = VBoxContainer.new()
+	column.add_theme_constant_override("separation", 6)
+	panel.add_child(column)
+	_turn_label = _label(column, 18)
+	_info_label = _label(column, 14)
+	_info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_info_label.custom_minimum_size = Vector2(0, 70)
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 3
+	column.add_child(grid)
+	for spec: Array in [["attack", "Attack"], ["skill", "Skill"], ["item", "Item"], ["defend", "Defend"],
+			["flee", "Flee"], ["end", "End turn"]]:
+		var button: Button = Button.new()
+		button.text = str(spec[1])
+		button.custom_minimum_size = Vector2(150, 34)
+		button.pressed.connect(_on_button.bind(str(spec[0])))
+		grid.add_child(button)
+		_buttons[str(spec[0])] = button
+	_hint_label = _label(column, 14)
+	_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint_label.custom_minimum_size = Vector2(0, 44)
+	_hint_label.modulate = Color(1.0, 0.92, 0.6)
+	var log_title: Label = _label(column, 14)
+	log_title.text = "Combat log"
+	_log = RichTextLabel.new()
+	_log.bbcode_enabled = true
+	_log.scroll_following = true
+	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_log.add_theme_font_size_override("normal_font_size", 13)
+	column.add_child(_log)
+	_skill_menu = PopupMenu.new()
+	_skill_menu.id_pressed.connect(_on_skill_chosen)
+	layer.add_child(_skill_menu)
+	_item_menu = PopupMenu.new()
+	_item_menu.id_pressed.connect(_on_item_chosen)
+	layer.add_child(_item_menu)
+	_end_panel = PanelContainer.new()
+	_end_panel.position = Vector2(180.0, 220.0)
+	_end_panel.custom_minimum_size = Vector2(440.0, 240.0)
+	_end_panel.visible = false
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = Color(0.1, 0.1, 0.12, 0.95)
+	style.set_border_width_all(2)
+	style.border_color = Color(1.0, 0.85, 0.4)
+	style.set_content_margin_all(16)
+	_end_panel.add_theme_stylebox_override("panel", style)
+	layer.add_child(_end_panel)
+	var end_column: VBoxContainer = VBoxContainer.new()
+	end_column.add_theme_constant_override("separation", 10)
+	_end_panel.add_child(end_column)
+	_end_title = _label(end_column, 32)
+	_end_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_end_text = _label(end_column, 14)
+	_end_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_end_text.custom_minimum_size = Vector2(420, 100)
+	var restart: Button = Button.new()
+	restart.text = "Restart (new fight)"
+	restart.custom_minimum_size = Vector2(0, 40)
+	restart.pressed.connect(func() -> void: _start(randi() % 100000))
+	end_column.add_child(restart)
+
+
+func _label(parent: Control, font_size: int) -> Label:
+	var label: Label = Label.new()
+	label.add_theme_font_size_override("font_size", font_size)
+	parent.add_child(label)
+	return label
+
+
+# ----- whose turn -----
+
+
+func _player_turn() -> bool:
+	return battle != null and not battle.is_over() and not battle.current().controlled_by_ai and not _busy
+
+
+## Let the goblins act, one at a time with a short pause so you can follow them.
+func _run_ai() -> void:
+	if _busy:
+		return
+	_busy = true
+	while battle != null and not battle.is_over() and battle.current().controlled_by_ai:
+		_refresh()
+		await get_tree().create_timer(AI_DELAY).timeout
+		BattleAI.take_turn(battle)
+	_busy = false
+	_refresh()
+
+
+func _after_action(result: ActionResult) -> void:
+	if not result.ok:
+		_hint_label.text = result.message
+		queue_redraw()
+		return
+	mode = ""
+	_refresh()
+	_run_ai()
+
+
+func _refresh() -> void:
+	queue_redraw()
+	if battle == null:
+		return
+	if battle.is_over():
+		_show_end()
+		_turn_label.text = "Round %d: the battle is over" % battle.round_number
+		_info_label.text = ""
+		_hint_label.text = "Restart starts a new fight."
+		for button: Variant in _buttons.values():
+			(button as Button).disabled = true
+		return
+	var actor: BattleUnit = battle.current()
+	var whose: String = "Your move: " if not actor.controlled_by_ai else "Enemy turn: "
+	_turn_label.text = "Round %d  |  %s%s" % [battle.round_number, whose, actor.display_name()]
+	_info_label.text = _describe(actor)
+	var mine: bool = _player_turn()
+	for button: Variant in _buttons.values():
+		(button as Button).disabled = not mine
+	if mine:
+		(_buttons["skill"] as Button).disabled = battle.skill_moves(actor).is_empty()
+		(_buttons["item"] as Button).disabled = actor.consumables().is_empty()
+		if mode.is_empty():
+			_hint_label.text = "Click a blue tile to move (%d movement left), or a red-ringed enemy to attack." % battle.turn.movement_left
+	else:
+		_hint_label.text = "The goblins are thinking..."
+
+
+func _describe(fighter: BattleUnit) -> String:
+	var lines: PackedStringArray = PackedStringArray()
+	var kind: String = "bow" if fighter.attack_kind() == HexReach.RANGED else "melee"
+	var role: String = fighter.class_id() if fighter.is_character() else "%s %s" % [fighter.rank(), fighter.enemy_type()]
+	lines.append("%s (level %d %s, %s)  HP %d/%d  Mana %d/%d" % [fighter.display_name(), fighter.level(), role, kind,
+		fighter.hp(), fighter.max_hp(), fighter.mana(), fighter.max_mana()])
+	var notes: PackedStringArray = PackedStringArray()
+	for affliction: Variant in fighter.afflictions:
+		notes.append(str(affliction))
+	if fighter.defending:
+		notes.append("defending")
+	if fighter.is_character() and not fighter.consumables().is_empty():
+		notes.append("pack: " + Consumables.describe_stock(fighter.consumables()))
+	for skill_name: Variant in battle.skill_moves(fighter):
+		notes.append("%s %s" % [skill_name, "ready" if battle.skill_ready(fighter, str(skill_name)) else "cooling down"])
+	if not notes.is_empty():
+		lines.append(", ".join(notes))
+	return "\n".join(lines)
+
+
+func _show_end() -> void:
+	var outcome: Dictionary = battle.result()
+	var titles: Dictionary = {"victory": "Victory!", "defeat": "Defeat", "escaped": "You escaped"}
+	_end_title.text = str(titles.get(outcome["outcome"], str(outcome["outcome"])))
+	var lines: PackedStringArray = PackedStringArray(["The fight lasted %d rounds." % battle.round_number])
+	for key: Variant in outcome["experience"] as Dictionary:
+		lines.append("%s gains %d XP." % [battle.fighter(str(key)).display_name(), int((outcome["experience"] as Dictionary)[key])])
+	for key: Variant in outcome["loot"] as Dictionary:
+		lines.append("%s loots %s." % [battle.fighter(str(key)).display_name(), str((outcome["loot"] as Dictionary)[key])])
+	for key: String in outcome["injured"] as PackedStringArray:
+		lines.append("%s is injured." % battle.fighter(key).display_name())
+	_end_text.text = "\n".join(lines)
+	_end_panel.visible = true
+
+
+func _on_event(event: Dictionary) -> void:
+	var action: String = str(event["action"])
+	var text: String = str(event["text"])
+	if action == "turn":
+		_log.append_text("[color=#8a8a8a]— %s —[/color]\n" % text)
+		return
+	var actor: BattleUnit = battle.fighter(str(event["actor"])) if battle != null else null
+	var color: String = "#e8e8e8"
+	if actor != null:
+		color = "#9cc2ff" if actor.side == PartyBattle.SIDE_PARTY else "#ff9c8f"
+	if action in ["end", "experience", "loot", "injury"]:
+		color = "#ffe08a"
+	_log.append_text("[color=%s]%s[/color]\n" % [color, text.replace("[", "(").replace("]", ")")])
+
+
+# ----- buttons and clicks -----
+
+
+func _on_button(which: String) -> void:
+	if not _player_turn():
+		return
+	var actor: BattleUnit = battle.current()
+	match which:
+		"attack":
+			mode = ""
+			var targets: Array[BattleUnit] = battle.weapon_targets(actor)
+			if targets.size() == 1:
+				_after_action(battle.attack(targets[0].key))
+				return
+			_hint_label.text = "Click a red-ringed enemy to attack it." if not targets.is_empty() else "No enemy is in reach: move first, or pick another action."
+		"skill":
+			_skill_menu.clear()
+			var moves: Dictionary = battle.skill_moves(actor)
+			var index: int = 0
+			for skill_name: Variant in moves:
+				var ready: bool = battle.skill_ready(actor, str(skill_name))
+				_skill_menu.add_item("%s (%s)%s" % [skill_name, str(moves[skill_name]).replace("_", " "), "" if ready else " - not ready"], index)
+				_skill_menu.set_item_metadata(index, str(skill_name))
+				_skill_menu.set_item_disabled(index, not ready)
+				index += 1
+			_skill_menu.popup(Rect2i(Vector2i(int(PANEL_LEFT), 150), Vector2i(10, 10)))
+		"item":
+			_item_menu.clear()
+			var stock: Dictionary = actor.consumables()
+			var index: int = 0
+			for consumable_id: Variant in stock:
+				_item_menu.add_item("%s ×%d" % [Consumables.name_of(str(consumable_id)), int(stock[consumable_id])], index)
+				_item_menu.set_item_metadata(index, str(consumable_id))
+				index += 1
+			_item_menu.popup(Rect2i(Vector2i(int(PANEL_LEFT), 150), Vector2i(10, 10)))
+		"defend":
+			_after_action(battle.defend())
+		"flee":
+			_after_action(battle.flee())
+		"end":
+			_after_action(battle.wait())
+	queue_redraw()
+
+
+func _on_skill_chosen(id: int) -> void:
+	if not _player_turn():
+		return
+	var skill_name: String = str(_skill_menu.get_item_metadata(_skill_menu.get_item_index(id)))
+	var actor: BattleUnit = battle.current()
+	var move: String = str(battle.skill_moves(actor).get(skill_name, ""))
+	if move == "second_wind" or move == "steadfast":
+		_after_action(battle.use_skill(skill_name))
+		return
+	mode = "skill:" + skill_name
+	_hint_label.text = "%s: click a red-ringed enemy (Esc to cancel)." % skill_name
+	queue_redraw()
+
+
+func _on_item_chosen(id: int) -> void:
+	if not _player_turn():
+		return
+	var consumable_id: String = str(_item_menu.get_item_metadata(_item_menu.get_item_index(id)))
+	mode = "item:" + consumable_id
+	_hint_label.text = "%s: click yourself or an ally next to you (Esc to cancel)." % Consumables.name_of(consumable_id)
+	queue_redraw()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		var key: InputEventKey = event as InputEventKey
+		if key.pressed and not key.echo and key.keycode == KEY_ESCAPE and not mode.is_empty():
+			mode = ""
+			_refresh()
+		return
+	if not (event is InputEventMouseButton):
+		return
+	var click: InputEventMouseButton = event as InputEventMouseButton
+	if not click.pressed or click.button_index != MOUSE_BUTTON_LEFT or not _player_turn():
+		return
+	var cell: Vector2i = _cell_at(click.position)
+	if cell == HexGrid.NO_CELL:
+		return
+	var actor: BattleUnit = battle.current()
+	var who: BattleUnit = battle.fighter(battle.map.occupant_at(cell)) if battle.map.is_occupied(cell) else null
+	if mode.begins_with("item:"):
+		if who != null:
+			_after_action(battle.use_item(mode.trim_prefix("item:"), who.key))
+		return
+	if who != null and who.side != actor.side:
+		if mode.begins_with("skill:"):
+			_after_action(battle.use_skill(mode.trim_prefix("skill:"), who.key))
+		else:
+			_after_action(battle.attack(who.key))
+		return
+	if who != null:
+		_info_label.text = _describe(who)
+		return
+	if battle.reachable_cells().has(cell):
+		var moved: ActionResult = battle.move(cell)
+		if not moved.ok:
+			_hint_label.text = moved.message
+		_refresh()
+	else:
+		_hint_label.text = "%s: %s ground; you can't move there now." % [battle.map.grid.label_of(cell), battle.map.terrain_at(cell)]
+
+
+# ----- drawing -----
+
+
+func _center(cell: Vector2i) -> Vector2:
+	return HexGrid.cell_center(cell, HEX_SIZE) + MAP_ORIGIN
+
+
+func _cell_at(point: Vector2) -> Vector2i:
+	var best: Vector2i = HexGrid.NO_CELL
+	var best_distance: float = INF
+	for cell: Vector2i in battle.map.grid.all_cells():
+		var d: float = point.distance_to(_center(cell))
+		if d < best_distance:
+			best_distance = d
+			best = cell
+	return best if best_distance <= HEX_SIZE else HexGrid.NO_CELL
+
+
+func _draw() -> void:
+	if battle == null:
+		return
+	var font: Font = ThemeDB.fallback_font
+	var mine: bool = _player_turn()
+	var actor: BattleUnit = battle.current()
+	var reach: Dictionary = battle.reachable_cells() if mine else {}
+	var targets: Array[BattleUnit] = []
+	if mine and not mode.begins_with("item:"):
+		targets = battle.weapon_targets(actor)
+	for cell: Vector2i in battle.map.grid.all_cells():
+		var center: Vector2 = _center(cell)
+		var corners: PackedVector2Array = HexGrid.hex_corners(center, HEX_SIZE - 1.0)
+		var fill: Color = TERRAIN_COLORS.get(battle.map.terrain_at(cell), Color.GRAY) as Color
+		if reach.has(cell):
+			fill = fill.lerp(Color(0.35, 0.55, 1.0), 0.5)
+		draw_colored_polygon(corners, fill)
+		var outline: PackedVector2Array = corners.duplicate()
+		outline.append(corners[0])
+		draw_polyline(outline, Color(0, 0, 0, 0.45), 1.0)
+		draw_string(font, center + Vector2(-HEX_SIZE * 0.55, HEX_SIZE * 0.62), battle.map.grid.label_of(cell),
+			HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color(1, 1, 1, 0.4))
+	for fighter: BattleUnit in battle.units:
+		if not battle.map.has_occupant(fighter.key):
+			continue
+		var center: Vector2 = _center(battle.cell_of(fighter))
+		var color: Color = PARTY_COLOR if fighter.side == PartyBattle.SIDE_PARTY else FOE_COLOR
+		if fighter == actor and not battle.is_over():
+			draw_circle(center, HEX_SIZE * 0.72, Color(1.0, 0.95, 0.4, 0.55))
+		draw_circle(center, HEX_SIZE * 0.5, color)
+		draw_arc(center, HEX_SIZE * 0.5, 0.0, TAU, 32, Color(0, 0, 0, 0.6), 2.0)
+		if targets.has(fighter):
+			draw_arc(center, HEX_SIZE * 0.66, 0.0, TAU, 32, Color(1.0, 0.2, 0.2), 3.0)
+		if mode.begins_with("item:") and mine and fighter.side == actor.side and battle.distance(actor, fighter) <= 1:
+			draw_arc(center, HEX_SIZE * 0.66, 0.0, TAU, 32, Color(0.3, 1.0, 0.4), 3.0)
+		var initials: String = _initials(fighter.display_name())
+		draw_string(font, center + Vector2(-HEX_SIZE * 0.42, HEX_SIZE * 0.14), initials, HORIZONTAL_ALIGNMENT_CENTER,
+			HEX_SIZE * 0.84, 15, Color.WHITE)
+		var bar: Rect2 = Rect2(center + Vector2(-HEX_SIZE * 0.55, HEX_SIZE * 0.36), Vector2(HEX_SIZE * 1.1, 5.0))
+		draw_rect(bar, Color(0.25, 0.05, 0.05))
+		draw_rect(Rect2(bar.position, Vector2(bar.size.x * fighter.hp_ratio(), bar.size.y)), Color(0.3, 0.9, 0.35))
+		if fighter.stunned:
+			draw_string(font, center + Vector2(HEX_SIZE * 0.3, -HEX_SIZE * 0.3), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.YELLOW)
+		if not fighter.afflictions.is_empty():
+			draw_circle(center + Vector2(-HEX_SIZE * 0.4, -HEX_SIZE * 0.35), 4.0, Color(0.7, 0.2, 0.9))
+	_draw_turn_order(font)
+
+
+func _initials(display_name: String) -> String:
+	var words: PackedStringArray = display_name.split(" ", false)
+	if words.size() >= 2:
+		return (words[0].left(1) + words[1].left(1)).to_upper()
+	return display_name.left(2)
+
+
+## The turn order across the top: everyone still in the fight, the one acting now first.
+func _draw_turn_order(font: Font) -> void:
+	draw_string(font, Vector2(MAP_ORIGIN.x, 22.0), "Turn order (seed %d)" % seed_value, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.85, 0.85, 0.85))
+	var x: float = MAP_ORIGIN.x
+	var count: int = battle.order.size()
+	for step: int in range(count):
+		var fighter: BattleUnit = battle.order[(battle.turn_index + step) % count]
+		if not fighter.is_active():
+			continue
+		var color: Color = PARTY_COLOR if fighter.side == PartyBattle.SIDE_PARTY else FOE_COLOR
+		var chip: Rect2 = Rect2(Vector2(x, 30.0), Vector2(88.0, 24.0))
+		draw_rect(chip, color.darkened(0.25 if step > 0 else 0.0))
+		if step == 0 and not battle.is_over():
+			draw_rect(chip, Color(1.0, 0.95, 0.4), false, 2.0)
+		draw_string(font, chip.position + Vector2(4.0, 17.0), fighter.display_name().trim_prefix("Goblin "),
+			HORIZONTAL_ALIGNMENT_LEFT, 80.0, 12, Color.WHITE)
+		x += 92.0

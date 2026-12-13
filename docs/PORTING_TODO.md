@@ -131,20 +131,20 @@ open ones are listed per step.
 
 ### Step 3: Party combat on 12×12 (the test slice)
 
-- [ ] Port the RPG battle rules to the grid [B1]:
+- [x] Port the RPG battle rules to the grid [B1]:
   - turn order;
   - abilities;
   - status effects;
   - barriers, binding and stuns;
   - weapons and shields.
-- [ ] Enemy AI on the grid (port `battle_ai.py` and add movement and positioning).
-- [ ] Playable battle scene:
+- [x] Enemy AI on the grid (port `battle_ai.py` and add movement and positioning).
+- [x] Playable battle scene:
   - hex map;
   - unit tokens;
   - showing move and attack range;
   - clicking to move and attack;
   - turn and HP display.
-- [ ] Battle results feed back into the character: XP, injuries, loot.
+- [x] Battle results feed back into the character: XP, injuries, loot.
 - [ ] **Checkpoint:** you play it and judge the feel before we go further.
 
 **Decided (your answers: "1) no d20, 60% Sense + 40% Agility. 2-6) yes"):**
@@ -163,6 +163,29 @@ open ones are listed per step.
 6. **Test fight:** your character plus 2 companions against 3-5 goblin-type enemies. The party
    starts on rows 11-12 and the enemies on rows 1-2, with a seeded scatter of rough and blocking
    tiles. Every unit's start is guaranteed to be reachable.
+
+**Built, waiting for your checkpoint. 215 gdUnit4 tests passing.** Smaller choices made while
+building it:
+- The code is in `systems/battle/`: `BattleUnit` (a hero or enemy in the fight), `BattleRules`
+  (turn order and chance formulas), `PartyBattle` (turns and actions), `BattleAI` and `TestFight`.
+  The screen is `scenes/battle/party_battle.tscn`, now the main scene (F5).
+- Sense is a secondary stat that starts at 0, so for new characters Agility decides turn order
+  until Sense is raised.
+- Reach on the grid: melee hits the next tile; bows and crossbows reach 4 tiles with line of sight;
+  enemy spells (Arcane Bolt, Daze, Mend) reach 4 (`SPELL_RANGE`); potions on an ally and guarding
+  reach the next tile (`SUPPORT_RANGE`). Sweep hits every opponent in weapon reach.
+- A bound unit can't move as well as not attacking or fleeing. Struggling is a simple stand-in
+  (the binding weakens by the better of Strength and Will) until True Words arrive in step 3b.
+- True Words hooks are in place but unused: barrier, binding, invisible, stunned, and a hook where
+  spell upkeep will tick each turn.
+- Dead and fled units leave the map, so their tiles free up.
+- Injuries: party members at 0 HP when the battle ends are listed as injured. Champion wounds
+  will hook onto that later.
+- Loot is consumables only, like the Python battle; True Word skill books come with step 3b.
+- The test fight is tuned so the party wins about 4 fights in 5 when the AI plays both sides
+  (3 Standard goblins plus 2 Minions in the pool, 3-5 picked). You play better than the AI, so it
+  may feel easy: change the ranks in `data/battle/test_fight.json` to make it harder.
+- The player's character is called "Hero" in the test fight.
 
 ### Step 3b: True Words magic
 

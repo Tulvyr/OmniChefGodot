@@ -57,16 +57,16 @@ func test_all_connected_spots_a_walled_off_tile() -> void:
 
 func test_the_heroes_are_ready_to_fight() -> void:
 	var battle: PartyBattle = TestFight.build(3)
-	var you: BattleUnit = battle.fighter("you")
-	assert_str(you.class_id()).is_equal("Fighter")
-	assert_int(you.level()).is_equal(GameDataStore.shared().int_value(TABLE, "PARTY_LEVEL"))
-	assert_object(you.shield()).is_not_null()
-	assert_bool(you.is_armed()).is_true()
-	assert_int(you.hp()).is_equal(you.max_hp())
-	assert_int(int(you.consumables()["healing_potion"])).is_equal(2)
-	assert_dict(battle.skill_moves(you)).is_equal({"Heavy Swing": "power_strike"})
+	var hero: BattleUnit = battle.fighter("hero")
+	assert_str(hero.class_id()).is_equal("Fighter")
+	assert_int(hero.level()).is_equal(GameDataStore.shared().int_value(TABLE, "PARTY_LEVEL"))
+	assert_object(hero.shield()).is_not_null()
+	assert_bool(hero.is_armed()).is_true()
+	assert_int(hero.hp()).is_equal(hero.max_hp())
+	assert_int(int(hero.consumables()["healing_potion"])).is_equal(2)
+	assert_dict(battle.skill_moves(hero)).is_equal({"Heavy Swing": "power_strike"})
 	assert_str(battle.fighter("wren").attack_kind()).is_equal(HexReach.RANGED)
-	assert_bool(battle.fighter("you").controlled_by_ai).is_false()
+	assert_bool(battle.fighter("hero").controlled_by_ai).is_false()
 	for each: BattleUnit in battle.units:
 		assert_int(BattleRules.speed(each)).is_equal(3)
 
