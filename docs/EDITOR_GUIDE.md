@@ -69,13 +69,17 @@ The game opens in its own window. When you close it, you're back in the editor.
 
 ## 5. Changing things safely
 
+**Where things live:** `docs/ARCHITECTURE.md` explains how the project is organized. Game numbers
+are in `data/`, the rules code in `systems/`, and what you see in `scenes/`. Its last section is a
+"Where do I put X?" table.
+
 **Numbers and settings**
 - Select a node or a `.tres` file and change values in the **Inspector**.
 - Press **Ctrl+S** to save. A `(*)` on a tab means it has unsaved changes.
 
 **Game data**
-- Balance data (troops, buildings, classes and so on) lives in `res://data/`. It's either `.json` text
-  files or `.tres` resources; we'll note which as we go.
+- Balance data (troops, buildings, classes and so on) lives in `res://data/`, as `.json` text files
+  sorted by area.
 - Double-clicking a `.json` file opens it in Godot's text editor.
 
 **Code**
