@@ -91,7 +91,8 @@ seed (shown top left); a new one is picked every time you start.
   ground costs 2; walking next to an enemy stops you). Click one to move. You can move in several
   hops.
 - **Then one action**, which ends the turn:
-  - **Attack:** click an enemy with a red ring. Swords and staffs reach the next tile; Wren's bow
+  - **Attack:** click an enemy with a red ring. Pressing the Attack button first does the same: it
+    always waits for you to click the enemy, even when only one is in reach. Swords and staffs reach the next tile; Wren's bow
     reaches 4 tiles if nothing dark (blocked) is in the way.
   - **Skill:** pick a combat skill from the list, then click a red-ringed enemy. Heavy Swing hits
     hard; Twin Shot fires twice; Second Breath heals Brother Aldo at once. Skills then cool down.
@@ -100,7 +101,7 @@ seed (shown top left); a new one is picked every time you start.
   - **Flee:** only from a tile on the map's edge. If everyone left standing gets away, the battle
     ends as "escaped".
   - **End turn:** do nothing more.
-  - **Esc** cancels a Skill or Item choice.
+  - **Esc** cancels an Attack, Skill or Item choice.
 - **Clicking a token** without attacking shows its HP, mana, skills and potions on the right.
 - The **goblins** play themselves, with a short pause each. Melee goblins close in, the crossbow
   goblin keeps its distance, and they go for whoever is weakest that they can reach.

@@ -5,10 +5,11 @@ extends Node2D
 ## systems/battle (PartyBattle, BattleAI, TestFight). How to play is in docs/EDITOR_GUIDE.md.
 ##
 ## - On your turn, blue tiles are where the glowing unit can move: click one to walk there.
-## - Enemies you can hit have a red ring: click one to attack it.
+## - Enemies you can hit have a red ring: click one to attack it straight away, or press Attack
+##   first and then click one (Attack always waits for your click, even with one enemy in reach).
 ## - Skill and Item open a list; then click the target (an enemy for striking skills, yourself or
 ##   a neighbouring ally for items). Defend, Flee (edge tiles only) and End turn act at once.
-## - Esc cancels a Skill or Item choice. Restart on the end screen starts a new fight.
+## - Esc cancels an Attack, Skill or Item choice. Restart on the end screen starts a new fight.
 
 const MAP_ORIGIN: Vector2 = Vector2(18.0, 74.0)
 const HEX_SIZE: float = 33.0
@@ -24,7 +25,8 @@ const FOE_COLOR: Color = Color(0.85, 0.30, 0.25)
 
 var battle: PartyBattle
 var seed_value: int = 1
-## "" (move or attack), "skill:<name>" or "item:<id>".
+## "" (move, or click an enemy to attack), or a target mode waiting for a click: "attack",
+## "skill:<name>" or "item:<id>".
 var mode: String = ""
 var _busy: bool = false
 
@@ -258,12 +260,12 @@ func _on_button(which: String) -> void:
 	var actor: BattleUnit = battle.current()
 	match which:
 		"attack":
-			mode = ""
-			var targets: Array[BattleUnit] = battle.weapon_targets(actor)
-			if targets.size() == 1:
-				_after_action(battle.attack(targets[0].key))
-				return
-			_hint_label.text = "Click a red-ringed enemy to attack it." if not targets.is_empty() else "No enemy is in reach: move first, or pick another action."
+			if battle.weapon_targets(actor).is_empty():
+				mode = ""
+				_hint_label.text = "No enemy is in reach: move first, or pick another action."
+			else:
+				mode = "attack"
+				_hint_label.text = "Attack: click a red-ringed enemy (Esc to cancel)."
 		"skill":
 			_skill_menu.clear()
 			var moves: Dictionary = battle.skill_moves(actor)
@@ -342,6 +344,9 @@ func _unhandled_input(event: InputEvent) -> void:
 			_after_action(battle.use_skill(mode.trim_prefix("skill:"), who.key))
 		else:
 			_after_action(battle.attack(who.key))
+		return
+	if not mode.is_empty():
+		_hint_label.text = "Click a red-ringed enemy, or press Esc to cancel."
 		return
 	if who != null:
 		_info_label.text = _describe(who)
