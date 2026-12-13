@@ -147,6 +147,23 @@ open ones are listed per step.
 - [ ] Battle results feed back into the character: XP, injuries, loot.
 - [ ] **Checkpoint:** you play it and judge the feel before we go further.
 
+**Decided (your answers: "1) no d20, 60% Sense + 40% Agility. 2-6) yes"):**
+1. **Turn order:** no d20 roll. Initiative = 0.6 × Sense + 0.4 × Agility (+ any gear initiative
+   bonus), worked out once when the battle starts. The weights live in data. Ties go to higher
+   Agility, then higher Sense, then a seeded coin flip. Units act one at a time in that order.
+2. **Speed:** characters (heroes and enemies in this fight) have speed 3, set in data. Troops keep
+   the default of 1 for step 4. Armour and Agility speed changes wait until later.
+3. **A turn:** move first, then one action: attack, skill or technique, item, or defend. Any
+   action ends the turn.
+4. **Fleeing:** only from a tile on the map's edge, using the Python flee chance. The battle ends
+   "escaped" when every surviving party member has fled.
+5. **Control:** you control every party member; only enemies use the AI. The AI is the Python
+   `battle_ai.py` plus movement: melee fighters close in, ranged ones keep their distance, and
+   they focus weak targets.
+6. **Test fight:** your character plus 2 companions against 3-5 goblin-type enemies. The party
+   starts on rows 11-12 and the enemies on rows 1-2, with a seeded scatter of rough and blocking
+   tiles. Every unit's start is guaranteed to be reachable.
+
 ### Step 3b: True Words magic
 
 - [ ] True Words magic: casting, skill books and unique effects (about 280 KB of Python). Moved out of
