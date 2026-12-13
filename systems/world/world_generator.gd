@@ -456,7 +456,7 @@ static func drainage(map: WorldMap, filled: PackedFloat32Array) -> PackedInt32Ar
 	filled.resize(map.count())
 	var done: PackedByteArray = PackedByteArray()
 	done.resize(map.count())
-	var heap: _Heap = _Heap.new()
+	var heap: MinHeap = MinHeap.new()
 	for index: int in map.count():
 		filled[index] = map.elevation[index]
 		if map.water[index] == WorldMap.WATER_OCEAN:
@@ -473,54 +473,6 @@ static func drainage(map: WorldMap, filled: PackedFloat32Array) -> PackedInt32Ar
 			drains_to[next] = current
 			heap.push(filled[next], next)
 	return drains_to
-
-
-## A small min-heap of (key, hex index) pairs for the flood.
-class _Heap:
-	var keys: PackedFloat32Array = PackedFloat32Array()
-	var values: PackedInt32Array = PackedInt32Array()
-
-	func is_empty() -> bool:
-		return values.is_empty()
-
-	func push(key: float, value: int) -> void:
-		keys.append(key)
-		values.append(value)
-		var at: int = values.size() - 1
-		while at > 0:
-			var parent: int = (at - 1) / 2
-			if keys[parent] <= key:
-				break
-			keys[at] = keys[parent]
-			values[at] = values[parent]
-			at = parent
-		keys[at] = key
-		values[at] = value
-
-	func pop() -> int:
-		var top: int = values[0]
-		var last_key: float = keys[keys.size() - 1]
-		var last_value: int = values[values.size() - 1]
-		keys.resize(keys.size() - 1)
-		values.resize(values.size() - 1)
-		var size: int = values.size()
-		if size == 0:
-			return top
-		var at: int = 0
-		while true:
-			var child: int = at * 2 + 1
-			if child >= size:
-				break
-			if child + 1 < size and keys[child + 1] < keys[child]:
-				child += 1
-			if keys[child] >= last_key:
-				break
-			keys[at] = keys[child]
-			values[at] = values[child]
-			at = child
-		keys[at] = last_key
-		values[at] = last_value
-		return top
 
 
 # ----- 8. features -----

@@ -1,0 +1,19 @@
+{
+  "_about": "Moving on the world map (step 5). One End Turn is one day. Each day a party or army gets its MOVEMENT_POINTS and spends them hex by hex: a hex costs its terrain's cost (the highest that applies). A hex it can't afford it enters the next day (a hex is always enterable with full points). Entering a mountain takes the rest of the day plus MOUNTAIN_EXTRA_DAYS more. Water can't be crossed except by flyers (an army whose regiments all fly); flyers pay FLYING_COST for every hex, mountains and water included. Rivers cost nothing extra.",
+  "MOVEMENT_POINTS": {"party": 4, "army": 3},
+  "TERRAIN_COST": {"flat": 1, "hills": 2},
+  "FEATURE_COST": {"woods": 2, "jungle": 2, "pine": 2, "marsh": 2},
+  "BIOME_COST": {"wetlands": 2},
+  "MOUNTAIN_EXTRA_DAYS": {"party": 1, "army": 3},
+  "FLYING_COST": 1,
+  "FLIGHT_CAPABILITY": "flight",
+
+  "_vision": "Fog of war: how far each thing sees, in hexes. Standing on hills or mountains adds HIGH_GROUND_VISION. Hexes once seen stay explored.",
+  "VISION": {"party": 2, "army": 2, "town": 3},
+  "HIGH_GROUND_VISION": 1,
+
+  "_hostiles": "Goblin warbands sit at hostile camps. One that sees your army within AGGRO_RANGE hexes marches at it. Armies meet when one ends a step next to the other.",
+  "AGGRO_RANGE": 4,
+  "WARBANDS_NEAR_HOME": 3,
+  "WARBAND_HOME_RANGE": [6, 18]
+}
