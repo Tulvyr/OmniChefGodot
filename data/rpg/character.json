@@ -1,0 +1,59 @@
+{
+  "CHARACTER_CONTROLLER_PLAYER": "player",
+  "CHARACTER_CONTROLLER_NPC": "npc",
+  "CHARACTER_CONTROLLERS": [
+    "npc",
+    "player"
+  ],
+  "CHARACTER_LIFE_ALIVE": "alive",
+  "CHARACTER_LIFE_DECEASED": "deceased",
+  "CHARACTER_LIFE_STATUSES": [
+    "alive",
+    "deceased"
+  ],
+  "STRATEGIC_STATUS_AVAILABLE": "available",
+  "STRATEGIC_STATUS_COMMANDING": "commanding",
+  "STRATEGIC_STATUS_RECOVERING": "recovering",
+  "STRATEGIC_STATUS_MISSION": "mission",
+  "STRATEGIC_STATUS_WOUNDED": "wounded",
+  "STRATEGIC_STATUS_CAPTURED": "captured",
+  "STRATEGIC_STATUS_ADVENTURING": "adventuring",
+  "STRATEGIC_STATUS_RETIRED": "retired",
+  "STRATEGIC_STATUS_MENTORING": "mentoring",
+  "STRATEGIC_STATUS_GOVERNING": "governing",
+  "STRATEGIC_STATUS_STAFF": "staff",
+  "STRATEGIC_STAFF_SLOTS": [
+    "scout",
+    "quartermaster",
+    "arcanist"
+  ],
+  "STRATEGIC_STATUSES": [
+    "adventuring",
+    "available",
+    "captured",
+    "commanding",
+    "governing",
+    "mentoring",
+    "mission",
+    "recovering",
+    "retired",
+    "staff",
+    "wounded"
+  ],
+  "STRATEGIC_LOYALTY_MIN": 0,
+  "STRATEGIC_LOYALTY_MAX": 100,
+  "STRATEGIC_LOYALTY_DEFAULT": 60,
+  "CRAFTING_RANK_XP": [
+    0,
+    5,
+    15,
+    30,
+    50,
+    80,
+    120,
+    170,
+    230,
+    300,
+    400
+  ]
+}

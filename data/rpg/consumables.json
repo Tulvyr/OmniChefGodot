@@ -1,0 +1,47 @@
+{
+  "CONSUMABLES": {
+    "minor_healing_potion": {
+      "name": "Minor Healing Potion",
+      "heal_percent": 25.0,
+      "heal_min": 15,
+      "price_copper": 2500
+    },
+    "healing_potion": {
+      "name": "Healing Potion",
+      "heal_percent": 50.0,
+      "heal_min": 40,
+      "price_copper": 10000
+    },
+    "mana_potion": {
+      "name": "Mana Potion",
+      "mana_percent": 35.0,
+      "mana_min": 20,
+      "price_copper": 7500
+    },
+    "bandage": {
+      "name": "Bandage",
+      "heal_percent": 10.0,
+      "heal_min": 5,
+      "cures": [
+        "bleed"
+      ],
+      "price_copper": 500
+    },
+    "burn_salve": {
+      "name": "Burn Salve",
+      "heal_percent": 10.0,
+      "heal_min": 5,
+      "cures": [
+        "burn"
+      ],
+      "price_copper": 1500
+    },
+    "antidote": {
+      "name": "Antidote",
+      "cures": [
+        "poison"
+      ],
+      "price_copper": 1500
+    }
+  }
+}

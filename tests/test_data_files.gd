@@ -21,8 +21,8 @@ func test_every_area_folder_exists() -> void:
 
 
 func test_data_files_copied() -> void:
-	# 48 files came over from Python; more get added as RPG data is pulled out of Python code.
-	assert_int(_json_files(DATA_ROOT).size()).is_greater_equal(48)
+	# 48 JSON files copied from Python, plus 13 pulled out of Python code by tools/export_rpg_data.py.
+	assert_int(_json_files(DATA_ROOT).size()).is_greater_equal(61)
 
 
 func test_every_json_file_parses() -> void:

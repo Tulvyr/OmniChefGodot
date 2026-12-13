@@ -1,0 +1,204 @@
+{
+  "ROUND_SECONDS": 6.0,
+  "BASE_CRIT_CHANCE_PERCENT": 5.0,
+  "CRIT_CHANCE_PER_LUCK": 0.5,
+  "MAX_CRIT_CHANCE_PERCENT": 50.0,
+  "CRIT_DAMAGE_MULTIPLIER": 1.5,
+  "DEFEND_DAMAGE_MULTIPLIER": 0.5,
+  "UNARMED_DAMAGE": [
+    1,
+    3
+  ],
+  "FLEE_BASE_CHANCE_PERCENT": 50.0,
+  "FLEE_MIN_CHANCE_PERCENT": 10.0,
+  "FLEE_MAX_CHANCE_PERCENT": 90.0,
+  "DODGE_BASE_CHANCE_PERCENT": 5.0,
+  "DODGE_AGILITY_SPREAD_PERCENT": 20.0,
+  "DODGE_AGILITY_SMOOTHING": 10.0,
+  "MAX_DODGE_CHANCE_PERCENT": 30.0,
+  "ENEMY_TYPE_DODGE_BONUS_PERCENT": {
+    "Rogue": 5.0,
+    "Skirmisher": 3.0
+  },
+  "BLOCK_BASE_CHANCE_PERCENT": 15.0,
+  "BLOCK_DEFENDING_BONUS_PERCENT": 15.0,
+  "MAX_BLOCK_CHANCE_PERCENT": 40.0,
+  "BLOCK_DAMAGE_MULTIPLIER": 0.5,
+  "ENEMY_TYPE_BLOCK_BONUS_PERCENT": {
+    "Tank": 10.0
+  },
+  "PARRY_BASE_CHANCE_PERCENT": 5.0,
+  "PARRY_DAMAGE_MULTIPLIER": 0.5,
+  "RANGED_WEAPON_TYPES": [
+    "Crossbow",
+    "Greatbow",
+    "Longbow"
+  ],
+  "AFFLICTION_RULES": {
+    "bleed": {
+      "percent": 20.0,
+      "rounds": 3
+    },
+    "burn": {
+      "percent": 30.0,
+      "rounds": 2
+    },
+    "poison": {
+      "percent": 15.0,
+      "rounds": 3
+    }
+  },
+  "CRITICAL_AFFLICTION_BY_DAMAGE_TYPE": {
+    "physical": "bleed",
+    "hybrid": "bleed",
+    "magical": "burn"
+  },
+  "ENEMY_TYPE_ON_HIT_AFFLICTION": {
+    "Rogue": "poison"
+  },
+  "ENEMY_TECHNIQUES_BY_TYPE": {
+    "Caster": [
+      "arcane_bolt"
+    ],
+    "Healer": [
+      "mend"
+    ],
+    "Controller": [
+      "daze"
+    ],
+    "Brute": [
+      "crushing_blow"
+    ],
+    "Soldier": [
+      "shield_bash"
+    ],
+    "Skirmisher": [
+      "twin_strike"
+    ],
+    "Rogue": [
+      "backstab"
+    ]
+  },
+  "BOSS_TECHNIQUES": [
+    "sweep"
+  ],
+  "TECHNIQUE_MANA_PERCENT": {
+    "arcane_bolt": 10.0,
+    "mend": 15.0,
+    "daze": 12.0,
+    "crushing_blow": 0.0,
+    "shield_bash": 0.0,
+    "twin_strike": 0.0,
+    "backstab": 0.0,
+    "sweep": 0.0
+  },
+  "TECHNIQUE_COOLDOWN_ROUNDS": {
+    "arcane_bolt": 0,
+    "mend": 0,
+    "daze": 2,
+    "crushing_blow": 3,
+    "shield_bash": 3,
+    "twin_strike": 2,
+    "backstab": 3,
+    "sweep": 2
+  },
+  "CRUSHING_BLOW_MULTIPLIER": 1.3,
+  "SHIELD_BASH_MULTIPLIER": 0.8,
+  "TWIN_STRIKE_MULTIPLIER": 0.7,
+  "BACKSTAB_MULTIPLIER": 1.3,
+  "BACKSTAB_EXPOSED_MULTIPLIER": 2.0,
+  "BACKSTAB_HP_BELOW": 0.5,
+  "SWEEP_MULTIPLIER": 0.75,
+  "BOSS_ENRAGE_BELOW": 0.5,
+  "BOSS_ENRAGE_MULTIPLIER": 1.3,
+  "ARCANE_BOLT_MULTIPLIER": 1.25,
+  "MEND_PERCENT_OF_MAX_HP": 20.0,
+  "DAZE_BASE_CHANCE_PERCENT": 35.0,
+  "DAZE_MIN_CHANCE_PERCENT": 15.0,
+  "DAZE_MAX_CHANCE_PERCENT": 60.0,
+  "SKILL_MOVE_BY_STAT": {
+    "Strength": "power_strike",
+    "Mastery": "power_strike",
+    "Agility": "flurry",
+    "Intellect": "arcane_strike",
+    "Versatility": "adaptive_strike",
+    "Luck": "lucky_strike",
+    "Sense": "expose_weakness",
+    "Vitality": "second_wind",
+    "Will": "steadfast",
+    "Resilience": "steadfast"
+  },
+  "SKILL_MOVES": {
+    "power_strike": {
+      "multiplier": 1.4,
+      "per_rank": 0.1,
+      "cooldown": 3
+    },
+    "flurry": {
+      "multiplier": 0.65,
+      "per_rank": 0.05,
+      "cooldown": 3,
+      "hits": 2
+    },
+    "arcane_strike": {
+      "multiplier": 1.25,
+      "per_rank": 0.1,
+      "cooldown": 3
+    },
+    "adaptive_strike": {
+      "multiplier": 1.25,
+      "per_rank": 0.1,
+      "cooldown": 3
+    },
+    "lucky_strike": {
+      "multiplier": 1.15,
+      "per_rank": 0.05,
+      "cooldown": 3,
+      "crit_bonus": 30.0,
+      "crit_per_rank": 5.0
+    },
+    "expose_weakness": {
+      "multiplier": 1.0,
+      "per_rank": 0.0,
+      "cooldown": 3,
+      "exposed": 20.0,
+      "exposed_per_rank": 5.0
+    },
+    "second_wind": {
+      "heal": 12.0,
+      "heal_per_rank": 3.0,
+      "cooldown": 5
+    },
+    "steadfast": {
+      "cooldown": 3
+    }
+  },
+  "DAMAGING_SKILL_MOVES": [
+    "power_strike",
+    "arcane_strike",
+    "adaptive_strike",
+    "lucky_strike",
+    "flurry",
+    "expose_weakness"
+  ],
+  "BATTLE_ABILITIES": [
+    "avatar",
+    "end_avatar",
+    "mana_shield",
+    "analyze",
+    "reveal_true_name",
+    "guardian_bond",
+    "end_guardian_bond",
+    "intercede",
+    "living_arsenal",
+    "spatial_lock",
+    "end_spatial_lock"
+  ],
+  "SIDE_PARTY": "party",
+  "SIDE_FOES": "foes",
+  "OUTCOME_ONGOING": "ongoing",
+  "OUTCOME_VICTORY": "victory",
+  "OUTCOME_DEFEAT": "defeat",
+  "OUTCOME_ESCAPED": "escaped",
+  "BATTLE_SAVE_VERSION": 1
+}

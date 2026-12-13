@@ -1,0 +1,255 @@
+{
+  "SLOT_STAT_MULT": {
+    "ring": 0.6,
+    "necklace": 0.6,
+    "back": 0.75,
+    "shoes": 0.75,
+    "gloves": 0.75,
+    "belt": 0.75,
+    "helmet": 0.9,
+    "offhand": 0.6,
+    "onehand": 1.0,
+    "chest": 1.05,
+    "pants": 1.05,
+    "twohand": 1.3
+  },
+  "SLOT_PRICE_MULT": {
+    "ring": 0.55,
+    "necklace": 0.55,
+    "back": 0.7,
+    "shoes": 0.7,
+    "gloves": 0.7,
+    "belt": 0.7,
+    "helmet": 0.85,
+    "offhand": 0.85,
+    "onehand": 0.9,
+    "chest": 1.0,
+    "pants": 1.0,
+    "twohand": 1.15
+  },
+  "ARMOR_TYPE_STAT_MULT": {
+    "cloth": 1.0,
+    "leather": 0.93,
+    "mail": 0.87,
+    "plate": 0.8
+  },
+  "ARMOR_TYPE_ARMOR_MULT": {
+    "plate": 1.0,
+    "mail": 0.8,
+    "leather": 0.65,
+    "cloth": 0.5
+  },
+  "WEAPON_DAMAGE_STAT_UNIQUE_EFFECTS": {
+    "Agility": "Finesse: weapon damage scales with Agility instead of Strength",
+    "Vitality": "Juggernaut: weapon damage scales with Vitality instead of Strength",
+    "Intellect": "Spellblade: weapon damage scales with Intellect instead of Strength",
+    "Will": "Soulbound: weapon damage scales with Will instead of Strength"
+  },
+  "WEAPON_STYLE_DAMAGE_STATS": {
+    "finesse": "Agility",
+    "juggernaut": "Vitality",
+    "spellblade": "Intellect",
+    "soulbound": "Will"
+  },
+  "WEAPON_STYLES": [
+    "mighty",
+    "finesse",
+    "juggernaut",
+    "spellblade",
+    "soulbound"
+  ],
+  "WEAPON_STYLE_ALIASES": {
+    "": null,
+    "none": null,
+    "standard": null,
+    "strength": "mighty",
+    "soulboud": "soulbound"
+  },
+  "TWO_HAND_DAMAGE_MULT": 1.5,
+  "FOCUS_DAMAGE_MULT": 0.3,
+  "DAMAGE_FACTORS": {
+    "Common": [
+      0.5,
+      0.85
+    ],
+    "Uncommon": [
+      0.65,
+      1.03
+    ],
+    "Rare": [
+      0.8,
+      1.22
+    ],
+    "Epic": [
+      0.95,
+      1.43
+    ],
+    "Exotic": [
+      1.14,
+      1.68
+    ],
+    "Pearlescent": [
+      1.35,
+      1.95
+    ],
+    "Legendary": [
+      1.53,
+      2.16
+    ],
+    "Artifact": [
+      1.71,
+      2.37
+    ],
+    "Mythic": [
+      1.89,
+      2.58
+    ],
+    "Transcendent": [
+      2.09,
+      2.79
+    ],
+    "Divine": [
+      2.3,
+      3.0
+    ]
+  },
+  "ARMOR_QUALITY_MULT": {
+    "Common": 0.82,
+    "Uncommon": 0.88,
+    "Rare": 0.946,
+    "Epic": 1.024,
+    "Exotic": 1.09,
+    "Pearlescent": 1.15,
+    "Legendary": 1.198,
+    "Artifact": 1.246,
+    "Mythic": 1.294,
+    "Transcendent": 1.346,
+    "Divine": 1.4
+  },
+  "ARMOR_SLOT_MULT": {
+    "helmet": 1.0,
+    "chest": 1.25,
+    "gloves": 0.7,
+    "belt": 0.65,
+    "pants": 1.15,
+    "shoes": 0.7,
+    "back": 0.75,
+    "offhand": 1.0
+  },
+  "SHIELD_ARMOR_MULT": 1.15,
+  "PREFIXES": {
+    "Common": [
+      "Plain",
+      "Simple",
+      "Crude",
+      "Worn",
+      "Basic"
+    ],
+    "Uncommon": [
+      "Hunter's",
+      "Scout's",
+      "Sturdy",
+      "Fine",
+      "Keen"
+    ],
+    "Rare": [
+      "Knight's",
+      "Sentinel",
+      "Reinforced",
+      "Runed",
+      "Polished"
+    ],
+    "Epic": [
+      "Champion's",
+      "Warforged",
+      "Arcane",
+      "Shadowed",
+      "Elder"
+    ],
+    "Exotic": [
+      "Otherworldly",
+      "Riftborn",
+      "Astral",
+      "Glimmering",
+      "Unbound"
+    ],
+    "Pearlescent": [
+      "Pearlescent",
+      "Nacreous",
+      "Moonlit",
+      "Opaline",
+      "Lustrous"
+    ],
+    "Legendary": [
+      "Eternal",
+      "Fabled",
+      "Ancient",
+      "Storied",
+      "Sovereign"
+    ],
+    "Artifact": [
+      "Relic",
+      "Heirloom",
+      "Forerunner's",
+      "Lost",
+      "Vaultborn"
+    ],
+    "Mythic": [
+      "Worldbreaker",
+      "Mythforged",
+      "Primordial",
+      "Ascendant",
+      "Nameless"
+    ],
+    "Transcendent": [
+      "Transcendent",
+      "Starbound",
+      "Ethereal",
+      "Boundless",
+      "Ascended"
+    ],
+    "Divine": [
+      "Divine",
+      "Godforged",
+      "Hallowed",
+      "Heaven-Sent",
+      "Exalted"
+    ]
+  },
+  "SHIELD_NAMES": [
+    "Kite Shield",
+    "Tower Shield",
+    "Buckler",
+    "Round Shield",
+    "Heater Shield",
+    "Spiked Shield",
+    "Crested Shield",
+    "Bulwark",
+    "Aegis",
+    "Guardian Shield"
+  ],
+  "FOCUS_NAMES": [
+    "Crystal Focus",
+    "Codex",
+    "Arcane Sphere",
+    "Runestone",
+    "Orb",
+    "Tome",
+    "Grimoire",
+    "Focus Charm",
+    "Mana Prism",
+    "Spell Fetish"
+  ],
+  "SELL_VALUE_FRACTION": 0.4,
+  "_TITLE_FOR_RANK": {
+    "0": "Commoner",
+    "1": "Knight",
+    "2": "Baron",
+    "3": "Viscount",
+    "4": "Count",
+    "5": "Marquis",
+    "6": "Duke",
+    "7": "Prince",
+    "8": "King"
+  }
+}

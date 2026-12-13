@@ -1,0 +1,13 @@
+{
+  "XP_PER_LEVEL": 100,
+  "ENEMY_XP_PER_LEVEL": 20,
+  "ENEMY_RANK_XP_MULTIPLIER": {
+    "Minion": 0.5,
+    "Standard": 1.0,
+    "Elite": 2.5,
+    "Boss": 8.0
+  },
+  "LEVEL_GAP_XP_STEP": 0.1,
+  "MIN_LEVEL_GAP_XP_FACTOR": 0.1,
+  "MAX_LEVEL_GAP_XP_FACTOR": 2.0
+}

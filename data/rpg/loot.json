@@ -1,0 +1,66 @@
+{
+  "LOOT_BOOK_KEY": "true_word_skill_book",
+  "CONSUMABLE_DROP_CHANCE_BY_RANK": {
+    "Minion": 0.1,
+    "Standard": 0.25,
+    "Elite": 0.6,
+    "Boss": 1.0
+  },
+  "CONSUMABLE_ROLLS_BY_RANK": {
+    "Minion": 1,
+    "Standard": 1,
+    "Elite": 1,
+    "Boss": 2
+  },
+  "CONSUMABLE_WEIGHTS": {
+    "minor_healing_potion": 30,
+    "healing_potion": 10,
+    "mana_potion": 15,
+    "bandage": 20,
+    "burn_salve": 10,
+    "antidote": 15
+  },
+  "HEALING_POTION_MIN_ENEMY_LEVEL": 20,
+  "ENEMY_TYPE_FAVOURED_CONSUMABLE": {
+    "Rogue": "antidote",
+    "Caster": "mana_potion",
+    "Healer": "healing_potion"
+  },
+  "FAVOURED_WEIGHT_MULTIPLIER": 3,
+  "BOOK_DROP_CHANCE_BY_RANK": {
+    "Minion": 0.0,
+    "Standard": 0.01,
+    "Elite": 0.05,
+    "Boss": 0.25
+  },
+  "BOOK_QUALITY_WEIGHTS_BY_RANK": {
+    "Standard": {
+      "Rare": 69.223,
+      "Epic": 24.7225,
+      "Exotic": 4.9445,
+      "Legendary": 1.0,
+      "Artifact": 0.1,
+      "Mythic": 0.01
+    },
+    "Elite": {
+      "Rare": 55.0521,
+      "Epic": 29.5651,
+      "Exotic": 11.2143,
+      "Pearlescent": 3.0585,
+      "Legendary": 1.0,
+      "Artifact": 0.1,
+      "Mythic": 0.01
+    },
+    "Boss": {
+      "Rare": 37.9458,
+      "Epic": 35.646,
+      "Exotic": 18.3979,
+      "Pearlescent": 6.8992,
+      "Legendary": 1.0,
+      "Artifact": 0.1,
+      "Mythic": 0.01,
+      "Transcendent": 0.001,
+      "Divine": 0.0001
+    }
+  }
+}

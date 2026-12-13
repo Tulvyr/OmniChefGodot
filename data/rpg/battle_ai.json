@@ -1,0 +1,29 @@
+{
+  "TANK_GUARD_BELOW": 0.5,
+  "TANK_DEFEND_BELOW": 0.3,
+  "HEALER_MEND_BELOW": 0.5,
+  "HEALER_CURE_BELOW": 0.8,
+  "ROGUE_BACKSTAB_BELOW": 0.5,
+  "BOSS_SWEEP_MIN_TARGETS": 2,
+  "SKILL_SECOND_WIND_BELOW": 0.4,
+  "SKILL_STEADFAST_BELOW": 0.5,
+  "SKILL_STRIKE_PRIORITY": [
+    "power_strike",
+    "arcane_strike",
+    "adaptive_strike",
+    "lucky_strike",
+    "flurry",
+    "expose_weakness"
+  ],
+  "ITEM_HEAL_BELOW": 0.35,
+  "ITEM_CURE_BELOW": 0.8,
+  "HEALING_ITEMS_BEST_FIRST": [
+    "healing_potion",
+    "minor_healing_potion"
+  ],
+  "CURE_ITEM_BY_AFFLICTION": {
+    "bleed": "bandage",
+    "burn": "burn_salve",
+    "poison": "antidote"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "MAX_DAMAGE_REDUCTION": 0.95,
+  "PERK_SLOT_KEYS": [
+    "onehand",
+    "twohand",
+    "shield",
+    "focus",
+    "helmet",
+    "chest",
+    "gloves",
+    "belt",
+    "pants",
+    "shoes",
+    "back",
+    "necklace",
+    "ring"
+  ],
+  "WEAPON_STYLE_PERK": "mighty"
+}

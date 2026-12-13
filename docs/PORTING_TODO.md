@@ -29,8 +29,18 @@ open ones are listed per step.
       (`tests/test_smoke.gd`). Version 5.0.3 didn't work with Godot 4.8.
 - [x] Create the `data/` folder and copy every Python JSON data file into it, sorted by area (see
       section 3). 48 files; `tests/test_data_files.gd` checks that each one parses.
-- [ ] Pull the RPG data that's written inside Python code into JSON: items, enemies, classes,
+- [x] Pull the RPG data that's written inside Python code into JSON: items, enemies, classes,
       constants, gear perks and consumables.
+  - `tools/export_rpg_data.py` writes 13 files into `data/rpg/`, one per Python module. Each key
+    is a Python constant name, so every value can be traced back to its source. Run it again if the
+    Python data changes.
+  - The files are `constants`, `items`, `enemies`, `creatures`, `class_passives`, `gear_perks`,
+    `consumables`, `loot`, `progression`, `character`, `battle`, `battle_ai` and `regeneration`.
+  - The gear perk list itself was already in `rpg_tables.json`.
+  - `tests/test_rpg_data.gd` checks that the files agree with each other: every class has a passive
+    and stat weights, every enemy type has a template, and loot only drops known consumables.
+  - Not exported: True Words code (that's its own step), and the enemy AI behaviours, which are code
+    rather than data.
 
 ### Step 1: Shared character model and RPG data
 

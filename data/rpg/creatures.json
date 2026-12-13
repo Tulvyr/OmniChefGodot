@@ -1,0 +1,23 @@
+{
+  "CREATURE_KINDS": [
+    "humanoid",
+    "beast",
+    "reptile",
+    "avian",
+    "insect",
+    "undead",
+    "elemental",
+    "construct",
+    "spirit",
+    "demon",
+    "dragon",
+    "celestial",
+    "aquatic",
+    "plant",
+    "fungal"
+  ],
+  "DEFAULT_CREATURE_KIND": "humanoid",
+  "PARTLESS_CREATURE_KINDS": [
+    "humanoid"
+  ]
+}
