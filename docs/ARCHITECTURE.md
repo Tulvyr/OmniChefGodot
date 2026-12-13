@@ -130,6 +130,9 @@ listening.
 - Each state object can turn itself into a dictionary (`to_dict()`) and back (`from_dict()`).
 - A save file is `GameState` as one dictionary, written as JSON. It has a **version number**, so an
   older save can be upgraded when the game changes, the way the Python saves worked.
+- Write the JSON with full precision, `JSON.stringify(data, "", true, true)`; the default keeps
+  only about 15 digits. Even then Godot's JSON reader can be off in the very last digit
+  (1.9500000000000002 reads back as 1.95), so rules never compare saved decimals for exact equality.
 - Data from `data/` is not saved; only what changed is. So balance changes reach old saves too.
 
 ## 7. Where do I put X?

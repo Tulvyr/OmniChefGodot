@@ -292,3 +292,20 @@ static func damage_reduction(worn: Array[ItemState], reduction: float, kind: Str
 			var cap: float = float(_data().value("rpg/gear_perks", "MAX_DAMAGE_REDUCTION"))
 			return minf(cap, maxf(reduction, reduction + warded / 100.0))
 	return reduction
+
+
+## True if any worn item carries [param perk_id].
+static func has_perk(worn: Array[ItemState], perk_id: String) -> bool:
+	for item: ItemState in worn:
+		if item.perks.has(perk_id):
+			return true
+	return false
+
+
+## Last Stand: once per combat a lethal hit leaves the wearer at 1 HP. Returns the damage to
+## apply; [param already_used] says whether it has fired since the last battle started (the
+## caller keeps that flag and sets it when the returned damage is smaller than asked).
+static func last_stand_damage(worn: Array[ItemState], hp_before: int, damage: int, already_used: bool) -> int:
+	if damage >= hp_before and hp_before > 0 and not already_used and has_perk(worn, "last_stand"):
+		return hp_before - 1
+	return damage
