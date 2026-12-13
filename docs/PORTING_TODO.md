@@ -133,9 +133,17 @@ open ones are listed per step.
 - [ ] **Fleeing [S2]:** a troop that loses 50% or more of its units to a single attack may flee.
   - Higher Leadership lowers the chance. The check uses the highest Leadership in the army, and
     every commander has a Leadership score.
-  - The 50% is a data setting, not written into the code, so it can be changed later. For example,
-    `flee_loss_threshold: 0.5` in `data/army/army_rules.json`.
-  - Still open: the base flee chance, and how much each point of Leadership lowers it.
+  - Flee chance = `flee_base_chance` × H ÷ (H + Leadership), and never below `flee_min_chance`.
+    H is `flee_leadership_half_point`.
+  - Starting values, all in `data/army/army_rules.json` so you can tune them:
+    - `flee_loss_threshold` 0.5: one attack must kill at least half of the troop's units.
+    - `flee_base_chance` 0.5: a 50% chance to flee with no Leadership.
+    - `flee_leadership_half_point` 100: 100 Leadership halves the chance.
+    - `flee_min_chance` 0.05: the chance never drops below 5%.
+  - Examples: 0 Leadership gives 50%, 50 gives 33%, 100 gives 25%, 300 gives 12.5%.
+  - Why a curve and not a flat amount per point: each level gives 1 free point. A flat 1% per point
+    would hit the floor at 45 Leadership, which made higher scores pointless. The curve keeps every
+    point useful, the same way Resilience and armour work in the Python game.
 - [ ] Dead commanders and troops are removed from the army [R11].
 - [ ] Healing comes from commander abilities or from being stationed in a town [R12].
 - [ ] Refill losses at a town that can train that troop type at equal or higher rarity. The cost and

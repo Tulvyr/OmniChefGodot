@@ -1,4 +1,8 @@
 {
   "base_army_capacity": 50,
-  "home_location_id": "player_town"
+  "home_location_id": "player_town",
+  "flee_loss_threshold": 0.5,
+  "flee_base_chance": 0.5,
+  "flee_leadership_half_point": 100,
+  "flee_min_chance": 0.05
 }
