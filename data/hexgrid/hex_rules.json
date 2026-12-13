@@ -1,0 +1,16 @@
+{
+  "GRIDS": {
+    "party": {"columns": 12, "rows": 12},
+    "army": {"columns": 26, "rows": 26}
+  },
+  "TERRAIN": {
+    "open": {"name": "Open ground", "move_cost": 1, "passable": true, "blocks_sight": false},
+    "rough": {"name": "Rough ground", "move_cost": 2, "passable": true, "blocks_sight": false},
+    "blocking": {"name": "Blocked", "move_cost": 0, "passable": false, "blocks_sight": true}
+  },
+  "DEFAULT_TERRAIN": "open",
+  "DEFAULT_SPEED": 1,
+  "MELEE_RANGE": 1,
+  "RANGED_RANGE": 4,
+  "ALWAYS_ONE_STEP": true
+}
