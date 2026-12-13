@@ -1,0 +1,47 @@
+{
+  "_about": "The step 3 test fight: your character and 2 companions against goblins on the 12x12 grid. Rows are counted from 1 at the top.",
+  "PARTY_LEVEL": 3,
+  "PARTY_ROWS": [11, 12],
+  "ENEMY_ROWS": [1, 2],
+  "TERRAIN_ROWS": [3, 10],
+  "ROUGH_TILES": [8, 14],
+  "BLOCKING_TILES": [5, 9],
+  "ENEMY_COUNT": [3, 5],
+  "GEAR_QUALITY": "Uncommon",
+  "PARTY": [
+    {
+      "name": "You",
+      "class": "Fighter",
+      "weapon": {"name": "Iron Longsword", "weapon_type": "Longsword", "slot": "onehand", "damage_type": "physical"},
+      "shield": true,
+      "armor_type": "plate",
+      "skill": ["Heavy Swing", "Strength"],
+      "consumables": {"healing_potion": 2, "bandage": 1}
+    },
+    {
+      "name": "Wren",
+      "class": "Ranger",
+      "weapon": {"name": "Yew Longbow", "weapon_type": "Longbow", "slot": "twohand", "damage_type": "physical"},
+      "shield": false,
+      "armor_type": "leather",
+      "skill": ["Twin Shot", "Agility"],
+      "consumables": {"healing_potion": 1, "antidote": 1}
+    },
+    {
+      "name": "Brother Aldo",
+      "class": "Cleric",
+      "weapon": {"name": "Oak Staff", "weapon_type": "Staff", "slot": "twohand", "damage_type": "magical"},
+      "shield": false,
+      "armor_type": "cloth",
+      "skill": ["Second Breath", "Vitality"],
+      "consumables": {"healing_potion": 2, "mana_potion": 1}
+    }
+  ],
+  "ENEMIES": [
+    {"name": "Goblin Cutthroat", "type": "Rogue", "rank": "Standard"},
+    {"name": "Goblin Archer", "type": "Skirmisher", "rank": "Standard", "ranged_weapon": "Crossbow"},
+    {"name": "Goblin Brute", "type": "Brute", "rank": "Standard"},
+    {"name": "Goblin Spearman", "type": "Soldier", "rank": "Minion"},
+    {"name": "Goblin Hexer", "type": "Caster", "rank": "Minion"}
+  ]
+}
