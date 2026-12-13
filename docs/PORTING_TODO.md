@@ -23,11 +23,12 @@ open ones are listed per step.
 - [x] Create the Godot 4.8 project with a placeholder main scene.
 - [x] Start the local git repo.
 - [x] Write the editor guide (`docs/EDITOR_GUIDE.md`).
-- [ ] Install gdUnit4, with a test runner and a smoke test. `run_tests.ps1` is ready, but the
-      downloaded gdUnit4 5.0.3 doesn't work with Godot 4.8 (parser errors), so a newer release is
-      needed.
-- [ ] Create the `data/` folder and copy every Python JSON data file into it, sorted by area (see
-      section 3).
+- [x] Move the project to `C:\Users\ckell\Desktop\Godot Stuff\OmniChefGodot` (2026-12-12).
+- [x] Connect GitHub: `https://github.com/Tulvyr/OmniChefGodot`, branch `main`.
+- [x] Install gdUnit4 6.2.0, with a test runner (`run_tests.ps1`) and a smoke test
+      (`tests/test_smoke.gd`). Version 5.0.3 didn't work with Godot 4.8.
+- [x] Create the `data/` folder and copy every Python JSON data file into it, sorted by area (see
+      section 3). 48 files; `tests/test_data_files.gd` checks that each one parses.
 - [ ] Pull the RPG data that's written inside Python code into JSON: items, enemies, classes,
       constants, gear perks and consumables.
 
@@ -39,8 +40,8 @@ open ones are listed per step.
   - primary and secondary stats;
   - levels and progression;
   - class passives.
-- [ ] Add **Leadership** as a secondary stat [S2].
-- [ ] Move **Renown** into the RPG stats [S3].
+- [ ] Add **Leadership** as the sixth secondary stat [S2].
+- [ ] Move **Renown** into the character model as a status, not a spendable stat [S3].
 - [ ] Classes, skills and techniques.
 - [ ] Items, equipment, gear perks, consumables and loot.
 - [ ] True Words magic: casting, skill books and unique effects (about 280 KB of Python; may split off
@@ -48,10 +49,18 @@ open ones are listed per step.
 - [ ] Enemies and creatures.
 - [ ] Rebuild the key stat and level tests from the Python suite as gdUnit4 tests.
 
+**Answered (2026-12-12):**
+- **Leadership** is the sixth secondary stat. In your words: "leadership is meant to be used in army
+  battles where if a large number of units is killed by a certain attack that troop will have a
+  chance to flee. Having a higher leadership score lowers this chance." So it's a morale stat for
+  step 4 army battles.
+- **Renown** is a status, not a stat you spend.
+- Neither is a priority yet.
+
 **Open questions:**
-- What does Leadership do (army size, troop buffs, Champion cap, party size)?
-- How is it raised?
-- Does Renown stay a rank that's never spent?
+- How is Leadership raised?
+- Whose Leadership counts when a troop rolls to flee: the commander's, the troop's, or both?
+- How big a loss from one attack triggers the roll, and what's the base chance?
 
 ### Step 2: Hex grid core (shared by both battle sizes)
 
@@ -113,6 +122,8 @@ open ones are listed per step.
   - they gain XP.
 - [ ] Every troop and commander has its own HP bar [R7].
 - [ ] Damage kills a share of a troop's units [R8], and injured troops fight weaker [R10].
+- [ ] A troop that loses many units to one attack may flee; higher Leadership lowers that chance
+      [S2].
 - [ ] Dead commanders and troops are removed from the army [R11].
 - [ ] Healing comes from commander abilities or from being stationed in a town [R12].
 - [ ] Refill losses at a town that can train that troop type at equal or higher rarity. The cost and
@@ -273,7 +284,7 @@ open ones are listed per step.
 | W9 | The world map is used for moving armies and managing cities | 5, 6 |
 | L1 | Walkable location maps with 8-direction free movement | 9 |
 | S1 | One stat system for the player, Adventurers and Champions | 1 |
-| S2 | Leadership added to the secondary stats | 1 |
+| S2 | Leadership added as the sixth secondary stat; lowers the chance troops flee | 1, 4 |
 | S3 | Renown moved into the RPG stats | 1 |
 
 ---

@@ -99,8 +99,14 @@ The project uses **gdUnit4** for tests, the Godot version of the Python pytest s
 
 ## 7. Undoing mistakes
 
-The project is a local **git** repository: a saved history on your computer only, never uploaded
-anywhere. Claude saves a checkpoint (a *commit*) after each finished piece of work.
+The project is a **git** repository: a saved history of every change.
+
+- A **commit** is a checkpoint saved on your computer. Claude makes one after each finished piece of
+  work.
+- A **push** uploads those checkpoints to GitHub, at
+  <https://github.com/Tulvyr/OmniChefGodot>. That's your online backup: if this computer dies, the
+  whole project and its history can be downloaded again from there. Claude pushes after finishing
+  work.
 
 If something you changed went wrong, or you want an earlier version of a file back, just ask Claude
 something like "undo my changes to the troop data" or "go back to how the battle worked yesterday".
