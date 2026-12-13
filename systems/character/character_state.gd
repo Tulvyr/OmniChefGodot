@@ -52,6 +52,8 @@ var inventory: Array[ItemState] = []
 var inventory_limit: int = 10
 ## Equipment slot -> worn item (or null). Rings sit in ring1 and ring2.
 var equipped: Dictionary = {}
+## Potions and other consumables: id -> quantity. They take no inventory slot.
+var consumables: Dictionary = {}
 
 
 func _init(name_: String = "Unnamed") -> void:
@@ -538,6 +540,41 @@ func spend_money(copper: int) -> ActionResult:
 	return ActionResult.success("", {"money_copper": money_copper})
 
 
+# ----- consumables -----
+
+
+## Add [param quantity] of a consumable to the stock. The details hold the new "count".
+func add_consumable(consumable_id: String, quantity: int = 1) -> ActionResult:
+	if not Consumables.exists(consumable_id):
+		return ActionResult.failure("There's no consumable called \"%s\"." % consumable_id)
+	if quantity < 1:
+		return ActionResult.failure("Add at least one.")
+	consumables[consumable_id] = int(consumables.get(consumable_id, 0)) + quantity
+	return ActionResult.success("", {"count": consumables[consumable_id]})
+
+
+## Take [param quantity] of a consumable out of the stock. The details hold the new "count".
+func remove_consumable(consumable_id: String, quantity: int = 1) -> ActionResult:
+	if not Consumables.exists(consumable_id):
+		return ActionResult.failure("There's no consumable called \"%s\"." % consumable_id)
+	var have: int = int(consumables.get(consumable_id, 0))
+	if quantity < 1 or quantity > have:
+		return ActionResult.failure("%s has %d %s." % [name, have, Consumables.name_of(consumable_id)])
+	if have == quantity:
+		consumables.erase(consumable_id)
+		return ActionResult.success("", {"count": 0})
+	consumables[consumable_id] = have - quantity
+	return ActionResult.success("", {"count": consumables[consumable_id]})
+
+
+## Out of battle: spend one and restore HP or mana (cures only matter in battle).
+func use_consumable(consumable_id: String) -> ActionResult:
+	var removed: ActionResult = remove_consumable(consumable_id)
+	if not removed.ok:
+		return removed
+	return Consumables.apply(consumable_id, self)
+
+
 # ----- saving -----
 
 
@@ -562,6 +599,7 @@ func to_dict() -> Dictionary:
 		"inventory_limit": inventory_limit,
 		"inventory": inventory.map(func(item: ItemState) -> Dictionary: return item.to_dict()),
 		"equipped": _equipped_to_dict(),
+		"consumables": consumables.duplicate(),
 	}
 
 
@@ -606,6 +644,10 @@ static func from_dict(data: Dictionary) -> CharacterState:
 	for equip_slot: String in c.equipped:
 		if saved_equipped.get(equip_slot) is Dictionary:
 			c.equipped[equip_slot] = ItemState.from_dict(saved_equipped[equip_slot] as Dictionary)
+	var saved_consumables: Dictionary = data.get("consumables", {}) as Dictionary
+	for consumable_id: Variant in saved_consumables:
+		if Consumables.exists(str(consumable_id)) and int(saved_consumables[consumable_id]) > 0:
+			c.consumables[str(consumable_id)] = int(saved_consumables[consumable_id])
 	c.hp = int(data.get("hp", 0))
 	c.mana = int(data.get("mana", 0))
 	c.clamp_resources()
