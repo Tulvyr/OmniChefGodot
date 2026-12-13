@@ -16,10 +16,18 @@ const HERO_CAUTION_BELOW: float = 0.35
 
 
 ## Play the current token's turn. Returns the action's result.
+## A hero badly hurt drinks a potion first (the party AI's rule, battle_ai.json), then a unit
+## with a standing order follows it, then the normal plan.
 static func take_turn(battle: ArmyBattle) -> ActionResult:
 	var actor: ArmyFighter = battle.current()
 	if actor == null:
 		return ActionResult.failure("The battle is over.")
+	if actor.is_hero():
+		var item: String = BattleAI._choose_item(actor.hero)
+		if not item.is_empty():
+			var used: ActionResult = battle.use_item(item)
+			if used.ok:
+				return used
 	var ordered: ActionResult = UnitOrders.take_turn(battle)
 	if ordered != null:
 		return ordered

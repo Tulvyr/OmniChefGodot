@@ -205,3 +205,35 @@ func test_the_winners_heroes_gain_experience() -> void:
 	battle.attack("militia_2")
 	assert_str(battle.outcome).is_equal(ArmyBattle.OUTCOME_VICTORY)
 	assert_int(int(battle.result()["experience"]["lead"])).is_equal(13)
+
+
+func test_a_hero_drinks_a_potion_but_items_never_reach_regiments() -> void:
+	var lead: CharacterState = KIT.hero("Lead", {}, {"hp": 10, "consumables": {"healing_potion": 2}})
+	var a: ArmyState = _army("left", [[lead, "player"]], [["militia", 100]])
+	var b: ArmyState = _army("right", [], [["militia", 100]])
+	var battle: ArmyBattle = _battle(a, ["J10", "J11"], b, ["J20"], KIT.rolls(0.5))
+	assert_str(battle.current().key).is_equal("lead")
+	var refused: ActionResult = battle.use_item("healing_potion", "militia")
+	assert_bool(refused.ok).is_false()
+	assert_str(refused.message).contains("regiment")
+	var used: ActionResult = battle.use_item("healing_potion")
+	assert_bool(used.ok).is_true()
+	assert_int(battle.fighter("lead").hp()).is_greater(10)
+	assert_int(int(lead.consumables.get("healing_potion", 0))).is_equal(1)
+	assert_str(battle.current().key).is_equal("militia")
+	assert_bool(battle.use_item("healing_potion").ok).is_false()  # regiments carry no items
+
+
+func test_the_ai_drinks_a_potion_when_its_hero_is_badly_hurt() -> void:
+	var lead: CharacterState = KIT.hero("Lead", {}, {"hp": 10, "consumables": {"healing_potion": 1}})
+	var a: ArmyState = _army("left", [[lead, "player"]], [["militia", 100]])
+	var b: ArmyState = _army("right", [], [["militia", 100]])
+	var battle: ArmyBattle = _battle(a, ["J10", "J11"], b, ["J20"], KIT.rolls(0.5))
+	UnitOrders.give(battle, battle.fighter("lead"), UnitOrders.HOLD)
+	var acted: ActionResult = ArmyAI.take_turn(battle)
+	var actions: Array = []
+	for event: Dictionary in battle.events:
+		actions.append(str(event["action"]))
+	assert_array(actions).contains(["use_item"])
+	assert_bool(acted.ok).is_true()
+	assert_int(battle.fighter("lead").hp()).is_greater(10)

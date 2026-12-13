@@ -9,7 +9,8 @@ extends Node2D
 ## - On your turn, blue tiles are where the glowing token can move: click one to walk there.
 ## - Enemies you can hit have a red ring: click one to attack it straight away, or press Attack
 ##   and then click one.
-## - Heroes also have Rally (a green ring marks regiments it can lift) and their combat Skill.
+## - Heroes also have Rally (a green ring marks regiments it can lift), their combat Skill, and
+##   Item: a potion from their pack on themselves or a hero on the next tile (not on regiments).
 ## - Defend, End turn and Retreat act at once. Esc cancels a choice.
 ## - Click one of your tokens to select it; Orders gives it a standing order (Hold, Guard area,
 ##   Target, Kite) so it plays its own turns until you set it back to Manual. Auto battle (or the
@@ -48,6 +49,7 @@ var _log: RichTextLabel
 var _buttons: Dictionary = {}
 var _skill_menu: PopupMenu
 var _orders_menu: PopupMenu
+var _item_menu: PopupMenu
 var _end_panel: PanelContainer
 var _end_title: Label
 var _end_text: Label
@@ -96,7 +98,7 @@ func _build_ui() -> void:
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 3
 	column.add_child(grid)
-	for spec: Array in [["attack", "Attack"], ["skill", "Skill"], ["rally", "Rally"], ["defend", "Defend"],
+	for spec: Array in [["attack", "Attack"], ["skill", "Skill"], ["rally", "Rally"], ["item", "Item"], ["defend", "Defend"],
 			["end", "End turn"], ["retreat", "Retreat"], ["orders", "Orders..."], ["auto", "Auto battle: off"]]:
 		var button: Button = Button.new()
 		button.text = str(spec[1])
@@ -125,6 +127,9 @@ func _build_ui() -> void:
 	_skill_menu = PopupMenu.new()
 	_skill_menu.id_pressed.connect(_on_skill_chosen)
 	layer.add_child(_skill_menu)
+	_item_menu = PopupMenu.new()
+	_item_menu.id_pressed.connect(_on_item_chosen)
+	layer.add_child(_item_menu)
 	_orders_menu = PopupMenu.new()
 	_orders_menu.id_pressed.connect(_on_order_chosen)
 	layer.add_child(_orders_menu)
@@ -254,6 +259,7 @@ func _refresh() -> void:
 	if mine:
 		(_buttons["skill"] as Button).disabled = battle.skill_moves(actor).is_empty()
 		(_buttons["rally"] as Button).disabled = not actor.is_hero()
+		(_buttons["item"] as Button).disabled = not actor.is_hero() or actor.hero.consumables().is_empty()
 		if mode.is_empty():
 			_hint_label.text = "Click a blue tile to move (%d movement left), or a red-ringed enemy to attack." % battle.turn.movement_left
 	elif mode != "order_target":
@@ -368,6 +374,15 @@ func _on_button(which: String) -> void:
 				_skill_menu.set_item_disabled(index, not ready)
 				index += 1
 			_skill_menu.popup(Rect2i(Vector2i(int(PANEL_LEFT), 150), Vector2i(10, 10)))
+		"item":
+			_item_menu.clear()
+			var stock: Dictionary = actor.hero.consumables() if actor.is_hero() else {}
+			var index: int = 0
+			for consumable_id: Variant in stock:
+				_item_menu.add_item("%s ×%d" % [Consumables.name_of(str(consumable_id)), int(stock[consumable_id])], index)
+				_item_menu.set_item_metadata(index, str(consumable_id))
+				index += 1
+			_item_menu.popup(Rect2i(Vector2i(int(PANEL_LEFT), 150), Vector2i(10, 10)))
 		"defend":
 			_after_action(battle.defend())
 		"end":
@@ -430,6 +445,29 @@ func _on_order_chosen(id: int) -> void:
 	_run_ai()
 
 
+## Heroes of yours an item can reach: the hero acting and any hero on the next tile.
+func _item_targets(actor: ArmyFighter) -> Array[ArmyFighter]:
+	var result: Array[ArmyFighter] = []
+	for each: ArmyFighter in battle.allies(actor):
+		if each.is_hero() and each.is_active() and battle.distance(actor, each) <= 1:
+			result.append(each)
+	if not result.has(actor):
+		result.append(actor)
+	return result
+
+
+func _on_item_chosen(id: int) -> void:
+	if not _player_turn():
+		return
+	var consumable_id: String = str(_item_menu.get_item_metadata(_item_menu.get_item_index(id)))
+	if _item_targets(battle.current()).size() == 1:
+		_after_action(battle.use_item(consumable_id))
+		return
+	mode = "item:" + consumable_id
+	_hint_label.text = "%s: click yourself or a green-ringed hero next to you (Esc to cancel)." % Consumables.name_of(consumable_id)
+	queue_redraw()
+
+
 func _on_skill_chosen(id: int) -> void:
 	if not _player_turn():
 		return
@@ -478,6 +516,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			if who.side == PLAYER_SIDE:
 				_selected_key = who.key
 			_info_label.text = _describe(who)
+		return
+	if mode.begins_with("item:"):
+		if who != null and who.side == actor.side:
+			_after_action(battle.use_item(mode.trim_prefix("item:"), who.key))
+		else:
+			_hint_label.text = "Click yourself or a green-ringed hero, or press Esc to cancel."
 		return
 	if mode == "rally":
 		if who != null and who.side == actor.side:
@@ -540,6 +584,8 @@ func _draw() -> void:
 		targets = battle.opponents(actor) if actor.side == PLAYER_SIDE else battle.opponents(battle.units[0])
 	elif mine and mode == "rally":
 		rallied = battle.rally_targets(actor)
+	elif mine and mode.begins_with("item:"):
+		rallied = _item_targets(actor)
 	elif mine:
 		targets = battle.targets(actor)
 	for cell: Vector2i in battle.map.grid.all_cells():

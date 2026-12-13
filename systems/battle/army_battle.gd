@@ -374,6 +374,56 @@ func use_skill(skill_name: String, target_key: String = "") -> ActionResult:
 	return _finish(_record("skill", actor, defender, amount, text, {"skill": skill.name, "move": move_name}))
 
 
+## A hero uses a potion or other consumable from their pack on themselves (no [param target_key])
+## or on an allied hero on the next tile. Items work on heroes only: a potion can't bring a
+## regiment's soldiers back (Rally does that). Ends the turn.
+func use_item(consumable_id: String, target_key: String = "") -> ActionResult:
+	var problem: String = _actor_problem()
+	var actor: ArmyFighter = current()
+	var chosen: ArmyFighter = null
+	if problem.is_empty():
+		chosen = actor if target_key.is_empty() else fighter(target_key)
+		if not actor.is_hero():
+			problem = "%s is a regiment; only heroes carry items." % actor.display_name()
+		elif not Consumables.exists(consumable_id):
+			problem = "There's no consumable called \"%s\"." % consumable_id
+		elif int(actor.hero.consumables().get(consumable_id, 0)) < 1:
+			problem = "%s has no %s." % [actor.display_name(), Consumables.name_of(consumable_id)]
+		elif chosen == null or chosen.side != actor.side or not chosen.is_active():
+			problem = "%s isn't an ally in the fight." % target_key
+		elif not chosen.is_hero():
+			problem = "Items only work on heroes; %s is a regiment (Rally brings soldiers back)." % chosen.display_name()
+		elif distance(actor, chosen) > _data().int_value("battle/battle_grid", "SUPPORT_RANGE"):
+			problem = "%s is too far: items reach only the next tile." % chosen.display_name()
+	if not problem.is_empty():
+		return ActionResult.failure(problem)
+	actor.character().remove_consumable(consumable_id)
+	var effect: ActionResult = Consumables.apply(consumable_id, chosen.hero.unit)
+	var healed: int = int(effect.details["healed"])
+	var restored: int = int(effect.details["mana_restored"])
+	var bonus: float = actor.hero.combat_bonus("consumable_bonus")
+	if bonus != 0.0 and healed > 0:
+		healed += chosen.hero.heal(ceili(healed * bonus / 100.0))
+	if bonus != 0.0 and restored > 0:
+		restored += chosen.hero.restore_mana(ceili(restored * bonus / 100.0))
+	var cured: PackedStringArray = PackedStringArray()
+	for kind: String in effect.details["cures"] as PackedStringArray:
+		if chosen.hero.afflictions.has(kind):
+			chosen.hero.afflictions.erase(kind)
+			cured.append(kind)
+	var parts: PackedStringArray = PackedStringArray()
+	if healed > 0:
+		parts.append("restores %d HP" % healed)
+	if restored > 0:
+		parts.append("restores %d mana" % restored)
+	if not cured.is_empty():
+		parts.append("cures " + ", ".join(cured))
+	var who: String = "" if chosen == actor else " on " + chosen.display_name()
+	var text: String = "%s uses a %s%s: %s" % [actor.display_name(), Consumables.name_of(consumable_id), who,
+		", ".join(parts) if not parts.is_empty() else "no effect"]
+	return _finish(_record("use_item", actor, chosen, healed, text, {"item": consumable_id, "mana": restored, "cured": cured}))
+
+
 func defend() -> ActionResult:
 	var problem: String = _actor_problem()
 	if not problem.is_empty():

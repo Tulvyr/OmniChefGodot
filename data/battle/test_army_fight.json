@@ -16,6 +16,7 @@
         "level": 5,
         "gear_quality": "Uncommon",
         "stats": {"Leadership": 40},
+        "consumables": {"healing_potion": 1, "bandage": 1},
         "weapon": {"name": "Iron Longsword", "slot": "onehand", "weapon_type": "Longsword", "damage_type": "physical"},
         "shield": true,
         "armor_type": "plate",
@@ -42,6 +43,7 @@
         "level": 4,
         "gear_quality": "Common",
         "stats": {"Leadership": 15},
+        "consumables": {"healing_potion": 2},
         "weapon": {"name": "Jagged Axe", "slot": "onehand", "weapon_type": "War Axe", "damage_type": "physical"},
         "shield": true,
         "armor_type": "leather",
@@ -53,8 +55,8 @@
       {"troop": "militia", "name": "Goblin Rabble"},
       {"troop": "axeman", "name": "Goblin Axes"},
       {"troop": "spearman", "name": "Goblin Spears"},
-      {"troop": "archer", "name": "Goblin Archers", "soldiers_percent": 85},
-      {"troop": "archer", "name": "Goblin Archers", "soldiers_percent": 85},
+      {"troop": "archer", "name": "Goblin Archers", "soldiers_percent": 92},
+      {"troop": "archer", "name": "Goblin Archers", "soldiers_percent": 92},
       {"troop": "scout_rider", "name": "Wolf Riders"}
     ]
   }

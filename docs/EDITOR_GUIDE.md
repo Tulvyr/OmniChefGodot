@@ -150,6 +150,10 @@ Wolf Riders.
     melee hits back at half strength. Cavalry that moved 2 or more tiles first **charges** for
     30% more. Spears hit cavalry 50% harder.
   - **Skill** (heroes): Heavy Swing on an enemy in reach.
+  - **Item** (heroes): a potion or bandage from the hero's pack, on themselves or on another hero
+    of yours on the next tile (green ring). Items work on heroes only; to bring a regiment's
+    soldiers back, use Rally. Your Hero carries a healing potion and a bandage; the Warchief has
+    two potions. The AI (and a hero on a standing order) drinks one when badly hurt.
   - **Rally** (heroes): click a green-ringed regiment of yours within 3 tiles; some of its fallen
     soldiers get back up (15% of its full strength). Then Rally rests for 3 rounds.
   - **Defend:** the token takes less damage until its next turn.

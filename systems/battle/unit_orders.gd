@@ -111,6 +111,14 @@ static func take_turn(battle: RefCounted) -> ActionResult:
 		return null
 	if actor is BattleUnit and (actor as BattleUnit).is_bound():
 		return (battle as PartyBattle).struggle()
+	# A hero on an order still drinks a potion when badly hurt, as the AI does.
+	var pack_owner: BattleUnit = actor as BattleUnit if actor is BattleUnit else (actor as ArmyFighter).hero
+	if pack_owner != null:
+		var item: String = BattleAI._choose_item(pack_owner)
+		if not item.is_empty():
+			var used: ActionResult = battle.call("use_item", item) as ActionResult
+			if used.ok:
+				return used
 	var order: Dictionary = order_of(actor)
 	match str(order["kind"]):
 		HOLD:

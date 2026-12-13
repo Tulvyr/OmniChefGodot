@@ -282,6 +282,11 @@ building it:
   regiments act right after its first hero to act, by type (cavalry 6, archers 4, infantry 3, ...);
   an army with no hero left goes at the end of the round; ties settled by a seeded roll. Worked out
   each round and again when a hero falls. (Heroes leading armies will be much higher level later.)
+- Items (your request after playing it): heroes can use potions and other consumables in the army
+  battle, the same as in the party fight, on themselves or a hero on the next tile. My choice:
+  items work on heroes only, never on regiments (Rally brings soldiers back). The AI and heroes on
+  standing orders drink when badly hurt. Your Hero carries a potion and a bandage, the Warchief
+  two potions, and the goblin archers went from 85% to 92% size to keep your win rate near 7 in 10.
 - Auto battle and standing orders (your request after playing it), in both battles: Auto battle
   (button or A) hands your side to the AI and back; Orders on a selected unit: Hold, Guard area
   (radius 3, in battle_grid.json), Target (ends when the target is gone) and Kite (ranged only).
@@ -303,7 +308,7 @@ building it:
 - Auto-resolve: `TestArmyFight.auto_resolve(army_a, army_b, seed)` plays the same battle with
   the AI on both sides (about 1-2 seconds).
 - The test battle is tuned so your army wins about 7 in 10 when the AI plays both sides
-  (the goblin archers are 85% size).
+  (the goblin archers are 92% size).
 
 ### Step 5: World map
 
