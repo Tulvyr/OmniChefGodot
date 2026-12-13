@@ -15,6 +15,10 @@ config/description="City/strategy game combined with an RPG, ported from the Pyt
 run/main_scene="res://scenes/main.tscn"
 config/features=PackedStringArray("4.8")
 
+[autoload]
+
+GameData="*res://autoload/game_data.gd"
+
 [debug]
 
 gdscript/warnings/untyped_declaration=2
