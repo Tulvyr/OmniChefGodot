@@ -34,8 +34,8 @@ Godot starts in the **Project Manager**, a list of your projects.
 The first opening takes a little longer, because Godot builds a hidden cache folder called `.godot`.
 That's normal.
 
-Press **F5** and the step 3 test battle opens in its own window (see "The party battle" in
-section 4). That confirms everything works.
+Press **F5** and the battle menu opens in its own window: pick the party fight (step 3) or the
+army battle (step 4); see section 4. That confirms everything works.
 
 **The hex grid debug view (step 2).** In the FileSystem panel, open `scenes/hexgrid/` and
 double-click `hex_grid_debug.tscn`, then press **F6** (run this scene). You'll see the 12×12 party
@@ -81,7 +81,9 @@ The game opens in its own window. When you close it, you're back in the editor.
 
 ### The party battle (step 3)
 
-**F5** starts the test fight (`scenes/battle/party_battle.tscn` is the main scene for now): your
+**F5** opens the battle menu (`scenes/battle/battle_menu.tscn` is the main scene for now); pick
+**Party fight (12×12)**. Every battle screen has a **Menu** button (top right, and on the end
+screen) that takes you back to the menu. The fight: your
 party of three at the bottom of the 12×12 grid against 3-5 goblins at the top. Each fight has a
 seed (shown top left); a new one is picked every time you start.
 
@@ -120,6 +122,54 @@ seed (shown top left); a new one is picked every time you start.
 | `data/rpg/battle.json` | combat numbers: crit, dodge, block and parry chances, defend, afflictions, skill moves, enemy techniques, flee chance |
 | `data/rpg/battle_ai.json` | when the AI drinks potions, heals, guards or uses its tricks |
 | `data/hexgrid/hex_rules.json` | terrain costs, melee and ranged reach |
+
+### The army battle (step 4)
+
+Pick **Army battle (26×26)** in the battle menu. Your army (blue, at the bottom) is your commander
+"Hero" and 6 regiments: Swordsman, Spearman, Militia, two Archers and Scout Riders. Against you
+(red, at the top) is a goblin warband: its Warchief, two Rabble, Axes, Spears, two Archers and
+Wolf Riders.
+
+- **Tokens:** a circle is a regiment; the number on it is how many soldiers are still standing,
+  and the small letter above says what it is (I infantry, A archers, C cavalry). A diamond is a
+  hero; a gold edge marks the army's commander. The green bar is HP. A grey "fled" ring marks
+  where a regiment ran off the field.
+- **Turn order** runs along the top. Cavalry goes first, then archers, then infantry, then heroes
+  (by 60% Sense + 40% Agility).
+- **Your turn** (the glowing token): blue tiles are where it can walk. Infantry and archers move
+  2, cavalry 4, heroes 3; rough ground costs 2, and walking next to an enemy stops you.
+- **Then one action:**
+  - **Attack:** click a red-ringed enemy (or press Attack, then click). Infantry and cavalry hit
+    the next tile; archers reach 4 tiles if nothing dark is in the way. A regiment you hit in
+    melee hits back at half strength. Cavalry that moved 2 or more tiles first **charges** for
+    30% more. Spears hit cavalry 50% harder.
+  - **Skill** (heroes): Heavy Swing on an enemy in reach.
+  - **Rally** (heroes): click a green-ringed regiment of yours within 3 tiles; some of its fallen
+    soldiers get back up (15% of its full strength). Then Rally rests for 3 rounds.
+  - **Defend:** the token takes less damage until its next turn.
+  - **End turn:** do nothing more.
+  - **Retreat:** your whole army leaves the field and loses 5% of its soldiers on the way. The
+    battle ends as "You retreated".
+  - **Esc** cancels an Attack, Skill or Rally choice.
+- **How damage works:** a regiment hits with all its standing soldiers, so a battered one hits
+  weaker. When one attack kills half or more of a regiment, it may **flee**: 50% with no
+  Leadership, less with more (your Hero has 40 Leadership, so about 36%).
+- **Commanders:** if your commander falls, the next hero takes command. With no hero left the
+  army fights on with no Leadership, and afterwards it can only march home.
+- **The end screen** shows Victory, Defeat, You retreated or Stalemate (after 60 rounds), each
+  army's losses, who fled, the XP your heroes earned and who is gone from your army. Of the
+  soldiers lost, 40% are wounded (they heal in a town) and the rest are dead (they need a
+  refill from a town).
+
+**Tuning the army battle:**
+
+| File | What's in it |
+|---|---|
+| `data/army/troop_combat.json` | soldiers, speed, reach and turn order by troop type; HP and damage per soldier and armour by type and tier; role bonuses (spears on horses), charge, hitting back, hero strength, hero buffs, generic commanders, Rally, wounded share, XP |
+| `data/battle/test_army_fight.json` | the test battle: both armies (heroes, regiments, sizes), where they stand, how much rough and blocked ground |
+| `data/army/army_rules.json` | the flee chance and how Leadership lowers it |
+| `data/army/troops.json` | every troop's role, tier, cost, training time and upkeep |
+| `data/army/warfare.json` | `retreat_casualty_percent`, the share lost when retreating |
 
 If you have the project open in the editor while Claude changes `project.godot`, Godot may ask to
 reload it; pick **Reload**, or the main scene may go back to the old one.

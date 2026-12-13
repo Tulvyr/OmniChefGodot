@@ -1,5 +1,6 @@
 extends Node2D
-## The playable step 3 battle: your party against goblins on the 12×12 grid. Press F5.
+## The playable step 3 battle: your party against goblins on the 12×12 grid. Press F5 and pick
+## it from the battle menu.
 ##
 ## This screen only shows the battle and passes your clicks on; every rule lives in
 ## systems/battle (PartyBattle, BattleAI, TestFight). How to play is in docs/EDITOR_GUIDE.md.
@@ -15,6 +16,7 @@ const MAP_ORIGIN: Vector2 = Vector2(18.0, 74.0)
 const HEX_SIZE: float = 33.0
 const PANEL_LEFT: float = 790.0
 const AI_DELAY: float = 0.55
+const MENU_SCENE: String = "res://scenes/battle/battle_menu.tscn"
 const TERRAIN_COLORS: Dictionary = {
 	"open": Color(0.32, 0.44, 0.30),
 	"rough": Color(0.52, 0.40, 0.22),
@@ -107,6 +109,12 @@ func _build_ui() -> void:
 	_skill_menu = PopupMenu.new()
 	_skill_menu.id_pressed.connect(_on_skill_chosen)
 	layer.add_child(_skill_menu)
+	var menu_button: Button = Button.new()
+	menu_button.text = "Menu"
+	menu_button.position = Vector2(1196.0, 14.0)
+	menu_button.custom_minimum_size = Vector2(66, 26)
+	menu_button.pressed.connect(_to_menu)
+	layer.add_child(menu_button)
 	_item_menu = PopupMenu.new()
 	_item_menu.id_pressed.connect(_on_item_chosen)
 	layer.add_child(_item_menu)
@@ -129,11 +137,25 @@ func _build_ui() -> void:
 	_end_text = _label(end_column, 14)
 	_end_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_end_text.custom_minimum_size = Vector2(420, 100)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	end_column.add_child(row)
 	var restart: Button = Button.new()
 	restart.text = "Restart (new fight)"
 	restart.custom_minimum_size = Vector2(0, 40)
+	restart.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	restart.pressed.connect(func() -> void: _start(randi() % 100000))
-	end_column.add_child(restart)
+	row.add_child(restart)
+	var back: Button = Button.new()
+	back.text = "Menu"
+	back.custom_minimum_size = Vector2(120, 40)
+	back.pressed.connect(_to_menu)
+	row.add_child(back)
+
+
+func _to_menu() -> void:
+	battle = null
+	get_tree().change_scene_to_file(MENU_SCENE)
 
 
 func _label(parent: Control, font_size: int) -> Label:
@@ -158,6 +180,8 @@ func _run_ai() -> void:
 	while battle != null and not battle.is_over() and battle.current().controlled_by_ai:
 		_refresh()
 		await get_tree().create_timer(AI_DELAY).timeout
+		if battle == null:
+			break
 		BattleAI.take_turn(battle)
 	_busy = false
 	_refresh()

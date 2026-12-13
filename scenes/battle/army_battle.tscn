@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/battle/army_battle.gd" id="1_army"]
+
+[node name="ArmyBattle" type="Node2D"]
+script = ExtResource("1_army")

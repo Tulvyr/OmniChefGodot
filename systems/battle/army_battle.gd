@@ -382,7 +382,10 @@ func wait() -> ActionResult:
 	if not problem.is_empty():
 		return ActionResult.failure(problem)
 	var actor: ArmyFighter = current()
-	return _finish(_record("wait", actor, null, 0, "%s waits" % actor.display_name()))
+	var text: String = "%s waits" % actor.display_name()
+	if moved_this_turn() > 0:
+		text = "%s advances to %s" % [actor.display_name(), map.grid.label_of(cell_of(actor))]
+	return _finish(_record("wait", actor, null, 0, text))
 
 
 ## The current token's whole army leaves the field. Every regiment still fighting loses
@@ -511,6 +514,7 @@ func _deal(_actor: ArmyFighter, defender: ArmyFighter, power: float, lead: Strin
 		text += ": %d soldiers fall (%d left)" % [killed, defender.troop.soldiers()]
 		if defender.troop.is_destroyed():
 			text += "; %s is wiped out" % defender.display_name()
+			defender.last_cell = map.cell_of(defender.key)
 			map.remove(defender.key)
 		else:
 			text += _flee_check(defender, killed, before)
@@ -531,6 +535,7 @@ func _flee_check(troop_fighter: ArmyFighter, killed: int, before: int) -> String
 	var chance: float = FleeCheck.chance(leadership(troop_fighter.side))
 	if FleeCheck.roll(killed, before, leadership(troop_fighter.side), rng):
 		troop_fighter.fled = true
+		troop_fighter.last_cell = map.cell_of(troop_fighter.key)
 		map.remove(troop_fighter.key)
 		troop_fled.emit(troop_fighter.key)
 		return "; %s breaks and flees the field (%.0f%% chance)" % [troop_fighter.display_name(), chance * 100.0]
@@ -538,6 +543,7 @@ func _flee_check(troop_fighter: ArmyFighter, killed: int, before: int) -> String
 
 
 func _hero_down(fallen: ArmyFighter) -> String:
+	fallen.last_cell = map.cell_of(fallen.key)
 	map.remove(fallen.key)
 	var was_commander: bool = fallen.army.commander_id == fallen.character().character_id
 	var text: String = "; %s falls" % fallen.display_name()

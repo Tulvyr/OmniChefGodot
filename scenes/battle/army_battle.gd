@@ -1,0 +1,495 @@
+extends Node2D
+## The playable step 4 army battle: your commander and 6 regiments against a goblin warband on
+## the 26×26 grid. Open it from the battle menu (F5).
+##
+## This screen only shows the battle and passes your clicks on; every rule lives in
+## systems/battle (ArmyBattle, ArmyAI, TestArmyFight) and systems/army. How to play is in
+## docs/EDITOR_GUIDE.md.
+##
+## - On your turn, blue tiles are where the glowing token can move: click one to walk there.
+## - Enemies you can hit have a red ring: click one to attack it straight away, or press Attack
+##   and then click one.
+## - Heroes also have Rally (a green ring marks regiments it can lift) and their combat Skill.
+## - Defend, End turn and Retreat act at once. Esc cancels a choice.
+
+const MAP_ORIGIN: Vector2 = Vector2(12.0, 64.0)
+const HEX_SIZE: float = 16.0
+const PANEL_LEFT: float = 790.0
+const AI_DELAY: float = 0.35
+const MENU_SCENE: String = "res://scenes/battle/battle_menu.tscn"
+const TERRAIN_COLORS: Dictionary = {
+	"open": Color(0.32, 0.44, 0.30),
+	"rough": Color(0.52, 0.40, 0.22),
+	"blocking": Color(0.14, 0.14, 0.16),
+}
+const PLAYER_COLOR: Color = Color(0.28, 0.55, 0.95)
+const FOE_COLOR: Color = Color(0.85, 0.30, 0.25)
+const TYPE_LETTERS: Dictionary = {"infantry": "I", "ranged": "A", "cavalry": "C", "flyer": "F", "sappers": "S",
+	"siege": "S", "beast": "B", "hero": "H"}
+
+var battle: ArmyBattle
+var seed_value: int = 1
+## "" (move, or click an enemy to attack), or a choice waiting for a click: "attack", "rally" or
+## "skill:<name>".
+var mode: String = ""
+var _busy: bool = false
+
+var _turn_label: Label
+var _info_label: Label
+var _hint_label: Label
+var _log: RichTextLabel
+var _buttons: Dictionary = {}
+var _skill_menu: PopupMenu
+var _end_panel: PanelContainer
+var _end_title: Label
+var _end_text: Label
+
+
+func _ready() -> void:
+	_build_ui()
+	_start(int(Time.get_unix_time_from_system()) % 100000)
+
+
+# ----- setting up -----
+
+
+func _start(new_seed: int) -> void:
+	seed_value = new_seed
+	var errors: Array[String] = []
+	battle = TestArmyFight.build(seed_value, {}, errors)
+	_log.clear()
+	_end_panel.visible = false
+	mode = ""
+	if battle == null:
+		_hint_label.text = "The test battle couldn't be built: " + " ".join(errors)
+		return
+	battle.event_logged.connect(_on_event)
+	for event: Dictionary in battle.events:
+		_on_event(event)
+	_refresh()
+	_run_ai()
+
+
+func _build_ui() -> void:
+	var layer: CanvasLayer = CanvasLayer.new()
+	add_child(layer)
+	var panel: PanelContainer = PanelContainer.new()
+	panel.position = Vector2(PANEL_LEFT, 10.0)
+	panel.size = Vector2(1270.0 - PANEL_LEFT, 700.0)
+	layer.add_child(panel)
+	var column: VBoxContainer = VBoxContainer.new()
+	column.add_theme_constant_override("separation", 6)
+	panel.add_child(column)
+	_turn_label = _label(column, 17)
+	_info_label = _label(column, 13)
+	_info_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_info_label.custom_minimum_size = Vector2(0, 86)
+	var grid: GridContainer = GridContainer.new()
+	grid.columns = 3
+	column.add_child(grid)
+	for spec: Array in [["attack", "Attack"], ["skill", "Skill"], ["rally", "Rally"], ["defend", "Defend"],
+			["end", "End turn"], ["retreat", "Retreat"]]:
+		var button: Button = Button.new()
+		button.text = str(spec[1])
+		button.custom_minimum_size = Vector2(150, 32)
+		button.pressed.connect(_on_button.bind(str(spec[0])))
+		grid.add_child(button)
+		_buttons[str(spec[0])] = button
+	_hint_label = _label(column, 13)
+	_hint_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_hint_label.custom_minimum_size = Vector2(0, 40)
+	_hint_label.modulate = Color(1.0, 0.92, 0.6)
+	var log_title: Label = _label(column, 13)
+	log_title.text = "Battle log"
+	_log = RichTextLabel.new()
+	_log.bbcode_enabled = true
+	_log.scroll_following = true
+	_log.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_log.add_theme_font_size_override("normal_font_size", 12)
+	column.add_child(_log)
+	var menu_button: Button = Button.new()
+	menu_button.text = "Menu"
+	menu_button.position = Vector2(1196.0, 14.0)
+	menu_button.custom_minimum_size = Vector2(66, 26)
+	menu_button.pressed.connect(_to_menu)
+	layer.add_child(menu_button)
+	_skill_menu = PopupMenu.new()
+	_skill_menu.id_pressed.connect(_on_skill_chosen)
+	layer.add_child(_skill_menu)
+	_end_panel = PanelContainer.new()
+	_end_panel.position = Vector2(170.0, 170.0)
+	_end_panel.custom_minimum_size = Vector2(460.0, 300.0)
+	_end_panel.visible = false
+	var style: StyleBoxFlat = StyleBoxFlat.new()
+	style.bg_color = Color(0.1, 0.1, 0.12, 0.96)
+	style.set_border_width_all(2)
+	style.border_color = Color(1.0, 0.85, 0.4)
+	style.set_content_margin_all(16)
+	_end_panel.add_theme_stylebox_override("panel", style)
+	layer.add_child(_end_panel)
+	var end_column: VBoxContainer = VBoxContainer.new()
+	end_column.add_theme_constant_override("separation", 10)
+	_end_panel.add_child(end_column)
+	_end_title = _label(end_column, 32)
+	_end_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_end_text = _label(end_column, 13)
+	_end_text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_end_text.custom_minimum_size = Vector2(440, 150)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 10)
+	end_column.add_child(row)
+	var restart: Button = Button.new()
+	restart.text = "Restart (new battle)"
+	restart.custom_minimum_size = Vector2(0, 40)
+	restart.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	restart.pressed.connect(func() -> void: _start(randi() % 100000))
+	row.add_child(restart)
+	var back: Button = Button.new()
+	back.text = "Menu"
+	back.custom_minimum_size = Vector2(120, 40)
+	back.pressed.connect(_to_menu)
+	row.add_child(back)
+
+
+func _label(parent: Control, font_size: int) -> Label:
+	var label: Label = Label.new()
+	label.add_theme_font_size_override("font_size", font_size)
+	parent.add_child(label)
+	return label
+
+
+func _to_menu() -> void:
+	battle = null
+	get_tree().change_scene_to_file(MENU_SCENE)
+
+
+# ----- whose turn -----
+
+
+func _player_turn() -> bool:
+	return battle != null and not battle.is_over() and not battle.current().controlled_by_ai and not _busy
+
+
+## Let the goblins act, one at a time with a short pause so you can follow them.
+func _run_ai() -> void:
+	if _busy:
+		return
+	_busy = true
+	while battle != null and not battle.is_over() and battle.current().controlled_by_ai:
+		_refresh()
+		await get_tree().create_timer(AI_DELAY).timeout
+		if battle == null:
+			break
+		var acted: ActionResult = ArmyAI.take_turn(battle)
+		if not acted.ok and not battle.is_over():
+			battle.wait()
+	_busy = false
+	_refresh()
+
+
+func _after_action(result: ActionResult) -> void:
+	if not result.ok:
+		_hint_label.text = result.message
+		queue_redraw()
+		return
+	mode = ""
+	_refresh()
+	_run_ai()
+
+
+func _refresh() -> void:
+	queue_redraw()
+	if battle == null:
+		return
+	if battle.is_over():
+		_show_end()
+		_turn_label.text = "Round %d: the battle is over" % battle.round_number
+		_info_label.text = ""
+		_hint_label.text = "Restart starts a new battle; Menu goes back to the fight list."
+		for button: Variant in _buttons.values():
+			(button as Button).disabled = true
+		return
+	var actor: ArmyFighter = battle.current()
+	var whose: String = "Your move: " if not actor.controlled_by_ai else "Enemy turn: "
+	_turn_label.text = "Round %d  |  %s%s" % [battle.round_number, whose, actor.display_name()]
+	_info_label.text = _describe(actor)
+	var mine: bool = _player_turn()
+	for button: Variant in _buttons.values():
+		(button as Button).disabled = not mine
+	if mine:
+		(_buttons["skill"] as Button).disabled = battle.skill_moves(actor).is_empty()
+		(_buttons["rally"] as Button).disabled = not actor.is_hero()
+		if mode.is_empty():
+			_hint_label.text = "Click a blue tile to move (%d movement left), or a red-ringed enemy to attack." % battle.turn.movement_left
+	else:
+		_hint_label.text = "The goblins are moving..."
+
+
+func _describe(fighter: ArmyFighter) -> String:
+	var lines: PackedStringArray = PackedStringArray()
+	var army: ArmyState = fighter.army
+	if fighter.is_hero():
+		var role: String = "commander" if fighter.is_commander() else army.kind_of(fighter.character().character_id)
+		lines.append("%s (level %d %s, %s)  HP %d/%d" % [fighter.display_name(), fighter.hero.level(),
+			fighter.hero.class_id(), role, fighter.hp(), fighter.max_hp()])
+		var notes: PackedStringArray = PackedStringArray(["Leadership %d" % fighter.hero.stat("Leadership")])
+		notes.append("Rally " + ("ready" if battle.ability_ready(fighter, "rally") else "ready in round %d" % int(fighter.cooldowns["rally"])))
+		for skill_name: Variant in battle.skill_moves(fighter):
+			notes.append("%s %s" % [skill_name, "ready" if battle.ability_ready(fighter, "skill:" + str(skill_name)) else "cooling down"])
+		lines.append(", ".join(notes))
+	else:
+		var troop: TroopState = fighter.troop
+		var stats: Dictionary = troop.stats()
+		lines.append("%s (%s %s, %s)  %d/%d soldiers" % [fighter.display_name(), TroopCatalog.tier(troop.troop_id),
+			TroopCatalog.type_name(troop.combat_type()).to_lower(), TroopCatalog.name_of(troop.troop_id),
+			troop.soldiers(), troop.max_soldiers])
+		lines.append("Speed %d, reach %d, armour %d%%, %.1f damage per soldier%s" % [fighter.speed(), fighter.reach(),
+			int(stats["armour_percent"]), float(stats["damage_per_soldier"]), ", holding ground" if fighter.defending else ""])
+	lines.append("%s: Leadership %d%s, strength %d%%" % [army.name, army.leadership(),
+		" (leaderless)" if army.leaderless else "", roundi(battle.strength(fighter.side) * 100.0)])
+	return "\n".join(lines)
+
+
+func _show_end() -> void:
+	var outcome: Dictionary = battle.result()
+	var titles: Dictionary = {"victory": "Victory!", "defeat": "Defeat", "retreated": "You retreated", "stalemate": "Stalemate"}
+	_end_title.text = str(titles.get(outcome["outcome"], str(outcome["outcome"])))
+	var lines: PackedStringArray = PackedStringArray(["The battle lasted %d rounds." % battle.round_number])
+	for side: String in [ArmyBattle.SIDE_A, ArmyBattle.SIDE_B]:
+		var losses: Dictionary = (outcome["losses"] as Dictionary)[side] as Dictionary
+		var total: int = 0
+		for troop_name: Variant in losses:
+			total += int(losses[troop_name])
+		var fled: Array = (outcome["fled"] as Dictionary)[side] as Array
+		var line: String = "%s lost %d soldiers" % [battle.army_of(side).name, total]
+		if not fled.is_empty():
+			line += "; fled: " + ", ".join(PackedStringArray(fled))
+		lines.append(line + ".")
+	for key: Variant in outcome["experience"] as Dictionary:
+		lines.append("%s gains %d XP." % [battle.fighter(str(key)).display_name(), int((outcome["experience"] as Dictionary)[key])])
+	var removed: PackedStringArray = (outcome["removed"] as Dictionary)[ArmyBattle.SIDE_A] as PackedStringArray
+	if not removed.is_empty():
+		lines.append("Gone from your army: %s." % ", ".join(removed))
+	if bool((outcome["leaderless"] as Dictionary)[ArmyBattle.SIDE_A]):
+		lines.append("Your army has no commander left and can only march home.")
+	_end_text.text = "\n".join(lines)
+	_end_panel.visible = true
+
+
+func _on_event(event: Dictionary) -> void:
+	var action: String = str(event["action"])
+	var text: String = str(event["text"])
+	if action == "turn" or action == "move":
+		return
+	var actor: ArmyFighter = battle.fighter(str(event["actor"])) if battle != null else null
+	var color: String = "#e8e8e8"
+	if actor != null:
+		color = "#9cc2ff" if actor.side == ArmyBattle.SIDE_A else "#ff9c8f"
+	if action in ["end", "experience", "round"]:
+		color = "#ffe08a" if action != "round" else "#8a8a8a"
+	_log.append_text("[color=%s]%s[/color]\n" % [color, text.replace("[", "(").replace("]", ")")])
+
+
+# ----- buttons and clicks -----
+
+
+func _on_button(which: String) -> void:
+	if not _player_turn():
+		return
+	var actor: ArmyFighter = battle.current()
+	match which:
+		"attack":
+			if battle.targets(actor).is_empty():
+				mode = ""
+				_hint_label.text = "No enemy is in reach: move first, or pick another action."
+			else:
+				mode = "attack"
+				_hint_label.text = "Attack: click a red-ringed enemy (Esc to cancel)."
+		"rally":
+			if battle.rally_targets(actor).is_empty():
+				_hint_label.text = "No hurt regiment of yours within %d tiles to rally." % int(GameDataStore.shared().dict_value("army/troop_combat", "RALLY").get("range", 3))
+			elif not battle.ability_ready(actor, "rally"):
+				_hint_label.text = "Rally is ready again in round %d." % int(actor.cooldowns["rally"])
+			else:
+				mode = "rally"
+				_hint_label.text = "Rally: click a green-ringed regiment (Esc to cancel)."
+		"skill":
+			_skill_menu.clear()
+			var moves: Dictionary = battle.skill_moves(actor)
+			var index: int = 0
+			for skill_name: Variant in moves:
+				var ready: bool = battle.ability_ready(actor, "skill:" + str(skill_name))
+				_skill_menu.add_item("%s (%s)%s" % [skill_name, str(moves[skill_name]).replace("_", " "), "" if ready else " - not ready"], index)
+				_skill_menu.set_item_metadata(index, str(skill_name))
+				_skill_menu.set_item_disabled(index, not ready)
+				index += 1
+			_skill_menu.popup(Rect2i(Vector2i(int(PANEL_LEFT), 150), Vector2i(10, 10)))
+		"defend":
+			_after_action(battle.defend())
+		"end":
+			_after_action(battle.wait())
+		"retreat":
+			_after_action(battle.retreat())
+	queue_redraw()
+
+
+func _on_skill_chosen(id: int) -> void:
+	if not _player_turn():
+		return
+	var skill_name: String = str(_skill_menu.get_item_metadata(_skill_menu.get_item_index(id)))
+	var move: String = str(battle.skill_moves(battle.current()).get(skill_name, ""))
+	if move == "second_wind" or move == "steadfast":
+		_after_action(battle.use_skill(skill_name))
+		return
+	mode = "skill:" + skill_name
+	_hint_label.text = "%s: click a red-ringed enemy (Esc to cancel)." % skill_name
+	queue_redraw()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		var key: InputEventKey = event as InputEventKey
+		if key.pressed and not key.echo and key.keycode == KEY_ESCAPE and not mode.is_empty():
+			mode = ""
+			_refresh()
+		return
+	if not (event is InputEventMouseButton):
+		return
+	var click: InputEventMouseButton = event as InputEventMouseButton
+	if not click.pressed or click.button_index != MOUSE_BUTTON_LEFT or not _player_turn():
+		return
+	var cell: Vector2i = _cell_at(click.position)
+	if cell == HexGrid.NO_CELL:
+		return
+	var actor: ArmyFighter = battle.current()
+	var who: ArmyFighter = battle.fighter(battle.map.occupant_at(cell)) if battle.map.is_occupied(cell) else null
+	if mode == "rally":
+		if who != null and who.side == actor.side:
+			_after_action(battle.rally(who.key))
+		else:
+			_hint_label.text = "Click a green-ringed regiment, or press Esc to cancel."
+		return
+	if who != null and who.side != actor.side:
+		if mode.begins_with("skill:"):
+			_after_action(battle.use_skill(mode.trim_prefix("skill:"), who.key))
+		else:
+			_after_action(battle.attack(who.key))
+		return
+	if not mode.is_empty():
+		_hint_label.text = "Click a red-ringed enemy, or press Esc to cancel."
+		return
+	if who != null:
+		_info_label.text = _describe(who)
+		return
+	if battle.reachable_cells().has(cell):
+		var moved: ActionResult = battle.move(cell)
+		if not moved.ok:
+			_hint_label.text = moved.message
+		_refresh()
+	else:
+		_hint_label.text = "%s: %s ground; you can't move there now." % [battle.map.grid.label_of(cell), battle.map.terrain_at(cell)]
+
+
+# ----- drawing -----
+
+
+func _center(cell: Vector2i) -> Vector2:
+	return HexGrid.cell_center(cell, HEX_SIZE) + MAP_ORIGIN
+
+
+func _cell_at(point: Vector2) -> Vector2i:
+	var best: Vector2i = HexGrid.NO_CELL
+	var best_distance: float = INF
+	for cell: Vector2i in battle.map.grid.all_cells():
+		var d: float = point.distance_to(_center(cell))
+		if d < best_distance:
+			best_distance = d
+			best = cell
+	return best if best_distance <= HEX_SIZE else HexGrid.NO_CELL
+
+
+func _draw() -> void:
+	if battle == null:
+		return
+	var font: Font = ThemeDB.fallback_font
+	var mine: bool = _player_turn()
+	var actor: ArmyFighter = battle.current()
+	var reach: Dictionary = battle.reachable_cells() if mine else {}
+	var targets: Array[ArmyFighter] = []
+	var rallied: Array[ArmyFighter] = []
+	if mine and mode == "rally":
+		rallied = battle.rally_targets(actor)
+	elif mine:
+		targets = battle.targets(actor)
+	for cell: Vector2i in battle.map.grid.all_cells():
+		var center: Vector2 = _center(cell)
+		var corners: PackedVector2Array = HexGrid.hex_corners(center, HEX_SIZE - 0.5)
+		var fill: Color = TERRAIN_COLORS.get(battle.map.terrain_at(cell), Color.GRAY) as Color
+		if reach.has(cell):
+			fill = fill.lerp(Color(0.35, 0.55, 1.0), 0.5)
+		draw_colored_polygon(corners, fill)
+		var outline: PackedVector2Array = corners.duplicate()
+		outline.append(corners[0])
+		draw_polyline(outline, Color(0, 0, 0, 0.35), 1.0)
+	for fighter: ArmyFighter in battle.units:
+		if fighter.fled and fighter.last_cell != HexGrid.NO_CELL and not battle.map.is_occupied(fighter.last_cell):
+			var spot: Vector2 = _center(fighter.last_cell)
+			draw_arc(spot, HEX_SIZE * 0.6, 0.0, TAU, 20, Color(0.85, 0.85, 0.85, 0.7), 1.5)
+			draw_string(font, spot + Vector2(-HEX_SIZE * 0.6, HEX_SIZE * 0.25), "fled", HORIZONTAL_ALIGNMENT_CENTER,
+				HEX_SIZE * 1.2, 9, Color(0.9, 0.9, 0.9, 0.85))
+	for fighter: ArmyFighter in battle.units:
+		if not battle.map.has_occupant(fighter.key):
+			continue
+		var center: Vector2 = _center(battle.cell_of(fighter))
+		var color: Color = PLAYER_COLOR if fighter.side == ArmyBattle.SIDE_A else FOE_COLOR
+		if fighter == actor and not battle.is_over():
+			draw_circle(center, HEX_SIZE * 0.95, Color(1.0, 0.95, 0.4, 0.6))
+		if fighter.is_hero():
+			var diamond: PackedVector2Array = PackedVector2Array([center + Vector2(0, -HEX_SIZE * 0.8),
+				center + Vector2(HEX_SIZE * 0.8, 0), center + Vector2(0, HEX_SIZE * 0.8), center + Vector2(-HEX_SIZE * 0.8, 0)])
+			draw_colored_polygon(diamond, color.lightened(0.15))
+			diamond.append(diamond[0])
+			draw_polyline(diamond, Color(1.0, 0.85, 0.3) if fighter.is_commander() else Color(0, 0, 0, 0.7), 2.0)
+		else:
+			draw_circle(center, HEX_SIZE * 0.72, color)
+			draw_arc(center, HEX_SIZE * 0.72, 0.0, TAU, 24, Color(0, 0, 0, 0.6), 1.5)
+		if targets.has(fighter):
+			draw_arc(center, HEX_SIZE * 0.92, 0.0, TAU, 24, Color(1.0, 0.2, 0.2), 2.5)
+		if rallied.has(fighter):
+			draw_arc(center, HEX_SIZE * 0.92, 0.0, TAU, 24, Color(0.3, 1.0, 0.4), 2.5)
+		var label: String = str(TYPE_LETTERS.get(fighter.combat_type(), "?"))
+		if not fighter.is_hero():
+			label = str(fighter.soldiers())
+		draw_string(font, center + Vector2(-HEX_SIZE, HEX_SIZE * 0.22), label, HORIZONTAL_ALIGNMENT_CENTER,
+			HEX_SIZE * 2.0, 11 if fighter.is_hero() or fighter.soldiers() < 100 else 9, Color.WHITE)
+		if not fighter.is_hero():
+			draw_string(font, center + Vector2(-HEX_SIZE, -HEX_SIZE * 0.82), str(TYPE_LETTERS.get(fighter.combat_type(), "?")),
+				HORIZONTAL_ALIGNMENT_CENTER, HEX_SIZE * 2.0, 8, Color(1, 1, 1, 0.75))
+		var bar: Rect2 = Rect2(center + Vector2(-HEX_SIZE * 0.7, HEX_SIZE * 0.62), Vector2(HEX_SIZE * 1.4, 3.0))
+		draw_rect(bar, Color(0.25, 0.05, 0.05))
+		draw_rect(Rect2(bar.position, Vector2(bar.size.x * fighter.hp_ratio(), bar.size.y)), Color(0.3, 0.9, 0.35))
+		if fighter.defending:
+			draw_arc(center, HEX_SIZE * 0.5, PI * 1.1, PI * 1.9, 8, Color(0.8, 0.9, 1.0), 2.0)
+	_draw_turn_order(font)
+
+
+## The turn order across the top: everyone still in the fight, the one acting now first.
+func _draw_turn_order(font: Font) -> void:
+	draw_string(font, Vector2(MAP_ORIGIN.x, 20.0), "Turn order (seed %d)   I infantry, A archers, C cavalry, H hero (gold edge: commander)" % seed_value,
+		HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.85, 0.85, 0.85))
+	var x: float = MAP_ORIGIN.x
+	var count: int = battle.order.size()
+	for step: int in range(count):
+		var fighter: ArmyFighter = battle.order[(battle.turn_index + step) % count]
+		if not fighter.is_active():
+			continue
+		if x > PANEL_LEFT - 70.0:
+			break
+		var color: Color = PLAYER_COLOR if fighter.side == ArmyBattle.SIDE_A else FOE_COLOR
+		var chip: Rect2 = Rect2(Vector2(x, 28.0), Vector2(68.0, 22.0))
+		draw_rect(chip, color.darkened(0.25 if step > 0 else 0.0))
+		if step == 0 and not battle.is_over():
+			draw_rect(chip, Color(1.0, 0.95, 0.4), false, 2.0)
+		draw_string(font, chip.position + Vector2(3.0, 15.0), fighter.display_name().trim_prefix("Goblin "),
+			HORIZONTAL_ALIGNMENT_LEFT, 64.0, 11, Color.WHITE)
+		x += 71.0

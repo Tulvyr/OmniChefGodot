@@ -145,7 +145,8 @@ open ones are listed per step.
   - clicking to move and attack;
   - turn and HP display.
 - [x] Battle results feed back into the character: XP, injuries, loot.
-- [ ] **Checkpoint:** you play it and judge the feel before we go further.
+- [x] **Checkpoint:** you play it and judge the feel before we go further. (Played; the Attack
+      button now always waits for you to pick a target.)
 
 **Decided (your answers: "1) no d20, 60% Sense + 40% Agility. 2-6) yes"):**
 1. **Turn order:** no d20 roll. Initiative = 0.6 × Sense + 0.4 × Agility (+ any gear initiative
@@ -194,28 +195,28 @@ building it:
 
 ### Step 4: Armies and army combat on 26×26
 
-- [ ] Troop types from `troops.json`, `troop_lineages.json` and `troop_progression.json`, each with:
+- [x] Troop types from `troops.json`, `troop_lineages.json` and `troop_progression.json`, each with:
   - unit count, with some types bigger than others (archers have far more units than cavalry) [R9];
   - rarity;
   - cost;
   - training time.
-- [ ] Assemble armies from troops [R1]:
+- [x] Assemble armies from troops [R1]:
   - a commander and at least 2 troops are required [R2];
   - 15 slots [R6];
   - each hero (Champion, Adventurer or player) takes 1 slot [R6];
   - several heroes may share one army [R5].
-- [ ] Commanders can be a Champion, an Adventurer, the player, or a generic commander trained at any
+- [x] Commanders can be a Champion, an Adventurer, the player, or a generic commander trained at any
       military building [R3].
-- [ ] Generic commanders give bonuses tied to the building that trained them; an archery-range
+- [x] Generic commanders give bonuses tied to the building that trained them; an archery-range
       commander boosts archer damage [R4].
-- [ ] Champions act like Total War lords [C2]:
+- [x] Champions act like Total War lords [C2]:
   - strong single units;
   - special abilities;
   - army-wide buffs;
   - they gain XP.
-- [ ] Every troop and commander has its own HP bar [R7].
-- [ ] Damage kills a share of a troop's units [R8], and injured troops fight weaker [R10].
-- [ ] **Fleeing [S2]:** a troop that loses 50% or more of its units to a single attack may flee.
+- [x] Every troop and commander has its own HP bar [R7].
+- [x] Damage kills a share of a troop's units [R8], and injured troops fight weaker [R10].
+- [x] **Fleeing [S2]:** a troop that loses 50% or more of its units to a single attack may flee.
   - Higher Leadership lowers the chance. The check uses the highest Leadership in the army, and
     every commander has a Leadership score.
   - Flee chance = `flee_base_chance` × H ÷ (H + Leadership), and never below `flee_min_chance`.
@@ -229,13 +230,14 @@ building it:
   - Why a curve and not a flat amount per point: each level gives 1 free point. A flat 1% per point
     would hit the floor at 45 Leadership, which made higher scores pointless. The curve keeps every
     point useful, the same way Resilience and armour work in the Python game.
-- [ ] Dead commanders and troops are removed from the army [R11].
-- [ ] Healing comes from commander abilities or from being stationed in a town [R12].
-- [ ] Refill losses at a town that can train that troop type at equal or higher rarity. The cost and
+- [x] Dead commanders and troops are removed from the army [R11].
+- [x] Healing comes from commander abilities or from being stationed in a town [R12].
+- [x] Refill losses at a town that can train that troop type at equal or higher rarity. The cost and
       time are a share of the full price, matching the share of units lost (25% lost means 25% of the
       cost and time) [R13].
-- [ ] The army battle scene on the 26×26 grid uses the step 2 rules [B2].
-- [ ] Army upkeep.
+- [x] The army battle scene on the 26×26 grid uses the step 2 rules [B2].
+- [x] Army upkeep.
+- [ ] **Checkpoint:** you play the army battle and judge the feel before step 5.
 
 **Decided (your "all yes" to the 7 step 4 questions):**
 1. **Troops:** a troop is one regiment. It takes 1 army slot and stands on 1 hex. How many soldiers
@@ -255,6 +257,46 @@ building it:
    lords: strong single units with abilities and army buffs, and they gain XP.
 7. **Test battle:** your commander and 6 troops against a goblin warband on the 26×26 grid, played
    with F5.
+
+**Built, waiting for your checkpoint.** Smaller choices made while building it:
+- The code: `systems/army/` has `TroopCatalog` (troop types), `TroopState` (a regiment),
+  `ArmyState` (an army), `ArmyCommanders` (generic commanders), `FleeCheck` and `ArmyLogistics`
+  (healing, refills, upkeep). `systems/battle/` has `ArmyBattle`, `ArmyFighter`, `ArmyAI` and
+  `TestArmyFight`. The screen is `scenes/battle/army_battle.tscn`; F5 now opens a battle menu
+  (`scenes/battle/battle_menu.tscn`) with both test battles.
+- Troop types: every troops.json role is sorted into a combat type in
+  `data/army/troop_combat.json`: infantry (80 soldiers, speed 2), archers (120, speed 2, reach 4),
+  cavalry (40, speed 4), flyers (20, speed 4), sappers (60, speed 1), siege (20, speed 1, reach 4)
+  and beasts (10, speed 1). Tier sets HP and damage per soldier and armour; a lineage's quality
+  bonus raises HP and damage.
+- Combat: a regiment hits with its standing soldiers × damage per soldier, less the target's
+  armour, ±15%. Extras: role bonuses (spears +50% on cavalry, light and shock cavalry +30% on
+  archers), a cavalry charge (+30% after moving 2+), hitting back at 50% when struck in melee,
+  archers at half strength with an enemy next to them, Defend takes 60%.
+- Heroes: their own stats, weapon and skill. A hero's hit on a regiment ×4 (they cut down several
+  soldiers); only 12% of a regiment's strength reaches a hero. Each standing hero gives their
+  army +5% damage (player, Champion), +3% (Adventurer) or 0 (generic commander, who instead gives
+  +15% to the troops their building trains, +20% for siege). Heroes can Rally (heal a regiment
+  within 3 tiles by 15% of its full HP, never past where it started the battle; every 3 rounds).
+- Turn order: regiments by type (cavalry 6, archers 4, infantry 3, ...), heroes by 60% Sense +
+  40% Agility, ties settled by a seeded roll.
+- Fleeing regiments leave the field but stay in the army. Wiped-out regiments and fallen heroes
+  are removed from the army after the battle [R11].
+- Losses: 40% of a regiment's lost soldiers are wounded (they heal in a town at 25% of the
+  regiment's size a day; heroes heal 50% of their HP a day) and the rest are dead (refill).
+- Refills: a pure rule taking the town as `{"buildings": {...}, "troop_qualities": {...}}`. It
+  needs the troop's building at the level its tier needs and the troop's quality or better; it
+  costs the training cost and time × the share that died. Paying and waiting are step 5's job.
+- Upkeep: each regiment's daily food, copper and crystals from troops.json (per regiment), plus
+  2,000 copper a day for each generic commander.
+- Retreat: the whole army leaves; each regiment loses `retreat_casualty_percent` (5%).
+- A battle that reaches 60 rounds ends as a stalemate.
+- XP: the winners' standing heroes share 1 XP per enemy soldier lost, plus Elite-rank XP for each
+  enemy hero who fell.
+- Auto-resolve: `TestArmyFight.auto_resolve(army_a, army_b, seed)` plays the same battle with
+  the AI on both sides (about 1-2 seconds).
+- The test battle is tuned so your army wins about 7 in 10 when the AI plays both sides
+  (the goblin archers are 85% size).
 
 ### Step 5: World map
 
