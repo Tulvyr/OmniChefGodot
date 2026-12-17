@@ -217,7 +217,8 @@ step 1 so the 12x12 test fight comes sooner. Built together with the class redes
 - Only barriers and bindings last. A "sustained" damage or healing spell happens once, with no upkeep.
 - Every spell scales with Intellect until skill books bring their own formulas.
 - Words are learned without limits until skill books arrive.
-- Only Arcane and Spiritual Exotics can change spells. No Exotic has its real rules yet.
+- An Exotic of any discipline can change spells, but none has to (decided 2026-12-17). No Exotic has
+  its real rules yet.
 
 ### Class redesign
 

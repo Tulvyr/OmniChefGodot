@@ -1,7 +1,8 @@
 class_name SpellModifier
 extends RefCounted
-## What an Exotic does to True Word spells. Each Arcane or Spiritual Exotic gets its own small
-## script that extends this, overrides the steps it needs and is registered under its id:
+## What an Exotic does to True Word spells. An Exotic of any discipline may have one, but doesn't
+## have to: the ones that change spells each get a small script that extends this, overrides the
+## steps it needs and is registered under the Exotic's id:
 ##
 ##     SpellModifier.register("arcane.spellshape", SpellshapeModifier.new())
 ##
@@ -10,18 +11,12 @@ extends RefCounted
 ##
 ## The first two steps also run for previews, so they may only change the [SpellCast].
 
-## Only these disciplines' Exotics change True Words (decided 2026-12-17).
-const DISCIPLINES: Array[String] = ["arcane", "spiritual"]
-
 static var _by_exotic: Dictionary = {}
 
 
 static func register(exotic_id: String, modifier: SpellModifier) -> ActionResult:
-	var exotic: Dictionary = ClassPathCatalog.entry("exotics", exotic_id)
-	if exotic.is_empty():
+	if ClassPathCatalog.entry("exotics", exotic_id).is_empty():
 		return ActionResult.failure("There's no Exotic \"%s\"." % exotic_id)
-	if not DISCIPLINES.has(str(exotic["discipline"])):
-		return ActionResult.failure("%s is %s; only Arcane and Spiritual Exotics change True Words." % [exotic["name"], exotic["discipline"]])
 	_by_exotic[exotic_id] = modifier
 	return ActionResult.success()
 

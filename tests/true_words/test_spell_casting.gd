@@ -138,12 +138,24 @@ func test_an_exotic_can_stop_a_cast() -> void:
 	assert_str(SpellCasting.resolve(cast, _mark_applied).message).contains("Not today.")
 
 
-func test_only_arcane_and_spiritual_exotics_can_change_spells() -> void:
-	assert_bool(SpellModifier.register("martial.flow", TestModifier.new()).ok).is_false()
-	assert_bool(SpellModifier.register("primal.growth", TestModifier.new()).ok).is_false()
+func test_exotics_of_every_discipline_can_change_spells() -> void:
+	var foe: BattleUnit = _unit(KIT.hero("Foe"), "foes")
+	for pair: Array in [["fighter", "martial.flow"], ["wizard", SHAPER], ["cleric", "spiritual.malediction"], ["druid", "primal.primal_cycle"]]:
+		var modifier: TestModifier = TestModifier.new()
+		assert_bool(SpellModifier.register(str(pair[1]), modifier).ok).override_failure_message(str(pair)).is_true()
+		SpellCasting.prepare(_mage({"class_id": pair[0], "exotic": pair[1]}), "Koth strikes him", [foe])
+		assert_array(modifier.steps).override_failure_message(str(pair)).contains_exactly(["shape", "adjust"])
+		SpellModifier.unregister(str(pair[1]))
 	assert_bool(SpellModifier.register("arcane.nothing", TestModifier.new()).ok).is_false()
-	assert_bool(SpellModifier.register("spiritual.malediction", TestModifier.new()).ok).is_true()
-	SpellModifier.unregister("spiritual.malediction")
+
+
+func test_an_exotic_without_a_modifier_casts_as_usual() -> void:
+	var foe: BattleUnit = _unit(KIT.hero("Foe"), "foes")
+	var plain: SpellCast = SpellCasting.prepare(_mage({"class_id": "fighter"}), "Koth strikes him", [foe])
+	var cast: SpellCast = SpellCasting.prepare(_mage({"class_id": "fighter", "exotic": "martial.flow"}), "Koth strikes him", [foe])
+	assert_bool(cast.is_ready()).is_true()
+	assert_int(cast.mana_cost).is_equal(plain.mana_cost)
+	assert_float(cast.effects[0].power).is_equal(plain.effects[0].power)
 
 
 func test_known_words_are_learned_forgotten_and_saved() -> void:

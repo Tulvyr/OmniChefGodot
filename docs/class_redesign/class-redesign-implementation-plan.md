@@ -31,7 +31,7 @@ December 16, 2026; revised December 17 with Colin's answers. Goes with **RPG_Cla
 | Legendary | A class ultimate ability (18 in total). (Dec 17) |
 | Combat model | Reactions approved (Dec 17). Positions come from the 12×12 hex grid the port already has, not from rows (see §9). |
 | Python code | Being phased out. Godot is the only target; Python is reference only. (Dec 17) |
-| True Words | Arcane and Spiritual Exotics modify True Word spells. Any character, Martial included, can cast a True Word spell they have. (Dec 17) |
+| True Words | Arcane and Spiritual Exotics modify True Word spells. Any character, Martial included, can cast a True Word spell they have. Later on Dec 17: Martial and Primal Exotics may modify them too; it is optional for every Exotic. |
 | Godot project | `Godot Stuff\OmniChefGodot`: typed GDScript, gdUnit4 6.2, GitHub `Tulvyr/OmniChefGodot`. Porting steps 0–5 are built; step 3b (True Words), 7 (Adventurers) and 8 (Champions) aren't. (Read Dec 17) |
 | Overlap | Optional pairing bonuses; not every ability is paired. |
 | Tier names | Rarities, unless something better comes up (see §2). |
@@ -210,7 +210,7 @@ Added on top of the grid:
 
 ## 9b. Exotics and True Word spells
 
-Colin's answer (Dec 17): Arcane and Spiritual Exotics modify True Word spells, and any character can cast a True Word spell they have.
+Colin's answer (Dec 17): Arcane and Spiritual Exotics modify True Word spells, and any character can cast a True Word spell they have. He later opened this to Martial and Primal Exotics as well: any Exotic may modify True Words, and none has to.
 
 - **Arcane Exotics act on the spell itself.** Spellshape changes its delivery (single hex, line, cone, radius). Spellweaving combines two True Words into one cast. Spell Conversion changes a True Word's category. Replication copies an observed True Word or enemy technique into a stored True Word. Mana Reservoir banks mana for True Word costs. Nullification suppresses enemy True Words.
 - **Spiritual Exotics attach their mechanic to the spell.** A True Word cast by a Malediction user can carry a curse. Benediction attaches a blessing to protective Words. Oathbinding can make a Word's effect conditional. Soul Harvest drains through Word damage. Fateweaving can place a thread with a cast.
