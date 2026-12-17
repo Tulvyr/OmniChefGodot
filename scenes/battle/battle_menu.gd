@@ -4,6 +4,7 @@ extends Control
 ## Each screen has a Menu button that comes back here.
 
 const PARTY_SCENE: String = "res://scenes/battle/party_battle.tscn"
+const PARTY_3D_SCENE: String = "res://scenes/battle3d/party_battle_3d.tscn"
 const ARMY_SCENE: String = "res://scenes/battle/army_battle.tscn"
 const WORLD_SCENE: String = "res://scenes/world/world_map.tscn"
 
@@ -43,10 +44,20 @@ func _ready() -> void:
 	trial.text = "Fighter trial (level 50)"
 	trial.custom_minimum_size = Vector2(360, 40)
 	trial.tooltip_text = "All four Fighter Paths and a Spellshape Wizard against the Goblin King."
-	trial.pressed.connect(func() -> void:
-		TestFight.chosen = TestFight.FIGHTER_TRIAL
-		get_tree().change_scene_to_file(PARTY_SCENE))
+	trial.pressed.connect(_open.bind(PARTY_SCENE, TestFight.FIGHTER_TRIAL))
 	column.add_child(trial)
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	column.add_child(row)
+	for spec: Array in [["Party3DButton", "Party fight in 3D", TestFight.TABLE], ["Trial3DButton", "Fighter trial in 3D", TestFight.FIGHTER_TRIAL]]:
+		var button: Button = Button.new()
+		button.name = str(spec[0])
+		button.text = str(spec[1])
+		button.custom_minimum_size = Vector2(0, 40)
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.tooltip_text = "A prototype: the same fight and rules on a 3D board."
+		button.pressed.connect(_open.bind(PARTY_3D_SCENE, str(spec[2])))
+		row.add_child(button)
 	_add_world_buttons(column)
 	var sheet: Button = Button.new()
 	sheet.name = "SheetButton"
@@ -103,6 +114,6 @@ func _new_world() -> void:
 		_open(WORLD_SCENE)
 
 
-func _open(scene_path: String) -> void:
-	TestFight.chosen = TestFight.TABLE
+func _open(scene_path: String, fight: String = TestFight.TABLE) -> void:
+	TestFight.chosen = fight
 	get_tree().change_scene_to_file(scene_path)

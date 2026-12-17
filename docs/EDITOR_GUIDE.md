@@ -53,7 +53,7 @@ It's only a test view of the rules, not the real battle screen; that comes in st
 
 | Area | Where | What it's for |
 |---|---|---|
-| **Workspace buttons** | Top middle (2D, 3D, Script, …) | Switch between the visual scene view, the code editor and the add-on store. OmniChef is 2D, so you'll mostly use **2D** and **Script**. |
+| **Workspace buttons** | Top middle (2D, 3D, Script, …) | Switch between the visual scene view, the code editor and the add-on store. OmniChef is mostly 2D, so you'll mostly use **2D** and **Script**. The 3D battle builds its board when it runs, so its scene looks empty here. |
 | **FileSystem** | Bottom left | Every file in the project. `res://` means "the project folder". |
 | **Scene** | Top left | The parts (called *nodes*) of whatever scene is open, in a tree. |
 | **Inspector** | Right | The settings of the selected node or file. **This is where you tweak numbers.** |
@@ -116,6 +116,25 @@ seed (shown top left); a new one is picked every time you start.
   - **Orange tiles** are about to be hit by a big enemy attack: leave before that enemy's next turn.
   - **Esc** cancels an Attack, Skill, Ability, Cast or Item choice.
 - **Clicking a token** without attacking shows its HP, mana, skills and potions on the right.
+
+### The party battle in 3D (a prototype)
+
+On the battle menu, **Party fight in 3D** and **Fighter trial in 3D** open the same fights on a 3D
+board. The rules, buttons and clicks are the same as above; clicking a figure counts as clicking its
+tile. The figures are placeholders made of simple shapes: blue for your side, red for the enemy, bigger
+for Elites and Bosses. Dark pillars are blocked ground, and brown tiles with stones are rough ground.
+
+| To | Mouse | Keys |
+|---|---|---|
+| Zoom | wheel | |
+| Turn around the board | drag left or right with the right button | **Q**, **E** |
+| Tilt | drag up or down with the right button | **R**, **F** |
+| Slide | drag with the middle button | arrow keys |
+| Go back to the start view | | **Home** |
+
+The files are in `scenes/battle3d/`: `party_battle_3d.gd` (extends the 2D screen), `battle_board_3d.gd`,
+`battle_figure.gd` and `battle_camera.gd`. Tile heights are under `BOARD_3D` in
+`data/hexgrid/hex_rules.json`; they only change the look.
 - The **goblins** play themselves, with a short pause each. Melee goblins close in, the crossbow
   goblin keeps its distance, and they go for whoever is weakest that they can reach.
 - On a token, the green bar is HP, a purple dot means bleeding, burning or poisoned, and a "z" means

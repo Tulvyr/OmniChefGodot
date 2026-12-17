@@ -8,6 +8,8 @@
     "rough": {"name": "Rough ground", "move_cost": 2, "passable": true, "blocks_sight": false},
     "blocking": {"name": "Blocked", "move_cost": 0, "passable": false, "blocks_sight": true}
   },
+  "_board_3d": "How high each ground stands in the 3D battle. Looks only: no rule reads it.",
+  "BOARD_3D": {"open": 0.2, "rough": 0.38, "blocking": 1.3},
   "DEFAULT_TERRAIN": "open",
   "DEFAULT_SPEED": 1,
   "MELEE_RANGE": 1,

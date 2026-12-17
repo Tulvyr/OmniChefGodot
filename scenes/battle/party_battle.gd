@@ -16,6 +16,8 @@ extends Node2D
 ##   Walking away from an enemy next to you lets it strike (once a round); the hint says who would.
 ## - Abilities lists what the fighter's class, Exotic and ultimates can do ([AbilityPanel]). Pick
 ##   one, then click a ringed fighter or a green tile if it needs one.
+## - The 3D battle (scenes/battle3d/party_battle_3d.gd) extends this screen: it keeps the panels,
+##   buttons and clicks, and replaces only how the board is drawn and which tile a click is on.
 ## - Esc cancels an Attack, Skill, Cast or Item choice. Restart on the end screen starts a new fight.
 ## - Click one of your heroes to select it; Orders gives it a standing order (Hold, Guard area,
 ##   Target, Kite) so it plays its own turns until you set it back to Manual. Auto battle (or the
@@ -55,6 +57,7 @@ var _busy: bool = false
 var _selected_key: String = ""
 var _shown_turn: String = ""
 
+var _side_panel: PanelContainer
 var _turn_label: Label
 var _info_label: Label
 var _hint_label: Label
@@ -105,6 +108,7 @@ func _build_ui() -> void:
 	panel.position = Vector2(PANEL_LEFT, 10.0)
 	panel.size = Vector2(1270.0 - PANEL_LEFT, 700.0)
 	layer.add_child(panel)
+	_side_panel = panel
 	var column: VBoxContainer = VBoxContainer.new()
 	column.add_theme_constant_override("separation", 6)
 	panel.add_child(column)
@@ -288,7 +292,7 @@ func _on_order_chosen(id: int) -> void:
 	elif id == 3:
 		mode = "order_target"
 		_hint_label.text = "Target: click the enemy %s should hunt (Esc to cancel)." % picked.display_name()
-		queue_redraw()
+		_redraw()
 		return
 	else:
 		var given: ActionResult = UnitOrders.give(battle, picked, [UnitOrders.HOLD, UnitOrders.GUARD, UnitOrders.TARGET, UnitOrders.KITE][id - 1])
@@ -300,7 +304,7 @@ func _on_order_chosen(id: int) -> void:
 func _after_action(result: ActionResult) -> void:
 	if not result.ok:
 		_hint_label.text = result.message
-		queue_redraw()
+		_redraw()
 		return
 	mode = ""
 	_refresh()
@@ -308,7 +312,7 @@ func _after_action(result: ActionResult) -> void:
 
 
 func _refresh() -> void:
-	queue_redraw()
+	_redraw()
 	if battle == null:
 		return
 	if battle.is_over():
@@ -476,7 +480,7 @@ func _on_button(which: String) -> void:
 			_after_action(battle.flee())
 		"end":
 			_after_action(battle.wait())
-	queue_redraw()
+	_redraw()
 
 
 func _on_skill_chosen(id: int) -> void:
@@ -490,7 +494,7 @@ func _on_skill_chosen(id: int) -> void:
 		return
 	mode = "skill:" + skill_name
 	_hint_label.text = "%s: click a red-ringed enemy (Esc to cancel)." % skill_name
-	queue_redraw()
+	_redraw()
 
 
 ## An ability from the panel: use it at once if it needs no target, else wait for a click.
@@ -508,7 +512,7 @@ func _on_ability_chosen(id: String) -> void:
 	mode = "ability:" + id
 	_ability_targets = BattleAbilities.targets(battle, id)
 	_ability_cells = BattleAbilities.cells(battle, id)
-	queue_redraw()
+	_redraw()
 
 
 ## A phrase from the spell panel: cast it at once if it's about the caster, else pick targets.
@@ -527,7 +531,7 @@ func _on_phrase_chosen(phrase: String) -> void:
 	_spell_picks.clear()
 	_hint_label.text = "\"%s\": click a ringed target (Esc to cancel)." % phrase if _spell_most == 1 \
 		else "\"%s\": click up to %d ringed targets; Enter casts with fewer (Esc to cancel)." % [phrase, _spell_most]
-	queue_redraw()
+	_redraw()
 
 
 func _pick_spell_target(who: BattleUnit) -> void:
@@ -540,7 +544,7 @@ func _pick_spell_target(who: BattleUnit) -> void:
 		_spell_picks.append(who.key)
 	if _spell_picks.size() >= _spell_most:
 		_cast_at_picks()
-	queue_redraw()
+	_redraw()
 
 
 func _cast_at_picks() -> void:
@@ -556,7 +560,7 @@ func _on_item_chosen(id: int) -> void:
 	var consumable_id: String = str(_item_menu.get_item_metadata(_item_menu.get_item_index(id)))
 	mode = "item:" + consumable_id
 	_hint_label.text = "%s: click yourself or an ally next to you (Esc to cancel)." % Consumables.name_of(consumable_id)
-	queue_redraw()
+	_redraw()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -578,7 +582,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		var over: Vector2i = _cell_at((event as InputEventMouseMotion).position)
 		if over != _hovered:
 			_hovered = over
-			queue_redraw()
+			_redraw()
 		return
 	if not (event is InputEventMouseButton):
 		return
@@ -606,7 +610,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			if who.side == PartyBattle.SIDE_PARTY:
 				_selected_key = who.key
 			_info_label.text = _describe(who)
-			queue_redraw()
+			_redraw()
 		return
 	if mode == "spell":
 		_pick_spell_target(who)
@@ -631,7 +635,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if who.side == PartyBattle.SIDE_PARTY:
 			_selected_key = who.key
 		_info_label.text = _describe(who)
-		queue_redraw()
+		_redraw()
 		return
 	if battle.reachable_cells().has(cell):
 		var moved: ActionResult = battle.move(cell)
@@ -646,6 +650,11 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 # ----- drawing -----
+
+
+## Show the battle as it is now.
+func _redraw() -> void:
+	queue_redraw()
 
 
 func _center(cell: Vector2i) -> Vector2:
@@ -666,9 +675,14 @@ func _cell_at(point: Vector2) -> Vector2i:
 func _draw() -> void:
 	if battle == null:
 		return
-	var font: Font = ThemeDB.fallback_font
+	_draw_board(ThemeDB.fallback_font)
+	_draw_turn_order(ThemeDB.fallback_font)
+
+
+## The colour of every tile: its ground, where you can move, Presence zones, what you're aiming
+## and announced attacks.
+func _tile_colors() -> Dictionary:
 	var mine: bool = _player_turn()
-	var actor: BattleUnit = battle.current()
 	var reach: Dictionary = battle.reachable_cells() if mine else {}
 	var marked: Dictionary = {}  # tiles an announced attack will hit
 	for telegraph: Telegraph in battle.telegraphs:
@@ -686,6 +700,23 @@ func _draw() -> void:
 		if _spell_targets.has(aimed):
 			for cell: Vector2i in battle.shape_cells(_spell_shape, aimed):
 				tint[cell] = Color(0.75, 0.45, 1.0, 0.55)
+	var result: Dictionary = {}
+	for cell: Vector2i in battle.map.grid.all_cells():
+		var fill: Color = TERRAIN_COLORS.get(battle.map.terrain_at(cell), Color.GRAY) as Color
+		if reach.has(cell):
+			fill = fill.lerp(Color(0.35, 0.55, 1.0), 0.5)
+		if tint.has(cell):
+			fill = fill.lerp(Color(tint[cell] as Color, 1.0), (tint[cell] as Color).a)
+		if marked.has(cell):
+			fill = fill.lerp(Color(1.0, 0.45, 0.1), 0.6)
+		result[cell] = fill
+	return result
+
+
+## Who has a ring to click right now.
+func _ringed() -> Array[BattleUnit]:
+	var mine: bool = _player_turn()
+	var actor: BattleUnit = battle.current()
 	var targets: Array[BattleUnit] = []
 	if mode == "order_target":
 		for unit: BattleUnit in battle.units:
@@ -695,19 +726,38 @@ func _draw() -> void:
 		targets = _spell_targets
 	elif mine and mode.begins_with("ability:"):
 		targets = _ability_targets
-	elif mine and not mode.begins_with("item:"):
+	elif mine and mode.begins_with("item:"):
+		for unit: BattleUnit in battle.units:
+			if unit.side == actor.side and battle.map.has_occupant(unit.key) and battle.distance(actor, unit) <= 1:
+				targets.append(unit)
+	elif mine:
 		targets = battle.weapon_targets(actor)
+	return targets
+
+
+## Red for an enemy, green for a friend, white once picked for a spell.
+func _ring_color(fighter: BattleUnit) -> Color:
+	if mode == "spell" and _spell_picks.has(fighter.key):
+		return Color.WHITE
+	return Color(0.3, 1.0, 0.4) if fighter.side == battle.current().side else Color(1.0, 0.2, 0.2)
+
+
+## The letter of a hero's standing order, "A" on auto battle, or "".
+func _order_mark(fighter: BattleUnit) -> String:
+	var letter: String = UnitOrders.letter(fighter)
+	if letter.is_empty() and fighter.controlled_by_ai and fighter.side == PartyBattle.SIDE_PARTY:
+		return "A"
+	return letter
+
+
+func _draw_board(font: Font) -> void:
+	var actor: BattleUnit = battle.current()
+	var targets: Array[BattleUnit] = _ringed()
+	var colors: Dictionary = _tile_colors()
 	for cell: Vector2i in battle.map.grid.all_cells():
 		var center: Vector2 = _center(cell)
 		var corners: PackedVector2Array = HexGrid.hex_corners(center, HEX_SIZE - 1.0)
-		var fill: Color = TERRAIN_COLORS.get(battle.map.terrain_at(cell), Color.GRAY) as Color
-		if reach.has(cell):
-			fill = fill.lerp(Color(0.35, 0.55, 1.0), 0.5)
-		if tint.has(cell):
-			fill = fill.lerp(Color(tint[cell] as Color, 1.0), (tint[cell] as Color).a)
-		if marked.has(cell):
-			fill = fill.lerp(Color(1.0, 0.45, 0.1), 0.6)
-		draw_colored_polygon(corners, fill)
+		draw_colored_polygon(corners, colors[cell] as Color)
 		var outline: PackedVector2Array = corners.duplicate()
 		outline.append(corners[0])
 		draw_polyline(outline, Color(0, 0, 0, 0.45), 1.0)
@@ -723,15 +773,12 @@ func _draw() -> void:
 		draw_circle(center, HEX_SIZE * 0.5, color)
 		draw_arc(center, HEX_SIZE * 0.5, 0.0, TAU, 32, Color(0, 0, 0, 0.6), 2.0)
 		if targets.has(fighter):
-			var ring: Color = Color(0.3, 1.0, 0.4) if fighter.side == actor.side and (mode == "spell" or mode.begins_with("ability:")) else Color(1.0, 0.2, 0.2)
-			draw_arc(center, HEX_SIZE * 0.66, 0.0, TAU, 32, Color.WHITE if mode == "spell" and _spell_picks.has(fighter.key) else ring, 3.0)
+			draw_arc(center, HEX_SIZE * 0.66, 0.0, TAU, 32, _ring_color(fighter), 3.0)
 		if fighter.barrier > 0.0:
 			draw_arc(center, HEX_SIZE * 0.58, 0.0, TAU, 32, Color(0.4, 0.9, 1.0), 3.0)
 		if fighter.is_bound():
 			for tilt: float in [-0.25, 0.25]:
 				draw_line(center + Vector2(-HEX_SIZE * 0.45, HEX_SIZE * tilt), center + Vector2(HEX_SIZE * 0.45, -HEX_SIZE * tilt), Color(0.9, 0.75, 0.3), 3.0)
-		if mode.begins_with("item:") and mine and fighter.side == actor.side and battle.distance(actor, fighter) <= 1:
-			draw_arc(center, HEX_SIZE * 0.66, 0.0, TAU, 32, Color(0.3, 1.0, 0.4), 3.0)
 		var initials: String = _initials(fighter.display_name())
 		draw_string(font, center + Vector2(-HEX_SIZE * 0.42, HEX_SIZE * 0.14), initials, HORIZONTAL_ALIGNMENT_CENTER,
 			HEX_SIZE * 0.84, 15, Color.WHITE)
@@ -740,9 +787,7 @@ func _draw() -> void:
 		draw_rect(Rect2(bar.position, Vector2(bar.size.x * fighter.hp_ratio(), bar.size.y)), Color(0.3, 0.9, 0.35))
 		if fighter.key == _selected_key and fighter.side == PartyBattle.SIDE_PARTY:
 			draw_arc(center, HEX_SIZE * 0.85, 0.0, TAU, 32, Color(1, 1, 1, 0.8), 1.5)
-		var order_letter: String = UnitOrders.letter(fighter)
-		if fighter.controlled_by_ai and fighter.side == PartyBattle.SIDE_PARTY and order_letter.is_empty():
-			order_letter = "A"
+		var order_letter: String = _order_mark(fighter)
 		if not order_letter.is_empty():
 			draw_rect(Rect2(center + Vector2(-HEX_SIZE * 0.62, -HEX_SIZE * 0.66), Vector2(13, 14)), Color(0.1, 0.1, 0.1, 0.85))
 			draw_string(font, center + Vector2(-HEX_SIZE * 0.62 + 2.0, -HEX_SIZE * 0.66 + 12.0), order_letter,
@@ -751,7 +796,6 @@ func _draw() -> void:
 			draw_string(font, center + Vector2(HEX_SIZE * 0.3, -HEX_SIZE * 0.3), "z", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.YELLOW)
 		if not fighter.afflictions.is_empty():
 			draw_circle(center + Vector2(-HEX_SIZE * 0.4, -HEX_SIZE * 0.35), 4.0, Color(0.7, 0.2, 0.9))
-	_draw_turn_order(font)
 
 
 func _initials(display_name: String) -> String:
