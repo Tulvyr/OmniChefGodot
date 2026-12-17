@@ -52,7 +52,7 @@ static func train(building: String, character_id: String, rng: GameRng, display_
 	var captain: CharacterState = CharacterState.new(display_name if not display_name.is_empty() else title(building))
 	captain.character_id = character_id
 	captain.roll_primary_stats(rng)
-	var picked: ActionResult = captain.set_class(str(spec.get("class", "Fighter")))
+	var picked: ActionResult = captain.grant_class(str(spec.get("class", "Fighter")))
 	if not picked.ok:
 		errors.append(picked.message)
 		return null

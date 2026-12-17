@@ -31,8 +31,8 @@ var experience: int = 0
 var free_points: int = 0
 ## Noble title (Commoner up to King or Queen). Separate from Renown.
 var title: String = "Commoner"
-## "" until a class is chosen.
-var class_id: String = ""
+## Origin, discipline, class, subclass, Exotic and later choices.
+var class_path: ClassPath = ClassPath.new()
 ## Fame, earned and never spent. Its rank comes from [method renown_title].
 var renown: int = 0
 var money_copper: int = 0
@@ -398,7 +398,8 @@ func requirement_problem(item: ItemState) -> String:
 		var key: String = str(raw_key).strip_edges().to_lower()
 		var need: Variant = item.requirements[raw_key]
 		if key == "class":
-			if class_id.to_lower() != str(need).to_lower():
+			var needed: String = ClassPathCatalog.find_id("classes", str(need))
+			if needed.is_empty() or class_path.class_id() != needed:
 				return "Requires class %s" % need
 		elif key == "level":
 			if level < int(need):
@@ -501,12 +502,16 @@ func set_title(new_title: String, pay_promotion: bool = true) -> ActionResult:
 	})
 
 
-func set_class(new_class: String) -> ActionResult:
-	for known: String in _data().string_list(CONSTANTS, "CLASSES"):
-		if known.to_lower() == new_class.strip_edges().to_lower():
-			class_id = known
-			return ActionResult.success("%s is now a %s." % [name, known])
-	return ActionResult.failure("\"%s\" isn't a class." % new_class)
+## Make the choice of a class path tier ("discipline", "class", "subclass", "exotic"), by id or
+## name. Refused below the tier's level, or when that tier is already chosen.
+func choose_path(tier: String, choice: String) -> ActionResult:
+	return class_path.choose(tier, choice, level)
+
+
+## Give a class outright, at any level. For DM tools, test fights and trained captains; a player
+## picks one with [method choose_path].
+func grant_class(new_class: String) -> ActionResult:
+	return class_path.grant_class(new_class)
 
 
 ## Add Renown (never spent, so it only goes up). Returns the new rank if it changed, else "".
@@ -588,7 +593,7 @@ func to_dict() -> Dictionary:
 		"experience": experience,
 		"free_points": free_points,
 		"title": title,
-		"class_id": class_id,
+		"class_path": class_path.to_dict(),
 		"renown": renown,
 		"money_copper": money_copper,
 		"crafting_xp": crafting_xp,
@@ -623,7 +628,7 @@ static func from_dict(data: Dictionary) -> CharacterState:
 	c.free_points = maxi(0, int(data.get("free_points", 0)))
 	var saved_title: String = Titles.normalize(str(data.get("title", "Commoner")))
 	c.title = saved_title if not saved_title.is_empty() else "Commoner"
-	c.class_id = str(data.get("class_id", ""))
+	c.class_path = ClassPath.from_dict(data.get("class_path", {}) as Dictionary)
 	c.renown = maxi(0, int(data.get("renown", 0)))
 	c.money_copper = maxi(0, int(data.get("money_copper", 0)))
 	c.crafting_xp = maxi(0, int(data.get("crafting_xp", 0)))

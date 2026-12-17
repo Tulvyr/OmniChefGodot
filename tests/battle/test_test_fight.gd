@@ -58,7 +58,7 @@ func test_all_connected_spots_a_walled_off_tile() -> void:
 func test_the_heroes_are_ready_to_fight() -> void:
 	var battle: PartyBattle = TestFight.build(3)
 	var hero: BattleUnit = battle.fighter("hero")
-	assert_str(hero.class_id()).is_equal("Fighter")
+	assert_str(hero.class_id()).is_equal("fighter")
 	assert_int(hero.level()).is_equal(GameDataStore.shared().int_value(TABLE, "PARTY_LEVEL"))
 	assert_object(hero.shield()).is_not_null()
 	assert_bool(hero.is_armed()).is_true()

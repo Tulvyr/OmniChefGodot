@@ -100,3 +100,28 @@ static func resonance(exotic_id: String, subclass_id: String) -> String:
 		if str((line as Dictionary).get("subclass", "")) == subclass_id:
 			return str((line as Dictionary).get("effect", ""))
 	return ""
+
+
+## Stat weights for a class's gear; no class gets the default (every stat 1.0).
+static func stat_weights(class_id: String) -> Dictionary:
+	var weights: Dictionary = entry("classes", class_id).get("stat_weights", {}) as Dictionary
+	return weights if not weights.is_empty() else _data().dict_value("rpg/constants", "DEFAULT_CLASS_STAT_WEIGHTS")
+
+
+# ----- stand-in passives -----
+# TEMPORARY: the old class passives, until the Class Signatures have battle rules.
+
+
+## {name, description, effects} for a class, or {} for none.
+static func passive(class_id: String) -> Dictionary:
+	return _data().dict_value("rpg/class_passives", "STAND_IN_PASSIVES").get(class_id, {}) as Dictionary
+
+
+## One effect of a class's passive, or 0 if it has none.
+static func passive_value(class_id: String, effect: String) -> float:
+	return float((passive(class_id).get("effects", {}) as Dictionary).get(effect, 0.0))
+
+
+## Below this share of max HP, Rage applies.
+static func rage_below() -> float:
+	return _data().float_value("rpg/class_passives", "RAGE_BELOW")

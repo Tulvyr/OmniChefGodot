@@ -107,7 +107,7 @@
   "GENERIC_COMMANDER_UPKEEP_COPPER_PER_DAY": 2000,
   "GENERIC_COMMANDERS": {
     "barracks": {"title": "Barracks Captain", "class": "Fighter", "types": ["infantry"], "damage_percent": 15},
-    "archery_range": {"title": "Archery Captain", "class": "Ranger", "types": ["ranged"], "damage_percent": 15},
+    "archery_range": {"title": "Archery Captain", "class": "Scout", "types": ["ranged"], "damage_percent": 15},
     "stables": {"title": "Horse Captain", "class": "Paladin", "types": ["cavalry", "flyer", "beast"], "damage_percent": 15},
     "mage_tower": {"title": "Battle Magus", "class": "Wizard", "roles": ["arcane_ranged", "arcane_skirmisher", "arcane_defender", "elite_arcane_shock", "elite_arcane_cavalry", "arcane_assault_beast"], "damage_percent": 15},
     "siege_workshop": {"title": "Siege Master", "class": "Artificer", "types": ["siege", "sappers"], "damage_percent": 20}

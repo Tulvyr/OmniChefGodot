@@ -334,7 +334,7 @@ func _describe(fighter: ArmyFighter) -> String:
 	if fighter.is_hero():
 		var role: String = "commander" if fighter.is_commander() else army.kind_of(fighter.character().character_id)
 		lines.append("%s (level %d %s, %s)  HP %d/%d" % [fighter.display_name(), fighter.hero.level(),
-			fighter.hero.class_id(), role, fighter.hp(), fighter.max_hp()])
+			fighter.hero.class_label(), role, fighter.hp(), fighter.max_hp()])
 		var notes: PackedStringArray = PackedStringArray(["Leadership %d" % fighter.hero.stat("Leadership")])
 		notes.append("Rally " + ("ready" if battle.ability_ready(fighter, "rally") else "ready in round %d" % int(fighter.cooldowns["rally"])))
 		for skill_name: Variant in battle.skill_moves(fighter):

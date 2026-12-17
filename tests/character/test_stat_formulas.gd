@@ -17,9 +17,8 @@ func test_stat_names_are_normalized() -> void:
 
 
 func test_every_class_weights_leadership() -> void:
-	var weights: Dictionary = GameDataStore.shared().dict_value("rpg/constants", "CLASS_STAT_WEIGHTS")
-	for class_name_: String in weights:
-		assert_bool((weights[class_name_] as Dictionary).has("Leadership")).override_failure_message(class_name_).is_true()
+	for class_id: String in ClassPathCatalog.ids("classes"):
+		assert_bool(ClassPathCatalog.stat_weights(class_id).has("Leadership")).override_failure_message(class_id).is_true()
 
 
 func test_leadership_only_rolls_on_helmet_necklace_and_back() -> void:

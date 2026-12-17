@@ -134,12 +134,12 @@ func test_equip_errors_leave_state_unchanged() -> void:
 
 # test_class_passives.py::test_every_class_has_a_passive_and_enemies_have_none
 func test_every_class_has_a_passive_and_enemies_have_none() -> void:
-	for class_id: String in ClassCatalog.classes():
-		var passive: Dictionary = ClassCatalog.passive(class_id)
+	for class_id: String in ClassPathCatalog.ids("classes"):
+		var passive: Dictionary = ClassPathCatalog.passive(class_id)
 		assert_str(str(passive.get("name", ""))).is_not_empty()
 		assert_str(str(passive.get("description", ""))).is_not_empty()
 		assert_bool((passive.get("effects", {}) as Dictionary).is_empty()).is_false()
-	assert_str(str(ClassCatalog.passive("fighter")["name"])).is_equal("Weapon Training")
-	assert_str(str(ClassCatalog.passive("Paladin")["name"])).is_equal("Aegis")
-	assert_bool(ClassCatalog.passive("").is_empty()).is_true()
-	assert_float(ClassCatalog.passive_value("", "weapon_damage")).is_equal(0.0)
+	assert_str(str(ClassPathCatalog.passive("fighter")["name"])).is_equal("Weapon Training")
+	assert_str(str(ClassPathCatalog.passive("paladin")["name"])).is_equal("Aegis")
+	assert_bool(ClassPathCatalog.passive("").is_empty()).is_true()
+	assert_float(ClassPathCatalog.passive_value("", "weapon_damage")).is_equal(0.0)

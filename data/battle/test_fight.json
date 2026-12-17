@@ -20,7 +20,7 @@
     },
     {
       "name": "Wren",
-      "class": "Ranger",
+      "class": "Scout",
       "weapon": {"name": "Yew Longbow", "weapon_type": "Longbow", "slot": "twohand", "damage_type": "physical"},
       "shield": false,
       "armor_type": "leather",

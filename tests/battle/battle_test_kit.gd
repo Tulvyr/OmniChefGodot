@@ -27,7 +27,7 @@ static func hero(name: String, stats: Dictionary = {}, options: Dictionary = {})
 		equipped["offhand"] = options["offhand"]
 	return CharacterState.from_dict({
 		"character_id": name.to_lower(), "name": name, "level": int(options.get("level", 1)),
-		"class_id": str(options.get("class_id", "")), "base_stats": base, "hp": int(options.get("hp", 99999)),
+		"class_path": {"class": str(options.get("class_id", ""))}, "base_stats": base, "hp": int(options.get("hp", 99999)),
 		"mana": 99999, "equipped": equipped, "consumables": options.get("consumables", {}),
 		"skills": options.get("skills", []),
 	})

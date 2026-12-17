@@ -30,6 +30,12 @@ func test_newer_save_is_refused() -> void:
 	assert_object(GameSession.from_dict(data)).is_null()
 
 
+func test_a_save_from_before_the_class_redesign_is_refused() -> void:
+	var data: Dictionary = GameSession.create(1).to_dict()
+	data["save_version"] = 1
+	assert_object(GameSession.from_dict(data)).is_null()
+
+
 func test_characters_get_ids_and_survive_save_and_load() -> void:
 	var session: GameSession = GameSession.create(5)
 	var hero: CharacterState = CharacterState.new("Hero")

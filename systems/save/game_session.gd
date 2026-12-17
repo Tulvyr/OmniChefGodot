@@ -7,7 +7,9 @@ extends RefCounted
 ## Data from res://data is never saved, only what changed, so balance changes reach old saves.
 
 ## Bump this when the save layout changes, and teach [method from_dict] to upgrade older saves.
-const SAVE_VERSION: int = 1
+const SAVE_VERSION: int = 2
+## The oldest save that still loads. Version 1 had the old classes; those saves are wiped.
+const OLDEST_VERSION: int = 2
 
 ## The number the whole game was started from.
 var seed_value: int = 0
@@ -54,11 +56,11 @@ func to_dict() -> Dictionary:
 
 
 ## Rebuild a session from [method to_dict]'s output. Returns null, with an error, for a save
-## from a newer version of the game or one without a version number.
+## from a newer version of the game, one that is too old, or one without a version number.
 static func from_dict(data: Dictionary) -> GameSession:
 	var version: int = int(data.get("save_version", 0))
-	if version < 1 or version > SAVE_VERSION:
-		push_error("Save version %d can't be loaded (this game reads 1 to %d)." % [version, SAVE_VERSION])
+	if version < OLDEST_VERSION or version > SAVE_VERSION:
+		push_error("Save version %d can't be loaded (this game reads %d to %d)." % [version, OLDEST_VERSION, SAVE_VERSION])
 		return null
 	var session: GameSession = GameSession.new()
 	session.seed_value = int(str(data.get("seed", "0")))

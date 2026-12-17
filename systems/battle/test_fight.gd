@@ -112,7 +112,7 @@ static func make_hero(spec: Dictionary, rng: GameRng, errors: Array[String] = []
 	var extra: Dictionary = spec.get("stats", {}) as Dictionary
 	for stat: Variant in extra:
 		hero.base_stats[str(stat)] = int(hero.base_stats.get(str(stat), 0)) + int(extra[stat])
-	var class_result: ActionResult = hero.set_class(str(spec.get("class", "")))
+	var class_result: ActionResult = hero.grant_class(str(spec.get("class", "")))
 	if not class_result.ok:
 		errors.append(class_result.message)
 		return null

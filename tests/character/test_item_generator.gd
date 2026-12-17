@@ -32,7 +32,7 @@ func test_requirements_follow_item_level() -> void:
 func test_distribute_stats_spends_every_point() -> void:
 	var rng: GameRng = GameRng.from_seed(7)
 	for i: int in 50:
-		var stats: Dictionary = ItemGenerator.distribute_stats(9, ClassCatalog.stat_weights("Fighter"), rng, "chest")
+		var stats: Dictionary = ItemGenerator.distribute_stats(9, ClassPathCatalog.stat_weights("fighter"), rng, "chest")
 		var total: int = 0
 		for stat: String in stats:
 			total += int(stats[stat])

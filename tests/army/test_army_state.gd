@@ -82,7 +82,7 @@ func test_hero_buffs_and_a_building_captain_boost_damage() -> void:
 func test_generic_commanders_are_trained_at_military_buildings() -> void:
 	var captain: CharacterState = ArmyCommanders.train("archery_range", "cap_1", GameRng.from_seed(3))
 	assert_str(captain.name).is_equal("Archery Captain")
-	assert_str(captain.class_id).is_equal("Ranger")
+	assert_str(captain.class_path.class_id()).is_equal("scout")
 	assert_int(captain.level).is_equal(3)
 	assert_int(captain.total_stat("Leadership")).is_greater_equal(30)
 	var errors: Array[String] = []

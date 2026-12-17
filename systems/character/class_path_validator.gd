@@ -34,6 +34,7 @@ static func check(files: Dictionary) -> ClassPathValidator:
 		return validator
 	validator._check_tiers()
 	validator._check_parents("classes", "discipline", "disciplines")
+	validator._check_stat_weights()
 	validator._check_parents("subclasses", "class", "classes")
 	validator._check_parents("exotics", "discipline", "disciplines")
 	validator._check_one_each("signatures", "class", "classes")
@@ -103,6 +104,15 @@ func _check_parents(section: String, field: String, parent_section: String) -> v
 			_error(section, id, "%s \"%s\" doesn't exist." % [field, parent])
 		elif id.contains(".") and not id.begins_with(parent + "."):
 			_error(section, id, "its id should start with \"%s.\"." % parent)
+
+
+## Every class weights every stat, or its gear could never roll the missing one.
+func _check_stat_weights() -> void:
+	for id: String in _list("classes"):
+		var weights: Dictionary = (_list("classes")[id] as Dictionary).get("stat_weights", {}) as Dictionary
+		for stat: String in StatFormulas.all_stats():
+			if not weights.has(stat):
+				_error("classes", id, "has no stat weight for %s." % stat)
 
 
 ## Every parent has exactly one entry in [param section].

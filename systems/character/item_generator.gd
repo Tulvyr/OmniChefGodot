@@ -250,8 +250,8 @@ static func generate_item(rng: GameRng, options: Dictionary = {}, errors: Array[
 			mult *= float((_items("ARMOR_TYPE_STAT_MULT") as Dictionary).get(armor_type, 1.0))
 		var total: int = maxi(0, StatFormulas.round_half_even(base * mult))
 		if total > 0:
-			var class_id: String = str(options.get("class_id", character.class_id if character != null else ""))
-			stats = distribute_stats(total, ClassCatalog.stat_weights(class_id), rng, slot)
+			var class_id: String = str(options.get("class_id", character.class_path.class_id() if character != null else ""))
+			stats = distribute_stats(total, ClassPathCatalog.stat_weights(class_id), rng, slot)
 
 	# Damage or armour
 	var dmin: int = 0

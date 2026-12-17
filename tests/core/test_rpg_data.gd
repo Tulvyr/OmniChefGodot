@@ -25,17 +25,7 @@ func test_core_constants() -> void:
 	assert_int(int(constants["MAX_LEVEL"])).is_equal(100)
 	assert_array(constants["PRIMARY_STATS"]).contains_exactly(["Strength", "Agility", "Vitality", "Intellect", "Will"])
 	assert_array(constants["SECONDARY_STATS"]).has_size(6)
-	assert_array(constants["CLASSES"]).has_size(20)
 	assert_array(constants["QUALITIES"]).contains(["Common", "Legendary"])
-
-
-func test_every_class_has_a_passive_and_stat_weights() -> void:
-	var constants: Dictionary = _load("constants")
-	var passives: Dictionary = _load("class_passives")["CLASS_PASSIVES"]
-	var weights: Dictionary = constants["CLASS_STAT_WEIGHTS"]
-	for class_name_: Variant in constants["CLASSES"]:
-		assert_bool(passives.has(class_name_)).override_failure_message("no passive for %s" % class_name_).is_true()
-		assert_bool(weights.has(class_name_)).override_failure_message("no stat weights for %s" % class_name_).is_true()
 
 
 func test_every_enemy_type_has_a_template() -> void:

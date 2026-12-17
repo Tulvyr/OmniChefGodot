@@ -38,7 +38,7 @@ func test_initiative_weights_come_from_data() -> void:
 
 
 func test_foresight_adds_initiative() -> void:
-	var oracle: CharacterState = KIT.hero("Seer", {"Agility": 5}, {"class_id": "Oracle"})
+	var oracle: CharacterState = KIT.hero("Seer", {"Agility": 5}, {"class_id": "oracle"})
 	assert_float(BattleRules.initiative(_unit(oracle))).is_equal_approx(0.4 * 5 + 10.0, 0.0001)
 
 
@@ -68,7 +68,7 @@ func test_dodge_chance_matches_python() -> void:
 
 
 func test_dodge_chance_adds_monk_evasion() -> void:
-	var monk: BattleUnit = _unit(KIT.hero("Monk", {}, {"class_id": "Monk"}))
+	var monk: BattleUnit = _unit(KIT.hero("Monk", {}, {"class_id": "monk"}))
 	var other: BattleUnit = _unit(KIT.hero("Other"))
 	assert_float(BattleRules.dodge_chance(monk, other)).is_equal_approx(5.0 + 8.0, 0.000001)
 
@@ -85,7 +85,7 @@ func test_crit_chance_grows_with_luck_and_is_capped() -> void:
 	assert_float(BattleRules.crit_chance(_unit(_golden_a()), 30.0)).is_equal_approx(40.0, 0.0001)
 	assert_float(BattleRules.crit_chance(_unit(KIT.hero("Lucky", {"Luck": 400})))).is_equal_approx(50.0, 0.0001)
 	assert_float(BattleRules.crit_multiplier(_unit(_golden_a()))).is_equal_approx(1.5, 0.0001)
-	assert_float(BattleRules.crit_multiplier(_unit(KIT.hero("Sorc", {}, {"class_id": "Sorcerer"})))).is_equal_approx(1.75, 0.0001)
+	assert_float(BattleRules.crit_multiplier(_unit(KIT.hero("Sorc", {}, {"class_id": "sorcerer"})))).is_equal_approx(1.75, 0.0001)
 
 
 func test_block_needs_a_shield_and_defending_helps() -> void:

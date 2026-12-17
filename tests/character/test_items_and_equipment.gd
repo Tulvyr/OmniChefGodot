@@ -97,7 +97,7 @@ func test_requirements_block_equipping() -> void:
 	assert_str(result.message).contains("level 10")
 	c.add_item(_item({"name": "Paladin Helm", "slot": "helmet", "requirements": {"class": "Paladin"}}))
 	assert_bool(c.equip("Paladin Helm").ok).is_false()
-	c.set_class("Paladin")
+	c.grant_class("Paladin")
 	assert_bool(c.equip("Paladin Helm").ok).is_true()
 
 

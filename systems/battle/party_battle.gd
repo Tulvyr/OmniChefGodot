@@ -736,7 +736,7 @@ func _enrage_multiplier(actor: BattleUnit) -> float:
 func _passive_damage_multiplier(actor: BattleUnit, defender: BattleUnit) -> float:
 	var bonus: float = actor.combat_bonus("weapon_damage")
 	var rage: float = actor.combat_bonus("rage_damage")
-	if rage != 0.0 and actor.hp_ratio() < ClassCatalog.rage_below():
+	if rage != 0.0 and actor.hp_ratio() < ClassPathCatalog.rage_below():
 		bonus += rage
 	var hymn: float = 0.0
 	for ally: BattleUnit in allies(actor):

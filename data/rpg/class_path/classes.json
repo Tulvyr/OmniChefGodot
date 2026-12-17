@@ -1,112 +1,346 @@
 {
-  "_about": "The 18 player classes. Ids never change; names can.",
+  "_about": "The 18 player classes. Ids never change; names can. 'stat_weights' bias which stats a class's gear rolls (Scout: the average of the old Ranger and Rogue).",
   "CLASSES": {
     "fighter": {
       "name": "Fighter",
       "discipline": "martial",
       "description": "Combat mastery through training, weapon expertise and battlefield experience.",
+      "stat_weights": {
+        "Strength": 1.4,
+        "Agility": 1.1,
+        "Vitality": 1.3,
+        "Intellect": 0.8,
+        "Will": 0.8,
+        "Versatility": 1.2,
+        "Resilience": 1.1,
+        "Sense": 0.9,
+        "Luck": 0.9,
+        "Mastery": 1.2,
+        "Leadership": 1.3
+      },
       "status": "approved"
     },
     "monk": {
       "name": "Monk",
       "discipline": "martial",
       "description": "Self-mastery through disciplined refinement of body, mind and internal energy.",
+      "stat_weights": {
+        "Strength": 1.0,
+        "Agility": 1.4,
+        "Vitality": 1.0,
+        "Intellect": 0.9,
+        "Will": 1.2,
+        "Versatility": 1.2,
+        "Resilience": 1.0,
+        "Sense": 1.3,
+        "Luck": 1.0,
+        "Mastery": 1.2,
+        "Leadership": 0.8
+      },
       "status": "approved"
     },
     "paladin": {
       "name": "Paladin",
       "discipline": "martial",
       "description": "Conviction embodied through action. Vows and ideals grant purpose and power.",
+      "stat_weights": {
+        "Strength": 1.2,
+        "Agility": 0.8,
+        "Vitality": 1.3,
+        "Intellect": 1.0,
+        "Will": 1.3,
+        "Versatility": 1.1,
+        "Resilience": 1.3,
+        "Sense": 0.9,
+        "Luck": 0.9,
+        "Mastery": 1.0,
+        "Leadership": 1.4
+      },
       "status": "approved"
     },
     "scout": {
       "name": "Scout",
       "discipline": "martial",
       "description": "Fieldcraft, hunting, infiltration and opportunistic expertise.",
+      "stat_weights": {
+        "Strength": 1.05,
+        "Agility": 1.45,
+        "Vitality": 0.85,
+        "Intellect": 0.8,
+        "Will": 0.85,
+        "Versatility": 1.15,
+        "Resilience": 0.85,
+        "Sense": 1.3,
+        "Luck": 1.15,
+        "Mastery": 1.15,
+        "Leadership": 0.85
+      },
       "status": "approved"
     },
     "artificer": {
       "name": "Artificer",
       "discipline": "arcane",
       "description": "Magical creation through crafted objects, materials and enhancements.",
+      "stat_weights": {
+        "Strength": 0.8,
+        "Agility": 1.0,
+        "Vitality": 0.9,
+        "Intellect": 1.4,
+        "Will": 1.1,
+        "Versatility": 1.1,
+        "Resilience": 1.0,
+        "Sense": 1.1,
+        "Luck": 0.9,
+        "Mastery": 1.3,
+        "Leadership": 0.8
+      },
       "status": "approved"
     },
     "bard": {
       "name": "Bard",
       "discipline": "arcane",
       "description": "Expression and influence through performance, communication, art and knowledge.",
+      "stat_weights": {
+        "Strength": 0.8,
+        "Agility": 1.1,
+        "Vitality": 0.9,
+        "Intellect": 1.1,
+        "Will": 1.1,
+        "Versatility": 1.3,
+        "Resilience": 0.9,
+        "Sense": 1.1,
+        "Luck": 1.2,
+        "Mastery": 1.1,
+        "Leadership": 1.3
+      },
       "status": "approved"
     },
     "magus": {
       "name": "Magus",
       "discipline": "arcane",
       "description": "Integrated magical combat.",
+      "stat_weights": {
+        "Strength": 0.6,
+        "Agility": 0.8,
+        "Vitality": 0.8,
+        "Intellect": 1.5,
+        "Will": 1.2,
+        "Versatility": 0.9,
+        "Resilience": 1.0,
+        "Sense": 1.0,
+        "Luck": 0.8,
+        "Mastery": 1.3,
+        "Leadership": 0.9
+      },
       "status": "approved"
     },
     "sorcerer": {
       "name": "Sorcerer",
       "discipline": "arcane",
       "description": "Innate magical power.",
+      "stat_weights": {
+        "Strength": 0.6,
+        "Agility": 0.8,
+        "Vitality": 0.8,
+        "Intellect": 1.5,
+        "Will": 1.2,
+        "Versatility": 0.9,
+        "Resilience": 0.9,
+        "Sense": 0.9,
+        "Luck": 1.1,
+        "Mastery": 1.3,
+        "Leadership": 0.8
+      },
       "status": "approved"
     },
     "wizard": {
       "name": "Wizard",
       "discipline": "arcane",
       "description": "Structured magical knowledge through study and analysis.",
+      "stat_weights": {
+        "Strength": 0.5,
+        "Agility": 0.8,
+        "Vitality": 0.8,
+        "Intellect": 1.6,
+        "Will": 1.2,
+        "Versatility": 0.9,
+        "Resilience": 0.9,
+        "Sense": 1.0,
+        "Luck": 0.8,
+        "Mastery": 1.4,
+        "Leadership": 0.8
+      },
       "status": "approved"
     },
     "cleric": {
       "name": "Cleric",
       "discipline": "spiritual",
       "description": "Divine service and authority.",
+      "stat_weights": {
+        "Strength": 0.8,
+        "Agility": 0.8,
+        "Vitality": 1.2,
+        "Intellect": 1.2,
+        "Will": 1.4,
+        "Versatility": 1.0,
+        "Resilience": 1.3,
+        "Sense": 1.0,
+        "Luck": 0.9,
+        "Mastery": 1.1,
+        "Leadership": 1.1
+      },
       "status": "approved"
     },
     "occultist": {
       "name": "Occultist",
       "discipline": "spiritual",
       "description": "Hidden supernatural ties to objects and lingering spirits.",
+      "stat_weights": {
+        "Strength": 0.7,
+        "Agility": 0.8,
+        "Vitality": 0.8,
+        "Intellect": 1.3,
+        "Will": 1.4,
+        "Versatility": 0.9,
+        "Resilience": 1.0,
+        "Sense": 1.1,
+        "Luck": 1.0,
+        "Mastery": 1.2,
+        "Leadership": 0.8
+      },
       "status": "approved"
     },
     "oracle": {
       "name": "Oracle",
       "discipline": "spiritual",
       "description": "Supernatural revelation.",
+      "stat_weights": {
+        "Strength": 0.7,
+        "Agility": 0.8,
+        "Vitality": 1.0,
+        "Intellect": 1.2,
+        "Will": 1.5,
+        "Versatility": 1.0,
+        "Resilience": 1.2,
+        "Sense": 1.1,
+        "Luck": 1.0,
+        "Mastery": 1.1,
+        "Leadership": 0.9
+      },
       "status": "approved"
     },
     "summoner": {
       "name": "Summoner",
       "discipline": "spiritual",
       "description": "Relationships with supernatural entities, brought into the world.",
+      "stat_weights": {
+        "Strength": 0.6,
+        "Agility": 0.8,
+        "Vitality": 0.8,
+        "Intellect": 1.4,
+        "Will": 1.3,
+        "Versatility": 1.0,
+        "Resilience": 1.0,
+        "Sense": 1.0,
+        "Luck": 1.0,
+        "Mastery": 1.2,
+        "Leadership": 0.9
+      },
       "status": "approved"
     },
     "witch": {
       "name": "Witch",
       "discipline": "spiritual",
       "description": "Personal, esoteric practice: charms, curses, familiars, ingredients.",
+      "stat_weights": {
+        "Strength": 0.7,
+        "Agility": 0.8,
+        "Vitality": 0.8,
+        "Intellect": 1.3,
+        "Will": 1.4,
+        "Versatility": 1.0,
+        "Resilience": 1.0,
+        "Sense": 1.1,
+        "Luck": 1.1,
+        "Mastery": 1.2,
+        "Leadership": 0.8
+      },
       "status": "approved"
     },
     "warlock": {
       "name": "Warlock",
       "discipline": "spiritual",
       "description": "Power through a bond with an external source.",
+      "stat_weights": {
+        "Strength": 0.7,
+        "Agility": 0.8,
+        "Vitality": 0.9,
+        "Intellect": 1.3,
+        "Will": 1.4,
+        "Versatility": 1.0,
+        "Resilience": 1.0,
+        "Sense": 1.0,
+        "Luck": 1.0,
+        "Mastery": 1.2,
+        "Leadership": 0.8
+      },
       "status": "approved"
     },
     "barbarian": {
       "name": "Barbarian",
       "discipline": "primal",
       "description": "Instinctive physical power from emotion, instinct and primal force.",
+      "stat_weights": {
+        "Strength": 1.5,
+        "Agility": 1.0,
+        "Vitality": 1.4,
+        "Intellect": 0.7,
+        "Will": 0.9,
+        "Versatility": 1.0,
+        "Resilience": 1.0,
+        "Sense": 0.9,
+        "Luck": 1.0,
+        "Mastery": 1.0,
+        "Leadership": 1.0
+      },
       "status": "approved"
     },
     "druid": {
       "name": "Druid",
       "discipline": "primal",
       "description": "Natural forces and living environments.",
+      "stat_weights": {
+        "Strength": 0.9,
+        "Agility": 1.0,
+        "Vitality": 1.2,
+        "Intellect": 1.2,
+        "Will": 1.3,
+        "Versatility": 1.0,
+        "Resilience": 1.1,
+        "Sense": 1.1,
+        "Luck": 1.0,
+        "Mastery": 1.1,
+        "Leadership": 0.9
+      },
       "status": "approved"
     },
     "shaman": {
       "name": "Shaman",
       "discipline": "primal",
       "description": "Spiritual mediation with the spirits of the world.",
+      "stat_weights": {
+        "Strength": 0.9,
+        "Agility": 0.9,
+        "Vitality": 1.1,
+        "Intellect": 1.2,
+        "Will": 1.4,
+        "Versatility": 1.0,
+        "Resilience": 1.2,
+        "Sense": 1.0,
+        "Luck": 1.0,
+        "Mastery": 1.1,
+        "Leadership": 1.0
+      },
       "status": "approved"
     }
   }

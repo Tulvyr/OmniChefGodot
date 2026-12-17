@@ -87,9 +87,14 @@ func level() -> int:
 	return int(unit.get("level"))
 
 
-## The class (heroes only; enemies have none).
+## The class id (heroes only; enemies have none).
 func class_id() -> String:
-	return character().class_id if is_character() else ""
+	return character().class_path.class_id() if is_character() else ""
+
+
+## What to call a hero's class on screen: the class name, or the origin before they have one.
+func class_label() -> String:
+	return character().class_path.label() if is_character() else ""
 
 
 ## The enemy type (Soldier, Brute...), or "" for a hero.
@@ -185,7 +190,7 @@ func gear_value(effect: String) -> float:
 
 
 func passive_value(effect: String) -> float:
-	return ClassCatalog.passive_value(class_id(), effect)
+	return ClassPathCatalog.passive_value(class_id(), effect)
 
 
 ## The main weapon (two-hander or one-hander), or null.

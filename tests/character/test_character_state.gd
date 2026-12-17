@@ -85,9 +85,10 @@ func test_promotion_pays_and_demotion_does_not() -> void:
 
 func test_class_must_exist() -> void:
 	var c: CharacterState = CharacterState.new()
-	assert_bool(c.set_class("paladin").ok).is_true()
-	assert_str(c.class_id).is_equal("Paladin")
-	assert_bool(c.set_class("Astronaut").ok).is_false()
+	assert_bool(c.grant_class("Paladin").ok).is_true()
+	assert_str(c.class_path.class_id()).is_equal("paladin")
+	for gone: String in ["Astronaut", "Journeyman", "Ranger", "Rogue"]:
+		assert_bool(c.grant_class(gone).ok).override_failure_message(gone).is_false()
 
 
 func test_everyone_has_renown_that_only_grows() -> void:
@@ -112,7 +113,7 @@ func test_save_and_load_round_trip() -> void:
 	c.finalize_new_character(GameRng.from_seed(11))
 	c.gain_experience(350)
 	c.spend_free_points({"Leadership": 1})
-	c.set_class("Fighter")
+	c.grant_class("Fighter")
 	c.add_renown(800)
 	c.set_controller(CharacterState.CONTROLLER_NPC)
 	var text: String = JSON.stringify(c.to_dict())

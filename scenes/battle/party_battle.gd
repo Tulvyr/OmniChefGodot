@@ -318,7 +318,7 @@ func _refresh() -> void:
 func _describe(fighter: BattleUnit) -> String:
 	var lines: PackedStringArray = PackedStringArray()
 	var kind: String = "bow" if fighter.attack_kind() == HexReach.RANGED else "melee"
-	var role: String = fighter.class_id() if fighter.is_character() else "%s %s" % [fighter.rank(), fighter.enemy_type()]
+	var role: String = fighter.class_label() if fighter.is_character() else "%s %s" % [fighter.rank(), fighter.enemy_type()]
 	lines.append("%s (level %d %s, %s)  HP %d/%d  Mana %d/%d" % [fighter.display_name(), fighter.level(), role, kind,
 		fighter.hp(), fighter.max_hp(), fighter.mana(), fighter.max_mana()])
 	var notes: PackedStringArray = PackedStringArray()

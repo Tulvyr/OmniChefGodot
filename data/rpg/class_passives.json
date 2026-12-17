@@ -1,71 +1,85 @@
 {
+  "_about": "TEMPORARY. The old class passives, keyed by class id, so classes still do something in battle until the Class Signatures (class_path/signatures.json) get their battle rules. Then this file goes. Scout uses the old Ranger's.",
   "RAGE_BELOW": 0.5,
-  "CLASS_PASSIVES": {
-    "Journeyman": {
-      "name": "Quick Study",
-      "description": "Combat skills come back 1 round sooner.",
-      "effects": {
-        "skill_cooldown": 1
-      }
-    },
-    "Artificer": {
-      "name": "Tinkerer",
-      "description": "Consumables they use restore 50% more HP and mana.",
-      "effects": {
-        "consumable_bonus": 50.0
-      }
-    },
-    "Bard": {
-      "name": "Battle Hymn",
-      "description": "While the Bard stands, their side deals +6% weapon damage.",
-      "effects": {
-        "party_damage": 6.0
-      }
-    },
-    "Barbarian": {
-      "name": "Rage",
-      "description": "+25% weapon damage below half HP.",
-      "effects": {
-        "rage_damage": 25.0
-      }
-    },
-    "Cleric": {
-      "name": "Blessed",
-      "description": "Recovers 2% of max HP at the start of each turn.",
-      "effects": {
-        "turn_hp": 2.0
-      }
-    },
-    "Druid": {
-      "name": "Wild Resilience",
-      "description": "Bleed, burn and poison deal half damage; recovers 1% HP each turn.",
-      "effects": {
-        "affliction_resist": 50.0,
-        "turn_hp": 1.0
-      }
-    },
-    "Fighter": {
+  "STAND_IN_PASSIVES": {
+    "fighter": {
       "name": "Weapon Training",
       "description": "+10% weapon damage.",
       "effects": {
         "weapon_damage": 10.0
       }
     },
-    "Monk": {
+    "monk": {
       "name": "Evasion",
       "description": "+8% dodge chance.",
       "effects": {
         "dodge": 8.0
       }
     },
-    "Magus": {
+    "paladin": {
+      "name": "Aegis",
+      "description": "Takes 10% less damage.",
+      "effects": {
+        "damage_taken": 10.0
+      }
+    },
+    "scout": {
+      "name": "Keen Eye",
+      "description": "+10% critical chance.",
+      "effects": {
+        "crit_chance": 10.0
+      }
+    },
+    "artificer": {
+      "name": "Tinkerer",
+      "description": "Consumables they use restore 50% more HP and mana.",
+      "effects": {
+        "consumable_bonus": 50.0
+      }
+    },
+    "bard": {
+      "name": "Battle Hymn",
+      "description": "While the Bard stands, their side deals +6% weapon damage.",
+      "effects": {
+        "party_damage": 6.0
+      }
+    },
+    "magus": {
       "name": "Spellstrike",
       "description": "Landed weapon hits restore 3% of max mana.",
       "effects": {
         "mana_on_hit": 3.0
       }
     },
-    "Oracle": {
+    "sorcerer": {
+      "name": "Volatile Power",
+      "description": "Critical hits deal ×1.75 instead of ×1.5.",
+      "effects": {
+        "crit_damage": 0.25
+      }
+    },
+    "wizard": {
+      "name": "Arcane Reservoir",
+      "description": "Recovers 6% of max mana at the start of each turn.",
+      "effects": {
+        "turn_mana": 6.0
+      }
+    },
+    "cleric": {
+      "name": "Blessed",
+      "description": "Recovers 2% of max HP at the start of each turn.",
+      "effects": {
+        "turn_hp": 2.0
+      }
+    },
+    "occultist": {
+      "name": "Blood Rite",
+      "description": "Landed weapon hits heal 10% of the damage dealt.",
+      "effects": {
+        "drain": 10.0
+      }
+    },
+    "oracle": {
       "name": "Foresight",
       "description": "+10 initiative and +4% dodge chance.",
       "effects": {
@@ -73,75 +87,48 @@
         "dodge": 4.0
       }
     },
-    "Occultist": {
-      "name": "Blood Rite",
-      "description": "Landed weapon hits heal 10% of the damage dealt.",
-      "effects": {
-        "drain": 10.0
-      }
-    },
-    "Paladin": {
-      "name": "Aegis",
-      "description": "Takes 10% less damage.",
-      "effects": {
-        "damage_taken": 10.0
-      }
-    },
-    "Ranger": {
-      "name": "Keen Eye",
-      "description": "+10% critical chance.",
-      "effects": {
-        "crit_chance": 10.0
-      }
-    },
-    "Rogue": {
-      "name": "Envenomed Blades",
-      "description": "Landed weapon hits poison the target.",
-      "effects": {
-        "poison_on_hit": 1
-      }
-    },
-    "Summoner": {
+    "summoner": {
       "name": "Warding Bond",
       "description": "While the Summoner stands, their side takes 5% less damage.",
       "effects": {
         "party_ward": 5.0
       }
     },
-    "Shaman": {
-      "name": "Spirit Tide",
-      "description": "Recovers 1% of max HP and 4% of max mana at the start of each turn.",
-      "effects": {
-        "turn_hp": 1.0,
-        "turn_mana": 4.0
-      }
-    },
-    "Sorcerer": {
-      "name": "Volatile Power",
-      "description": "Critical hits deal ×1.75 instead of ×1.5.",
-      "effects": {
-        "crit_damage": 0.25
-      }
-    },
-    "Witch": {
+    "witch": {
       "name": "Hex",
       "description": "Landed weapon hits expose the target: +10% damage taken through next round.",
       "effects": {
         "hex": 10.0
       }
     },
-    "Warlock": {
+    "warlock": {
       "name": "Soul Harvest",
       "description": "Felling an opponent heals 12% of max HP.",
       "effects": {
         "kill_heal": 12.0
       }
     },
-    "Wizard": {
-      "name": "Arcane Reservoir",
-      "description": "Recovers 6% of max mana at the start of each turn.",
+    "barbarian": {
+      "name": "Rage",
+      "description": "+25% weapon damage below half HP.",
       "effects": {
-        "turn_mana": 6.0
+        "rage_damage": 25.0
+      }
+    },
+    "druid": {
+      "name": "Wild Resilience",
+      "description": "Bleed, burn and poison deal half damage; recovers 1% HP each turn.",
+      "effects": {
+        "affliction_resist": 50.0,
+        "turn_hp": 1.0
+      }
+    },
+    "shaman": {
+      "name": "Spirit Tide",
+      "description": "Recovers 1% of max HP and 4% of max mana at the start of each turn.",
+      "effects": {
+        "turn_hp": 1.0,
+        "turn_mana": 4.0
       }
     }
   }

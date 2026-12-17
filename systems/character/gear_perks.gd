@@ -225,7 +225,7 @@ static func cap_value(effect: String, value: float) -> float:
 
 ## A class passive plus worn perks for one effect, capped.
 static func combat_bonus(worn: Array[ItemState], class_id: String, effect: String) -> float:
-	return cap_value(effect, ClassCatalog.passive_value(class_id, effect) + gear_value(worn, effect))
+	return cap_value(effect, ClassPathCatalog.passive_value(class_id, effect) + gear_value(worn, effect))
 
 
 static func _boost_highest(stats: Dictionary, order: PackedStringArray, multiplier: float) -> void:

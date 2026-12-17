@@ -2,24 +2,24 @@
 extends GdUnitTestSuite
 
 
-func test_every_class_has_a_passive() -> void:
-	assert_int(ClassCatalog.classes().size()).is_equal(20)
-	for class_id: String in ClassCatalog.classes():
-		var p: Dictionary = ClassCatalog.passive(class_id)
+func test_every_class_has_a_stand_in_passive() -> void:
+	for class_id: String in ClassPathCatalog.ids("classes"):
+		var p: Dictionary = ClassPathCatalog.passive(class_id)
 		assert_str(str(p.get("name", ""))).override_failure_message(class_id).is_not_empty()
 		assert_bool((p.get("effects", {}) as Dictionary).is_empty()).override_failure_message(class_id).is_false()
 
 
 func test_passive_values() -> void:
-	assert_float(ClassCatalog.passive_value("barbarian", "rage_damage")).is_equal(25.0)
-	assert_float(ClassCatalog.passive_value("Barbarian", "dodge")).is_equal(0.0)
-	assert_float(ClassCatalog.passive_value("", "rage_damage")).is_equal(0.0)
-	assert_float(ClassCatalog.rage_below()).is_equal(0.5)
+	assert_float(ClassPathCatalog.passive_value("barbarian", "rage_damage")).is_equal(25.0)
+	assert_float(ClassPathCatalog.passive_value("barbarian", "dodge")).is_equal(0.0)
+	assert_float(ClassPathCatalog.passive_value("", "rage_damage")).is_equal(0.0)
+	assert_float(ClassPathCatalog.rage_below()).is_equal(0.5)
 
 
 func test_class_stat_weights_include_leadership() -> void:
-	assert_float(float(ClassCatalog.stat_weights("Paladin")["Leadership"])).is_equal(1.4)
-	assert_float(float(ClassCatalog.stat_weights("Nobody")["Leadership"])).is_equal(1.0)
+	assert_float(float(ClassPathCatalog.stat_weights("paladin")["Leadership"])).is_equal(1.4)
+	assert_float(float(ClassPathCatalog.stat_weights("scout")["Leadership"])).is_equal(0.85)
+	assert_float(float(ClassPathCatalog.stat_weights("nobody")["Leadership"])).is_equal(1.0)
 
 
 func test_qualities() -> void:
