@@ -9,7 +9,7 @@
     "armor_type": "leather",
     "gear_quality": "Common",
     "skill": ["Heavy Swing", "Strength"],
-    "consumables": {"healing_potion": 2}
-  },
-  "TRUE_WORDS": ["Koth", "Dral", "Ash"]
+    "consumables": {"healing_potion": 2},
+    "true_words": ["Koth", "Dral", "Ash"]
+  }
 }

@@ -1,0 +1,10 @@
+{
+  "_about": "Ready-made phrases in the battle's Cast panel, by effect. {word} becomes the True Word. The wording matters: 'him' needs a target, 'me' is the caster, 'at my touch' reaches the next tile, 'while I stand' lasts as long as its upkeep is paid.",
+  "PHRASES": {
+    "damage": ["{word} strikes him", "{word} burns him at my touch"],
+    "destruction": ["{word} destroys him"],
+    "healing": ["{word} heals me", "{word} heals him"],
+    "protection": ["{word} shields me", "{word} shields him", "{word} wards me while I stand"],
+    "binding": ["{word} binds the enemy", "{word} binds the enemy while I stand"]
+  }
+}

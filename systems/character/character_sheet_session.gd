@@ -31,11 +31,7 @@ static func show_test_character(back: String = MENU_SCENE) -> void:
 static func make_test_character(errors: Array[String] = []) -> CharacterState:
 	var data: GameDataStore = GameDataStore.shared()
 	var rng: GameRng = GameRng.from_seed(data.int_value(TEST_TABLE, "SEED"))
-	var hero: CharacterState = TestFight.make_hero(data.dict_value(TEST_TABLE, "CHARACTER"), rng, errors)
-	if hero != null:
-		for word: String in data.string_list(TEST_TABLE, "TRUE_WORDS"):
-			hero.learn_true_word(word)
-	return hero
+	return TestFight.make_hero(data.dict_value(TEST_TABLE, "CHARACTER"), rng, errors)
 
 
 ## Forget everything (for tests).

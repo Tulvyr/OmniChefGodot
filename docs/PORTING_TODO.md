@@ -204,7 +204,9 @@ step 1 so the 12x12 test fight comes sooner. Built together with the class redes
 - [ ] The other effects: control, perception, movement, transformation, creation, manifestation,
       mind, time, fate, space and utility. Until then those spells are refused and cost nothing.
 - [ ] Cones, bursts, rings and walls as shapes on the hex grid.
-- [ ] A Cast button on the battle screen, and spells for the battle AI.
+- [x] A Cast button on the battle screen, with ready-made phrases, a preview and target picking. The
+      test heroes know True Words: Hero Koth, Wren Shul, Brother Aldo Dral, Ash and Koth.
+- [ ] Spells for the battle AI.
 - [ ] Skill books: learning words, the limits on lineages, casting formulas, and books in loot.
 - [ ] Unique effects (including invisibility).
 - [ ] Casting in army battles and outside battle.

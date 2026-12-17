@@ -16,7 +16,8 @@
       "shield": true,
       "armor_type": "plate",
       "skill": ["Heavy Swing", "Strength"],
-      "consumables": {"healing_potion": 2, "bandage": 1}
+      "consumables": {"healing_potion": 2, "bandage": 1},
+      "true_words": ["Koth"]
     },
     {
       "name": "Wren",
@@ -25,7 +26,8 @@
       "shield": false,
       "armor_type": "leather",
       "skill": ["Twin Shot", "Agility"],
-      "consumables": {"healing_potion": 1, "antidote": 1}
+      "consumables": {"healing_potion": 1, "antidote": 1},
+      "true_words": ["Shul"]
     },
     {
       "name": "Brother Aldo",
@@ -34,7 +36,8 @@
       "shield": false,
       "armor_type": "cloth",
       "skill": ["Second Breath", "Vitality"],
-      "consumables": {"healing_potion": 2, "mana_potion": 1}
+      "consumables": {"healing_potion": 2, "mana_potion": 1},
+      "true_words": ["Dral", "Ash", "Koth"]
     }
   ],
   "ENEMIES": [

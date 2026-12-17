@@ -102,7 +102,8 @@ static func all_connected(map: HexMap, cells: Array[Vector2i]) -> bool:
 
 
 ## A party member from one PARTY entry: rolled stats, class (if it names one), one combat skill (its stat gets the
-## free points from levelling to PARTY_LEVEL), weapon (and shield), a chest piece and some potions.
+## free points from levelling to PARTY_LEVEL), weapon (and shield), a chest piece, some potions and
+## True Words.
 ## The entry may set its own "level" and "gear_quality", and "stats" to add to the rolled ones
 ## (such as Leadership for a commander).
 static func make_hero(spec: Dictionary, rng: GameRng, errors: Array[String] = []) -> CharacterState:
@@ -155,6 +156,11 @@ static func make_hero(spec: Dictionary, rng: GameRng, errors: Array[String] = []
 	var stock: Dictionary = spec.get("consumables", {}) as Dictionary
 	for consumable_id: Variant in stock:
 		hero.add_consumable(str(consumable_id), int(stock[consumable_id]))
+	for word: Variant in spec.get("true_words", []):
+		var taught: ActionResult = hero.learn_true_word(str(word))
+		if not taught.ok:
+			errors.append(taught.message)
+			return null
 	hero.full_heal()
 	return hero
 

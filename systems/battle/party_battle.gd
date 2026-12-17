@@ -62,7 +62,7 @@ static func _num(key: String) -> float:
 
 
 ## Start a battle. [param party] and [param foes] are arrays of {"unit": CharacterState or
-## EnemyState, "cell": Vector2i}. Options: "ai_party" (the AI plays the party too, for tests),
+## EnemyState, "cell": Vector2i}. Options, for tests: "ai_party" (the AI plays the party too), "ai_foes" (default true); also
 ## "award_experience", "award_loot" (both default true). Returns null and fills [param errors]
 ## if the setup is wrong.
 static func create(map_: HexMap, party: Array, foes: Array, rng_: GameRng, options: Dictionary = {},
@@ -94,7 +94,7 @@ static func create(map_: HexMap, party: Array, foes: Array, rng_: GameRng, optio
 				base = str(fighter_unit.get("name"))
 			used[base] = int(used.get(base, 0)) + 1
 			var key: String = base if int(used[base]) == 1 else "%s#%d" % [base, int(used[base])]
-			var ai: bool = side == SIDE_FOES or bool(options.get("ai_party", false))
+			var ai: bool = bool(options.get("ai_foes", true)) if side == SIDE_FOES else bool(options.get("ai_party", false))
 			var fighter: BattleUnit = BattleUnit.create(key, fighter_unit, side, ai)
 			var placed: ActionResult = map_.place(key, side, spec.get("cell", HexGrid.NO_CELL) as Vector2i)
 			if not placed.ok:
@@ -608,6 +608,76 @@ func preview_cast(phrase: String, target_keys: Array[String] = []) -> SpellCast:
 			if not problem.is_empty():
 				spell_cast.problems.append(problem)
 	return spell_cast
+
+
+## Everyone the current fighter can aim a phrase at from here: opponents for a spell that harms,
+## otherwise itself and its allies.
+func spell_targets(phrase: String) -> Array[BattleUnit]:
+	var actor: BattleUnit = current()
+	var found: Array[BattleUnit] = []
+	var spell: Spell = SpellCasting.prepare(actor, phrase, [actor]).spell
+	if spell == null:
+		return found
+	var reach: int = _spell_reach(spell.delivery)
+	for each: BattleUnit in units:
+		if not each.is_active() or spell.hostile == (each.side == actor.side):
+			continue
+		if (each.side == actor.side or can_see(actor, each)) and reach_problem(actor, each, reach).is_empty():
+			found.append(each)
+	return found
+
+
+## What casting a phrase would do, for the screen: {lines, ready, needs_target, most_targets}.
+func describe_spell(phrase: String) -> Dictionary:
+	var actor: BattleUnit = current()
+	var view: Dictionary = {"lines": PackedStringArray(), "ready": false, "needs_target": false, "most_targets": 1}
+	var lines: PackedStringArray = PackedStringArray()
+	var spell: Spell = SpellCasting.prepare(actor, phrase, [actor]).spell
+	var aimed: Array[BattleUnit] = []
+	var in_reach: Array[BattleUnit] = []
+	if spell != null:
+		view["needs_target"] = spell.hostile or not SpellCasting.about_caster(spell)
+		view["most_targets"] = maxi(1, ceili(spell.target_load))
+		in_reach = spell_targets(phrase)
+		# Try it on someone in reach, or on any opponent just to read its numbers.
+		if bool(view["needs_target"]):
+			aimed.append(in_reach[0] if not in_reach.is_empty() else (opponents(actor)[0] if spell.hostile else actor))
+	var tried: SpellCast = SpellCasting.prepare(actor, phrase, aimed)
+	if spell != null:
+		var cost: String = "Costs %d mana" % tried.mana_cost
+		var upkeep: int = LastingSpell.create(tried).upkeep
+		if upkeep > 0 and tried.effects.any(func(effect: SpellEffect) -> bool: return effect.kind == "protection" or effect.kind == "binding"):
+			cost += ", then %d each turn to keep it up" % upkeep
+		lines.append(cost + ".")
+		for effect: SpellEffect in tried.effects:
+			lines.append(_effect_line(effect))
+			if effect.kind == "binding" or effect.resisted:
+				var resist: PackedStringArray = PackedStringArray()
+				for each: BattleUnit in in_reach:
+					if effect.power < SpellCasting.resistance(each, "binding" if effect.kind == "binding" else "other", spell.inside_body):
+						resist.append(each.display_name())
+				if not resist.is_empty():
+					lines.append("Too weak for: %s." % ", ".join(resist))
+		if bool(view["needs_target"]) and int(view["most_targets"]) > 1:
+			lines.append("Up to %d targets." % int(view["most_targets"]))
+		if bool(view["needs_target"]) and in_reach.is_empty() and tried.is_ready():
+			tried.problems.append("Nobody it can be cast on is in reach: move first.")
+	if not tried.problems.is_empty():
+		lines = tried.problems + lines
+	view["lines"] = lines
+	view["ready"] = tried.is_ready()
+	return view
+
+
+func _effect_line(effect: SpellEffect) -> String:
+	match effect.kind:
+		"healing":
+			return "Heals up to %d HP." % StatFormulas.round_half_even(effect.power)
+		"protection":
+			return "A barrier that absorbs %.0f damage." % effect.power
+		"binding":
+			return "A binding of strength %.0f: no moving, attacking or fleeing." % effect.power
+	return "About %.0f magic damage, before defences." % effect.power
 
 
 func _spell_reach(delivery: String) -> int:

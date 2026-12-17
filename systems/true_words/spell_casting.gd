@@ -36,7 +36,7 @@ static func prepare(caster: BattleUnit, phrase: String, targets: Array[BattleUni
 		cast.problems.append_array(PackedStringArray(errors))
 		return cast
 	cast.targets = targets.duplicate()
-	if cast.targets.is_empty() and _falls_on_caster(cast.spell):
+	if cast.targets.is_empty() and (not cast.spell.hostile or about_caster(cast.spell)):
 		cast.targets.append(caster)
 	var modifiers: Array[SpellModifier] = SpellModifier.for_caster(caster)
 	for modifier: SpellModifier in modifiers:
@@ -50,9 +50,10 @@ static func prepare(caster: BattleUnit, phrase: String, targets: Array[BattleUni
 	return cast
 
 
-## Without a target, a spell about you or one that harms nobody falls on the caster.
-static func _falls_on_caster(spell: Spell) -> bool:
-	return spell.targeting == "self" or not spell.hostile or TrueWords.cue("caster_is_target", spell.phrase)
+## The phrase is about the caster ("heals me"). Without a target, such a spell falls on the
+## caster, and so does one that harms nobody.
+static func about_caster(spell: Spell) -> bool:
+	return spell.targeting == "self" or TrueWords.cue("caster_is_target", spell.phrase)
 
 
 ## A spell costs more at higher levels and less with Thrifty gear.

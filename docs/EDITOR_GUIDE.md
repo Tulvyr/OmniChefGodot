@@ -100,12 +100,16 @@ seed (shown top left); a new one is picked every time you start.
     reaches 4 tiles if nothing dark (blocked) is in the way.
   - **Skill:** pick a combat skill from the list, then click a red-ringed enemy. Heavy Swing hits
     hard; Twin Shot fires twice; Second Breath heals Brother Aldo at once. Skills then cool down.
+  - **Cast:** speak a True Word spell. Pick a ready-made phrase or type your own, and the panel shows
+    its mana cost and what it does. A spell about yourself ("Dral heals me") goes off at once;
+    otherwise click a ringed target. If it covers several, click each one, or press **Enter** to cast
+    with fewer. Spells reach 4 tiles. A light blue ring is a barrier; crossed yellow bars mean bound.
   - **Item:** pick a potion, then click yourself or an ally on the next tile (green ring).
   - **Defend:** half damage until your next turn, and a better shield block.
   - **Flee:** only from a tile on the map's edge. If everyone left standing gets away, the battle
     ends as "escaped".
   - **End turn:** do nothing more.
-  - **Esc** cancels an Attack, Skill or Item choice.
+  - **Esc** cancels an Attack, Skill, Cast or Item choice.
 - **Clicking a token** without attacking shows its HP, mana, skills and potions on the right.
 - The **goblins** play themselves, with a short pause each. Melee goblins close in, the crossbow
   goblin keeps its distance, and they go for whoever is weakest that they can reach.
@@ -119,7 +123,8 @@ seed (shown top left); a new one is picked every time you start.
 
 | File | What's in it |
 |---|---|
-| `data/battle/test_fight.json` | the test fight: party level, gear quality, each hero's class, weapon, skill and potions, the goblin list (type, rank, crossbow), how many goblins, how much rough and blocked ground |
+| `data/battle/test_fight.json` | the test fight: party level, gear quality, each hero's class, weapon, skill, potions and True Words, the goblin list (type, rank, crossbow), how many goblins, how much rough and blocked ground |
+| `data/rpg/spell_phrases.json` | the ready-made phrases in the Cast panel |
 | `data/battle/battle_grid.json` | turn order weights (`INITIATIVE_WEIGHTS`), speed (`UNIT_SPEED`), flee from the edge only, spell and item reach, how far ranged goblins like to stay |
 | `data/rpg/battle.json` | combat numbers: crit, dodge, block and parry chances, defend, afflictions, skill moves, enemy techniques, flee chance |
 | `data/rpg/battle_ai.json` | when the AI drinks potions, heals, guards or uses its tricks |
