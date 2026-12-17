@@ -106,12 +106,26 @@ turn-based battles are unchanged.
 - **Trying builds:** press **Esc** for the brown testing panel. Its sliders and weapon list change your
   hero on the spot, healed, and stay for the next fight. It only appears when the game runs from the
   editor, like the level bar on the character sheet.
-- A goblin's weapon **glows orange** before it strikes. Roll, block, or step out of the way, then hit back
+- A goblin's weapon **glows hot pink** before it strikes. Roll, block, or step out of the way, then hit back
   while it recovers. At most two attack at once.
 - Every number is in `data/action/action_combat.json`: damage, stamina, roll timing, each attack's wind-up
   and recovery, and each goblin's speed and patience. HP, armour, weapons and critical hits come from the
   normal game. `DAMAGE_SCALE` is the quickest way to make it easier or harder.
 - The rules are in `systems/action/`, the arena and figures in `scenes/action/`.
+
+**The art style** (cel shaded, inked, low-poly) is in `scenes/action/look/`:
+
+| To change | Edit |
+|---|---|
+| Any colour | `data/art/palette.json` |
+| Bands of light, brush marks, rim light | `toon.gdshader` |
+| Thickness and number of ink lines | `width`, `outline_at`, `crease_at` in `ink.gdshader` |
+| Sky and clouds | `painted_sky.gdshader` |
+| Sun, haze, bloom | `art_look.gd` |
+| Pillars, trees, castle | `scenes/action/arena_scenery.gd` |
+
+In code, `ArtLook.paint(ArtLook.color("red"))` makes a material in this style for any mesh. The ink lines
+need Godot's Forward+ renderer, which the project uses.
 
 ### The party battle (step 3)
 

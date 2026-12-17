@@ -9,6 +9,8 @@ extends Node3D
 const MENU_SCENE: String = "res://scenes/battle/battle_menu.tscn"
 const RADIUS: float = 13.0
 const PILLARS: Array[Vector3] = [Vector3(-6.0, 0.0, -2.5), Vector3(6.5, 0.0, -1.0), Vector3(-4.0, 0.0, 6.0), Vector3(3.0, 0.0, -8.0)]
+const BLOCKS: Array[Vector3] = [Vector3(8.5, 0.0, 6.0), Vector3(-9.8, 0.0, 2.0)]
+const TREES: Array[Vector3] = [Vector3(-9.0, 0.0, -7.2), Vector3(10.2, 0.0, -5.5)]
 const STARTS: Array[Vector3] = [Vector3(-3.5, 0.0, -7.0), Vector3(3.0, 0.0, -5.0), Vector3(0.0, 0.0, -9.5)]
 const HERO_START: Vector3 = Vector3(0.0, 0.0, 7.5)
 const LOCK_RANGE: float = 18.0
@@ -38,7 +40,7 @@ var _since_end: float = 0.0
 
 
 func _ready() -> void:
-	_build_arena()
+	add_child(ArenaScenery.create(RADIUS, PILLARS, BLOCKS, TREES))
 	camera = ActionCamera.new()
 	add_child(camera)
 	camera.view.make_current()
@@ -90,7 +92,7 @@ func start(new_seed: int) -> void:
 			push_error("The combat test couldn't make a goblin: " + " ".join(errors))
 			return
 		var body: ActionBody = _add_body(BattleUnit.create(goblin.enemy_id, goblin, "foes"), str((spec as Dictionary)["style"]),
-			Color(0.55, 0.22, 0.2), STARTS[number % STARTS.size()])
+			ArtLook.color("purple"), STARTS[number % STARTS.size()])
 		body.rotation.y = PI
 		enemies.append(body)
 		_brains[body] = GoblinBrain.create(body.fighter, _rng)
@@ -116,7 +118,7 @@ func _add_hero(at: Vector3, turned: float) -> void:
 	if character == null:
 		push_error("The combat test couldn't make its hero: " + " ".join(errors))
 		return
-	hero = _add_body(BattleUnit.create("hero", character, "party"), "hero", Color(0.26, 0.42, 0.75), at)
+	hero = _add_body(BattleUnit.create("hero", character, "party"), "hero", ArtLook.color("red"), at)
 	hero.rotation.y = turned
 
 
@@ -145,80 +147,6 @@ func _everyone() -> Array[ActionBody]:
 	if hero != null:
 		result.push_front(hero)
 	return result
-
-
-func _build_arena() -> void:
-	var sun: DirectionalLight3D = DirectionalLight3D.new()
-	sun.rotation_degrees = Vector3(-48.0, -35.0, 0.0)
-	sun.light_color = Color(1.0, 0.93, 0.82)
-	sun.light_energy = 1.2
-	sun.shadow_enabled = true
-	sun.directional_shadow_max_distance = 45.0
-	add_child(sun)
-	var world: WorldEnvironment = WorldEnvironment.new()
-	var air: Environment = Environment.new()
-	air.background_mode = Environment.BG_COLOR
-	air.background_color = Color(0.32, 0.37, 0.45)
-	air.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	air.ambient_light_color = Color(0.7, 0.78, 0.95)
-	air.ambient_light_energy = 0.55
-	air.ssao_enabled = true
-	world.environment = air
-	add_child(world)
-	_add_mesh(_cylinder(RADIUS + 1.0, RADIUS + 1.0, 0.2), Color(0.42, 0.39, 0.34), Vector3(0.0, -0.1, 0.0))
-	# Rings on the floor, so you can judge distance and speed.
-	for ring: int in range(1, 5):
-		var line: TorusMesh = TorusMesh.new()
-		line.inner_radius = ring * 3.0 - 0.04
-		line.outer_radius = ring * 3.0 + 0.04
-		_add_mesh(line, Color(0.33, 0.3, 0.26), Vector3(0.0, -0.02, 0.0))
-	for i: int in 28:
-		var angle: float = TAU * i / 28.0
-		var height: float = 2.2 + 0.5 * (i % 3)
-		var size: Vector3 = Vector3(3.3, height, 1.0)
-		var at: Vector3 = Vector3(sin(angle), 0.0, cos(angle)) * (RADIUS + 0.6) + Vector3.UP * height / 2.0
-		var mesh: BoxMesh = BoxMesh.new()
-		mesh.size = size
-		_add_mesh(mesh, Color(0.36, 0.35, 0.37).darkened(0.05 * (i % 2)), at, angle)
-		var box: BoxShape3D = BoxShape3D.new()
-		box.size = size
-		_add_solid(box, at, angle)
-	for pillar: Vector3 in PILLARS:
-		_add_mesh(_cylinder(0.6, 0.72, 4.0), Color(0.52, 0.5, 0.48), pillar + Vector3.UP * 2.0)
-		var column: CylinderShape3D = CylinderShape3D.new()
-		column.radius = 0.7
-		column.height = 4.0
-		_add_solid(column, pillar + Vector3.UP * 2.0)
-
-
-func _cylinder(top: float, bottom: float, height: float) -> CylinderMesh:
-	var mesh: CylinderMesh = CylinderMesh.new()
-	mesh.top_radius = top
-	mesh.bottom_radius = bottom
-	mesh.height = height
-	return mesh
-
-
-func _add_mesh(mesh: Mesh, color: Color, at: Vector3, turned: float = 0.0) -> void:
-	var part: MeshInstance3D = MeshInstance3D.new()
-	part.mesh = mesh
-	var paint: StandardMaterial3D = StandardMaterial3D.new()
-	paint.albedo_color = color
-	paint.roughness = 0.95
-	part.material_override = paint
-	part.position = at
-	part.rotation.y = turned
-	add_child(part)
-
-
-func _add_solid(form: Shape3D, at: Vector3, turned: float = 0.0) -> void:
-	var body: StaticBody3D = StaticBody3D.new()
-	var shape: CollisionShape3D = CollisionShape3D.new()
-	shape.shape = form
-	body.add_child(shape)
-	body.position = at
-	body.rotation.y = turned
-	add_child(body)
 
 
 # ----- your controls -----
