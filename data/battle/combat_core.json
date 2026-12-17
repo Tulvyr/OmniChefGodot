@@ -1,0 +1,55 @@
+{
+  "_about": "Rules every party battle shares, added for the class redesign: reactions, Surge, the Exotic resources, and big enemy attacks that are announced a turn ahead. All numbers are first drafts.",
+  "REACTIONS_PER_ROUND": 1,
+  "OPPORTUNITY_DAMAGE_MULTIPLIER": 1.0,
+  "_surge": "One meter per fighter. Dealing or taking damage worth 1% of your own max HP gives the PER_PERCENT amounts. The cap is BASE_CAP until the Class Ultimate's level, then LEGENDARY_CAP.",
+  "SURGE": {
+    "BASE_CAP": 100,
+    "LEGENDARY_CAP": 200,
+    "PER_PERCENT_DEALT": 0.5,
+    "PER_PERCENT_TAKEN": 0.5,
+    "ALLY_FALLS": 20,
+    "FINISHER": 15
+  },
+  "_heavy": "A single hit that costs this much of max HP (percent) is a heavy hit.",
+  "HEAVY_HIT_PERCENT": 20,
+  "_knockback": "A push that is blocked hurts for this much of the target's max HP (percent) per tile it couldn't move.",
+  "KNOCKBACK_BLOCKED_PERCENT": 4,
+  "_resources": "The four Exotic resource archetypes. An Exotic gets its archetype's defaults, changed by its entry in BY_EXOTIC. Charges refill each 'round' or each 'battle'. Marks last this many of their holder's turns.",
+  "RESOURCE_DEFAULTS": {
+    "stacks": {"cap": 5},
+    "marks": {"turns": 2},
+    "states": {"states": []},
+    "charges": {"cap": 3, "refill": "round"}
+  },
+  "RESOURCE_BY_EXOTIC": {
+    "martial.flow": {"cap": 5},
+    "martial.counterforce": {"turns": 1},
+    "martial.presence": {"states": ["rally", "intimidate", "challenge", "command"]}
+  },
+  "_wind_ups": "Big enemy attacks. The turn it is used, the tiles within 'radius' of the aimed tile are marked; at the start of the enemy's next turn it hits every opponent still standing there. It can't be dodged, only left. Dazing, binding or felling the enemy stops it. 'by' lists who has it as [enemy type, rank]; type * is any.",
+  "WIND_UPS": {
+    "ground_slam": {
+      "name": "Ground Slam",
+      "by": [["Brute", "Elite"], ["Tank", "Elite"], ["*", "Boss"]],
+      "range": 1,
+      "radius": 1,
+      "multiplier": 1.8,
+      "damage_type": "",
+      "blockable": true,
+      "mana_percent": 0,
+      "cooldown": 4
+    },
+    "arcane_burst": {
+      "name": "Arcane Burst",
+      "by": [["Caster", "Elite"], ["Caster", "Boss"], ["Controller", "Elite"]],
+      "range": 4,
+      "radius": 1,
+      "multiplier": 1.6,
+      "damage_type": "magical",
+      "blockable": false,
+      "mana_percent": 15,
+      "cooldown": 4
+    }
+  }
+}

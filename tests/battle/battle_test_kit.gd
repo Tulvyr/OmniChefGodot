@@ -10,7 +10,7 @@ const SHIELD: Dictionary = {"name": "Test Shield", "slot": "offhand", "is_shield
 
 
 ## A hero with every primary at 3 and secondaries at 0 unless [param stats] says otherwise.
-## Options: level, class_id, exotic, true_words (words or ids), weapon (an item dict), offhand,
+## Options: level, class_id, subclass, exotic, true_words (words or ids), weapon (an item dict), offhand,
 ## consumables, skills (dicts), hp.
 static func hero(name: String, stats: Dictionary = {}, options: Dictionary = {}) -> CharacterState:
 	var base: Dictionary = {}
@@ -28,7 +28,7 @@ static func hero(name: String, stats: Dictionary = {}, options: Dictionary = {})
 		equipped["offhand"] = options["offhand"]
 	return CharacterState.from_dict({
 		"character_id": name.to_lower(), "name": name, "level": int(options.get("level", 1)),
-		"class_path": {"class": str(options.get("class_id", "")), "exotic": str(options.get("exotic", ""))},
+		"class_path": {"class": str(options.get("class_id", "")), "subclass": str(options.get("subclass", "")), "exotic": str(options.get("exotic", ""))},
 		"true_words": (options.get("true_words", []) as Array).map(TrueWords.find_id), "base_stats": base, "hp": int(options.get("hp", 99999)),
 		"mana": 99999, "equipped": equipped, "consumables": options.get("consumables", {}),
 		"skills": options.get("skills", []),

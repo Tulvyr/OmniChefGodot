@@ -49,6 +49,17 @@ var regen_carry: Dictionary = {"hp": 0.0, "mana": 0.0}
 ## A standing order ([UnitOrders]): {} for none (you or the AI decide), or {"kind": hold, guard,
 ## target or kite, ...}.
 var order: Dictionary = {}
+## Fills during the battle and pays for the Path Ultimate (100) and the Class Ultimate (200).
+var surge: float = 0.0
+## Reactions used this round.
+var reactions_used: int = 0
+## The Exotic's resource, or null.
+var resource: ExoticResource
+## Temporary effects: kind -> {"turns": int, "ends": "end" or "start" of this unit's turn,
+## "value": float, "source": key}. See [method add_condition].
+var conditions: Dictionary = {}
+## Ability id -> times used this battle (ultimates).
+var uses: Dictionary = {}
 
 
 static func _data() -> GameDataStore:
@@ -61,6 +72,8 @@ static func create(key_: String, unit_: Object, side_: String, ai: bool = false)
 	result.unit = unit_
 	result.side = side_
 	result.controlled_by_ai = ai
+	if unit_ is CharacterState:
+		result.resource = ExoticResource.create((unit_ as CharacterState).class_path.exotic_id())
 	return result
 
 
@@ -143,6 +156,44 @@ func is_bound() -> bool:
 	return binding > 0.0
 
 
+# ----- temporary effects -----
+
+
+## Put a temporary effect on this unit for [param turns] of its own turns. It runs out at the end
+## of the last one, or with [param ends] "start" as that turn begins (so 1 means "until its next
+## turn"). A repeat keeps the longer time and the higher value. Kinds the battle knows:
+## root (can't move), slow and swift (speed -/+ value), braced (takes value% less damage),
+## feinted (its next hit taken can't be dodged, blocked or parried), silenced (no spells),
+## undying (can't fall below 1 HP), sure_footed (moving draws no opportunity attacks).
+func add_condition(kind: String, turns: int, value: float = 0.0, ends: String = "end", source: String = "") -> void:
+	var old: Dictionary = conditions.get(kind, {}) as Dictionary
+	conditions[kind] = {"turns": maxi(turns, int(old.get("turns", 0))), "ends": ends,
+		"value": maxf(value, float(old.get("value", 0.0))), "source": source}
+
+
+func has_condition(kind: String) -> bool:
+	return conditions.has(kind)
+
+
+func condition_value(kind: String) -> float:
+	return float((conditions.get(kind, {}) as Dictionary).get("value", 0.0))
+
+
+func remove_condition(kind: String) -> void:
+	conditions.erase(kind)
+
+
+## Count down the effects that run out at this [param moment] ("start" or "end") of its turn.
+func tick_conditions(moment: String) -> void:
+	for kind: Variant in conditions.keys():
+		var entry: Dictionary = conditions[kind] as Dictionary
+		if str(entry["ends"]) != moment:
+			continue
+		entry["turns"] = int(entry["turns"]) - 1
+		if int(entry["turns"]) <= 0:
+			conditions.erase(kind)
+
+
 ## Restore up to [param amount] HP (capped at max); returns what was restored.
 func heal(amount: int) -> int:
 	var before: int = hp()
@@ -160,10 +211,12 @@ func spend_mana(amount: int) -> void:
 	unit.set("mana", maxi(0, mana() - amount))
 
 
-## Lose HP straight away, with no mitigation (afflictions, thorns). Returns HP lost.
+## Lose HP straight away, with no mitigation (afflictions, thorns). Returns HP lost. An undying
+## unit stops at 1 HP.
 func lose_hp(amount: int) -> int:
 	var before: int = hp()
-	unit.set("hp", maxi(0, before - maxi(0, amount)))
+	var lowest: int = 1 if has_condition("undying") and before > 0 else 0
+	unit.set("hp", maxi(lowest, before - maxi(0, amount)))
 	return before - hp()
 
 
@@ -334,6 +387,8 @@ func to_dict() -> Dictionary:
 		"exposed_percent": exposed_percent, "exposed_until": exposed_until, "enraged": enraged,
 		"stunned": stunned, "barrier": barrier, "binding": binding, "invisible": invisible,
 		"last_stand_used": last_stand_used, "regen_carry": regen_carry.duplicate(),
+		"surge": surge, "reactions_used": reactions_used, "conditions": conditions.duplicate(true), "uses": uses.duplicate(),
+		"resource": resource.to_dict() if resource != null else {},
 	}
 
 
@@ -360,4 +415,12 @@ static func from_dict(data: Dictionary, unit_: Object) -> BattleUnit:
 	result.last_stand_used = bool(data.get("last_stand_used", false))
 	var carry: Dictionary = data.get("regen_carry", {}) as Dictionary
 	result.regen_carry = {"hp": float(carry.get("hp", 0.0)), "mana": float(carry.get("mana", 0.0))}
+	result.surge = float(data.get("surge", 0.0))
+	result.reactions_used = int(data.get("reactions_used", 0))
+	result.conditions = (data.get("conditions", {}) as Dictionary).duplicate(true)
+	result.uses = (data.get("uses", {}) as Dictionary).duplicate()
+	if data.has("resource") and result.resource != null:
+		var saved: ExoticResource = ExoticResource.from_dict(data["resource"] as Dictionary)
+		if saved != null and saved.exotic_id == result.resource.exotic_id:
+			result.resource = saved
 	return result

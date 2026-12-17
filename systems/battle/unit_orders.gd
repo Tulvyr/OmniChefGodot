@@ -138,6 +138,7 @@ static func take_turn(battle: RefCounted) -> ActionResult:
 
 
 static func _guard(battle: RefCounted, actor: RefCounted, order: Dictionary) -> ActionResult:
+	var fell: ActionResult = null
 	var anchor: Vector2i = order["anchor"] as Vector2i
 	var radius: int = int(order.get("radius", 3))
 	var near: Array = []
@@ -161,15 +162,20 @@ static func _guard(battle: RefCounted, actor: RefCounted, order: Dictionary) -> 
 				best_cell = cell as Vector2i
 				best_target = _weakest(hits)
 		if best_target != null:
-			_move(battle, best_cell)
+			fell = _move(battle, best_cell)
+			if fell != null:
+				return fell
 			return _attack(battle, best_target)
 	if _cell(battle, actor) != anchor:
-		_move(battle, _closest_option(battle, actor, anchor))
+		fell = _move(battle, _closest_option(battle, actor, anchor))
+		if fell != null:
+			return fell
 	var in_reach: Array = _targets_from(battle, actor, _cell(battle, actor))
 	return _attack(battle, _weakest(in_reach)) if not in_reach.is_empty() else _defend(battle)
 
 
 static func _hunt(battle: RefCounted, actor: RefCounted, target: RefCounted) -> ActionResult:
+	var fell: ActionResult = null
 	var options: Dictionary = _options(battle, actor)
 	var best_cell: Vector2i = HexGrid.NO_CELL
 	var best_score: float = -INF
@@ -184,13 +190,18 @@ static func _hunt(battle: RefCounted, actor: RefCounted, target: RefCounted) -> 
 			best_score = score
 			best_cell = cell as Vector2i
 	if best_cell != HexGrid.NO_CELL:
-		_move(battle, best_cell)
+		fell = _move(battle, best_cell)
+		if fell != null:
+			return fell
 		return _attack(battle, target)
-	_move(battle, _closest_option(battle, actor, _cell(battle, target)))
+	fell = _move(battle, _closest_option(battle, actor, _cell(battle, target)))
+	if fell != null:
+		return fell
 	return _defend(battle) if _adjacent_foes(battle, actor, _cell(battle, actor)) > 0 else _wait(battle)
 
 
 static func _kite(battle: RefCounted, actor: RefCounted) -> ActionResult:
+	var fell: ActionResult = null
 	var foes: Array = _foes(battle, actor)
 	if foes.is_empty():
 		return _wait(battle)
@@ -206,7 +217,9 @@ static func _kite(battle: RefCounted, actor: RefCounted) -> ActionResult:
 			best_score = score
 			best_cell = spot
 	if best_cell != HexGrid.NO_CELL:
-		_move(battle, best_cell)
+		fell = _move(battle, best_cell)
+		if fell != null:
+			return fell
 		var hits: Array = _targets_from(battle, actor, _cell(battle, actor))
 		var nearest: RefCounted = hits[0] as RefCounted
 		for foe: Variant in hits:
@@ -225,7 +238,9 @@ static func _kite(battle: RefCounted, actor: RefCounted) -> ActionResult:
 		elif gap > _reach(actor) and new_gap >= 2 and new_gap < gap:
 			gap = new_gap
 			target_cell = cell as Vector2i
-	_move(battle, target_cell)
+	fell = _move(battle, target_cell)
+	if fell != null:
+		return fell
 	return _wait(battle)
 
 
@@ -338,10 +353,15 @@ static func _weakest(pool: Array) -> RefCounted:
 	return best
 
 
-static func _move(battle: RefCounted, cell: Vector2i) -> void:
+## Walk there. Returns the move's result if an opportunity attack felled the unit, so its turn is
+## over; else null.
+static func _move(battle: RefCounted, cell: Vector2i) -> ActionResult:
 	var actor: RefCounted = battle.call("current") as RefCounted
 	if cell != HexGrid.NO_CELL and cell != _cell(battle, actor):
-		battle.call("move", cell)
+		var moved: ActionResult = battle.call("move", cell) as ActionResult
+		if bool(moved.details.get("turn_over", false)):
+			return moved
+	return null
 
 
 static func _attack(battle: RefCounted, target: RefCounted) -> ActionResult:

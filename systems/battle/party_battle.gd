@@ -15,10 +15,16 @@ extends RefCounted
 ## True Word spells go through [SpellCasting]; the battle checks reach, applies what they do and
 ## keeps track of the ones that last.
 ##
+## Shared rules from the class redesign (numbers in data/battle/combat_core.json): each fighter has
+## one reaction a round, spent on an opportunity attack when an enemy walks away from the tile next
+## to it; big enemy attacks are announced a turn ahead ([Telegraph]); and Surge builds up in every
+## fighter for the ultimates.
+##
 ## The battle is the same every time for the same [GameRng] seed and choices.
 
 const BATTLE: String = "rpg/battle"
 const GRID: String = "battle/battle_grid"
+const CORE: String = "battle/combat_core"
 const SIDE_PARTY: String = "party"
 const SIDE_FOES: String = "foes"
 const OUTCOME_ONGOING: String = "ongoing"
@@ -42,6 +48,8 @@ var turn: HexTurn
 var outcome: String = OUTCOME_ONGOING
 ## True Word barriers and bindings still in place.
 var lasting_spells: Array[LastingSpell] = []
+## Announced enemy attacks that haven't landed yet.
+var telegraphs: Array[Telegraph] = []
 ## Every log entry: {round, actor, action, target, amount, critical, text, details}.
 var events: Array[Dictionary] = []
 var award_experience: bool = true
@@ -251,12 +259,21 @@ func _actor_problem() -> String:
 	return "The battle is over (%s)." % outcome if is_over() else ""
 
 
-## Move the current fighter to [param cell] (before its action).
+## Move the current fighter to [param cell] (before its action). Walking away from an enemy next
+## to it draws an opportunity attack first. If that fells the mover, its turn is over and the
+## details say "turn_over".
 func move(cell: Vector2i) -> ActionResult:
 	var problem: String = _actor_problem()
 	if not problem.is_empty():
 		return ActionResult.failure(problem)
 	var actor: BattleUnit = current()
+	problem = turn.move_problem(map, cell)
+	if not problem.is_empty():
+		return ActionResult.failure(problem)
+	var struck: String = _opportunity_attacks(actor)
+	if not actor.is_alive():
+		_end_turn()
+		return ActionResult.success(struck, {"turn_over": true})
 	var from: String = map.grid.label_of(cell_of(actor))
 	var result: ActionResult = turn.move_to(map, cell)
 	if not result.ok:
@@ -589,6 +606,168 @@ func use_technique(technique: String, target_key: String = "") -> ActionResult:
 	return _finish(_record(technique, actor, chosen, amount, critical, text))
 
 
+# ----- reactions -----
+
+
+## Whether a fighter still has its reaction this round and is able to use it.
+func can_react(of: BattleUnit) -> bool:
+	return of.is_active() and not of.stunned and not of.is_bound() \
+		and of.reactions_used < _data().int_value(CORE, "REACTIONS_PER_ROUND")
+
+
+## The opponents who would strike [param mover] if it walked away from [param cell]: next to it,
+## fighting in melee, able to see it, with a reaction left.
+func opportunity_threats(mover: BattleUnit, cell: Vector2i) -> Array[BattleUnit]:
+	var result: Array[BattleUnit] = []
+	if mover.has_condition("sure_footed"):
+		return result
+	for other: BattleUnit in opponents(mover):
+		if other.attack_kind() == HexReach.MELEE and HexGrid.distance(cell_of(other), cell) == 1 and can_see(other, mover) and can_react(other):
+			result.append(other)
+	return result
+
+
+## Enemies next to a fighter about to walk away each spend their reaction on a strike. Entering
+## a tile next to an enemy ends a move, so only the tile it starts from matters.
+func _opportunity_attacks(mover: BattleUnit) -> String:
+	var texts: PackedStringArray = PackedStringArray()
+	for threat: BattleUnit in opportunity_threats(mover, cell_of(mover)):
+		if not mover.is_active():
+			break
+		threat.reactions_used += 1
+		var strike: Dictionary = _strike(threat, mover, {"multiplier": float(_data().float_value(CORE, "OPPORTUNITY_DAMAGE_MULTIPLIER")), "reaction": true})
+		var text: String = "Opportunity attack: " + str(strike["text"])
+		_record("opportunity", threat, mover, int(strike["dealt"]), bool(strike["critical"]), text, strike["details"] as Dictionary)
+		texts.append(text)
+	return "; ".join(texts)
+
+
+# ----- announced attacks -----
+
+
+## Known, off cooldown, affordable, and nothing already being prepared.
+func wind_up_ready(of: BattleUnit, ability: String) -> bool:
+	return Telegraph.known_by(of).has(ability) and int(of.cooldowns.get(ability, 0)) <= round_number \
+		and of.mana() >= Telegraph.mana_cost(of, ability) and telegraph_of(of) == null \
+		and not (of.has_condition("silenced") and Telegraph.mana_cost(of, ability) > 0)
+
+
+func telegraph_of(of: BattleUnit) -> Telegraph:
+	for each: Telegraph in telegraphs:
+		if each.actor == of:
+			return each
+	return null
+
+
+## The announced attacks that would hit [param of] on [param cell].
+func telegraphs_on(of: BattleUnit, cell: Vector2i) -> Array[Telegraph]:
+	var result: Array[Telegraph] = []
+	for each: Telegraph in telegraphs:
+		if each.actor.side != of.side and each.cells.has(cell):
+			result.append(each)
+	return result
+
+
+## Prepare a big attack aimed at [param cell]: it lands at the start of this fighter's next turn.
+## Costs the action (and mana, for some).
+func wind_up(ability: String, cell: Vector2i) -> ActionResult:
+	var problem: String = _actor_problem()
+	var actor: BattleUnit = current()
+	if problem.is_empty():
+		var reach: int = int(Telegraph.rules(ability).get("range", 0))
+		if not Telegraph.known_by(actor).has(ability):
+			problem = "%s doesn't know %s." % [actor.display_name(), Telegraph.name_of(ability)]
+		elif not wind_up_ready(actor, ability):
+			problem = "%s isn't ready." % Telegraph.name_of(ability)
+		elif actor.is_bound():
+			problem = "%s is bound; struggle to break free." % actor.display_name()
+		elif not map.grid.in_bounds(cell) or HexGrid.distance(cell_of(actor), cell) > reach:
+			problem = "That tile is out of reach (%d)." % reach
+		elif reach > 1 and not HexReach.has_line_of_sight(map, cell_of(actor), cell):
+			problem = "Something blocks the way."
+	if not problem.is_empty():
+		return ActionResult.failure(problem)
+	actor.spend_mana(Telegraph.mana_cost(actor, ability))
+	actor.cooldowns[ability] = round_number + int(Telegraph.rules(ability).get("cooldown", 0))
+	telegraphs.append(Telegraph.create(actor, ability, map.grid, cell))
+	return _finish(_record("wind_up", actor, null, 0, false, "%s prepares %s: it hits the marked tiles on their next turn" % [
+		actor.display_name(), Telegraph.name_of(ability)]))
+
+
+## Forget announced attacks whose user can no longer finish them.
+func _drop_broken_telegraphs() -> void:
+	for each: Telegraph in telegraphs.duplicate():
+		if each.actor.is_active() and not each.actor.stunned and not each.actor.is_bound():
+			continue
+		telegraphs.erase(each)
+		if each.actor.is_active():
+			_record("interrupted", each.actor, null, 0, false, "%s's %s is interrupted" % [each.actor.display_name(), Telegraph.name_of(each.ability)])
+
+
+## An announced attack lands on every opponent still on its tiles.
+func _land_telegraph(of: BattleUnit) -> void:
+	var landing: Telegraph = telegraph_of(of)
+	if landing == null:
+		return
+	telegraphs.erase(landing)
+	var rules: Dictionary = Telegraph.rules(landing.ability)
+	var texts: PackedStringArray = PackedStringArray()
+	var total: int = 0
+	for victim: BattleUnit in opponents(of):
+		if not landing.cells.has(cell_of(victim)):
+			continue
+		var strike: Dictionary = _strike(of, victim, {"multiplier": float(rules["multiplier"]), "is_skill": true, "dodgeable": false,
+			"blockable": bool(rules["blockable"]), "damage_type": str(rules["damage_type"]), "area": true, "verb": "catches them with " + Telegraph.name_of(landing.ability)})
+		total += int(strike["dealt"])
+		texts.append(str(strike["text"]))
+	var text: String = "; ".join(texts) if not texts.is_empty() else "%s's %s hits nobody" % [of.display_name(), Telegraph.name_of(landing.ability)]
+	_record("telegraph_lands", of, null, total, false, text, {"ability": landing.ability})
+
+
+# ----- Surge and forced movement -----
+
+
+## Fill a fighter's Surge, up to its cap.
+func gain_surge(of: BattleUnit, amount: float) -> void:
+	of.surge = clampf(of.surge + amount, 0.0, BattleRules.surge_cap(of))
+
+
+static func _surge_rule(key: String) -> float:
+	return float(_data().dict_value(CORE, "SURGE")[key])
+
+
+## Push a fighter up to [param tiles] straight away from [param from]. Whatever blocks it (the
+## map's edge, blocking ground or another fighter) hurts. Returns what happened, for the log.
+func _push(target: BattleUnit, from: Vector2i, tiles: int, pusher: BattleUnit) -> String:
+	var path: Array[Vector2i] = []
+	var here: Vector2i = cell_of(target)
+	# Asking for far more tiles than needed keeps the line going past the target.
+	for cell: Vector2i in HexShapes.line(map.grid, from, here, HexGrid.distance(from, here) + tiles):
+		if HexGrid.distance(from, cell) > HexGrid.distance(from, here):
+			path.append(cell)
+	var moved: int = 0
+	while moved < mini(tiles, path.size()) and map.is_passable(path[moved]) and not map.is_occupied(path[moved]):
+		map.relocate(target.key, path[moved])
+		moved += 1
+	var text: String = "; %s is pushed back %d" % [target.display_name(), moved] if moved > 0 else ""
+	if moved < tiles:
+		var hurt: int = target.lose_hp(ceili(target.max_hp() * _data().float_value(CORE, "KNOCKBACK_BLOCKED_PERCENT") / 100.0 * (tiles - moved)))
+		_surge_from_damage(target, pusher, hurt)
+		text += "; %s slams into something for %d" % [target.display_name(), hurt]
+		if not target.is_alive():
+			text += "; %s falls" % target.display_name()
+	return text
+
+
+## Both sides of a hit gain Surge, by how much it is of their own max HP.
+func _surge_from_damage(target: BattleUnit, attacker: BattleUnit, lost: int) -> void:
+	if lost <= 0:
+		return
+	gain_surge(target, 100.0 * lost / maxi(1, target.max_hp()) * _surge_rule("PER_PERCENT_TAKEN"))
+	if attacker != null and attacker.side != target.side:
+		gain_surge(attacker, 100.0 * lost / maxi(1, attacker.max_hp()) * _surge_rule("PER_PERCENT_DEALT"))
+
+
 ## Work out a True Word spell without casting it: its cost, effects and problems (reach too).
 func preview_cast(phrase: String, target_keys: Array[String] = []) -> SpellCast:
 	var actor: BattleUnit = current()
@@ -814,10 +993,11 @@ func _strike_target_problem(actor: BattleUnit, defender: BattleUnit, target_key:
 ## One weapon strike: dodge, damage and crit roll, passives, defending, a guard taking the hit,
 ## shield block or parry, barrier and mitigation, afflictions, on-hit passives and thorns.
 ## Options: multiplier, is_skill, damage_stat, damage_type, dodgeable, blockable, crit_bonus,
-## verb. Returns {dealt, critical, text, details}.
+## verb, area (part of an area attack: nobody can step in for the target).
+## Returns {dealt, critical, text, details}.
 func _strike(actor: BattleUnit, defender: BattleUnit, options: Dictionary = {}) -> Dictionary:
 	var verb: String = str(options.get("verb", ""))
-	var guardian: BattleUnit = _guardian_of(defender)
+	var guardian: BattleUnit = _guardian_of(defender) if not bool(options.get("area", false)) else null
 	if bool(options.get("dodgeable", true)):
 		var dodge: float = BattleRules.dodge_chance(defender, actor)
 		if guardian == null and rng.next_float() * 100.0 < dodge:
@@ -933,7 +1113,7 @@ func _passive_damage_multiplier(actor: BattleUnit, defender: BattleUnit) -> floa
 
 ## Apply a hit: an exposed target takes more, Aegis and Warding Bond take less, a barrier soaks
 ## it up first, then armour and the rest. Returns [HP lost, absorbed by a barrier].
-func _apply_damage(target: BattleUnit, amount: float, dtype: String, _attacker: BattleUnit) -> Array:
+func _apply_damage(target: BattleUnit, amount: float, dtype: String, attacker: BattleUnit) -> Array:
 	var total: float = amount
 	if target.exposed_percent > 0.0 and target.exposed_until >= round_number:
 		total *= 1.0 + target.exposed_percent / 100.0
@@ -941,7 +1121,7 @@ func _apply_damage(target: BattleUnit, amount: float, dtype: String, _attacker: 
 	var best_ward: float = 0.0
 	for ally: BattleUnit in allies(target):
 		best_ward = maxf(best_ward, ally.passive_value("party_ward"))
-	ward += best_ward
+	ward += best_ward + target.condition_value("braced")
 	total *= maxf(0.0, 1.0 - minf(BattleRules._perk_cap("damage_taken"), ward) / 100.0)
 	var absorbed: float = 0.0
 	if target.barrier > 0.0:
@@ -949,6 +1129,7 @@ func _apply_damage(target: BattleUnit, amount: float, dtype: String, _attacker: 
 		target.barrier -= absorbed
 		total -= absorbed
 	var lost: int = target.receive_damage(total, dtype) if total > 0.0 else 0
+	_surge_from_damage(target, attacker, lost)
 	return [lost, StatFormulas.round_half_even(absorbed)]
 
 
@@ -1066,12 +1247,16 @@ func _clear_fallen() -> void:
 		if not lasting.caster.is_active():
 			lasting.end()
 	_drop_empty_spells()
+	_drop_broken_telegraphs()
 	for each: BattleUnit in units:
 		if not each.is_alive() and map.has_occupant(each.key):
 			map.remove(each.key)
+			for ally: BattleUnit in allies(each):
+				gain_surge(ally, _surge_rule("ALLY_FALLS"))
 
 
 func _end_turn() -> void:
+	order[turn_index].tick_conditions("end")
 	_clear_fallen()
 	if turn != null:
 		turn.end_turn()
@@ -1103,11 +1288,20 @@ func _begin_turn() -> void:
 		var actor: BattleUnit = order[turn_index]
 		actor.defending = false
 		actor.guarding = ""
+		actor.tick_conditions("start")
+		if actor.resource != null:
+			actor.resource.on_turn_start()
 		if actor.turns_started > 0:
 			_tick_true_words(actor)
 		actor.turns_started += 1
 		_tick_afflictions(actor)
 		_clear_fallen()
+		if actor.is_active():
+			_land_telegraph(actor)
+			_clear_fallen()
+			_check_outcome()
+			if is_over():
+				return
 		if not actor.is_active():
 			_check_outcome()
 			if is_over():
@@ -1117,6 +1311,7 @@ func _begin_turn() -> void:
 		_passive_turn_restore(actor)
 		if actor.stunned:
 			actor.stunned = false
+			actor.tick_conditions("end")
 			_record("stunned", actor, null, 0, false, "%s is dazed and loses the turn" % actor.display_name())
 			_advance_index()
 			continue
@@ -1197,6 +1392,10 @@ func _end_round() -> void:
 		var mana_gain: int = _regen(each, "mana", each.character().mp5() * ticks, each.max_mana())
 		if hp_gain > 0 or mana_gain > 0:
 			_record("regenerate", each, null, hp_gain, false, "%s regenerates %d HP, %d mana" % [each.display_name(), hp_gain, mana_gain])
+	for each: BattleUnit in units:
+		each.reactions_used = 0
+		if each.resource != null:
+			each.resource.on_round_end()
 	_record("round", null, null, 0, false, "Round %d ends" % round_number)
 	round_number += 1
 	_check_outcome()

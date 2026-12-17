@@ -12,6 +12,8 @@ extends Node2D
 ##   a neighbouring ally for items). Defend, Flee (edge tiles only) and End turn act at once.
 ## - Cast opens the spell panel ([SpellPanel]); then click whom the spell is for. A spell for
 ##   several targets goes off once it has them all, or on Enter.
+## - Orange tiles are about to be hit by a big enemy attack: be gone before that enemy's next turn.
+##   Walking away from an enemy next to you lets it strike (once a round); the hint says who would.
 ## - Esc cancels an Attack, Skill, Cast or Item choice. Restart on the end screen starts a new fight.
 ## - Click one of your heroes to select it; Orders gives it a standing order (Hold, Guard area,
 ##   Target, Kite) so it plays its own turns until you set it back to Manual. Auto battle (or the
@@ -325,6 +327,14 @@ func _refresh() -> void:
 		(_buttons["cast"] as Button).disabled = not actor.is_character() or actor.character().true_words.is_empty()
 		if mode.is_empty():
 			_hint_label.text = "Click a blue tile to move (%d movement left), or a red-ringed enemy to attack." % battle.turn.movement_left
+			if not battle.telegraphs_on(actor, battle.cell_of(actor)).is_empty():
+				_hint_label.text = "An attack is about to land on this orange tile! " + _hint_label.text
+			elif battle.turn.movement_left > 0:
+				var threats: PackedStringArray = PackedStringArray()
+				for threat: BattleUnit in battle.opportunity_threats(actor, battle.cell_of(actor)):
+					threats.append(threat.display_name())
+				if not threats.is_empty():
+					_hint_label.text += " Walking away lets %s strike you." % ", ".join(threats)
 	elif mode != "order_target":
 		_hint_label.text = "The goblins are thinking..." if actor.side != PartyBattle.SIDE_PARTY else "%s acts on its own (%s)." % [
 			actor.display_name(), "auto battle" if actor.controlled_by_ai else UnitOrders.describe(actor, battle)]
@@ -568,6 +578,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		var moved: ActionResult = battle.move(cell)
 		if not moved.ok:
 			_hint_label.text = moved.message
+		elif bool(moved.details.get("turn_over", false)):
+			_after_action(moved)
+			return
 		_refresh()
 	else:
 		_hint_label.text = "%s: %s ground; you can't move there now." % [battle.map.grid.label_of(cell), battle.map.terrain_at(cell)]
@@ -598,6 +611,10 @@ func _draw() -> void:
 	var mine: bool = _player_turn()
 	var actor: BattleUnit = battle.current()
 	var reach: Dictionary = battle.reachable_cells() if mine else {}
+	var marked: Dictionary = {}  # tiles an announced attack will hit
+	for telegraph: Telegraph in battle.telegraphs:
+		for cell: Vector2i in telegraph.cells:
+			marked[cell] = true
 	var targets: Array[BattleUnit] = []
 	if mode == "order_target":
 		for unit: BattleUnit in battle.units:
@@ -613,6 +630,8 @@ func _draw() -> void:
 		var fill: Color = TERRAIN_COLORS.get(battle.map.terrain_at(cell), Color.GRAY) as Color
 		if reach.has(cell):
 			fill = fill.lerp(Color(0.35, 0.55, 1.0), 0.5)
+		if marked.has(cell):
+			fill = fill.lerp(Color(1.0, 0.45, 0.1), 0.6)
 		draw_colored_polygon(corners, fill)
 		var outline: PackedVector2Array = corners.duplicate()
 		outline.append(corners[0])

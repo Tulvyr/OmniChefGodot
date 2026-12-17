@@ -62,7 +62,9 @@ static func take_turn(battle: PartyBattle) -> ActionResult:
 	var plan: Dictionary = _plan(battle, actor, visible)
 	if str(plan["kind"]) == "defend":
 		return battle.defend()
-	_position(battle, actor, plan)
+	var fell: ActionResult = _position(battle, actor, plan)
+	if fell != null:
+		return fell
 	var result: ActionResult = _carry_out(battle, plan)
 	if result.ok:
 		return result
@@ -286,12 +288,13 @@ static func _keeps_distance(actor: BattleUnit, plan: Dictionary) -> bool:
 	return str(plan["need"]) == NEED_SPELL or (str(plan["need"]) == NEED_WEAPON and actor.attack_kind() == HexReach.RANGED)
 
 
-## Move to the best tile for [param plan] (or toward its target if it can't be reached).
-static func _position(battle: PartyBattle, actor: BattleUnit, plan: Dictionary) -> void:
+## Move to the best tile for [param plan] (or toward its target if it can't be reached). Returns
+## the move's result if an opportunity attack felled the mover, so its turn is over; else null.
+static func _position(battle: PartyBattle, actor: BattleUnit, plan: Dictionary) -> ActionResult:
 	var target: BattleUnit = plan["target"] as BattleUnit
 	var need: String = str(plan["need"])
 	if target == null or need == NEED_NONE:
-		return
+		return null
 	var here: Vector2i = battle.cell_of(actor)
 	var costs: Dictionary = battle.reachable_cells()
 	var cells: Array[Vector2i] = _candidate_cells(battle)
@@ -311,7 +314,10 @@ static func _position(battle: PartyBattle, actor: BattleUnit, plan: Dictionary) 
 			best = cell
 			best_score = score
 	if best != here and best != HexGrid.NO_CELL:
-		battle.move(best)
+		var moved: ActionResult = battle.move(best)
+		if bool(moved.details.get("turn_over", false)):
+			return moved
+	return null
 
 
 static func _carry_out(battle: PartyBattle, plan: Dictionary) -> ActionResult:

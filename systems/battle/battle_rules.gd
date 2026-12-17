@@ -45,11 +45,18 @@ static func acts_before(a: BattleUnit, b: BattleUnit) -> bool:
 
 
 ## Movement points per turn (UNIT_SPEED; troops keep the hex grid default in step 4). A bound
-## unit can't move.
+## or rooted unit can't move; slow and swift change it.
 static func speed(fighter: BattleUnit) -> int:
-	if fighter.is_bound():
+	if fighter.is_bound() or fighter.has_condition("root"):
 		return 0
-	return _data().int_value(GRID, "UNIT_SPEED")
+	return maxi(1, _data().int_value(GRID, "UNIT_SPEED") + int(fighter.condition_value("swift")) - int(fighter.condition_value("slow")))
+
+
+## The most Surge a fighter can hold: 100, or 200 once its Class Ultimate's level is reached.
+static func surge_cap(fighter: BattleUnit) -> float:
+	var rules: Dictionary = _data().dict_value("battle/combat_core", "SURGE")
+	var legendary: bool = fighter.level() >= ClassPathCatalog.tier_level("class_ultimate")
+	return float(rules["LEGENDARY_CAP" if legendary else "BASE_CAP"])
 
 
 ## Percent chance that [param defender] dodges a weapon attack from [param attacker]: 5% at equal

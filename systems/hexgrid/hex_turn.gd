@@ -38,16 +38,21 @@ func reachable(map: HexMap) -> Dictionary:
 	return HexMovement.reachable(map, unit_id, movement_left, not has_moved)
 
 
+## Why the unit can't walk to [param target] now, or "".
+func move_problem(map: HexMap, target: Vector2i) -> String:
+	if ended:
+		return "%s's turn is over." % unit_id
+	if has_attacked:
+		return "%s has attacked, so it can't move any more this turn." % unit_id
+	if movement_left <= 0:
+		return "%s has no movement left this turn." % unit_id
+	return HexMovement.move_problem(map, unit_id, target, movement_left, not has_moved)
+
+
 ## Walk to [param target] by the cheapest path. Entering an enemy's zone of control uses up the
 ## rest of the movement. The details hold "path" (labels), "cost" and "movement_left".
 func move_to(map: HexMap, target: Vector2i) -> ActionResult:
-	if ended:
-		return ActionResult.failure("%s's turn is over." % unit_id)
-	if has_attacked:
-		return ActionResult.failure("%s has attacked, so it can't move any more this turn." % unit_id)
-	if movement_left <= 0:
-		return ActionResult.failure("%s has no movement left this turn." % unit_id)
-	var problem: String = HexMovement.move_problem(map, unit_id, target, movement_left, not has_moved)
+	var problem: String = move_problem(map, target)
 	if not problem.is_empty():
 		return ActionResult.failure(problem)
 	var cost: int = HexMovement.cost_to(map, unit_id, target, movement_left, not has_moved)
