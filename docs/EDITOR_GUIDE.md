@@ -104,12 +104,17 @@ seed (shown top left); a new one is picked every time you start.
     its mana cost and what it does. A spell about yourself ("Dral heals me") goes off at once;
     otherwise click a ringed target. If it covers several, click each one, or press **Enter** to cast
     with fewer. Spells reach 4 tiles. A light blue ring is a barrier; crossed yellow bars mean bound.
+    A Wizard with Spellshape also picks a shape in the panel; the tiles it covers light up as you point.
   - **Item:** pick a potion, then click yourself or an ally on the next tile (green ring).
   - **Defend:** half damage until your next turn, and a better shield block.
   - **Flee:** only from a tile on the map's edge. If everyone left standing gets away, the battle
     ends as "escaped".
   - **End turn:** do nothing more.
-  - **Esc** cancels an Attack, Skill, Cast or Item choice.
+  - **Abilities:** what the hero's class, Exotic and ultimates can do, and why something isn't ready.
+    Maneuvers and Presence come on top of your action. Finishers spend Flow and ultimates spend Surge.
+  - **Walking away** from an enemy next to you lets it strike you, once a round. The hint says who would.
+  - **Orange tiles** are about to be hit by a big enemy attack: leave before that enemy's next turn.
+  - **Esc** cancels an Attack, Skill, Ability, Cast or Item choice.
 - **Clicking a token** without attacking shows its HP, mana, skills and potions on the right.
 - The **goblins** play themselves, with a short pause each. Melee goblins close in, the crossbow
   goblin keeps its distance, and they go for whoever is weakest that they can reach.
@@ -124,6 +129,9 @@ seed (shown top left); a new one is picked every time you start.
 | File | What's in it |
 |---|---|
 | `data/battle/test_fight.json` | the test fight: party level, gear quality, each hero's class, weapon, skill, potions and True Words, the goblin list (type, rank, crossbow), how many goblins, how much rough and blocked ground |
+| `data/battle/test_fight_fighters.json` | the "Fighter trial (level 50)" on the menu: one Fighter of each Path and a Spellshape Wizard. Same layout, plus each hero's path, spare weapons and starting Surge |
+| `data/battle/combat_core.json` | reactions, Surge, the Exotic resources, and the big announced attacks with who has them |
+| `data/battle/abilities.json` | every Fighter maneuver, Finisher, Presence and ultimate, Counterforce and the spell shapes: names, text and numbers |
 | `data/rpg/spell_phrases.json` | the ready-made phrases in the Cast panel |
 | `data/battle/battle_grid.json` | turn order weights (`INITIATIVE_WEIGHTS`), speed (`UNIT_SPEED`), flee from the edge only, spell and item reach, how far ranged goblins like to stay |
 | `data/rpg/battle.json` | combat numbers: crit, dodge, block and parry chances, defend, afflictions, skill moves, enemy techniques, flee chance |

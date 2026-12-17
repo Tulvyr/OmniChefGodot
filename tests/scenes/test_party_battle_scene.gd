@@ -163,3 +163,82 @@ func test_the_test_heroes_know_words_with_ready_made_phrases() -> void:
 		assert_array(words).is_not_empty()
 		for word: Variant in words:
 			assert_int(SpellPhrases.for_word(TrueWords.find_id(str(word))).size()).override_failure_message(str(word)).is_greater(1)
+
+
+# ----- abilities -----
+
+
+## A level 50 Fighter at E6 with a Foe beside her at F6.
+func _fighter_screen(exotic: String = "martial.flow") -> Node2D:
+	var screen: Node2D = auto_free((load(SCENE) as PackedScene).instantiate()) as Node2D
+	screen.call("_build_ui")
+	var hero: CharacterState = KIT.hero("Hero", {"Agility": 20, "Vitality": 40},
+		{"level": 50, "class_id": "fighter", "subclass": "fighter.field_marshal", "exotic": exotic})
+	screen.set("battle", KIT.battle([[hero, "E6"], [KIT.hero("Friend"), "C6"]], [[KIT.hero("Foe", {"Vitality": 60}, {"level": 50}), "F6"]],
+		KIT.rolls(0.99, 300), {"ai_foes": false}))
+	return screen
+
+
+func _ability(screen: Node2D, id: String) -> Button:
+	screen.call("_on_button", "abilities")
+	return (screen.get("_ability_panel") as AbilityPanel).find_child("Use_" + id.replace(".", "_"), true, false) as Button
+
+
+func test_the_abilities_panel_lists_what_the_fighter_has_and_why_not() -> void:
+	var screen: Node2D = _fighter_screen()
+	screen.call("_refresh")
+	assert_bool(((screen.get("_buttons") as Dictionary)["abilities"] as Button).disabled).is_false()
+	assert_bool(_ability(screen, "fighter.feint").disabled).is_false()
+	assert_bool(_ability(screen, "martial.flow.burst").disabled).is_true()
+	assert_bool(_ability(screen, "fighter.field_marshal.ultimate").disabled).is_true()
+	assert_object(_ability(screen, "martial.presence.rally")).is_null()
+
+
+func test_abilities_act_at_once_or_wait_for_a_target_or_a_tile() -> void:
+	var screen: Node2D = _fighter_screen()
+	var battle: PartyBattle = screen.get("battle") as PartyBattle
+	_ability(screen, "fighter.feint").pressed.emit()
+	assert_str(str(screen.get("mode"))).is_equal("ability:fighter.feint")
+	_click(screen, "C6")
+	assert_bool(battle.fighter("foe").has_condition("feinted")).is_false()
+	_click(screen, "F6")
+	assert_bool(battle.fighter("foe").has_condition("feinted")).is_true()
+	assert_str(str(screen.get("mode"))).is_equal("")
+	assert_str(battle.current().key).is_equal("hero")
+	screen = _fighter_screen()
+	battle = screen.get("battle") as PartyBattle
+	_ability(screen, "fighter.reposition").pressed.emit()
+	_click(screen, "D6")
+	assert_str(battle.map.grid.label_of(battle.cell_of(battle.fighter("hero")))).is_equal("D6")
+	screen = _fighter_screen()
+	battle = screen.get("battle") as PartyBattle
+	_ability(screen, "fighter.brace").pressed.emit()
+	assert_bool(battle.fighter("hero").has_condition("braced")).is_true()
+
+
+func test_a_field_marshal_picks_who_carries_the_presence() -> void:
+	var screen: Node2D = _fighter_screen("martial.presence")
+	var battle: PartyBattle = screen.get("battle") as PartyBattle
+	_ability(screen, "martial.presence.rally").pressed.emit()
+	_click(screen, "C6")
+	assert_str(battle.fighter("hero").resource.anchor).is_equal("friend")
+
+
+func test_the_cast_panel_offers_shapes_only_with_spellshape() -> void:
+	for exotic: String in ["", "arcane.spellshape"]:
+		var screen: Node2D = auto_free((load(SCENE) as PackedScene).instantiate()) as Node2D
+		screen.call("_build_ui")
+		var mage: CharacterState = KIT.hero("Mage", {"Intellect": 60, "Agility": 50}, {"level": 30, "class_id": "wizard", "exotic": exotic, "true_words": ["Koth"], "weapon": {}})
+		var battle: PartyBattle = KIT.battle([[mage, "C5"]], [[KIT.hero("Near", {}, {"level": 30}), "D5"], [KIT.hero("Far", {}, {"level": 30}), "E5"]], KIT.rolls(0.99, 100), {"ai_foes": false})
+		screen.set("battle", battle)
+		var confirm: Button = _speak(screen, "Koth strikes him")
+		var shapes: OptionButton = (screen.get("_spell_panel") as SpellPanel).find_child("Shape", true, false) as OptionButton
+		assert_bool(shapes.visible).is_equal(not exotic.is_empty())
+		if exotic.is_empty():
+			continue
+		for index: int in shapes.item_count:
+			if str(shapes.get_item_metadata(index)) == "line":
+				shapes.select(index)
+		confirm.pressed.emit()
+		_click(screen, "D5")
+		assert_int(battle.fighter("far").hp()).is_less(battle.fighter("far").max_hp())

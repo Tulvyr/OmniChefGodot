@@ -6,6 +6,11 @@ extends RefCounted
 ## seed, so the same seed always gives the same fight.
 
 const TABLE: String = "battle/test_fight"
+## The level 50 trial of the four Fighter Paths.
+const FIGHTER_TRIAL: String = "battle/test_fight_fighters"
+
+## The fight the battle screen opens with (the menu sets it).
+static var chosen: String = TABLE
 
 
 static func _data() -> GameDataStore:
@@ -19,31 +24,38 @@ static func _span(key: String, table: String = TABLE) -> Vector2i:
 
 ## Build the whole fight for [param seed_value]. Returns null and fills [param errors] if the
 ## data is wrong. Options are passed to [method PartyBattle.create] ("ai_party" for tests).
-static func build(seed_value: int, options: Dictionary = {}, errors: Array[String] = []) -> PartyBattle:
+## [param table] names another fight with the same layout, such as [constant FIGHTER_TRIAL].
+static func build(seed_value: int, options: Dictionary = {}, errors: Array[String] = [], table: String = TABLE) -> PartyBattle:
 	var rng: GameRng = GameRng.from_seed(seed_value)
 	var map: HexMap = HexMap.new(HexGrid.party())
-	var party_cells: Array[Vector2i] = _start_cells(map, _span("PARTY_ROWS"), 3, rng)
-	var enemy_count: int = rng.roll_int(_span("ENEMY_COUNT").x, _span("ENEMY_COUNT").y)
-	var enemy_cells: Array[Vector2i] = _start_cells(map, _span("ENEMY_ROWS"), enemy_count, rng)
+	var party_cells: Array[Vector2i] = _start_cells(map, _span("PARTY_ROWS", table), _data().array_value(table, "PARTY").size(), rng)
+	var enemy_count: int = rng.roll_int(_span("ENEMY_COUNT", table).x, _span("ENEMY_COUNT", table).y)
+	var enemy_cells: Array[Vector2i] = _start_cells(map, _span("ENEMY_ROWS", table), enemy_count, rng)
 	var starts: Array[Vector2i] = party_cells.duplicate()
 	starts.append_array(enemy_cells)
-	scatter_terrain(map, rng, starts)
+	scatter_terrain(map, rng, starts, table)
 	var party: Array = []
 	var index: int = 0
-	for spec: Variant in _data().array_value(TABLE, "PARTY"):
-		var hero: CharacterState = make_hero(spec as Dictionary, rng, errors)
+	for entry: Variant in _data().array_value(table, "PARTY"):
+		var spec: Dictionary = {"level": _data().int_value(table, "PARTY_LEVEL"), "gear_quality": _data().string_value(table, "GEAR_QUALITY")}
+		spec.merge(entry as Dictionary, true)
+		var hero: CharacterState = make_hero(spec, rng, errors)
 		if hero == null:
 			return null
 		party.append({"unit": hero, "cell": party_cells[index]})
 		index += 1
 	var foes: Array = []
-	var roster: Array = rng.shuffled(_data().array_value(TABLE, "ENEMIES"))
+	var roster: Array = rng.shuffled(_data().array_value(table, "ENEMIES"))
 	for i: int in range(enemy_count):
-		var goblin: EnemyState = make_goblin(roster[i % roster.size()] as Dictionary, rng, i + 1, errors)
+		var goblin: EnemyState = make_goblin(roster[i % roster.size()] as Dictionary, rng, i + 1, errors, _data().int_value(table, "PARTY_LEVEL"))
 		if goblin == null:
 			return null
 		foes.append({"unit": goblin, "cell": enemy_cells[i]})
-	return PartyBattle.create(map, party, foes, GameRng.from_seed(rng.roll_int(0, 0x7FFFFFFF)), options, errors)
+	var battle: PartyBattle = PartyBattle.create(map, party, foes, GameRng.from_seed(rng.roll_int(0, 0x7FFFFFFF)), options, errors)
+	if battle != null and _data().table(table).has("START_SURGE"):
+		for fighter: BattleUnit in battle.units:
+			battle.gain_surge(fighter, _data().float_value(table, "START_SURGE"))
+	return battle
 
 
 ## [param count] different tiles on the rows [param rows] (1-based, inclusive), seeded.
@@ -105,7 +117,8 @@ static func all_connected(map: HexMap, cells: Array[Vector2i]) -> bool:
 ## free points from levelling to PARTY_LEVEL), weapon (and shield), a chest piece, some potions and
 ## True Words.
 ## The entry may set its own "level" and "gear_quality", and "stats" to add to the rolled ones
-## (such as Leadership for a commander).
+## (such as Leadership for a commander), a "path" (tier -> choice, once the level allows it) and
+## "bag_weapons" to switch to. "points_in" spreads the free points over several stats.
 static func make_hero(spec: Dictionary, rng: GameRng, errors: Array[String] = []) -> CharacterState:
 	var hero: CharacterState = CharacterState.new(str(spec.get("name", "Hero")))
 	hero.character_id = str(spec.get("name", "Hero")).to_lower().replace(" ", "_")
@@ -127,8 +140,19 @@ static func make_hero(spec: Dictionary, rng: GameRng, errors: Array[String] = []
 	var level: int = int(spec.get("level", _data().int_value(TABLE, "PARTY_LEVEL")))
 	if level > 1:
 		hero.level_up(level - 1)
+	var path: Dictionary = spec.get("path", {}) as Dictionary
+	for tier: Variant in path:
+		var chosen: ActionResult = hero.choose_path(str(tier), str(path[tier]))
+		if not chosen.ok:
+			errors.append(chosen.message)
+			return null
 	if skill.size() >= 2 and hero.free_points > 0:
-		hero.spend_free_points({str(skill[1]): hero.free_points})
+		var into: Array = spec.get("points_in", [skill[1]]) as Array
+		var shares: Dictionary = {}
+		for i: int in range(hero.free_points):
+			var stat: String = str(into[i % into.size()])
+			shares[stat] = int(shares.get(stat, 0)) + 1
+		hero.spend_free_points(shares)
 	var quality: String = str(spec.get("gear_quality", _data().string_value(TABLE, "GEAR_QUALITY")))
 	var weapon_spec: Dictionary = spec.get("weapon", {}) as Dictionary
 	var twohand: bool = str(weapon_spec.get("slot", "onehand")) == "twohand"
@@ -153,6 +177,14 @@ static func make_hero(spec: Dictionary, rng: GameRng, errors: Array[String] = []
 		if not worn.ok:
 			errors.append(worn.message)
 			return null
+	for extra_weapon: Variant in spec.get("bag_weapons", []):
+		var weapon: Dictionary = (extra_weapon as Dictionary).duplicate()
+		var span: Vector2i = ItemGenerator.weapon_damage(level, quality, str(weapon["slot"]) == "twohand")
+		weapon.merge({"damage_min": span.x, "damage_max": span.y, "quality": quality, "item_level": level})
+		var spare: ItemState = ItemState.create(weapon, errors)
+		if spare == null:
+			return null
+		hero.add_item(spare)
 	var stock: Dictionary = spec.get("consumables", {}) as Dictionary
 	for consumable_id: Variant in stock:
 		hero.add_consumable(str(consumable_id), int(stock[consumable_id]))
@@ -165,10 +197,11 @@ static func make_hero(spec: Dictionary, rng: GameRng, errors: Array[String] = []
 	return hero
 
 
-## A goblin from one ENEMIES entry, at PARTY_LEVEL. "ranged_weapon" swaps its weapon for a bow
+## A goblin from one ENEMIES entry, at [param level] (the test fight's if left out). "ranged_weapon" swaps its weapon for a bow
 ## or crossbow of the same quality.
-static func make_goblin(spec: Dictionary, rng: GameRng, number: int, errors: Array[String] = []) -> EnemyState:
-	var level: int = _data().int_value(TABLE, "PARTY_LEVEL")
+static func make_goblin(spec: Dictionary, rng: GameRng, number: int, errors: Array[String] = [], level: int = 0) -> EnemyState:
+	if level <= 0:
+		level = _data().int_value(TABLE, "PARTY_LEVEL")
 	var goblin: EnemyState = EnemyGenerator.generate_enemy(str(spec.get("type", "Soldier")), level,
 		str(spec.get("rank", "Standard")), rng, {"name": str(spec.get("name", "Goblin"))}, errors)
 	if goblin == null:

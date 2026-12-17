@@ -14,6 +14,8 @@ extends Node2D
 ##   several targets goes off once it has them all, or on Enter.
 ## - Orange tiles are about to be hit by a big enemy attack: be gone before that enemy's next turn.
 ##   Walking away from an enemy next to you lets it strike (once a round); the hint says who would.
+## - Abilities lists what the fighter's class, Exotic and ultimates can do ([AbilityPanel]). Pick
+##   one, then click a ringed fighter or a green tile if it needs one.
 ## - Esc cancels an Attack, Skill, Cast or Item choice. Restart on the end screen starts a new fight.
 ## - Click one of your heroes to select it; Orders gives it a standing order (Hold, Guard area,
 ##   Target, Kite) so it plays its own turns until you set it back to Manual. Auto battle (or the
@@ -35,13 +37,19 @@ const FOE_COLOR: Color = Color(0.85, 0.30, 0.25)
 var battle: PartyBattle
 var seed_value: int = 1
 ## "" (move, or click an enemy to attack), or a target mode waiting for a click: "attack",
-## "skill:<name>", "item:<id>" or "spell".
+## "skill:<name>", "item:<id>", "ability:<id>" or "spell".
 var mode: String = ""
 ## In "spell" mode: the phrase, whom it can be cast on, how many it covers and who is picked.
 var _spell_phrase: String = ""
 var _spell_targets: Array[BattleUnit] = []
 var _spell_most: int = 1
 var _spell_picks: Array[String] = []
+## The Spellshape shape picked for it, or "".
+var _spell_shape: String = ""
+## In "ability" mode: whom or where it can be aimed.
+var _ability_targets: Array[BattleUnit] = []
+var _ability_cells: Array[Vector2i] = []
+var _hovered: Vector2i = HexGrid.NO_CELL
 var _busy: bool = false
 ## Your hero whose details are shown and which Orders applies to.
 var _selected_key: String = ""
@@ -56,6 +64,7 @@ var _skill_menu: PopupMenu
 var _item_menu: PopupMenu
 var _orders_menu: PopupMenu
 var _spell_panel: SpellPanel
+var _ability_panel: AbilityPanel
 var _end_panel: PanelContainer
 var _end_title: Label
 var _end_text: Label
@@ -72,10 +81,11 @@ func _ready() -> void:
 func _start(new_seed: int) -> void:
 	seed_value = new_seed
 	var errors: Array[String] = []
-	battle = TestFight.build(seed_value, {}, errors)
+	battle = TestFight.build(seed_value, {}, errors, TestFight.chosen)
 	_log.clear()
 	_end_panel.visible = false
 	_spell_panel.visible = false
+	_ability_panel.visible = false
 	mode = ""
 	_selected_key = ""
 	if battle == null:
@@ -105,7 +115,7 @@ func _build_ui() -> void:
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 3
 	column.add_child(grid)
-	for spec: Array in [["attack", "Attack"], ["skill", "Skill"], ["cast", "Cast"], ["item", "Item"], ["defend", "Defend"],
+	for spec: Array in [["attack", "Attack"], ["skill", "Skill"], ["abilities", "Abilities"], ["cast", "Cast"], ["item", "Item"], ["defend", "Defend"],
 			["flee", "Flee"], ["end", "End turn"], ["orders", "Orders..."], ["auto", "Auto battle: off"]]:
 		var button: Button = Button.new()
 		button.text = str(spec[1])
@@ -144,6 +154,10 @@ func _build_ui() -> void:
 	_spell_panel.position = Vector2(70.0, 110.0)
 	_spell_panel.phrase_chosen.connect(_on_phrase_chosen)
 	layer.add_child(_spell_panel)
+	_ability_panel = AbilityPanel.new()
+	_ability_panel.position = Vector2(60.0, 80.0)
+	_ability_panel.ability_chosen.connect(_on_ability_chosen)
+	layer.add_child(_ability_panel)
 	_end_panel = PanelContainer.new()
 	_end_panel.position = Vector2(180.0, 220.0)
 	_end_panel.custom_minimum_size = Vector2(440.0, 240.0)
@@ -233,6 +247,7 @@ func _toggle_auto() -> void:
 	if battle == null or battle.is_over():
 		return
 	_spell_panel.visible = false
+	_ability_panel.visible = false
 	UnitOrders.set_side_auto(battle, PartyBattle.SIDE_PARTY, not UnitOrders.side_auto(battle, PartyBattle.SIDE_PARTY))
 	mode = ""
 	_refresh()
@@ -323,6 +338,7 @@ func _refresh() -> void:
 		_info_label.text = _describe(picked)
 	if mine:
 		(_buttons["skill"] as Button).disabled = battle.skill_moves(actor).is_empty()
+		(_buttons["abilities"] as Button).disabled = battle.abilities(actor).is_empty()
 		(_buttons["item"] as Button).disabled = actor.consumables().is_empty()
 		(_buttons["cast"] as Button).disabled = not actor.is_character() or actor.character().true_words.is_empty()
 		if mode.is_empty():
@@ -347,6 +363,14 @@ func _describe(fighter: BattleUnit) -> String:
 	lines.append("%s (level %d %s, %s)  HP %d/%d  Mana %d/%d" % [fighter.display_name(), fighter.level(), role, kind,
 		fighter.hp(), fighter.max_hp(), fighter.mana(), fighter.max_mana()])
 	var notes: PackedStringArray = PackedStringArray()
+	if fighter.is_character():
+		notes.append("Surge %.0f/%.0f" % [floorf(fighter.surge), BattleRules.surge_cap(fighter)])
+		if fighter.resource != null:
+			notes.append(fighter.resource.describe(fighter.key))
+	for condition: Variant in fighter.conditions:
+		notes.append(str(condition).replace("_", " "))
+	if battle.telegraph_of(fighter) != null:
+		notes.append("preparing " + Telegraph.name_of(battle.telegraph_of(fighter).ability))
 	for affliction: Variant in fighter.afflictions:
 		notes.append(str(affliction))
 	if fighter.defending:
@@ -439,8 +463,13 @@ func _on_button(which: String) -> void:
 			_item_menu.popup(Rect2i(Vector2i(int(PANEL_LEFT), 150), Vector2i(10, 10)))
 		"cast":
 			mode = ""
+			_ability_panel.visible = false
 			_spell_panel.open(battle)
 			return
+		"abilities":
+			mode = ""
+			_spell_panel.visible = false
+			_ability_panel.open(battle)
 		"defend":
 			_after_action(battle.defend())
 		"flee":
@@ -464,17 +493,36 @@ func _on_skill_chosen(id: int) -> void:
 	queue_redraw()
 
 
+## An ability from the panel: use it at once if it needs no target, else wait for a click.
+func _on_ability_chosen(id: String) -> void:
+	if not _player_turn():
+		return
+	match BattleAbilities.target_kind(battle.current(), id):
+		"none":
+			_after_action(battle.use_ability(id))
+			return
+		"cell":
+			_hint_label.text = "%s: click a green tile (Esc to cancel)." % BattleAbilities.name_of(id)
+		_:
+			_hint_label.text = "%s: click a ringed fighter (Esc to cancel)." % BattleAbilities.name_of(id)
+	mode = "ability:" + id
+	_ability_targets = BattleAbilities.targets(battle, id)
+	_ability_cells = BattleAbilities.cells(battle, id)
+	queue_redraw()
+
+
 ## A phrase from the spell panel: cast it at once if it's about the caster, else pick targets.
 func _on_phrase_chosen(phrase: String) -> void:
 	if not _player_turn():
 		return
-	var view: Dictionary = battle.describe_spell(phrase)
+	_spell_shape = _spell_panel.shape()
+	var view: Dictionary = battle.describe_spell(phrase, _spell_shape)
 	if not bool(view["needs_target"]):
 		_after_action(battle.cast(phrase))
 		return
 	mode = "spell"
 	_spell_phrase = phrase
-	_spell_targets = battle.spell_targets(phrase)
+	_spell_targets = battle.spell_targets(phrase, _spell_shape)
 	_spell_most = mini(int(view["most_targets"]), _spell_targets.size())
 	_spell_picks.clear()
 	_hint_label.text = "\"%s\": click a ringed target (Esc to cancel)." % phrase if _spell_most == 1 \
@@ -499,7 +547,7 @@ func _cast_at_picks() -> void:
 	if not _spell_picks.is_empty():
 		var picks: Array[String] = _spell_picks.duplicate()
 		_spell_picks.clear()
-		_after_action(battle.cast(_spell_phrase, picks))
+		_after_action(battle.cast(_spell_phrase, picks, _spell_shape))
 
 
 func _on_item_chosen(id: int) -> void:
@@ -516,6 +564,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		var key: InputEventKey = event as InputEventKey
 		if key.pressed and not key.echo and key.keycode == KEY_ESCAPE and _spell_panel.visible:
 			_spell_panel.close()
+		elif key.pressed and not key.echo and key.keycode == KEY_ESCAPE and _ability_panel.visible:
+			_ability_panel.close()
 		elif key.pressed and not key.echo and key.keycode == KEY_ESCAPE and not mode.is_empty():
 			mode = ""
 			_refresh()
@@ -524,10 +574,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif key.pressed and not key.echo and key.keycode == KEY_A:
 			_toggle_auto()
 		return
+	if event is InputEventMouseMotion and mode == "spell" and battle != null:
+		var over: Vector2i = _cell_at((event as InputEventMouseMotion).position)
+		if over != _hovered:
+			_hovered = over
+			queue_redraw()
+		return
 	if not (event is InputEventMouseButton):
 		return
 	var click: InputEventMouseButton = event as InputEventMouseButton
-	if not click.pressed or click.button_index != MOUSE_BUTTON_LEFT or battle == null or battle.is_over() or _spell_panel.visible:
+	if not click.pressed or click.button_index != MOUSE_BUTTON_LEFT or battle == null or battle.is_over() or _spell_panel.visible or _ability_panel.visible:
 		return
 	var cell: Vector2i = _cell_at(click.position)
 	if cell == HexGrid.NO_CELL:
@@ -554,6 +610,9 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if mode == "spell":
 		_pick_spell_target(who)
+		return
+	if mode.begins_with("ability:"):
+		_after_action(battle.use_ability(mode.trim_prefix("ability:"), who.key if who != null else "", cell))
 		return
 	if mode.begins_with("item:"):
 		if who != null:
@@ -615,6 +674,18 @@ func _draw() -> void:
 	for telegraph: Telegraph in battle.telegraphs:
 		for cell: Vector2i in telegraph.cells:
 			marked[cell] = true
+	var tint: Dictionary = {}  # tiles with something to show: Presence zones, then what you're aiming
+	for fighter: BattleUnit in battle.units:
+		for cell: Vector2i in Presence.tiles(battle, fighter):
+			tint[cell] = Color(1.0, 0.85, 0.4, 0.18)
+	if mine and mode.begins_with("ability:"):
+		for cell: Vector2i in _ability_cells:
+			tint[cell] = Color(0.3, 1.0, 0.4, 0.45)
+	if mine and mode == "spell" and not _spell_shape.is_empty() and battle.map.is_occupied(_hovered):
+		var aimed: BattleUnit = battle.fighter(battle.map.occupant_at(_hovered))
+		if _spell_targets.has(aimed):
+			for cell: Vector2i in battle.shape_cells(_spell_shape, aimed):
+				tint[cell] = Color(0.75, 0.45, 1.0, 0.55)
 	var targets: Array[BattleUnit] = []
 	if mode == "order_target":
 		for unit: BattleUnit in battle.units:
@@ -622,6 +693,8 @@ func _draw() -> void:
 				targets.append(unit)
 	elif mine and mode == "spell":
 		targets = _spell_targets
+	elif mine and mode.begins_with("ability:"):
+		targets = _ability_targets
 	elif mine and not mode.begins_with("item:"):
 		targets = battle.weapon_targets(actor)
 	for cell: Vector2i in battle.map.grid.all_cells():
@@ -630,6 +703,8 @@ func _draw() -> void:
 		var fill: Color = TERRAIN_COLORS.get(battle.map.terrain_at(cell), Color.GRAY) as Color
 		if reach.has(cell):
 			fill = fill.lerp(Color(0.35, 0.55, 1.0), 0.5)
+		if tint.has(cell):
+			fill = fill.lerp(Color(tint[cell] as Color, 1.0), (tint[cell] as Color).a)
 		if marked.has(cell):
 			fill = fill.lerp(Color(1.0, 0.45, 0.1), 0.6)
 		draw_colored_polygon(corners, fill)
@@ -648,7 +723,7 @@ func _draw() -> void:
 		draw_circle(center, HEX_SIZE * 0.5, color)
 		draw_arc(center, HEX_SIZE * 0.5, 0.0, TAU, 32, Color(0, 0, 0, 0.6), 2.0)
 		if targets.has(fighter):
-			var ring: Color = Color(0.3, 1.0, 0.4) if fighter.side == actor.side and mode == "spell" else Color(1.0, 0.2, 0.2)
+			var ring: Color = Color(0.3, 1.0, 0.4) if fighter.side == actor.side and (mode == "spell" or mode.begins_with("ability:")) else Color(1.0, 0.2, 0.2)
 			draw_arc(center, HEX_SIZE * 0.66, 0.0, TAU, 32, Color.WHITE if mode == "spell" and _spell_picks.has(fighter.key) else ring, 3.0)
 		if fighter.barrier > 0.0:
 			draw_arc(center, HEX_SIZE * 0.58, 0.0, TAU, 32, Color(0.4, 0.9, 1.0), 3.0)
@@ -691,15 +766,16 @@ func _draw_turn_order(font: Font) -> void:
 	draw_string(font, Vector2(MAP_ORIGIN.x, 22.0), "Turn order (seed %d)" % seed_value, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(0.85, 0.85, 0.85))
 	var x: float = MAP_ORIGIN.x
 	var count: int = battle.order.size()
+	var width: float = minf(88.0, (PANEL_LEFT - 2.0 * MAP_ORIGIN.x) / count - 4.0)
 	for step: int in range(count):
 		var fighter: BattleUnit = battle.order[(battle.turn_index + step) % count]
 		if not fighter.is_active():
 			continue
 		var color: Color = PARTY_COLOR if fighter.side == PartyBattle.SIDE_PARTY else FOE_COLOR
-		var chip: Rect2 = Rect2(Vector2(x, 30.0), Vector2(88.0, 24.0))
+		var chip: Rect2 = Rect2(Vector2(x, 30.0), Vector2(width, 24.0))
 		draw_rect(chip, color.darkened(0.25 if step > 0 else 0.0))
 		if step == 0 and not battle.is_over():
 			draw_rect(chip, Color(1.0, 0.95, 0.4), false, 2.0)
 		draw_string(font, chip.position + Vector2(4.0, 17.0), fighter.display_name().trim_prefix("Goblin "),
-			HORIZONTAL_ALIGNMENT_LEFT, 80.0, 12, Color.WHITE)
-		x += 92.0
+			HORIZONTAL_ALIGNMENT_LEFT, width - 8.0, 12, Color.WHITE)
+		x += width + 4.0

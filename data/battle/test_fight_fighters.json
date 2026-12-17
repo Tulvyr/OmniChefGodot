@@ -1,0 +1,53 @@
+{
+  "_about": "The level 50 Fighter trial: one Fighter of each Path and a Spellshape Wizard against a Boss and its Elites. Same layout as test_fight.json. START_SURGE lets you try ultimates early; a real fight starts at 0.",
+  "PARTY_LEVEL": 50,
+  "PARTY_ROWS": [10, 12],
+  "ENEMY_ROWS": [1, 3],
+  "TERRAIN_ROWS": [4, 9],
+  "ROUGH_TILES": [6, 10],
+  "BLOCKING_TILES": [4, 7],
+  "ENEMY_COUNT": [5, 5],
+  "GEAR_QUALITY": "Epic",
+  "START_SURGE": 80,
+  "PARTY": [
+    {
+      "name": "Sabre Ilse", "class": "Fighter",
+      "path": {"subclass": "Weapon Savant", "exotic": "Flow"},
+      "weapon": {"name": "Duelist's Longsword", "weapon_type": "Longsword", "slot": "onehand", "damage_type": "physical"},
+      "bag_weapons": [{"name": "Flanged Mace", "weapon_type": "Mace", "slot": "onehand", "damage_type": "physical"}],
+      "armor_type": "leather", "skill": ["Riposte", "Agility"], "points_in": ["Agility", "Strength", "Vitality", "Vitality"], "consumables": {"healing_potion": 2}
+    },
+    {
+      "name": "Marshal Corin", "class": "Fighter",
+      "path": {"subclass": "Field Marshal", "exotic": "Presence"},
+      "weapon": {"name": "Command Glaive", "weapon_type": "Glaive", "slot": "twohand", "damage_type": "physical"},
+      "armor_type": "plate", "skill": ["Heavy Swing", "Strength"], "points_in": ["Strength", "Vitality", "Vitality"], "consumables": {"healing_potion": 2}
+    },
+    {
+      "name": "Wall Bryn", "class": "Fighter",
+      "path": {"subclass": "Bulwark", "exotic": "Counterforce"},
+      "weapon": {"name": "Guard's Longsword", "weapon_type": "Longsword", "slot": "onehand", "damage_type": "physical"},
+      "shield": true, "armor_type": "plate", "skill": ["Second Breath", "Vitality"], "points_in": ["Vitality", "Vitality", "Strength"], "consumables": {"healing_potion": 2}
+    },
+    {
+      "name": "Hush Tamsin", "class": "Fighter",
+      "path": {"subclass": "Magebreaker", "exotic": "Flow"},
+      "weapon": {"name": "Spellbane Axe", "weapon_type": "Greataxe", "slot": "twohand", "damage_type": "physical"},
+      "armor_type": "plate", "skill": ["Iron Will", "Will"], "points_in": ["Strength", "Vitality", "Vitality"], "consumables": {"healing_potion": 2}
+    },
+    {
+      "name": "Orrin Vale", "class": "Wizard",
+      "path": {"subclass": "Element Scholar", "exotic": "Spellshape"},
+      "weapon": {"name": "Ash Staff", "weapon_type": "Staff", "slot": "twohand", "damage_type": "magical"},
+      "armor_type": "cloth", "skill": ["Focus", "Intellect"], "points_in": ["Intellect", "Intellect", "Vitality"], "consumables": {"healing_potion": 1, "mana_potion": 2},
+      "true_words": ["Koth", "Dral", "Shul"]
+    }
+  ],
+  "ENEMIES": [
+    {"name": "Goblin King", "type": "Brute", "rank": "Boss"},
+    {"name": "Goblin Ogre", "type": "Brute", "rank": "Elite"},
+    {"name": "Goblin Warlock", "type": "Caster", "rank": "Elite"},
+    {"name": "Goblin Cutthroat", "type": "Rogue", "rank": "Standard"},
+    {"name": "Goblin Shaman", "type": "Healer", "rank": "Standard"}
+  ]
+}

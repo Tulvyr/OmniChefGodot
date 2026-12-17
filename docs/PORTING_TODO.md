@@ -233,23 +233,37 @@ The plan and the design record are in `docs/class_redesign/`. Phases 1 to 3 go w
 - [x] Old saves are refused with a clear message.
 - [x] Exotic hooks in the True Words pipeline (step 3b).
 - [ ] Review the 20 subclass and Exotic pairs the validator lists, and write the 57 Path Ultimates.
-- [ ] Real rules for the 18 Class Signatures. Then delete `data/rpg/class_passives.json`: it holds the
+- [ ] Real rules for the 18 Class Signatures (the Fighter's is done). Then delete `data/rpg/class_passives.json`: it holds the
       old passives as temporary stand-ins, because three battle rules still rest on them.
-- [ ] Rules for subclasses, Exotics, Path Ultimates and Class Ultimates, with their resources.
-- [ ] Reactions, including opportunity reactions, on the 12x12 grid.
+- [x] Shared combat rules (`data/battle/combat_core.json`): one reaction a round, opportunity attacks,
+      Surge, the four Exotic resource archetypes, announced attacks, temporary effects, pushes, shapes.
+- [x] The Fighter, playable to level 50 (`data/battle/abilities.json`, `BattleAbilities`): four maneuvers,
+      Flow, Counterforce, Presence, the four Path Ultimates and Hundred Techniques.
+- [x] Spellshape changes a True Word's delivery: focus, line, cone or burst.
+- [ ] Colin approves or changes the Fighter drafts (all rules and numbers in those two files).
+- [ ] Rules for the other 17 classes, the other Exotics and their ultimates. Resonances built so far:
+      Weapon Savant with Flow, Field Marshal with Presence.
 - [ ] Designs and rules for the Artifact to Divine tiers (refused as "not in the game yet").
 - [x] Character sheet (`scenes/character/character_sheet.tscn`): stats, HP, mana, level, XP, title,
       gear, skills, True Words and the class path, with choosing a tier and spending free points.
 - [x] A testing-only bar that adds levels, only when the game runs from the editor.
 - [ ] Change gear and cast out-of-battle spells from the character sheet.
-- [ ] Teach the battle AI about the new abilities.
+- [x] The battle AI minds opportunity attacks, announced attacks and Challenge, uses its own announced
+      attacks, and plays Fighters on auto battle.
+- [ ] The plan's full AI: utility scoring and intelligence tiers. Auto battle doesn't cast True Words, and
+      ignores Shove, Reposition, weapon switching and two Finishers.
 - [ ] Update `data/champions/champion_character_generation.json`, which still uses old class names
       (with step 8).
 
-**Done so far (2026-12-17), 352 gdUnit4 tests passing.** Choices made while building it:
+**Done so far (2026-12-17), 411 gdUnit4 tests passing.** Choices made while building it:
 - The design record has 32 Exotics; the plan says 33. The data follows the record.
-- Mechanic tags are a first draft. So are the Class Signatures and Class Ultimates, which have no
-  battle rules yet. All 57 Path Ultimates are placeholders.
+- Mechanic tags are a first draft. So are the Class Signatures and Class Ultimates; only the Fighter's
+  have battle rules. 53 of the 57 Path Ultimates are placeholders.
+- Surge is one meter: 100 pays for the Path Ultimate and 200 for the Class Ultimate, once a battle each.
+- An opportunity attack uses the same reaction as Counterforce, so a fighter gets one or the other.
+- "A maneuver with every action" became: each maneuver once a turn, since a turn has one action.
+- Presence has no Finisher, so its users fill Surge more slowly.
+- A stun and a daze are still the same thing: the next turn is lost.
 - Scout uses the old Ranger's Keen Eye as its stand-in passive, and the average of Ranger's and
   Rogue's gear weights. Quick Study and Envenomed Blades are gone.
 - Choices on the path are permanent; changing your mind (respec) is an open question.

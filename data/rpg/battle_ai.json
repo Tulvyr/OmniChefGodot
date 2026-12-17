@@ -25,5 +25,12 @@
     "bleed": "bandage",
     "burn": "burn_salve",
     "poison": "antidote"
-  }
+  },
+  "_awareness": "Class redesign. Ranks in HEEDLESS_RANKS don't notice reactions or announced attacks: they walk away from enemies and stay on marked tiles. A wind-up needs WIND_UP_MIN_TARGETS in it (or the only opponent left). The AI_ rules are for heroes on auto battle.",
+  "HEEDLESS_RANKS": ["Minion"],
+  "WIND_UP_MIN_TARGETS": 2,
+  "AI_FINISHER_FLOW": 3,
+  "AI_INTERRUPT_FLOW": 2,
+  "AI_SALVATION_BELOW": 0.5,
+  "AI_RALLY_BELOW": 0.6
 }

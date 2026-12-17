@@ -67,12 +67,14 @@ func test_an_opportunity_attack_that_fells_the_mover_ends_its_turn() -> void:
 	assert_str(battle.current().key).is_not_equal("hero")
 
 
-func test_the_ai_survives_dying_on_the_move() -> void:
+func test_a_kiting_archer_that_dies_on_the_move_ends_its_turn() -> void:
 	var archer: CharacterState = KIT.hero("Archer", {"Agility": 6}, {"weapon": KIT.BOW, "hp": 1})
 	var battle: PartyBattle = KIT.battle([[KIT.hero("Hero", {"Strength": 30}), "E6"]],
 		[[archer, "F6"], [KIT.hero("Foe"), "A1"]], KIT.rolls(0.99, 200))
-	assert_bool(BattleAI.take_turn(battle).ok).is_true()
+	assert_bool(UnitOrders.give(battle, battle.current(), UnitOrders.KITE).ok).is_true()
+	assert_bool(UnitOrders.take_turn(battle).ok).is_true()
 	assert_bool(battle.fighter("archer").is_alive()).is_false()
+	assert_str(battle.current().key).is_not_equal("archer")
 
 
 # ----- Surge -----

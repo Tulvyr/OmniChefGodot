@@ -24,6 +24,12 @@ extends RefCounted
 ## far from the nearest opponent as AI_RANGED_PREFERRED_DISTANCE. If the target is out of reach,
 ## they walk toward it and, unable to act on it, attack whoever is in reach or defend.
 ##
+## Since the class redesign, everyone but Minions also minds reactions and announced attacks:
+## they'd rather act on someone in reach than walk away from an enemy and be struck for it, and
+## they step off tiles that are about to be hit. An enemy challenged by a Presence goes for the
+## challenger. Elites and Bosses announce their big attacks where they catch the most opponents.
+## Heroes on auto battle use their abilities in a simple way (see [method _use_abilities]).
+##
 ## Choices are the same every time for the same battle state.
 
 const AI: String = "rpg/battle_ai"
@@ -54,17 +60,24 @@ static func take_turn(battle: PartyBattle) -> ActionResult:
 	if ordered != null:
 		return ordered
 	var item: String = _choose_item(actor)
-	if not item.is_empty():
-		return battle.use_item(item)
 	var visible: Array[BattleUnit] = _visible_opponents(battle, actor)
-	if visible.is_empty():
-		return battle.defend()
-	var plan: Dictionary = _plan(battle, actor, visible)
-	if str(plan["kind"]) == "defend":
-		return battle.defend()
-	var fell: ActionResult = _position(battle, actor, plan)
+	var plan: Dictionary = {"kind": "defend", "name": "", "target": null, "need": NEED_NONE}
+	if not item.is_empty():
+		plan["kind"] = "item"
+		plan["name"] = item
+	elif not visible.is_empty():
+		var prepared: ActionResult = _wind_up(battle, actor)
+		if prepared != null:
+			return prepared
+		plan = _plan(battle, actor, visible)
+	var fell: ActionResult = _leave_marked_tile(battle, actor) if str(plan["need"]) == NEED_NONE else _position(battle, actor, plan)
 	if fell != null:
 		return fell
+	if str(plan["kind"]) == "item":
+		return battle.use_item(str(plan["name"]))
+	plan = _use_abilities(battle, actor, plan)
+	if str(plan["kind"]) == "defend":
+		return battle.defend()
 	var result: ActionResult = _carry_out(battle, plan)
 	if result.ok:
 		return result
@@ -144,9 +157,19 @@ static func _plan_of(kind: String, name: String, target: BattleUnit, need: Strin
 
 ## Opponents in [param visible] the actor could act on this turn under [param need] (after
 ## moving); all of [param visible] if none.
+##
+## A challenger among them is the only one that counts, and if walking away would draw a strike,
+## opponents it can act on from where it stands come first.
 static func _pool(battle: PartyBattle, actor: BattleUnit, visible: Array[BattleUnit], need: String) -> Array[BattleUnit]:
 	var cells: Array[Vector2i] = _candidate_cells(battle)
 	var result: Array[BattleUnit] = []
+	var challenger: BattleUnit = Presence.felt_by(battle, actor, "challenge")
+	if visible.has(challenger) and cells.any(func(cell: Vector2i) -> bool: return _meets(battle, actor, cell, challenger, need)):
+		return [challenger]
+	if _is_threatened(battle, actor):
+		result = _where(visible, func(other: BattleUnit) -> bool: return _meets(battle, actor, battle.cell_of(actor), other, need))
+		if not result.is_empty():
+			return result
 	for other: BattleUnit in visible:
 		for cell: Vector2i in cells:
 			if _meets(battle, actor, cell, other, need):
@@ -245,6 +268,123 @@ static func _skill_plan(battle: PartyBattle, actor: BattleUnit, visible: Array[B
 	return _plan_of("skill", best_name, _lowest(battle, pool, func(c: BattleUnit) -> float: return float(c.hp())), NEED_WEAPON)
 
 
+# ----- reactions and announced attacks -----
+
+
+## Whether a fighter minds reactions and marked tiles at all (Minions don't).
+static func heeds(actor: BattleUnit) -> bool:
+	return not _data().string_list(AI, "HEEDLESS_RANKS").has(actor.rank())
+
+
+## Walking away from here would get it struck, and it cares.
+static func _is_threatened(battle: PartyBattle, actor: BattleUnit) -> bool:
+	return heeds(actor) and not battle.opportunity_threats(actor, battle.cell_of(actor)).is_empty()
+
+
+static func _is_marked(battle: PartyBattle, actor: BattleUnit, cell: Vector2i) -> bool:
+	return heeds(actor) and not battle.telegraphs_on(actor, cell).is_empty()
+
+
+## Step off a tile that is about to be hit, to the nearest safe one. Returns the move's result if
+## the mover fell on the way, else null.
+static func _leave_marked_tile(battle: PartyBattle, actor: BattleUnit) -> ActionResult:
+	if not _is_marked(battle, actor, battle.cell_of(actor)):
+		return null
+	var costs: Dictionary = battle.reachable_cells()
+	var best: Vector2i = HexGrid.NO_CELL
+	for cell: Vector2i in costs:
+		if not _is_marked(battle, actor, cell) and (best == HexGrid.NO_CELL or [costs[cell], cell.y, cell.x] < [costs[best], best.y, best.x]):
+			best = cell
+	if best == HexGrid.NO_CELL:
+		return null
+	var moved: ActionResult = battle.move(best)
+	return moved if bool(moved.details.get("turn_over", false)) else null
+
+
+## Announce a big attack if one is ready and catches enough opponents: the tile to stand on and
+## the one to aim at that catch the most, moving as little as possible. Null if it isn't worth it.
+static func _wind_up(battle: PartyBattle, actor: BattleUnit) -> ActionResult:
+	for ability: String in Telegraph.known_by(actor):
+		if not battle.wind_up_ready(actor, ability):
+			continue
+		var rules: Dictionary = Telegraph.rules(ability)
+		var foes: Array[BattleUnit] = _visible_opponents(battle, actor)
+		var aims: Dictionary = {}
+		for foe: BattleUnit in foes:
+			for cell: Vector2i in battle.map.grid.cells_within(battle.cell_of(foe), int(rules["radius"])):
+				aims[cell] = foes.filter(func(other: BattleUnit) -> bool: return HexGrid.distance(battle.cell_of(other), cell) <= int(rules["radius"])).size()
+		var costs: Dictionary = battle.reachable_cells()
+		var stands: Array[Vector2i] = [battle.cell_of(actor)]
+		if not _is_threatened(battle, actor):
+			stands = _candidate_cells(battle)
+		var best: Array = []  # [-caught, cost, stand, aim]
+		for stand: Vector2i in stands:
+			for aim: Vector2i in aims:
+				if HexGrid.distance(stand, aim) > int(rules["range"]) or (int(rules["range"]) > 1 and not HexReach.has_line_of_sight(battle.map, stand, aim)):
+					continue
+				var score: Array = [-int(aims[aim]), int(costs.get(stand, 0)), stand, aim]
+				if best.is_empty() or score < best:
+					best = score
+		if best.is_empty() or -int(best[0]) < mini(int(_num("WIND_UP_MIN_TARGETS")), foes.size()):
+			continue
+		if best[2] as Vector2i != battle.cell_of(actor):
+			battle.move(best[2] as Vector2i)
+		var result: ActionResult = battle.wind_up(ability, best[3] as Vector2i)
+		if result.ok:
+			return result
+	return null
+
+
+# ----- abilities -----
+
+
+static func _ready_ability(battle: PartyBattle, id: String) -> bool:
+	return battle.abilities(battle.current()).has(id) and BattleAbilities.problem(battle, id).is_empty()
+
+
+## How a hero on auto battle uses its class abilities once it's in place. Returns the plan, or a
+## better one:
+## - sets a Presence: Rally while anyone on its side is hurt, else Command
+## - Hundred Techniques and the Path Ultimate as soon as they're any use
+## - a Finisher with enough Flow: Broken rhythm on an enemy preparing an attack, else Burst
+## - Feint before striking, otherwise Brace (both during Hundred Techniques)
+static func _use_abilities(battle: PartyBattle, actor: BattleUnit, plan: Dictionary) -> Dictionary:
+	if battle.abilities(actor).is_empty():
+		return plan
+	var target: BattleUnit = plan["target"] as BattleUnit
+	var in_reach: bool = target != null and target.side != actor.side and battle.weapon_targets(actor).has(target)
+	var hurt: bool = battle.allies(actor).any(func(ally: BattleUnit) -> bool: return ally.hp_ratio() < _num("AI_RALLY_BELOW"))
+	var intent: String = "rally" if hurt else "command"
+	if actor.resource != null and actor.resource.archetype == "states" and actor.resource.state != intent and _ready_ability(battle, "martial.presence." + intent):
+		battle.use_ability("martial.presence." + intent, actor.key)
+	if in_reach and _ready_ability(battle, "fighter.ultimate"):
+		battle.use_ability("fighter.ultimate")
+	if in_reach and _ready_ability(battle, "fighter.feint"):
+		battle.use_ability("fighter.feint", target.key)
+	if _ready_ability(battle, "fighter.brace"):
+		battle.use_ability("fighter.brace")
+	var flow: int = actor.resource.count if actor.resource != null and actor.resource.archetype == "stacks" else 0
+	if in_reach and battle.telegraph_of(target) != null and flow >= int(_num("AI_INTERRUPT_FLOW")) and _ready_ability(battle, "martial.flow.broken_rhythm"):
+		return _plan_of("ability", "martial.flow.broken_rhythm", target, NEED_NONE)
+	for id: String in battle.abilities(actor):
+		if str(BattleAbilities.rules(id).get("tier", "")) == "path_ultimate" and _ready_ability(battle, id) and _ultimate_helps(battle, actor, id, in_reach):
+			return _plan_of("ability", id, target, NEED_NONE)
+	if in_reach and flow >= int(_num("AI_FINISHER_FLOW")) and _ready_ability(battle, "martial.flow.burst"):
+		return _plan_of("ability", "martial.flow.burst", target, NEED_NONE)
+	return plan
+
+
+static func _ultimate_helps(battle: PartyBattle, actor: BattleUnit, id: String, in_reach: bool) -> bool:
+	match str(ClassPathCatalog.entry("path_ultimates", id).get("template", "")):
+		"salvation":
+			var radius: int = int(BattleAbilities.rules(id)["radius"])
+			return battle.allies(actor).any(func(ally: BattleUnit) -> bool:
+				return ally.hp_ratio() < _num("AI_SALVATION_BELOW") and battle.distance(actor, ally) <= radius)
+		"field":
+			return battle.allies(actor).size() >= 2
+	return in_reach
+
+
 # ----- moving -----
 
 
@@ -300,16 +440,18 @@ static func _position(battle: PartyBattle, actor: BattleUnit, plan: Dictionary) 
 	var cells: Array[Vector2i] = _candidate_cells(battle)
 	var prefer: int = _data().int_value(GRID, "AI_RANGED_PREFERRED_DISTANCE")
 	var keep_away: bool = _keeps_distance(actor, plan)
+	var threatened: bool = _is_threatened(battle, actor)
 	var best: Vector2i = HexGrid.NO_CELL
 	var best_score: Array = []
 	for cell: Vector2i in cells:
 		var cost: int = int(costs.get(cell, 0))
-		var score: Array
+		# Off marked tiles first, then able to act, then not drawing a strike by walking away.
+		var score: Array = [int(_is_marked(battle, actor, cell))]
 		if _meets(battle, actor, cell, target, need):
 			var safety: int = mini(_nearest_opponent(battle, actor, cell), prefer) if keep_away else 0
-			score = [0, -safety, cost, cell.y, cell.x]
+			score.append_array([0, int(threatened and cell != here), -safety, cost, cell.y, cell.x])
 		else:
-			score = [1, HexGrid.distance(cell, battle.cell_of(target)), cost, cell.y, cell.x]
+			score.append_array([1, int(threatened and cell != here), HexGrid.distance(cell, battle.cell_of(target)), cost, cell.y, cell.x])
 		if best == HexGrid.NO_CELL or score < best_score:
 			best = cell
 			best_score = score
@@ -332,4 +474,6 @@ static func _carry_out(battle: PartyBattle, plan: Dictionary) -> ActionResult:
 			return battle.use_skill(str(plan["name"]), target_key)
 		"guard":
 			return battle.guard(target_key)
+		"ability":
+			return battle.use_ability(str(plan["name"]), target_key)
 	return battle.defend()

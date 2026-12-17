@@ -38,6 +38,15 @@ func _ready() -> void:
 		note.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		note.modulate = Color(0.8, 0.8, 0.8)
 		column.add_child(note)
+	var trial: Button = Button.new()
+	trial.name = "TrialButton"
+	trial.text = "Fighter trial (level 50)"
+	trial.custom_minimum_size = Vector2(360, 40)
+	trial.tooltip_text = "All four Fighter Paths and a Spellshape Wizard against the Goblin King."
+	trial.pressed.connect(func() -> void:
+		TestFight.chosen = TestFight.FIGHTER_TRIAL
+		get_tree().change_scene_to_file(PARTY_SCENE))
+	column.add_child(trial)
 	_add_world_buttons(column)
 	var sheet: Button = Button.new()
 	sheet.name = "SheetButton"
@@ -95,4 +104,5 @@ func _new_world() -> void:
 
 
 func _open(scene_path: String) -> void:
+	TestFight.chosen = TestFight.TABLE
 	get_tree().change_scene_to_file(scene_path)

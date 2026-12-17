@@ -77,3 +77,22 @@ func test_the_same_seed_builds_the_same_fight() -> void:
 	assert_dict(first.map.to_dict()).is_equal(second.map.to_dict())
 	var other: PartyBattle = TestFight.build(22)
 	assert_bool(first.map.to_dict() == other.map.to_dict()).is_false()
+
+
+func test_the_fighter_trial_has_every_path_ready_to_go() -> void:
+	var errors: Array[String] = []
+	var battle: PartyBattle = TestFight.build(5, {}, errors, TestFight.FIGHTER_TRIAL)
+	assert_str("; ".join(PackedStringArray(errors))).is_empty()
+	if battle == null:
+		return
+	var ultimates: Array[String] = []
+	for each: BattleUnit in battle.units:
+		if each.side != PartyBattle.SIDE_PARTY:
+			continue
+		assert_str(each.character().class_path.exotic_id()).is_not_empty()
+		for id: String in battle.abilities(each):
+			if BattleAbilities.group_of(id) == "ultimate":
+				ultimates.append(id)
+	for path: String in ["weapon_savant", "field_marshal", "bulwark", "magebreaker"]:
+		assert_array(ultimates).contains(["fighter.%s.ultimate" % path])
+	assert_int(ultimates.count("fighter.ultimate")).is_equal(4)

@@ -19,6 +19,8 @@ var _list: VBoxContainer
 var _edit: LineEdit
 var _preview: Label
 var _confirm: Button
+## Spellshape: how to deliver the spell. Hidden for everyone else.
+var _shapes: OptionButton
 
 
 func _init() -> void:
@@ -50,6 +52,10 @@ func _init() -> void:
 	_edit.text_submitted.connect(func(_text: String) -> void: choose())
 	_edit.gui_input.connect(_on_edit_input)
 	column.add_child(_edit)
+	_shapes = OptionButton.new()
+	_shapes.name = "Shape"
+	_shapes.item_selected.connect(func(_index: int) -> void: _show_preview(""))
+	column.add_child(_shapes)
 	_preview = Label.new()
 	_preview.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_preview.custom_minimum_size = Vector2(0.0, 92.0)
@@ -78,6 +84,14 @@ func open(battle_: PartyBattle) -> void:
 		child.queue_free()
 	for id: String in caster.character().true_words:
 		_add_word(id)
+	_shapes.clear()
+	_shapes.add_item("As spoken")
+	_shapes.set_item_metadata(0, "")
+	for id: String in battle.spell_shapes(caster):
+		var rules: Dictionary = SpellshapeModifier.shapes()[id] as Dictionary
+		_shapes.add_item("%s: %s" % [rules["name"], rules["description"]])
+		_shapes.set_item_metadata(_shapes.item_count - 1, id)
+	_shapes.visible = _shapes.item_count > 1
 	visible = true
 	set_phrase("")
 	if _edit.is_inside_tree():
@@ -109,6 +123,11 @@ func phrase() -> String:
 	return _edit.text.strip_edges()
 
 
+## The shape picked, or "" to cast the phrase as spoken.
+func shape() -> String:
+	return str(_shapes.get_selected_metadata()) if _shapes.item_count > 0 else ""
+
+
 func close() -> void:
 	visible = false
 	closed.emit()
@@ -136,7 +155,7 @@ func _show_preview(_text: String) -> void:
 		_preview.text = "\"Him\", \"me\", \"at my touch\" and \"while I stand\" change who a spell reaches and how long it lasts. Longer and bigger asks cost more mana."
 		_preview.modulate = DIM
 		return
-	var view: Dictionary = battle.describe_spell(said)
+	var view: Dictionary = battle.describe_spell(said, shape())
 	_preview.text = "\n".join(view["lines"] as PackedStringArray)
 	_confirm.disabled = not bool(view["ready"])
 	_confirm.text = "Choose a target" if bool(view["needs_target"]) else "Cast"
