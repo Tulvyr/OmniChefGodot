@@ -13,3 +13,5 @@ func _ready() -> void:
 		print("Game data loaded: %d files." % store.table_names().size())
 	else:
 		push_error("Game data has %d problem(s); see the errors above." % store.errors.size())
+	for problem: String in ClassPathValidator.check_store(store).errors:
+		push_error("Class path data: " + problem)

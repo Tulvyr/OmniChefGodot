@@ -1,0 +1,547 @@
+{
+  "_about": "The Exotic specializations, one shared pool per discipline. 'archetype' is the one resource it uses: stacks, marks, states, charges, or none (paid for in mana). 'resonance' lists optional pairing bonuses with subclasses. Tags work as in subclasses.json.",
+  "ARCHETYPES": [
+    "stacks",
+    "marks",
+    "states",
+    "charges",
+    "none"
+  ],
+  "EXOTICS": {
+    "martial.flow": {
+      "name": "Flow",
+      "discipline": "martial",
+      "archetype": "stacks",
+      "tags": [
+        "combo",
+        "finisher"
+      ],
+      "description": "Vary your actions to build Flow, then spend it on a Finisher whose strength is your Flow and whose effect depends on the action you finish with.",
+      "status": "proposed",
+      "resonance": [
+        {
+          "subclass": "fighter.weapon_savant",
+          "effect": "Each weapon type counts as its own category, so switching weapons builds Flow.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "martial.overdrive": {
+      "name": "Overdrive",
+      "discipline": "martial",
+      "archetype": "states",
+      "tags": [
+        "exertion",
+        "endurance"
+      ],
+      "description": "Activate a high-output state that builds Strain; when it ends, Strain becomes a recovery drawback.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "monk.iron_vessel",
+          "effect": "Strain can be vented as damage reduction instead of a drawback.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "martial.counterforce": {
+      "name": "Counterforce",
+      "discipline": "martial",
+      "archetype": "marks",
+      "tags": [
+        "counter",
+        "reaction",
+        "protect",
+        "grapple"
+      ],
+      "description": "Read, receive, redirect: turn an attacker's commitment into an opening.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "monk.open_palm_adept",
+          "effect": "Redirected attacks can be converted into a grapple.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "martial.kinetic_mastery": {
+      "name": "Kinetic Mastery",
+      "discipline": "martial",
+      "archetype": "charges",
+      "tags": [
+        "force",
+        "displacement",
+        "barrier"
+      ],
+      "description": "Gather, absorb, concentrate, transfer and release force by deliberate action.",
+      "status": "provisional"
+    },
+    "martial.instinct": {
+      "name": "Instinct",
+      "discipline": "martial",
+      "archetype": "charges",
+      "tags": [
+        "reaction",
+        "evasion",
+        "detection"
+      ],
+      "description": "Automatic responses when threatened, surprised, flanked or targeted, limited by reaction charges.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "monk.wayfarer",
+          "effect": "One instinct reaction per round can be a free reposition.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "martial.presence": {
+      "name": "Presence",
+      "discipline": "martial",
+      "archetype": "states",
+      "tags": [
+        "aura",
+        "command"
+      ],
+      "description": "Project a chosen intent (rally, intimidate, challenge or command) that affects allies and enemies.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "fighter.field_marshal",
+          "effect": "Presence can be projected from an ally you command instead of from yourself.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "martial.spatial_combat": {
+      "name": "Spatial Combat",
+      "discipline": "martial",
+      "archetype": "charges",
+      "tags": [
+        "spatial",
+        "mobility",
+        "displacement"
+      ],
+      "description": "Short-range spatial techniques change relative positions, cross gaps and open unusual angles.",
+      "status": "provisional"
+    },
+    "arcane.spellweaving": {
+      "name": "Spellweaving",
+      "discipline": "arcane",
+      "archetype": "charges",
+      "tags": [
+        "combine",
+        "spell_change"
+      ],
+      "description": "Weave two or more compatible effects into one working.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "magus.spellsteel",
+          "effect": "One woven component can be a weapon strike.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "arcane.spellshape": {
+      "name": "Spellshape",
+      "discipline": "arcane",
+      "archetype": "none",
+      "tags": [
+        "spell_shape",
+        "spell_change",
+        "area"
+      ],
+      "description": "Restructure a spell's delivery (shape, area, direction, spread, concentration) without changing its effect. Paid for in mana.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "wizard.element_scholar",
+          "effect": "May make two minor changes instead of one major change.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "arcane.mana_reservoir": {
+      "name": "Mana Reservoir",
+      "discipline": "arcane",
+      "archetype": "charges",
+      "tags": [
+        "mana_store",
+        "mana"
+      ],
+      "description": "Store mana and release it later for stronger spells, extra casts or rapid bursts.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "sorcerer.manaweaver",
+          "effect": "Stored mana can be handed to an ally's spell as a cost reduction.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "arcane.nullification": {
+      "name": "Nullification",
+      "discipline": "arcane",
+      "archetype": "marks",
+      "tags": [
+        "suppression",
+        "anti_magic"
+      ],
+      "description": "Contest and suppress: weaker magic is shut down; equal or stronger magic is weakened or disrupted.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "magus.nullblade",
+          "effect": "Suppression marks are applied by weapon hits instead of spells.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "arcane.replication": {
+      "name": "Replication",
+      "discipline": "arcane",
+      "archetype": "charges",
+      "tags": [
+        "copy",
+        "observe"
+      ],
+      "description": "Observe, record and reproduce another caster's ability.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "wizard.illusionist",
+          "effect": "Copies can be illusory, fooling the enemy without their full effect but at no cost.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "arcane.transmutation": {
+      "name": "Transmutation",
+      "discipline": "arcane",
+      "archetype": "marks",
+      "tags": [
+        "transmute",
+        "terrain",
+        "barrier"
+      ],
+      "description": "Change properties of matter, temporarily or persistently by cost.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "artificer.alchemist",
+          "effect": "Potions thrown at a target also transmute it.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "arcane.arcane_binding": {
+      "name": "Arcane Binding",
+      "discipline": "arcane",
+      "archetype": "marks",
+      "tags": [
+        "link",
+        "control"
+      ],
+      "description": "Create magical links between creatures, objects, places or effects that restrict, connect or share.",
+      "status": "provisional"
+    },
+    "arcane.enchantment_field": {
+      "name": "Enchantment Field",
+      "discipline": "arcane",
+      "archetype": "states",
+      "tags": [
+        "zone",
+        "team_buff",
+        "control"
+      ],
+      "description": "Create a zone with a rule that pulses, triggers on entry or lasts while maintained.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "bard.war_cantor",
+          "effect": "Fields can follow the Cantor while they perform.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "arcane.spell_conversion": {
+      "name": "Spell Conversion",
+      "discipline": "arcane",
+      "archetype": "charges",
+      "tags": [
+        "conversion",
+        "element"
+      ],
+      "description": "Change an existing magical effect between defined categories without adding power.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "magus.aegis_knight",
+          "effect": "Converting an incoming spell into a shield happens as a reaction.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "spiritual.soul_dominion": {
+      "name": "Soul Dominion",
+      "discipline": "spiritual",
+      "archetype": "stacks",
+      "tags": [
+        "soul",
+        "control"
+      ],
+      "description": "Build Soul Pressure on a target toward disruption, weakening, restraint or damage.",
+      "status": "provisional"
+    },
+    "spiritual.fateweaving": {
+      "name": "Fateweaving",
+      "discipline": "spiritual",
+      "archetype": "marks",
+      "tags": [
+        "probability",
+        "mark",
+        "trigger"
+      ],
+      "description": "Place short-lived threads that tilt an outcome when a trigger fires.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "oracle.far_seer",
+          "effect": "One thread can show the enemy's next action before it happens.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "spiritual.spirit_confluence": {
+      "name": "Spirit Confluence",
+      "discipline": "spiritual",
+      "archetype": "states",
+      "tags": [
+        "aspect",
+        "spirit"
+      ],
+      "description": "Attune to spiritual aspects or assemble a temporary configuration of traits.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "summoner.conduit",
+          "effect": "The embodied entity's traits count as one free aspect.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "spiritual.soul_harvest": {
+      "name": "Soul Harvest",
+      "discipline": "spiritual",
+      "archetype": "stacks",
+      "tags": [
+        "life_drain",
+        "healing"
+      ],
+      "description": "Damage extracts vitality that fuels self-healing, empowerment or secondary abilities.",
+      "status": "provisional"
+    },
+    "spiritual.deaths_threshold": {
+      "name": "Death's Threshold",
+      "discipline": "spiritual",
+      "archetype": "states",
+      "tags": [
+        "death",
+        "rescue"
+      ],
+      "description": "Place a creature between life and death, changing how damage, healing, defeat and recovery work.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "occultist.haunted",
+          "effect": "The bound ghost can carry an ally through the threshold once per battle.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "spiritual.oathbinding": {
+      "name": "Oathbinding",
+      "discipline": "spiritual",
+      "archetype": "marks",
+      "tags": [
+        "oath",
+        "trigger"
+      ],
+      "description": "Bind a target, ally or group to a condition with a reward for keeping it or a consequence for breaking it.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "warlock.sanctumbound",
+          "effect": "Oaths sworn inside your sanctum last twice as long.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "spiritual.benediction": {
+      "name": "Benediction",
+      "discipline": "spiritual",
+      "archetype": "marks",
+      "tags": [
+        "blessing",
+        "team_buff",
+        "healing",
+        "cleanse"
+      ],
+      "description": "Apply immediate, sustained or triggered positive effects.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "cleric.mercy_bearer",
+          "effect": "Blessings can be layered onto a heal at no extra action.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "spiritual.malediction": {
+      "name": "Malediction",
+      "discipline": "spiritual",
+      "archetype": "marks",
+      "tags": [
+        "curse",
+        "affliction"
+      ],
+      "description": "Apply persistent curses that can be layered, intensified or triggered by enemy behavior.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "witch.hexwright",
+          "effect": "Curses spread to a nearby enemy when the target falls.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "primal.adaptive_evolution": {
+      "name": "Adaptive Evolution",
+      "discipline": "primal",
+      "archetype": "stacks",
+      "tags": [
+        "adaptation",
+        "resistance"
+      ],
+      "description": "Exposure to a threat or repeated effect grants a matching adaptation.",
+      "status": "provisional"
+    },
+    "primal.primal_physiology": {
+      "name": "Primal Physiology",
+      "discipline": "primal",
+      "archetype": "states",
+      "tags": [
+        "body",
+        "configuration"
+      ],
+      "description": "Choose and manifest a limited number of physical adaptations.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "druid.shifter",
+          "effect": "Adaptations can be added to a shifted form.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "primal.ecosystem_dominion": {
+      "name": "Ecosystem Dominion",
+      "discipline": "primal",
+      "archetype": "charges",
+      "tags": [
+        "manifestation",
+        "plant",
+        "summon"
+      ],
+      "description": "Create and command plant, animal, fungal or swarm manifestations anywhere.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "druid.greenwarden",
+          "effect": "Plant manifestations last until the end of battle.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "primal.growth": {
+      "name": "Growth",
+      "discipline": "primal",
+      "archetype": "marks",
+      "tags": [
+        "renewal",
+        "healing"
+      ],
+      "description": "Accelerate natural renewal: heals, regeneration, recovery from conditions and a regenerative buffer.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "shaman.spirit_healer",
+          "effect": "Growth heals also cleanse one spiritual condition.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "primal.symbiotic_network": {
+      "name": "Symbiotic Network",
+      "discipline": "primal",
+      "archetype": "marks",
+      "tags": [
+        "network",
+        "link"
+      ],
+      "description": "Link yourself with allies or creatures and choose what the network shares.",
+      "status": "provisional"
+    },
+    "primal.primal_cataclysm": {
+      "name": "Primal Cataclysm",
+      "discipline": "primal",
+      "archetype": "stacks",
+      "tags": [
+        "disaster",
+        "area",
+        "displacement"
+      ],
+      "description": "Build up force and release it as a localized catastrophe.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "druid.storm_shepherd",
+          "effect": "Charge also builds while the Shepherd's weather is active.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "primal.wild_domain": {
+      "name": "Wild Domain",
+      "discipline": "primal",
+      "archetype": "states",
+      "tags": [
+        "domain",
+        "zone",
+        "terrain"
+      ],
+      "description": "Claim an area and impose primal rules: hostile, protective, restorative or movement-focused.",
+      "status": "provisional",
+      "resonance": [
+        {
+          "subclass": "druid.rotkeeper",
+          "effect": "Enemies who fall inside the domain feed it, extending its duration.",
+          "status": "proposed"
+        }
+      ]
+    },
+    "primal.primal_cycle": {
+      "name": "Primal Cycle",
+      "discipline": "primal",
+      "archetype": "states",
+      "tags": [
+        "phases",
+        "renewal",
+        "decay"
+      ],
+      "description": "Rotate between Growth, Flourishing, Harvest, Decay and Dormancy.",
+      "status": "provisional"
+    }
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "_about": "One Class Signature per class, gained with the class. They replace the old class passives. Drafts; their battle rules aren't built yet.",
+  "SIGNATURES": {
+    "fighter.signature": {
+      "name": "Technique",
+      "class": "fighter",
+      "description": "One maneuver a round alongside your action.",
+      "status": "proposed"
+    },
+    "monk.signature": {
+      "name": "Centering",
+      "class": "monk",
+      "description": "A self-reset that cleanses and refocuses.",
+      "status": "proposed"
+    },
+    "paladin.signature": {
+      "name": "Vow",
+      "class": "paladin",
+      "description": "Declare a vow at battle start for a bonus.",
+      "status": "proposed"
+    },
+    "scout.signature": {
+      "name": "Preparation",
+      "class": "scout",
+      "description": "Set one trap, mark or ambush.",
+      "status": "proposed"
+    },
+    "artificer.signature": {
+      "name": "Creation",
+      "class": "artificer",
+      "description": "A crafted item that deploys in battle.",
+      "status": "proposed"
+    },
+    "bard.signature": {
+      "name": "Performance",
+      "class": "bard",
+      "description": "An ongoing song that affects the party.",
+      "status": "proposed"
+    },
+    "magus.signature": {
+      "name": "Spellstrike",
+      "class": "magus",
+      "description": "A spell delivered through a weapon hit.",
+      "status": "proposed"
+    },
+    "sorcerer.signature": {
+      "name": "Overflow",
+      "class": "sorcerer",
+      "description": "Empower a spell at some HP cost.",
+      "status": "proposed"
+    },
+    "wizard.signature": {
+      "name": "Prepared Spell",
+      "class": "wizard",
+      "description": "One spell cheaper and stronger.",
+      "status": "proposed"
+    },
+    "cleric.signature": {
+      "name": "Channel",
+      "class": "cleric",
+      "description": "Spend mana to bless or smite an area.",
+      "status": "proposed"
+    },
+    "occultist.signature": {
+      "name": "Attunement",
+      "class": "occultist",
+      "description": "Power from your bound object or spirit.",
+      "status": "proposed"
+    },
+    "oracle.signature": {
+      "name": "Vision",
+      "class": "oracle",
+      "description": "See one enemy's next action.",
+      "status": "proposed"
+    },
+    "summoner.signature": {
+      "name": "Bond",
+      "class": "summoner",
+      "description": "Empower your summoned entity.",
+      "status": "proposed"
+    },
+    "witch.signature": {
+      "name": "Brew",
+      "class": "witch",
+      "description": "A crafted hex or charm item.",
+      "status": "proposed"
+    },
+    "warlock.signature": {
+      "name": "Pact Call",
+      "class": "warlock",
+      "description": "Draw on your source for a surge.",
+      "status": "proposed"
+    },
+    "barbarian.signature": {
+      "name": "Fury",
+      "class": "barbarian",
+      "description": "Gain power as HP drops.",
+      "status": "proposed"
+    },
+    "druid.signature": {
+      "name": "Wild Aspect",
+      "class": "druid",
+      "description": "Take on a nature trait for a few turns.",
+      "status": "proposed"
+    },
+    "shaman.signature": {
+      "name": "Spirit Call",
+      "class": "shaman",
+      "description": "Ask a spirit for a minor favor.",
+      "status": "proposed"
+    }
+  }
+}

@@ -1,0 +1,690 @@
+{
+  "_about": "The 57 subclasses (Paths). Each has 2-4 mechanic tags from MECHANIC_TAGS; the first is its primary tag: the mechanic it owns. The tags are a first draft.",
+  "MECHANIC_TAGS": [
+    "adaptation",
+    "affliction",
+    "anti_magic",
+    "area",
+    "aspect",
+    "aura",
+    "barrier",
+    "beast_trait",
+    "blessing",
+    "body",
+    "borrow",
+    "cleanse",
+    "combine",
+    "combo",
+    "command",
+    "companion",
+    "configuration",
+    "construct",
+    "control",
+    "conversion",
+    "coordination",
+    "copy",
+    "counter",
+    "craft",
+    "creation",
+    "curse",
+    "death",
+    "decay",
+    "deception",
+    "detection",
+    "disaster",
+    "displacement",
+    "domain",
+    "element",
+    "embody",
+    "emotion",
+    "enchant",
+    "endurance",
+    "evasion",
+    "exertion",
+    "familiar",
+    "finisher",
+    "force",
+    "foresight",
+    "glyph",
+    "grapple",
+    "guard",
+    "healing",
+    "hunt",
+    "illusion",
+    "improvised",
+    "infiltration",
+    "innate",
+    "inner_energy",
+    "interrupt",
+    "judgment",
+    "life_drain",
+    "link",
+    "lore",
+    "luck",
+    "mana",
+    "mana_flow",
+    "mana_store",
+    "manifestation",
+    "mark",
+    "mobility",
+    "network",
+    "oath",
+    "observe",
+    "pact",
+    "performance",
+    "phases",
+    "plant",
+    "potion",
+    "precision",
+    "probability",
+    "protect",
+    "rage",
+    "ranged",
+    "reaction",
+    "relic",
+    "renewal",
+    "reroll",
+    "rescue",
+    "resistance",
+    "rite",
+    "rune",
+    "sanctum",
+    "shapeshift",
+    "soul",
+    "spatial",
+    "spell_change",
+    "spell_shape",
+    "spellblade",
+    "spirit",
+    "stealth",
+    "study",
+    "summon",
+    "suppression",
+    "team_buff",
+    "terrain",
+    "tracking",
+    "transmute",
+    "trick",
+    "trigger",
+    "unarmed",
+    "vision",
+    "vow",
+    "weakness",
+    "weapon",
+    "weather",
+    "zone"
+  ],
+  "SUBCLASSES": {
+    "fighter.weapon_savant": {
+      "name": "Weapon Savant",
+      "class": "fighter",
+      "tags": [
+        "weapon",
+        "combo"
+      ],
+      "description": "Masters weapons and techniques; adapts to opponents with specialized ways to attack, defend and counter.",
+      "status": "approved"
+    },
+    "fighter.field_marshal": {
+      "name": "Field Marshal",
+      "class": "fighter",
+      "tags": [
+        "command",
+        "aura"
+      ],
+      "description": "Directs allies and manipulates positioning through tactical leadership.",
+      "status": "approved"
+    },
+    "fighter.bulwark": {
+      "name": "Bulwark",
+      "class": "fighter",
+      "tags": [
+        "guard",
+        "protect"
+      ],
+      "description": "Defense, holding ground, absorbing pressure and protecting vulnerable allies.",
+      "status": "approved"
+    },
+    "fighter.magebreaker": {
+      "name": "Magebreaker",
+      "class": "fighter",
+      "tags": [
+        "anti_magic",
+        "interrupt"
+      ],
+      "description": "Fights supernatural foes; interrupts casting and disrupts magical effects.",
+      "status": "approved"
+    },
+    "monk.iron_vessel": {
+      "name": "Iron Vessel",
+      "class": "monk",
+      "tags": [
+        "endurance",
+        "inner_energy"
+      ],
+      "description": "Resilience, conditioning and internal-energy reinforcement.",
+      "status": "approved"
+    },
+    "monk.open_palm_adept": {
+      "name": "Open-Palm Adept",
+      "class": "monk",
+      "tags": [
+        "grapple",
+        "unarmed"
+      ],
+      "description": "Unarmed combat, grappling, locks, throws and physical control.",
+      "status": "approved"
+    },
+    "monk.wayfarer": {
+      "name": "Wayfarer",
+      "class": "monk",
+      "tags": [
+        "mobility",
+        "evasion"
+      ],
+      "description": "Movement, balance, mobility, evasion and difficult terrain.",
+      "status": "approved"
+    },
+    "paladin.vowshield": {
+      "name": "Vowshield",
+      "class": "paladin",
+      "tags": [
+        "vow",
+        "protect"
+      ],
+      "description": "Sworn commitments protect allies, withstand threats and intervene for others.",
+      "status": "approved"
+    },
+    "paladin.inquisitor": {
+      "name": "Inquisitor",
+      "class": "paladin",
+      "tags": [
+        "judgment",
+        "detection"
+      ],
+      "description": "Pursues corruption, broken vows and hidden wrongdoing; judgment against hostile supernatural forces.",
+      "status": "approved"
+    },
+    "paladin.consecrated_vanguard": {
+      "name": "Consecrated Vanguard",
+      "class": "paladin",
+      "tags": [
+        "rite",
+        "command"
+      ],
+      "description": "Leads an advance; martial discipline and sacred rites strengthen companions.",
+      "status": "approved"
+    },
+    "scout.marksman": {
+      "name": "Marksman",
+      "class": "scout",
+      "tags": [
+        "precision",
+        "ranged"
+      ],
+      "description": "Ranged precision, distance and carefully placed attacks.",
+      "status": "approved"
+    },
+    "scout.beastwarden": {
+      "name": "Beastwarden",
+      "class": "scout",
+      "tags": [
+        "companion",
+        "coordination"
+      ],
+      "description": "Close working bond with an animal companion: a real animal partner fighting beside you.",
+      "status": "provisional"
+    },
+    "scout.hunter": {
+      "name": "Hunter",
+      "class": "scout",
+      "tags": [
+        "hunt",
+        "tracking"
+      ],
+      "description": "Tracking, pursuing, studying and bringing down chosen targets.",
+      "status": "approved"
+    },
+    "scout.infiltrator": {
+      "name": "Infiltrator",
+      "class": "scout",
+      "tags": [
+        "stealth",
+        "infiltration"
+      ],
+      "description": "Bypasses security and reaches guarded targets undetected.",
+      "status": "approved"
+    },
+    "scout.shadow": {
+      "name": "Shadow",
+      "class": "scout",
+      "tags": [
+        "deception",
+        "stealth"
+      ],
+      "description": "Deception, distraction, feints and misdirection.",
+      "status": "approved"
+    },
+    "scout.scrapper": {
+      "name": "Scrapper",
+      "class": "scout",
+      "tags": [
+        "improvised",
+        "trick"
+      ],
+      "description": "Improvised weapons, dirty tricks, environmental objects and ruthless close quarters.",
+      "status": "approved"
+    },
+    "artificer.alchemist": {
+      "name": "Alchemist",
+      "class": "artificer",
+      "tags": [
+        "potion",
+        "craft"
+      ],
+      "description": "Potions, elixirs and mixtures for offense, healing and utility.",
+      "status": "approved"
+    },
+    "artificer.augmentor": {
+      "name": "Augmentor",
+      "class": "artificer",
+      "tags": [
+        "enchant",
+        "craft"
+      ],
+      "description": "Enchants weapons, armor and objects.",
+      "status": "provisional"
+    },
+    "artificer.glyph_weaver": {
+      "name": "Glyph Weaver",
+      "class": "artificer",
+      "tags": [
+        "glyph",
+        "enchant"
+      ],
+      "description": "Magical tattoos on self or others.",
+      "status": "approved"
+    },
+    "bard.war_cantor": {
+      "name": "War Cantor",
+      "class": "bard",
+      "tags": [
+        "performance",
+        "team_buff"
+      ],
+      "description": "Rhythm, music and coordinated performance strengthen allies.",
+      "status": "approved"
+    },
+    "bard.heartweaver": {
+      "name": "Heartweaver",
+      "class": "bard",
+      "tags": [
+        "emotion",
+        "performance"
+      ],
+      "description": "Art that moves emotion, desire, confidence, fear and relationships; performance that produces magic.",
+      "status": "approved"
+    },
+    "bard.lorebearer": {
+      "name": "Lorebearer",
+      "class": "bard",
+      "tags": [
+        "lore",
+        "detection"
+      ],
+      "description": "Stories, history and knowledge uncover information and secrets.",
+      "status": "approved"
+    },
+    "magus.spellsteel": {
+      "name": "Spellsteel",
+      "class": "magus",
+      "tags": [
+        "spellblade",
+        "weapon"
+      ],
+      "description": "Spells woven into weapon attacks and techniques.",
+      "status": "approved"
+    },
+    "magus.runebow": {
+      "name": "Runebow",
+      "class": "magus",
+      "tags": [
+        "rune",
+        "ranged"
+      ],
+      "description": "Prepared magical patterns delivered through ranged weapons.",
+      "status": "approved"
+    },
+    "magus.aegis_knight": {
+      "name": "Aegis Knight",
+      "class": "magus",
+      "tags": [
+        "guard",
+        "barrier"
+      ],
+      "description": "Defensive magic plus close combat to protect others.",
+      "status": "approved"
+    },
+    "magus.nullblade": {
+      "name": "Nullblade",
+      "class": "magus",
+      "tags": [
+        "weapon",
+        "anti_magic"
+      ],
+      "description": "Weapon techniques and counter-magic unravel hostile magic.",
+      "status": "approved"
+    },
+    "sorcerer.elementalist": {
+      "name": "Elementalist",
+      "class": "sorcerer",
+      "tags": [
+        "element",
+        "innate"
+      ],
+      "description": "Innate elemental power.",
+      "status": "approved"
+    },
+    "sorcerer.manaweaver": {
+      "name": "Manaweaver",
+      "class": "sorcerer",
+      "tags": [
+        "mana_flow",
+        "mana"
+      ],
+      "description": "Direct manipulation of mana's flow, concentration and behavior.",
+      "status": "approved"
+    },
+    "wizard.element_scholar": {
+      "name": "Element Scholar",
+      "class": "wizard",
+      "tags": [
+        "element",
+        "study"
+      ],
+      "description": "Elemental theory and controlled elemental effects.",
+      "status": "approved"
+    },
+    "wizard.necromancer": {
+      "name": "Necromancer",
+      "class": "wizard",
+      "tags": [
+        "death",
+        "summon"
+      ],
+      "description": "Death, decay, life-force, bodies and souls.",
+      "status": "approved"
+    },
+    "wizard.illusionist": {
+      "name": "Illusionist",
+      "class": "wizard",
+      "tags": [
+        "illusion",
+        "deception"
+      ],
+      "description": "Sensory manipulation, false perceptions and layered illusions.",
+      "status": "approved"
+    },
+    "wizard.diviner": {
+      "name": "Diviner",
+      "class": "wizard",
+      "tags": [
+        "foresight",
+        "detection"
+      ],
+      "description": "Observation and prediction; uncover information and anticipate events.",
+      "status": "approved"
+    },
+    "wizard.conjurer": {
+      "name": "Conjurer",
+      "class": "wizard",
+      "tags": [
+        "creation",
+        "barrier",
+        "construct"
+      ],
+      "description": "Creates matter, barriers, objects and short-lived constructs from magic.",
+      "status": "proposed"
+    },
+    "cleric.mercy_bearer": {
+      "name": "Mercy Bearer",
+      "class": "cleric",
+      "tags": [
+        "healing",
+        "cleanse"
+      ],
+      "description": "Restores health, preserves life, cleanses and aids recovery.",
+      "status": "approved"
+    },
+    "cleric.war_liturgist": {
+      "name": "War Liturgist",
+      "class": "cleric",
+      "tags": [
+        "rite",
+        "team_buff"
+      ],
+      "description": "Sacred rites and martial discipline strengthen allies and punish enemies.",
+      "status": "approved"
+    },
+    "occultist.relic_hunter": {
+      "name": "Relic Hunter",
+      "class": "occultist",
+      "tags": [
+        "relic",
+        "spirit"
+      ],
+      "description": "Power from objects with spiritual histories.",
+      "status": "approved"
+    },
+    "occultist.haunted": {
+      "name": "Haunted",
+      "class": "occultist",
+      "tags": [
+        "companion",
+        "spirit"
+      ],
+      "description": "A former hero's ghost is bound to the Occultist, enhances them and manifests to attack at mid-range.",
+      "status": "approved"
+    },
+    "oracle.far_seer": {
+      "name": "Far-Seer",
+      "class": "oracle",
+      "tags": [
+        "foresight",
+        "vision"
+      ],
+      "description": "Glimpses of distant places, possible events and future outcomes.",
+      "status": "approved"
+    },
+    "oracle.weakness_seer": {
+      "name": "Weakness Seer",
+      "class": "oracle",
+      "tags": [
+        "weakness",
+        "mark"
+      ],
+      "description": "Reveals vulnerabilities for the Oracle and allies to exploit.",
+      "status": "provisional"
+    },
+    "oracle.fortunes_favored": {
+      "name": "Fortune's Favored",
+      "class": "oracle",
+      "tags": [
+        "luck",
+        "reroll"
+      ],
+      "description": "Personal and party luck as a reroll economy: reroll a miss, a failed resist or an enemy crit.",
+      "status": "proposed"
+    },
+    "summoner.commander": {
+      "name": "Commander",
+      "class": "summoner",
+      "tags": [
+        "summon",
+        "companion"
+      ],
+      "description": "One lasting companion or several lesser manifestations.",
+      "status": "approved"
+    },
+    "summoner.callbinder": {
+      "name": "Callbinder",
+      "class": "summoner",
+      "tags": [
+        "summon",
+        "borrow"
+      ],
+      "description": "Brief summons for specific tasks; borrows their abilities while called.",
+      "status": "approved"
+    },
+    "summoner.conduit": {
+      "name": "Conduit",
+      "class": "summoner",
+      "tags": [
+        "embody",
+        "aspect"
+      ],
+      "description": "Partially embodies an entity and shares its traits, at a cost.",
+      "status": "approved"
+    },
+    "witch.hexwright": {
+      "name": "Hexwright",
+      "class": "witch",
+      "tags": [
+        "affliction",
+        "curse"
+      ],
+      "description": "Curses and persistent afflictions.",
+      "status": "approved"
+    },
+    "witch.familiar_keeper": {
+      "name": "Familiar Keeper",
+      "class": "witch",
+      "tags": [
+        "familiar",
+        "companion"
+      ],
+      "description": "Magical partnership with a familiar that scouts, assists and extends reach.",
+      "status": "provisional"
+    },
+    "witch.hexblade": {
+      "name": "Hexblade",
+      "class": "witch",
+      "tags": [
+        "weapon",
+        "curse"
+      ],
+      "description": "Curses channeled through weapons.",
+      "status": "approved"
+    },
+    "warlock.beastbound": {
+      "name": "Beastbound",
+      "class": "warlock",
+      "tags": [
+        "pact",
+        "aspect"
+      ],
+      "description": "Bond with a supernatural creature: you draw on its power through a pact, with no separate body.",
+      "status": "approved"
+    },
+    "warlock.relicbound": {
+      "name": "Relicbound",
+      "class": "warlock",
+      "tags": [
+        "pact",
+        "relic"
+      ],
+      "description": "Bond with a significant object.",
+      "status": "approved"
+    },
+    "warlock.sanctumbound": {
+      "name": "Sanctumbound",
+      "class": "warlock",
+      "tags": [
+        "sanctum",
+        "pact"
+      ],
+      "description": "Bond with a magical or spiritual place.",
+      "status": "approved"
+    },
+    "barbarian.furybound": {
+      "name": "Furybound",
+      "class": "barbarian",
+      "tags": [
+        "rage",
+        "endurance"
+      ],
+      "description": "Aggression becomes escalating strength, momentum, resilience and pain tolerance.",
+      "status": "provisional"
+    },
+    "barbarian.wildblood": {
+      "name": "Wildblood",
+      "class": "barbarian",
+      "tags": [
+        "beast_trait",
+        "body"
+      ],
+      "description": "Beastlike traits and instincts: your own body and instincts become beastlike.",
+      "status": "approved"
+    },
+    "druid.shifter": {
+      "name": "Shifter",
+      "class": "druid",
+      "tags": [
+        "shapeshift",
+        "body"
+      ],
+      "description": "Transforms into natural creatures: you become a whole creature for a time.",
+      "status": "provisional"
+    },
+    "druid.greenwarden": {
+      "name": "Greenwarden",
+      "class": "druid",
+      "tags": [
+        "plant",
+        "terrain"
+      ],
+      "description": "Controls and cultivates plant life.",
+      "status": "approved"
+    },
+    "druid.storm_shepherd": {
+      "name": "Storm Shepherd",
+      "class": "druid",
+      "tags": [
+        "weather",
+        "area"
+      ],
+      "description": "Weather and atmospheric forces.",
+      "status": "approved"
+    },
+    "druid.rotkeeper": {
+      "name": "Rotkeeper",
+      "class": "druid",
+      "tags": [
+        "decay",
+        "renewal"
+      ],
+      "description": "Decomposition, fungi, disease and decay as renewal.",
+      "status": "approved"
+    },
+    "shaman.elemental_companion": {
+      "name": "Elemental Companion",
+      "class": "shaman",
+      "tags": [
+        "companion",
+        "element"
+      ],
+      "description": "Befriends elemental spirits and borrows their abilities.",
+      "status": "provisional"
+    },
+    "shaman.spirit_healer": {
+      "name": "Spirit Healer",
+      "class": "shaman",
+      "tags": [
+        "healing",
+        "cleanse"
+      ],
+      "description": "Spiritual knowledge, medicines, charms and rituals heal.",
+      "status": "provisional"
+    }
+  }
+}

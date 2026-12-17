@@ -1,0 +1,113 @@
+{
+  "_about": "The 18 player classes. Ids never change; names can.",
+  "CLASSES": {
+    "fighter": {
+      "name": "Fighter",
+      "discipline": "martial",
+      "description": "Combat mastery through training, weapon expertise and battlefield experience.",
+      "status": "approved"
+    },
+    "monk": {
+      "name": "Monk",
+      "discipline": "martial",
+      "description": "Self-mastery through disciplined refinement of body, mind and internal energy.",
+      "status": "approved"
+    },
+    "paladin": {
+      "name": "Paladin",
+      "discipline": "martial",
+      "description": "Conviction embodied through action. Vows and ideals grant purpose and power.",
+      "status": "approved"
+    },
+    "scout": {
+      "name": "Scout",
+      "discipline": "martial",
+      "description": "Fieldcraft, hunting, infiltration and opportunistic expertise.",
+      "status": "approved"
+    },
+    "artificer": {
+      "name": "Artificer",
+      "discipline": "arcane",
+      "description": "Magical creation through crafted objects, materials and enhancements.",
+      "status": "approved"
+    },
+    "bard": {
+      "name": "Bard",
+      "discipline": "arcane",
+      "description": "Expression and influence through performance, communication, art and knowledge.",
+      "status": "approved"
+    },
+    "magus": {
+      "name": "Magus",
+      "discipline": "arcane",
+      "description": "Integrated magical combat.",
+      "status": "approved"
+    },
+    "sorcerer": {
+      "name": "Sorcerer",
+      "discipline": "arcane",
+      "description": "Innate magical power.",
+      "status": "approved"
+    },
+    "wizard": {
+      "name": "Wizard",
+      "discipline": "arcane",
+      "description": "Structured magical knowledge through study and analysis.",
+      "status": "approved"
+    },
+    "cleric": {
+      "name": "Cleric",
+      "discipline": "spiritual",
+      "description": "Divine service and authority.",
+      "status": "approved"
+    },
+    "occultist": {
+      "name": "Occultist",
+      "discipline": "spiritual",
+      "description": "Hidden supernatural ties to objects and lingering spirits.",
+      "status": "approved"
+    },
+    "oracle": {
+      "name": "Oracle",
+      "discipline": "spiritual",
+      "description": "Supernatural revelation.",
+      "status": "approved"
+    },
+    "summoner": {
+      "name": "Summoner",
+      "discipline": "spiritual",
+      "description": "Relationships with supernatural entities, brought into the world.",
+      "status": "approved"
+    },
+    "witch": {
+      "name": "Witch",
+      "discipline": "spiritual",
+      "description": "Personal, esoteric practice: charms, curses, familiars, ingredients.",
+      "status": "approved"
+    },
+    "warlock": {
+      "name": "Warlock",
+      "discipline": "spiritual",
+      "description": "Power through a bond with an external source.",
+      "status": "approved"
+    },
+    "barbarian": {
+      "name": "Barbarian",
+      "discipline": "primal",
+      "description": "Instinctive physical power from emotion, instinct and primal force.",
+      "status": "approved"
+    },
+    "druid": {
+      "name": "Druid",
+      "discipline": "primal",
+      "description": "Natural forces and living environments.",
+      "status": "approved"
+    },
+    "shaman": {
+      "name": "Shaman",
+      "discipline": "primal",
+      "description": "Spiritual mediation with the spirits of the world.",
+      "status": "approved"
+    }
+  }
+}

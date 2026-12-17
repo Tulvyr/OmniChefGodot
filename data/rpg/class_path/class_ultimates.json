@@ -1,0 +1,113 @@
+{
+  "_about": "One Class Ultimate (Legendary) per class: its signature taken to the limit. Drafts; their battle rules aren't built yet.",
+  "CLASS_ULTIMATES": {
+    "fighter.ultimate": {
+      "name": "Hundred Techniques",
+      "class": "fighter",
+      "description": "A maneuver with every action for 3 turns.",
+      "status": "proposed"
+    },
+    "monk.ultimate": {
+      "name": "Perfect Stillness",
+      "class": "monk",
+      "description": "Party-wide cleanse plus a free action.",
+      "status": "proposed"
+    },
+    "paladin.ultimate": {
+      "name": "Unbroken Oath",
+      "class": "paladin",
+      "description": "Every ally takes your vow, and it can't be broken.",
+      "status": "proposed"
+    },
+    "scout.ultimate": {
+      "name": "Perfect Ambush",
+      "class": "scout",
+      "description": "Every preparation triggers at once.",
+      "status": "proposed"
+    },
+    "artificer.ultimate": {
+      "name": "Grand Device",
+      "class": "artificer",
+      "description": "Deploy a battlefield-scale construct.",
+      "status": "proposed"
+    },
+    "bard.ultimate": {
+      "name": "Magnum Opus",
+      "class": "bard",
+      "description": "All performances at full power, party-wide.",
+      "status": "proposed"
+    },
+    "magus.ultimate": {
+      "name": "Spellstorm Blade",
+      "class": "magus",
+      "description": "Each hit for 3 turns casts a free spell.",
+      "status": "proposed"
+    },
+    "sorcerer.ultimate": {
+      "name": "Wellspring",
+      "class": "sorcerer",
+      "description": "No costs for 2 turns.",
+      "status": "proposed"
+    },
+    "wizard.ultimate": {
+      "name": "Grand Formula",
+      "class": "wizard",
+      "description": "Cast three prepared spells as one action.",
+      "status": "proposed"
+    },
+    "cleric.ultimate": {
+      "name": "Divine Intervention",
+      "class": "cleric",
+      "description": "Heal every ally and smite every enemy in sight.",
+      "status": "proposed"
+    },
+    "occultist.ultimate": {
+      "name": "Legion of Echoes",
+      "class": "occultist",
+      "description": "Every attuned spirit manifests.",
+      "status": "proposed"
+    },
+    "oracle.ultimate": {
+      "name": "Foretold End",
+      "class": "oracle",
+      "description": "See and rewrite every enemy's next action.",
+      "status": "proposed"
+    },
+    "summoner.ultimate": {
+      "name": "Covenant Ascendant",
+      "class": "summoner",
+      "description": "Your entity reaches true form.",
+      "status": "proposed"
+    },
+    "witch.ultimate": {
+      "name": "Coven's Cauldron",
+      "class": "witch",
+      "description": "Every brew applied to every enemy.",
+      "status": "proposed"
+    },
+    "warlock.ultimate": {
+      "name": "Final Bargain",
+      "class": "warlock",
+      "description": "Full power of your source, at a price.",
+      "status": "proposed"
+    },
+    "barbarian.ultimate": {
+      "name": "Deathless Fury",
+      "class": "barbarian",
+      "description": "Can't fall below 1 HP for 3 turns.",
+      "status": "proposed"
+    },
+    "druid.ultimate": {
+      "name": "Heart of the Wild",
+      "class": "druid",
+      "description": "Every aspect at once.",
+      "status": "proposed"
+    },
+    "shaman.ultimate": {
+      "name": "Spirit Host",
+      "class": "shaman",
+      "description": "All spirits answer for 2 turns.",
+      "status": "proposed"
+    }
+  }
+}

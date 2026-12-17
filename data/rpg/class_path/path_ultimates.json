@@ -1,0 +1,468 @@
+{
+  "_about": "One Path Ultimate (Pearlescent) per subclass, built from one of five templates. 'placeholder' true means it isn't written yet; ten have a draft name and template from the plan.",
+  "TEMPLATES": {
+    "strike": "One enormous action.",
+    "transformation": "Several turns as a powered-up form.",
+    "field": "A battlefield-wide rule for several turns.",
+    "summon": "A huge temporary ally.",
+    "salvation": "A party-wide save."
+  },
+  "PATH_ULTIMATES": {
+    "fighter.weapon_savant.ultimate": {
+      "name": "Weapon Savant Ultimate",
+      "subclass": "fighter.weapon_savant",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "fighter.field_marshal.ultimate": {
+      "name": "Grand Maneuver",
+      "subclass": "fighter.field_marshal",
+      "template": "field",
+      "description": "",
+      "placeholder": true,
+      "status": "proposed"
+    },
+    "fighter.bulwark.ultimate": {
+      "name": "Unbreakable Line",
+      "subclass": "fighter.bulwark",
+      "template": "salvation",
+      "description": "",
+      "placeholder": true,
+      "status": "proposed"
+    },
+    "fighter.magebreaker.ultimate": {
+      "name": "Magebreaker Ultimate",
+      "subclass": "fighter.magebreaker",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "monk.iron_vessel.ultimate": {
+      "name": "Iron Vessel Ultimate",
+      "subclass": "monk.iron_vessel",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "monk.open_palm_adept.ultimate": {
+      "name": "Open-Palm Adept Ultimate",
+      "subclass": "monk.open_palm_adept",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "monk.wayfarer.ultimate": {
+      "name": "Wayfarer Ultimate",
+      "subclass": "monk.wayfarer",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "paladin.vowshield.ultimate": {
+      "name": "Vowshield Ultimate",
+      "subclass": "paladin.vowshield",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "paladin.inquisitor.ultimate": {
+      "name": "Inquisitor Ultimate",
+      "subclass": "paladin.inquisitor",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "paladin.consecrated_vanguard.ultimate": {
+      "name": "Consecrated Vanguard Ultimate",
+      "subclass": "paladin.consecrated_vanguard",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "scout.marksman.ultimate": {
+      "name": "Killshot",
+      "subclass": "scout.marksman",
+      "template": "strike",
+      "description": "",
+      "placeholder": true,
+      "status": "proposed"
+    },
+    "scout.beastwarden.ultimate": {
+      "name": "Beastwarden Ultimate",
+      "subclass": "scout.beastwarden",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "scout.hunter.ultimate": {
+      "name": "Hunter Ultimate",
+      "subclass": "scout.hunter",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "scout.infiltrator.ultimate": {
+      "name": "Infiltrator Ultimate",
+      "subclass": "scout.infiltrator",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "scout.shadow.ultimate": {
+      "name": "Shadow Ultimate",
+      "subclass": "scout.shadow",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "scout.scrapper.ultimate": {
+      "name": "Scrapper Ultimate",
+      "subclass": "scout.scrapper",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "artificer.alchemist.ultimate": {
+      "name": "Alchemist Ultimate",
+      "subclass": "artificer.alchemist",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "artificer.augmentor.ultimate": {
+      "name": "Augmentor Ultimate",
+      "subclass": "artificer.augmentor",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "artificer.glyph_weaver.ultimate": {
+      "name": "Glyph Weaver Ultimate",
+      "subclass": "artificer.glyph_weaver",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "bard.war_cantor.ultimate": {
+      "name": "War Cantor Ultimate",
+      "subclass": "bard.war_cantor",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "bard.heartweaver.ultimate": {
+      "name": "Heartweaver Ultimate",
+      "subclass": "bard.heartweaver",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "bard.lorebearer.ultimate": {
+      "name": "Lorebearer Ultimate",
+      "subclass": "bard.lorebearer",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "magus.spellsteel.ultimate": {
+      "name": "Thousand-Edge Strike",
+      "subclass": "magus.spellsteel",
+      "template": "strike",
+      "description": "",
+      "placeholder": true,
+      "status": "proposed"
+    },
+    "magus.runebow.ultimate": {
+      "name": "Runebow Ultimate",
+      "subclass": "magus.runebow",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "magus.aegis_knight.ultimate": {
+      "name": "Aegis Knight Ultimate",
+      "subclass": "magus.aegis_knight",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "magus.nullblade.ultimate": {
+      "name": "Nullblade Ultimate",
+      "subclass": "magus.nullblade",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "sorcerer.elementalist.ultimate": {
+      "name": "Elementalist Ultimate",
+      "subclass": "sorcerer.elementalist",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "sorcerer.manaweaver.ultimate": {
+      "name": "Manaweaver Ultimate",
+      "subclass": "sorcerer.manaweaver",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "wizard.element_scholar.ultimate": {
+      "name": "Element Scholar Ultimate",
+      "subclass": "wizard.element_scholar",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "wizard.necromancer.ultimate": {
+      "name": "Army of the Fallen",
+      "subclass": "wizard.necromancer",
+      "template": "summon",
+      "description": "",
+      "placeholder": true,
+      "status": "proposed"
+    },
+    "wizard.illusionist.ultimate": {
+      "name": "Illusionist Ultimate",
+      "subclass": "wizard.illusionist",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "wizard.diviner.ultimate": {
+      "name": "Diviner Ultimate",
+      "subclass": "wizard.diviner",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "wizard.conjurer.ultimate": {
+      "name": "Conjurer Ultimate",
+      "subclass": "wizard.conjurer",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "cleric.mercy_bearer.ultimate": {
+      "name": "Miracle",
+      "subclass": "cleric.mercy_bearer",
+      "template": "salvation",
+      "description": "",
+      "placeholder": true,
+      "status": "proposed"
+    },
+    "cleric.war_liturgist.ultimate": {
+      "name": "War Liturgist Ultimate",
+      "subclass": "cleric.war_liturgist",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "occultist.relic_hunter.ultimate": {
+      "name": "Relic Hunter Ultimate",
+      "subclass": "occultist.relic_hunter",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "occultist.haunted.ultimate": {
+      "name": "Haunted Ultimate",
+      "subclass": "occultist.haunted",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "oracle.far_seer.ultimate": {
+      "name": "Far-Seer Ultimate",
+      "subclass": "oracle.far_seer",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "oracle.weakness_seer.ultimate": {
+      "name": "Weakness Seer Ultimate",
+      "subclass": "oracle.weakness_seer",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "oracle.fortunes_favored.ultimate": {
+      "name": "Fortune's Favored Ultimate",
+      "subclass": "oracle.fortunes_favored",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "summoner.commander.ultimate": {
+      "name": "Host Unbound",
+      "subclass": "summoner.commander",
+      "template": "summon",
+      "description": "",
+      "placeholder": true,
+      "status": "proposed"
+    },
+    "summoner.callbinder.ultimate": {
+      "name": "Callbinder Ultimate",
+      "subclass": "summoner.callbinder",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "summoner.conduit.ultimate": {
+      "name": "Conduit Ultimate",
+      "subclass": "summoner.conduit",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "witch.hexwright.ultimate": {
+      "name": "Hexwright Ultimate",
+      "subclass": "witch.hexwright",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "witch.familiar_keeper.ultimate": {
+      "name": "Familiar Keeper Ultimate",
+      "subclass": "witch.familiar_keeper",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "witch.hexblade.ultimate": {
+      "name": "Hexblade Ultimate",
+      "subclass": "witch.hexblade",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "warlock.beastbound.ultimate": {
+      "name": "Beastbound Ultimate",
+      "subclass": "warlock.beastbound",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "warlock.relicbound.ultimate": {
+      "name": "Relicbound Ultimate",
+      "subclass": "warlock.relicbound",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "warlock.sanctumbound.ultimate": {
+      "name": "Sanctumbound Ultimate",
+      "subclass": "warlock.sanctumbound",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "barbarian.furybound.ultimate": {
+      "name": "Unending Rage",
+      "subclass": "barbarian.furybound",
+      "template": "transformation",
+      "description": "",
+      "placeholder": true,
+      "status": "proposed"
+    },
+    "barbarian.wildblood.ultimate": {
+      "name": "Wildblood Ultimate",
+      "subclass": "barbarian.wildblood",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "druid.shifter.ultimate": {
+      "name": "Apex Form",
+      "subclass": "druid.shifter",
+      "template": "transformation",
+      "description": "",
+      "placeholder": true,
+      "status": "proposed"
+    },
+    "druid.greenwarden.ultimate": {
+      "name": "Greenwarden Ultimate",
+      "subclass": "druid.greenwarden",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "druid.storm_shepherd.ultimate": {
+      "name": "Tempest Crown",
+      "subclass": "druid.storm_shepherd",
+      "template": "field",
+      "description": "",
+      "placeholder": true,
+      "status": "proposed"
+    },
+    "druid.rotkeeper.ultimate": {
+      "name": "Rotkeeper Ultimate",
+      "subclass": "druid.rotkeeper",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "shaman.elemental_companion.ultimate": {
+      "name": "Elemental Companion Ultimate",
+      "subclass": "shaman.elemental_companion",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    },
+    "shaman.spirit_healer.ultimate": {
+      "name": "Spirit Healer Ultimate",
+      "subclass": "shaman.spirit_healer",
+      "template": "",
+      "description": "",
+      "placeholder": true,
+      "status": "provisional"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "_about": "The four disciplines. A class belongs to one; a discipline owns one shared pool of Exotics.",
+  "DISCIPLINES": {
+    "martial": {
+      "name": "Martial",
+      "status": "approved"
+    },
+    "arcane": {
+      "name": "Arcane",
+      "status": "approved"
+    },
+    "spiritual": {
+      "name": "Spiritual",
+      "status": "approved"
+    },
+    "primal": {
+      "name": "Primal",
+      "status": "approved"
+    }
+  }
+}

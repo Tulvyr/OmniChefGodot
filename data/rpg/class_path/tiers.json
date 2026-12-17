@@ -1,0 +1,99 @@
+{
+  "_about": "The 11 steps of a class path. Each tier's unlock level is its badge's gear level gate (QUALITY_MIN_LEVEL in constants.json). 'choice' false means the tier follows from an earlier choice. 'built' false means the tier has no content yet, so it can't be chosen.",
+  "TIERS": {
+    "origin": {
+      "badge": "Common",
+      "name": "Origin",
+      "keyed_to": "",
+      "choice": false,
+      "built": true,
+      "status": "approved"
+    },
+    "discipline": {
+      "badge": "Uncommon",
+      "name": "Discipline",
+      "keyed_to": "",
+      "choice": true,
+      "built": true,
+      "status": "approved"
+    },
+    "class": {
+      "badge": "Rare",
+      "name": "Class",
+      "keyed_to": "discipline",
+      "choice": true,
+      "built": true,
+      "status": "approved"
+    },
+    "subclass": {
+      "badge": "Epic",
+      "name": "Path",
+      "keyed_to": "class",
+      "choice": true,
+      "built": true,
+      "status": "approved"
+    },
+    "exotic": {
+      "badge": "Exotic",
+      "name": "Specialization",
+      "keyed_to": "discipline",
+      "choice": true,
+      "built": true,
+      "status": "approved"
+    },
+    "path_ultimate": {
+      "badge": "Pearlescent",
+      "name": "Path Ultimate",
+      "keyed_to": "subclass",
+      "choice": false,
+      "built": true,
+      "status": "approved"
+    },
+    "class_ultimate": {
+      "badge": "Legendary",
+      "name": "Class Ultimate",
+      "keyed_to": "class",
+      "choice": false,
+      "built": true,
+      "status": "approved"
+    },
+    "evolution": {
+      "badge": "Artifact",
+      "name": "Evolution",
+      "keyed_to": "exotic",
+      "choice": true,
+      "built": false,
+      "status": "proposed"
+    },
+    "ultimate_echo": {
+      "badge": "Mythic",
+      "name": "Ultimate Echo",
+      "keyed_to": "ultimate",
+      "choice": true,
+      "built": false,
+      "status": "proposed"
+    },
+    "crossing": {
+      "badge": "Transcendent",
+      "name": "Crossing",
+      "keyed_to": "any discipline",
+      "choice": true,
+      "built": false,
+      "status": "proposed"
+    },
+    "apotheosis": {
+      "badge": "Divine",
+      "name": "Apotheosis",
+      "keyed_to": "class",
+      "choice": true,
+      "built": false,
+      "status": "proposed"
+    }
+  },
+  "ORIGINS": {
+    "adventurer": {
+      "name": "Adventurer",
+      "status": "approved"
+    }
+  }
+}
