@@ -101,7 +101,7 @@ static func all_connected(map: HexMap, cells: Array[Vector2i]) -> bool:
 	return true
 
 
-## A party member from one PARTY entry: rolled stats, class, one combat skill (its stat gets the
+## A party member from one PARTY entry: rolled stats, class (if it names one), one combat skill (its stat gets the
 ## free points from levelling to PARTY_LEVEL), weapon (and shield), a chest piece and some potions.
 ## The entry may set its own "level" and "gear_quality", and "stats" to add to the rolled ones
 ## (such as Leadership for a commander).
@@ -112,10 +112,11 @@ static func make_hero(spec: Dictionary, rng: GameRng, errors: Array[String] = []
 	var extra: Dictionary = spec.get("stats", {}) as Dictionary
 	for stat: Variant in extra:
 		hero.base_stats[str(stat)] = int(hero.base_stats.get(str(stat), 0)) + int(extra[stat])
-	var class_result: ActionResult = hero.grant_class(str(spec.get("class", "")))
-	if not class_result.ok:
-		errors.append(class_result.message)
-		return null
+	if spec.has("class"):
+		var class_result: ActionResult = hero.grant_class(str(spec["class"]))
+		if not class_result.ok:
+			errors.append(class_result.message)
+			return null
 	var skill: Array = spec.get("skill", []) as Array
 	if skill.size() >= 2:
 		var learned: ActionResult = hero.gain_skill(str(skill[0]), str(skill[1]))

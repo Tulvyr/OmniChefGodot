@@ -124,6 +124,16 @@ func player_movers() -> Array[WorldMover]:
 	return result
 
 
+## Every hero in your armies and parties.
+func player_heroes() -> Array[CharacterState]:
+	var heroes: Array[CharacterState] = []
+	for walker: WorldMover in player_movers():
+		if walker.army != null:
+			heroes.append_array(walker.army.heroes)
+		heroes.append_array(walker.heroes)
+	return heroes
+
+
 ## Hostile movers you can see right now (the others are hidden in the fog).
 func visible_hostiles() -> Array[WorldMover]:
 	var result: Array[WorldMover] = []

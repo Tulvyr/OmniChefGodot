@@ -39,6 +39,17 @@ func _ready() -> void:
 		note.modulate = Color(0.8, 0.8, 0.8)
 		column.add_child(note)
 	_add_world_buttons(column)
+	var sheet: Button = Button.new()
+	sheet.name = "SheetButton"
+	sheet.text = "Character sheet (test hero)"
+	sheet.custom_minimum_size = Vector2(360, 40)
+	sheet.pressed.connect(_open_sheet)
+	column.add_child(sheet)
+
+
+func _open_sheet() -> void:
+	CharacterSheetSession.show_test_character(scene_file_path)
+	_open(CharacterSheetSession.SCENE)
 
 
 func _add_world_buttons(column: VBoxContainer) -> void:

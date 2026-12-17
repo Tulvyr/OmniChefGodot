@@ -1,0 +1,15 @@
+{
+  "_about": "The level 1 hero that 'Character sheet (test hero)' in the test menu shows. No class: pick one on the sheet. Same fields as a PARTY entry in data/battle/test_fight.json.",
+  "SEED": 1,
+  "CHARACTER": {
+    "name": "Test Hero",
+    "level": 1,
+    "weapon": {"name": "Iron Longsword", "weapon_type": "Longsword", "slot": "onehand", "damage_type": "physical"},
+    "shield": true,
+    "armor_type": "leather",
+    "gear_quality": "Common",
+    "skill": ["Heavy Swing", "Strength"],
+    "consumables": {"healing_potion": 2}
+  },
+  "TRUE_WORDS": ["Koth", "Dral", "Ash"]
+}

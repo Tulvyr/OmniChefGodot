@@ -68,6 +68,41 @@ func open_choices(level: int) -> PackedStringArray:
 	return open
 
 
+## Where a tier stands at [param level], for the character sheet:
+## - "done": settled; [code]id[/code] says what it is, from catalog section [code]section[/code]
+## - "open": a choice can be made now
+## - "waiting": unlocked, but an earlier choice is missing
+## - "locked": opens at a higher level
+## - "unbuilt": unlocked, but not in the game yet
+func tier_status(tier: String, level: int) -> Dictionary:
+	var data: Dictionary = ClassPathCatalog.entry("tiers", tier)
+	var id: String = ""
+	var section: String = str(SECTIONS.get(tier, ""))
+	match tier:
+		"origin":
+			id = chosen("origin")
+		"discipline":
+			id = discipline()
+		"path_ultimate":
+			section = "path_ultimates"
+			id = path_ultimate_id(level)
+		"class_ultimate":
+			section = "class_ultimates"
+			id = class_ultimate_id(level)
+		_:
+			id = chosen(tier)
+	var state: String = "open"
+	if not id.is_empty():
+		state = "done"
+	elif level < ClassPathCatalog.tier_level(tier):
+		state = "locked"
+	elif not bool(data.get("built", false)):
+		state = "unbuilt"
+	elif not bool(data.get("choice", false)) or options(tier).is_empty():
+		state = "waiting"
+	return {"state": state, "section": section, "id": id}
+
+
 ## The ids that can be picked for a tier, given what's chosen so far.
 func options(tier: String) -> PackedStringArray:
 	match tier:

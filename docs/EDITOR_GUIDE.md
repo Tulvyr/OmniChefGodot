@@ -228,6 +228,27 @@ back to it. Saving comes later.
 
 How the world is made, in plain words: `docs/WORLD_GENERATION.md`.
 
+### The character sheet
+
+Two ways in:
+- **Character sheet (test hero)** in the menu opens a level 1 hero with no class. The hero keeps its
+  levels and choices until you close the game. Change who it is in `data/rpg/test_character.json`.
+- **Heroes (C)** on the world map shows every hero in your army and party, one tab each. If a battle
+  is waiting, settle it first.
+
+What's on it:
+- **Left:** HP, mana, XP, title, Renown, money and stats. With free points, **+** sets a point aside;
+  **Confirm points** spends them and **Undo** takes them back.
+- **Middle:** equipment, bag, potions, skills and True Words. You can look, but not change gear here yet.
+- **Right:** the class path. A locked tier shows the level that opens it. An open one has a **Choose**
+  button: pick an option to read about it, then confirm. Choices are final.
+- **Back** or **Esc** returns to where you came from.
+
+**Adding levels (testing only).** When you run the game from the Godot editor (F5 or F6), an orange
+bar on the sheet adds 1, 5 or 10 levels, or enough to reach the next unlock. It also works on your
+world map heroes. The bar doesn't exist in an exported game, not even in a debug export, so players
+can't reach it. The code is in `scenes/dm/level_tester.gd`.
+
 ## 5. Changing things safely
 
 **Where things live:** `docs/ARCHITECTURE.md` explains how the project is organized. Game numbers
@@ -252,6 +273,7 @@ are in `data/`, the rules code in `systems/`, and what you see in `scenes/`. Its
   | `consumables.json` and `loot.json` | potions and what enemies drop |
   | `class_path/classes.json` | the 18 classes: discipline, resource and the stats their gear favours |
   | `class_path/` (the other files) | level gates, disciplines, subclasses, Exotics, Class Signatures, Path Ultimates and Class Ultimates |
+  | `test_character.json` | the test hero on the character sheet |
   | `class_passives.json` | the old passives, kept only until the Class Signatures have rules |
   | `true_words.json` | how a spoken True Word spell is read and priced (copied from the Python game, so it's best left alone) |
 

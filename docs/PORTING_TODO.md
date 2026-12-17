@@ -236,12 +236,15 @@ The plan and the design record are in `docs/class_redesign/`. Phases 1 to 3 go w
 - [ ] Rules for subclasses, Exotics, Path Ultimates and Class Ultimates, with their resources.
 - [ ] Reactions, including opportunity reactions, on the 12x12 grid.
 - [ ] Designs and rules for the Artifact to Divine tiers (refused as "not in the game yet").
-- [ ] A screen for choosing a class path.
+- [x] Character sheet (`scenes/character/character_sheet.tscn`): stats, HP, mana, level, XP, title,
+      gear, skills, True Words and the class path, with choosing a tier and spending free points.
+- [x] A testing-only bar that adds levels, only when the game runs from the editor.
+- [ ] Change gear and cast out-of-battle spells from the character sheet.
 - [ ] Teach the battle AI about the new abilities.
 - [ ] Update `data/champions/champion_character_generation.json`, which still uses old class names
       (with step 8).
 
-**Done so far (2026-12-17), 341 gdUnit4 tests passing.** Choices made while building it:
+**Done so far (2026-12-17), 352 gdUnit4 tests passing.** Choices made while building it:
 - The design record has 32 Exotics; the plan says 33. The data follows the record.
 - Mechanic tags are a first draft. So are the Class Signatures and Class Ultimates, which have no
   battle rules yet. All 57 Path Ultimates are placeholders.
@@ -250,6 +253,9 @@ The plan and the design record are in `docs/class_redesign/`. Phases 1 to 3 go w
 - Choices on the path are permanent; changing your mind (respec) is an open question.
 - Picking a class settles the discipline. An Exotic doesn't need a subclass first.
 - Test-fight heroes and trained commanders get their class directly, even below level 10.
+- Free points are set aside first and only spent on Confirm. Class path choices ask once, then they're
+  final.
+- The sheet can't be opened from the world map while a battle is waiting, so its preview stays right.
 
 ### Step 4: Armies and army combat on 26×26
 

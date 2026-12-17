@@ -198,7 +198,7 @@ func _build_ui() -> void:
 	top.add_child(bar)
 	_date_label = _label(bar, 17)
 	_date_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for spec: Array in [["next", "Next unit (Tab)"], ["end", "End Turn (Enter)"], ["menu", "Menu"]]:
+	for spec: Array in [["heroes", "Heroes (C)"], ["next", "Next unit (Tab)"], ["end", "End Turn (Enter)"], ["menu", "Menu"]]:
 		var button: Button = Button.new()
 		button.text = str(spec[1])
 		button.pressed.connect(_on_button.bind(str(spec[0])))
@@ -436,6 +436,12 @@ func _on_button(which: String) -> void:
 		"menu":
 			get_tree().change_scene_to_file(MENU_SCENE)
 			return
+		"heroes":
+			if world.encounter.is_empty():
+				CharacterSheetSession.show_characters(world.player_heroes(), scene_file_path)
+				get_tree().change_scene_to_file(CharacterSheetSession.SCENE)
+				return
+			_hint_label.text = "Settle the battle first."
 		"end":
 			var ended: ActionResult = world.end_turn()
 			if not ended.ok:
@@ -488,6 +494,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			if key.keycode == KEY_ENTER or key.keycode == KEY_KP_ENTER:
 				if world.encounter.is_empty():
 					_on_button("end")
+			elif key.keycode == KEY_C:
+				_on_button("heroes")
 			elif key.keycode == KEY_TAB:
 				_on_button("next")
 			elif key.keycode == KEY_F:
