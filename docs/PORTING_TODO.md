@@ -273,6 +273,12 @@ The plan and the design record are in `docs/class_redesign/`. Phases 1 to 3 go w
   final.
 - The sheet can't be opened from the world map while a battle is waiting, so its preview stays right.
 
+### Real-time combat prototype (branch `prototype/action-combat`)
+
+- [x] One Fighter against three goblins in a 3D arena, Dark Souls style (`scenes/action/`).
+- [ ] Colin plays it and decides whether hero battles move to real time.
+- [ ] If so: animated models and sound, then redesign classes, True Words and companions for it.
+
 ### Step 4: Armies and army combat on 26×26
 
 - [x] Troop types from `troops.json`, `troop_lineages.json` and `troop_progression.json`, each with:

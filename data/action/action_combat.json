@@ -11,7 +11,7 @@
     {"name": "Goblin Cutthroat", "type": "Rogue", "rank": "Standard", "style": "cutthroat"},
     {"name": "Goblin Brute", "type": "Brute", "rank": "Standard", "style": "brute"}
   ],
-  "DAMAGE_SCALE": {"hero": 1.0, "enemy": 1.0},
+  "DAMAGE_SCALE": {"hero": 1.2, "enemy": 0.7},
   "STAMINA": {
     "BASE": 100, "PER_VITALITY": 1.0, "REGEN": 42, "REGEN_PER_AGILITY": 0.4, "REGEN_DELAY": 0.55,
     "REGEN_WHILE_BLOCKING": 0.35, "ROLL": 24, "SPRINT_PER_SECOND": 16, "SPRINT_AGAIN_AT": 20, "BLOCK_PER_IMPACT": 0.8

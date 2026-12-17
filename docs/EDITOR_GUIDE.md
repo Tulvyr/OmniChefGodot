@@ -79,6 +79,32 @@ It's only a test view of the rules, not the real battle screen; that comes in st
 
 The game opens in its own window. When you close it, you're back in the editor.
 
+### The real-time combat test (a prototype)
+
+This is only on the git branch `prototype/action-combat`. On the battle menu, pick **Real-time combat
+test (3D)**: one level 3 Fighter you control against three goblins, in the style of Dark Souls. The
+turn-based battles are unchanged.
+
+| To | Do this |
+|---|---|
+| Move, look | **WASD**, mouse |
+| Light attack | left click; click again for a chain of three |
+| Heavy attack | **E**, or **Shift** + left click; slower, staggers most goblins |
+| Block | hold right click; only from the front, and it costs stamina |
+| Roll | **Space**; nothing can hit you for most of it |
+| Sprint | hold **Shift** while moving |
+| Lock on, change target | **Q**, mouse wheel |
+| Pause | **Esc** (also when you switch to another window) |
+
+- The green bar is **stamina**: attacks, rolls, sprinting and blocked blows use it. With none left you
+  can't attack or roll, and a blocked blow breaks your guard.
+- A goblin's weapon **glows orange** before it strikes. Roll, block, or step out of the way, then hit back
+  while it recovers. At most two attack at once.
+- Every number is in `data/action/action_combat.json`: damage, stamina, roll timing, each attack's wind-up
+  and recovery, and each goblin's speed and patience. HP, armour, weapons and critical hits come from the
+  normal game. `DAMAGE_SCALE` is the quickest way to make it easier or harder.
+- The rules are in `systems/action/`, the arena and figures in `scenes/action/`.
+
 ### The party battle (step 3)
 
 **F5** opens the battle menu (`scenes/battle/battle_menu.tscn` is the main scene for now); pick

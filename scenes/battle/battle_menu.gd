@@ -4,6 +4,7 @@ extends Control
 ## Each screen has a Menu button that comes back here.
 
 const PARTY_SCENE: String = "res://scenes/battle/party_battle.tscn"
+const ACTION_SCENE: String = "res://scenes/action/action_arena.tscn"
 const ARMY_SCENE: String = "res://scenes/battle/army_battle.tscn"
 const WORLD_SCENE: String = "res://scenes/world/world_map.tscn"
 
@@ -47,6 +48,13 @@ func _ready() -> void:
 		TestFight.chosen = TestFight.FIGHTER_TRIAL
 		get_tree().change_scene_to_file(PARTY_SCENE))
 	column.add_child(trial)
+	var action: Button = Button.new()
+	action.name = "ActionButton"
+	action.text = "Real-time combat test (3D)"
+	action.custom_minimum_size = Vector2(360, 40)
+	action.tooltip_text = "Dark Souls style: one Fighter against three goblins."
+	action.pressed.connect(_open.bind(ACTION_SCENE))
+	column.add_child(action)
 	_add_world_buttons(column)
 	var sheet: Button = Button.new()
 	sheet.name = "SheetButton"
