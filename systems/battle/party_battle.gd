@@ -50,6 +50,10 @@ var outcome: String = OUTCOME_ONGOING
 var lasting_spells: Array[LastingSpell] = []
 ## Announced enemy attacks that haven't landed yet.
 var telegraphs: Array[Telegraph] = []
+## The category of what the current fighter did last this turn, and what the one before it did:
+## {"key", "category"}. Flow pays out when allies follow each other up ([BattleAbilities]).
+var this_beat: String = ""
+var last_beat: Dictionary = {}
 ## Every log entry: {round, actor, action, target, amount, critical, text, details}.
 var events: Array[Dictionary] = []
 var award_experience: bool = true
@@ -232,7 +236,8 @@ func techniques(of: BattleUnit) -> PackedStringArray:
 ## Known, off cooldown and affordable.
 func technique_ready(of: BattleUnit, technique: String) -> bool:
 	return techniques(of).has(technique) and int(of.cooldowns.get(technique, 0)) <= round_number \
-		and of.mana() >= BattleRules.technique_cost(of, technique)
+		and of.mana() >= BattleRules.technique_cost(of, technique) \
+		and not (of.has_condition("silenced") and BattleRules.technique_cost(of, technique) > 0)
 
 
 ## The fastest living opponent's Agility (used by the flee chance).
@@ -275,9 +280,12 @@ func move(cell: Vector2i) -> ActionResult:
 		_end_turn()
 		return ActionResult.success(struck, {"turn_over": true})
 	var from: String = map.grid.label_of(cell_of(actor))
+	var first_step: bool = not turn.has_moved
 	var result: ActionResult = turn.move_to(map, cell)
 	if not result.ok:
 		return result
+	if first_step:
+		_note(actor, "move")
 	var event: Dictionary = _record("move", actor, null, 0, false, "%s moves from %s to %s" % [
 		actor.display_name(), from, map.grid.label_of(cell)], result.details)
 	return ActionResult.success(event["text"], {"event": event})
@@ -295,6 +303,7 @@ func attack(target_key: String) -> ActionResult:
 	if not problem.is_empty():
 		return ActionResult.failure(problem)
 	var strike: Dictionary = _strike(actor, defender)
+	_note(actor, "attack")
 	return _finish(_record("attack", actor, defender, int(strike["dealt"]), bool(strike["critical"]),
 		str(strike["text"]), strike["details"] as Dictionary))
 
@@ -305,6 +314,7 @@ func defend() -> ActionResult:
 		return ActionResult.failure(problem)
 	var actor: BattleUnit = current()
 	actor.defending = true
+	_note(actor, "defend")
 	return _finish(_record("defend", actor, null, 0, false, "%s defends (half damage until their next turn)" % actor.display_name()))
 
 
@@ -331,6 +341,7 @@ func guard(ally_key: String) -> ActionResult:
 	if not problem.is_empty():
 		return ActionResult.failure(problem)
 	actor.guarding = ally.key
+	_note(actor, "guard")
 	return _finish(_record("guard", actor, ally, 0, false, "%s guards %s" % [actor.display_name(), ally.display_name()]))
 
 
@@ -488,6 +499,7 @@ func use_skill(skill_name: String, target_key: String = "") -> ActionResult:
 			actor.defending = true
 			text = "%s %s: braces (half damage until their next turn)" % [actor.display_name(), label]
 			text += _cure_all(actor, " and shakes off ")
+	_note(actor, "defend" if move_name == "steadfast" else "skill")
 	return _finish(_record("skill", actor, defender, dealt, critical, text, details))
 
 
@@ -504,6 +516,8 @@ func use_technique(technique: String, target_key: String = "") -> ActionResult:
 			problem = "%s isn't ready until round %d." % [technique.replace("_", " "), int(actor.cooldowns[technique])]
 		elif actor.mana() < BattleRules.technique_cost(actor, technique):
 			problem = "%s needs %d mana for %s." % [actor.display_name(), BattleRules.technique_cost(actor, technique), technique.replace("_", " ")]
+		elif actor.has_condition("silenced") and BattleRules.technique_cost(actor, technique) > 0:
+			problem = "%s is silenced." % actor.display_name()
 		elif STRIKING_TECHNIQUES.has(technique) and actor.is_bound():
 			problem = "%s is bound and can't strike; struggle to break free." % actor.display_name()
 	var chosen: BattleUnit = null
@@ -575,7 +589,7 @@ func use_technique(technique: String, target_key: String = "") -> ActionResult:
 			critical = bool(strike["critical"])
 			text = str(strike["text"])
 			if not (strike["details"] as Dictionary).get("dodged", false) and chosen.is_active():
-				var chance: float = BattleRules.daze_chance(actor, chosen, "Strength")
+				var chance: float = _daze_chance(actor, chosen, "Strength")
 				if rng.next_float() * 100.0 < chance:
 					chosen.stunned = true
 					text += "; %s is dazed and will lose their next turn (%.0f%% chance)" % [chosen.display_name(), chance]
@@ -596,7 +610,7 @@ func use_technique(technique: String, target_key: String = "") -> ActionResult:
 			text = "%s mends %s for %d HP" % [actor.display_name(), chosen.display_name(), amount]
 			text += _cure_all(chosen, " and cures ")
 		_:  # daze
-			var chance: float = BattleRules.daze_chance(actor, chosen)
+			var chance: float = _daze_chance(actor, chosen)
 			if rng.next_float() * 100.0 < chance:
 				chosen.stunned = true
 				amount = 1
@@ -604,6 +618,58 @@ func use_technique(technique: String, target_key: String = "") -> ActionResult:
 			else:
 				text = "%s fails to daze %s (%.0f%% chance)" % [actor.display_name(), chosen.display_name(), chance]
 	return _finish(_record(technique, actor, chosen, amount, critical, text))
+
+
+# ----- class abilities -----
+
+
+## The abilities a fighter has from its class, Exotic and ultimates ([BattleAbilities]).
+func abilities(of: BattleUnit) -> PackedStringArray:
+	return BattleAbilities.known_by(of)
+
+
+## Use one of the current fighter's abilities on [param target_key] or [param cell], whichever it
+## needs. Maneuvers, Presence and some ultimates leave the turn going; the rest are the action.
+func use_ability(id: String, target_key: String = "", cell: Vector2i = HexGrid.NO_CELL) -> ActionResult:
+	var why: String = _actor_problem()
+	return BattleAbilities.use(self, id, target_key, cell) if why.is_empty() else ActionResult.failure(why)
+
+
+## Remember what kind of action this was (for Flow and Counterforce).
+func _note(actor: BattleUnit, action: String) -> void:
+	BattleAbilities.note(self, actor, BattleAbilities.category_of(actor, action))
+
+
+## Put the current fighter on a tile without walking: no opportunity attacks. Next to an enemy it
+## has no movement left, as when walking.
+func step_to(actor: BattleUnit, cell: Vector2i) -> void:
+	map.relocate(actor.key, cell)
+	if turn != null and map.next_to_enemy(cell, actor.side):
+		turn.movement_left = 0
+
+
+## Tear down a fighter's magic: its barrier, the lasting spells it cast and any attack it was
+## preparing. Returns whether there was any.
+func end_magic(of: BattleUnit) -> bool:
+	var found: bool = of.barrier > 0.0
+	of.barrier = 0.0
+	for lasting: LastingSpell in lasting_spells:
+		if lasting.caster == of:
+			lasting.end()
+			found = true
+	_drop_empty_spells()
+	var prepared: Telegraph = telegraph_of(of)
+	if prepared != null:
+		telegraphs.erase(prepared)
+		found = true
+		_record("interrupted", of, null, 0, false, "%s's %s is interrupted" % [of.display_name(), Telegraph.name_of(prepared.ability)])
+	return found
+
+
+## The chance to daze someone; a Rally around them lowers it.
+func _daze_chance(actor: BattleUnit, target: BattleUnit, power_stat: String = "Intellect") -> float:
+	var chance: float = BattleRules.daze_chance(actor, target, power_stat)
+	return chance * Presence.rule("rally", "daze_factor") if Presence.felt_by(self, target, "rally") != null else chance
 
 
 # ----- reactions -----
@@ -732,6 +798,14 @@ func gain_surge(of: BattleUnit, amount: float) -> void:
 	of.surge = clampf(of.surge + amount, 0.0, BattleRules.surge_cap(of))
 
 
+func gain_surge_for_finisher(of: BattleUnit) -> void:
+	gain_surge(of, _surge_rule("FINISHER"))
+
+
+func is_heavy_hit(target: BattleUnit, lost: int) -> bool:
+	return lost > 0 and 100.0 * lost / maxi(1, target.max_hp()) >= _data().float_value(CORE, "HEAVY_HIT_PERCENT")
+
+
 static func _surge_rule(key: String) -> float:
 	return float(_data().dict_value(CORE, "SURGE")[key])
 
@@ -769,7 +843,8 @@ func _surge_from_damage(target: BattleUnit, attacker: BattleUnit, lost: int) -> 
 
 
 ## Work out a True Word spell without casting it: its cost, effects and problems (reach too).
-func preview_cast(phrase: String, target_keys: Array[String] = []) -> SpellCast:
+## With a [param shape] (from [method spell_shapes]), the one target is where the shape is aimed.
+func preview_cast(phrase: String, target_keys: Array[String] = [], shape: String = "") -> SpellCast:
 	var actor: BattleUnit = current()
 	var targets: Array[BattleUnit] = []
 	var problems: PackedStringArray = PackedStringArray()
@@ -779,9 +854,24 @@ func preview_cast(phrase: String, target_keys: Array[String] = []) -> SpellCast:
 			problems.append("%s isn't someone %s can target." % [target_key, actor.display_name()])
 		elif not targets.has(target):
 			targets.append(target)
-	var spell_cast: SpellCast = SpellCasting.prepare(actor, phrase, targets)
+	if actor.has_condition("silenced"):
+		problems.append("%s is silenced." % actor.display_name())
+	var aim: BattleUnit = actor if targets.is_empty() else targets[0]
+	if not shape.is_empty():
+		if not spell_shapes(actor).has(shape):
+			problems.append("%s can't shape a spell like that." % actor.display_name())
+		elif targets.size() > 1:
+			problems.append("Aim a shaped spell at one target.")
+		else:
+			var problem: String = reach_problem(actor, aim, _shape_reach(shape))
+			if not problem.is_empty():
+				problems.append(problem)
+			var plain: Spell = SpellCasting.prepare(actor, phrase, [aim]).spell
+			if plain != null:
+				targets = units_in_shape(shape, aim, plain.hostile)
+	var spell_cast: SpellCast = SpellCasting.prepare(actor, phrase, targets, shape)
 	spell_cast.problems.append_array(problems)
-	if spell_cast.spell != null:
+	if spell_cast.spell != null and shape.is_empty():
 		for target: BattleUnit in spell_cast.targets:
 			var problem: String = reach_problem(actor, target, _spell_reach(spell_cast.spell.delivery))
 			if not problem.is_empty():
@@ -789,17 +879,59 @@ func preview_cast(phrase: String, target_keys: Array[String] = []) -> SpellCast:
 	return spell_cast
 
 
+## The shapes a fighter's Exotic lets it give a spell ([SpellshapeModifier]), by id.
+func spell_shapes(of: BattleUnit) -> PackedStringArray:
+	var found: PackedStringArray = PackedStringArray()
+	for modifier: SpellModifier in SpellModifier.for_caster(of):
+		found.append_array(modifier.spell_shapes())
+	return found
+
+
+func _shape_reach(shape: String) -> int:
+	if shape in ["line", "cone"]:
+		return int((SpellshapeModifier.shapes()[shape] as Dictionary)["length"])
+	return _data().int_value(GRID, "SPELL_RANGE")
+
+
+## The tiles a shaped spell covers when the current fighter aims it at [param aim].
+func shape_cells(shape: String, aim: BattleUnit) -> Array[Vector2i]:
+	var from: Vector2i = cell_of(current())
+	var to: Vector2i = cell_of(aim)
+	var length: int = int((SpellshapeModifier.shapes()[shape] as Dictionary)["length"])
+	match shape:
+		"line":
+			return HexShapes.line(map.grid, from, to, length)
+		"cone":
+			return HexShapes.cone(map.grid, from, to, length)
+	return HexShapes.radius(map.grid, to, length)
+
+
+## Whom a shaped spell reaches: everyone in its tiles on the right side (opponents for one that
+## harms) that isn't behind a wall.
+func units_in_shape(shape: String, aim: BattleUnit, hostile: bool) -> Array[BattleUnit]:
+	var caster: BattleUnit = current()
+	var start: Vector2i = cell_of(caster) if shape in ["line", "cone"] else cell_of(aim)
+	var tiles: Array[Vector2i] = shape_cells(shape, aim)
+	var found: Array[BattleUnit] = []
+	for each: BattleUnit in units:
+		if not each.is_active() or hostile == (each.side == caster.side) or not tiles.has(cell_of(each)):
+			continue
+		if cell_of(each) == start or HexReach.has_line_of_sight(map, start, cell_of(each)):
+			found.append(each)
+	return found
+
+
 ## Everyone the current fighter can aim a phrase at from here: opponents for a spell that harms,
 ## otherwise itself and its allies.
-func spell_targets(phrase: String) -> Array[BattleUnit]:
+func spell_targets(phrase: String, shape: String = "") -> Array[BattleUnit]:
 	var actor: BattleUnit = current()
 	var found: Array[BattleUnit] = []
 	var spell: Spell = SpellCasting.prepare(actor, phrase, [actor]).spell
 	if spell == null:
 		return found
-	var reach: int = _spell_reach(spell.delivery)
+	var reach: int = _spell_reach(spell.delivery) if shape.is_empty() else _shape_reach(shape)
 	for each: BattleUnit in units:
-		if not each.is_active() or spell.hostile == (each.side == actor.side):
+		if not each.is_active() or spell.hostile == (each.side == actor.side) or (each == actor and shape in ["line", "cone"]):
 			continue
 		if (each.side == actor.side or can_see(actor, each)) and reach_problem(actor, each, reach).is_empty():
 			found.append(each)
@@ -807,7 +939,7 @@ func spell_targets(phrase: String) -> Array[BattleUnit]:
 
 
 ## What casting a phrase would do, for the screen: {lines, ready, needs_target, most_targets}.
-func describe_spell(phrase: String) -> Dictionary:
+func describe_spell(phrase: String, shape: String = "") -> Dictionary:
 	var actor: BattleUnit = current()
 	var view: Dictionary = {"lines": PackedStringArray(), "ready": false, "needs_target": false, "most_targets": 1}
 	var lines: PackedStringArray = PackedStringArray()
@@ -815,14 +947,18 @@ func describe_spell(phrase: String) -> Dictionary:
 	var aimed: Array[BattleUnit] = []
 	var in_reach: Array[BattleUnit] = []
 	if spell != null:
-		view["needs_target"] = spell.hostile or not SpellCasting.about_caster(spell)
-		view["most_targets"] = maxi(1, ceili(spell.target_load))
-		in_reach = spell_targets(phrase)
+		view["needs_target"] = spell.hostile or not SpellCasting.about_caster(spell) or not shape.is_empty()
+		view["most_targets"] = maxi(1, ceili(spell.target_load)) if shape.is_empty() else 1
+		in_reach = spell_targets(phrase, shape)
 		# Try it on someone in reach, or on any opponent just to read its numbers.
 		if bool(view["needs_target"]):
 			aimed.append(in_reach[0] if not in_reach.is_empty() else (opponents(actor)[0] if spell.hostile else actor))
-	var tried: SpellCast = SpellCasting.prepare(actor, phrase, aimed)
+	var tried: SpellCast = SpellCasting.prepare(actor, phrase, aimed, shape)
+	if actor.has_condition("silenced"):
+		tried.problems.append("%s is silenced." % actor.display_name())
 	if spell != null:
+		if not shape.is_empty():
+			lines.append("%s: %s." % [(SpellshapeModifier.shapes()[shape] as Dictionary)["name"], (SpellshapeModifier.shapes()[shape] as Dictionary)["description"]])
 		var cost: String = "Costs %d mana" % tried.mana_cost
 		var upkeep: int = LastingSpell.create(tried).upkeep
 		if upkeep > 0 and tried.effects.any(func(effect: SpellEffect) -> bool: return effect.kind == "protection" or effect.kind == "binding"):
@@ -871,12 +1007,12 @@ func _spell_reach(delivery: String) -> int:
 ## Cast a True Word spell by speaking [param phrase] at the targets (none means yourself, for a
 ## spell that harms nobody). Spells reach SPELL_RANGE with line of sight, a touch the next tile.
 ## They can't be dodged, blocked or parried. Costs mana and the action.
-func cast(phrase: String, target_keys: Array[String] = []) -> ActionResult:
+func cast(phrase: String, target_keys: Array[String] = [], shape: String = "") -> ActionResult:
 	var problem: String = _actor_problem()
 	if not problem.is_empty():
 		return ActionResult.failure(problem)
 	var actor: BattleUnit = current()
-	var spell_cast: SpellCast = preview_cast(phrase, target_keys)
+	var spell_cast: SpellCast = preview_cast(phrase, target_keys, shape)
 	var lasting: LastingSpell = LastingSpell.create(spell_cast) if spell_cast.spell != null else null
 	var result_: ActionResult = SpellCasting.resolve(spell_cast, _apply_spell_effect.bind(actor, lasting))
 	if not result_.ok:
@@ -896,7 +1032,9 @@ func cast(phrase: String, target_keys: Array[String] = []) -> ActionResult:
 	for target: BattleUnit in spell_cast.targets:
 		if not target.is_alive():
 			parts.append("%s falls" % target.display_name())
-	var text: String = "%s casts \"%s\": %s" % [actor.display_name(), phrase, "; ".join(parts)]
+	var shaped: String = " as a %s" % str((SpellshapeModifier.shapes()[shape] as Dictionary)["name"]).to_lower() if not shape.is_empty() else ""
+	var text: String = "%s casts \"%s\"%s: %s" % [actor.display_name(), phrase, shaped, "; ".join(parts)]
+	_note(actor, "cast")
 	var first: BattleUnit = spell_cast.targets[0] if spell_cast.targets.size() == 1 else null
 	return _finish(_record("cast", actor, first, total, false, text, {"mana": spell_cast.mana_cost}))
 
@@ -993,13 +1131,23 @@ func _strike_target_problem(actor: BattleUnit, defender: BattleUnit, target_key:
 ## One weapon strike: dodge, damage and crit roll, passives, defending, a guard taking the hit,
 ## shield block or parry, barrier and mitigation, afflictions, on-hit passives and thorns.
 ## Options: multiplier, is_skill, damage_stat, damage_type, dodgeable, blockable, crit_bonus,
-## verb, area (part of an area attack: nobody can step in for the target).
+## verb, area (part of an area attack or an ultimate: nobody can step in or turn it aside),
+## reaction (this strike is itself a reaction, so nothing answers it).
 ## Returns {dealt, critical, text, details}.
 func _strike(actor: BattleUnit, defender: BattleUnit, options: Dictionary = {}) -> Dictionary:
 	var verb: String = str(options.get("verb", ""))
-	var guardian: BattleUnit = _guardian_of(defender) if not bool(options.get("area", false)) else null
-	if bool(options.get("dodgeable", true)):
+	var area: bool = bool(options.get("area", false))
+	var reaction: bool = bool(options.get("reaction", false))
+	var guardian: BattleUnit = _guardian_of(defender) if not area else null
+	var counter: BattleUnit = BattleAbilities.countering(self, guardian if guardian != null else defender) if not area and not reaction else null
+	if counter != null and counter != defender:
+		guardian = counter
+	var feinted: bool = defender.has_condition("feinted")
+	defender.remove_condition("feinted")
+	if bool(options.get("dodgeable", true)) and not feinted:
 		var dodge: float = BattleRules.dodge_chance(defender, actor)
+		if Presence.felt_by(self, actor, "intimidate") != null and not defender.is_bound():
+			dodge += Presence.rule("intimidate", "percent")
 		if guardian == null and rng.next_float() * 100.0 < dodge:
 			var aimed: String = verb + " at" if not verb.is_empty() else "attacks"
 			return {"dealt": 0, "critical": false, "details": {"dodged": true},
@@ -1017,10 +1165,16 @@ func _strike(actor: BattleUnit, defender: BattleUnit, options: Dictionary = {}) 
 		amount *= BattleRules.critical_taken_factor(actor, defender)
 	if defender.defending:
 		amount *= _num("DEFEND_DAMAGE_MULTIPLIER")
+	var challenger: BattleUnit = Presence.felt_by(self, actor, "challenge")
+	if challenger != null and challenger != defender:
+		amount *= 1.0 - Presence.rule("challenge", "percent") / 100.0
+	var force: float = amount
+	if counter != null:
+		amount *= BattleAbilities.counterforce("taken")
 	var hit: String = "critically hits" if critical else "hits"
 	if not verb.is_empty():
 		hit = "%s%s and hits" % [verb, " (critical)" if critical else ""]
-	var blockable: bool = bool(options.get("blockable", true))
+	var blockable: bool = bool(options.get("blockable", true)) and not feinted
 	var details: Dictionary = {}
 	var dealt: int
 	var text: String
@@ -1060,6 +1214,11 @@ func _strike(actor: BattleUnit, defender: BattleUnit, options: Dictionary = {}) 
 	text += _afflict_on_hit(actor, victim, dealt, dtype, critical)
 	text += _passive_on_hit(actor, victim, dealt)
 	text += _thorns(victim, actor, dealt)
+	if counter != null and counter.is_alive():
+		text += BattleAbilities.redirect(self, counter, actor, force, dtype, not bool(options.get("blockable", true)) or is_heavy_hit(victim, dealt))
+	if not reaction and victim.has_condition("counter_guard") and victim.is_alive() and actor.is_alive() and distance(victim, actor) <= 1:
+		var answer: Dictionary = _strike(victim, actor, {"multiplier": victim.condition_value("counter_guard") / 100.0, "reaction": true, "verb": "strikes back"})
+		text += "; " + str(answer["text"])
 	return {"dealt": dealt, "critical": critical, "text": text, "details": details}
 
 
@@ -1102,7 +1261,9 @@ func _passive_damage_multiplier(actor: BattleUnit, defender: BattleUnit) -> floa
 	var hymn: float = 0.0
 	for ally: BattleUnit in allies(actor):
 		hymn = maxf(hymn, ally.passive_value("party_damage"))
-	bonus += hymn
+	bonus += hymn + actor.condition_value("inspired")
+	if Presence.felt_by(self, actor, "command") != null:
+		bonus += Presence.rule("command", "percent")
 	if defender != null:
 		if defender.rank() == "Elite" or defender.rank() == "Boss":
 			bonus += actor.gear_value("vs_elite")
@@ -1121,8 +1282,11 @@ func _apply_damage(target: BattleUnit, amount: float, dtype: String, attacker: B
 	var best_ward: float = 0.0
 	for ally: BattleUnit in allies(target):
 		best_ward = maxf(best_ward, ally.passive_value("party_ward"))
-	ward += best_ward + target.condition_value("braced")
+	ward += best_ward
 	total *= maxf(0.0, 1.0 - minf(BattleRules._perk_cap("damage_taken"), ward) / 100.0)
+	total *= 1.0 - target.condition_value("braced") / 100.0
+	if Presence.felt_by(self, target, "rally") != null:
+		total *= 1.0 - Presence.rule("rally", "percent") / 100.0
 	var absorbed: float = 0.0
 	if target.barrier > 0.0:
 		absorbed = minf(target.barrier, total)
@@ -1130,6 +1294,8 @@ func _apply_damage(target: BattleUnit, amount: float, dtype: String, attacker: B
 		total -= absorbed
 	var lost: int = target.receive_damage(total, dtype) if total > 0.0 else 0
 	_surge_from_damage(target, attacker, lost)
+	if is_heavy_hit(target, lost):
+		BattleAbilities.break_flow(self, target)
 	return [lost, StatFormulas.round_half_even(absorbed)]
 
 
@@ -1256,6 +1422,7 @@ func _clear_fallen() -> void:
 
 
 func _end_turn() -> void:
+	last_beat = {"key": order[turn_index].key, "category": this_beat} if not this_beat.is_empty() else {}
 	order[turn_index].tick_conditions("end")
 	_clear_fallen()
 	if turn != null:
@@ -1288,6 +1455,8 @@ func _begin_turn() -> void:
 		var actor: BattleUnit = order[turn_index]
 		actor.defending = false
 		actor.guarding = ""
+		actor.used_this_turn.clear()
+		this_beat = ""
 		actor.tick_conditions("start")
 		if actor.resource != null:
 			actor.resource.on_turn_start()
@@ -1311,6 +1480,8 @@ func _begin_turn() -> void:
 		_passive_turn_restore(actor)
 		if actor.stunned:
 			actor.stunned = false
+			last_beat = {}
+			BattleAbilities.break_flow(self, actor)
 			actor.tick_conditions("end")
 			_record("stunned", actor, null, 0, false, "%s is dazed and loses the turn" % actor.display_name())
 			_advance_index()

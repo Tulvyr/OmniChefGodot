@@ -27,9 +27,11 @@ static func _data() -> GameDataStore:
 
 
 ## Work out a cast without doing it. Check [method SpellCast.is_ready], then [method resolve].
-static func prepare(caster: BattleUnit, phrase: String, targets: Array[BattleUnit] = []) -> SpellCast:
+## [param shape] is passed on to the Exotic modifiers ([member SpellCast.shape]).
+static func prepare(caster: BattleUnit, phrase: String, targets: Array[BattleUnit] = [], shape: String = "") -> SpellCast:
 	var cast: SpellCast = SpellCast.new()
 	cast.caster = caster
+	cast.shape = shape
 	var errors: Array[String] = []
 	cast.spell = Spell.read(phrase, errors)
 	if cast.spell == null:
@@ -122,7 +124,7 @@ static func _check(cast: SpellCast) -> void:
 		cast.problems.append("%s doesn't know %s." % [cast.caster.display_name(), ", ".join(unknown)])
 	if cast.targets.is_empty():
 		cast.problems.append("This spell needs a target.")
-	var most: int = ceili(spell.target_load)
+	var most: int = ceili(spell.target_load) if cast.target_limit < 0 else cast.target_limit
 	if cast.targets.size() > most:
 		cast.problems.append("This phrase covers %d target(s), not %d." % [most, cast.targets.size()])
 	if cast.caster.mana() < cast.mana_cost:

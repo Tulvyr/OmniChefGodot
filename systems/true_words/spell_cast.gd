@@ -6,6 +6,10 @@ extends RefCounted
 var caster: BattleUnit
 var targets: Array[BattleUnit] = []
 var spell: Spell
+## The shape asked for, for an Exotic that offers some ("" for none).
+var shape: String = ""
+## How many targets it may have, if a modifier decides; -1 leaves it to the phrase.
+var target_limit: int = -1
 ## Mana this caster pays.
 var mana_cost: int = 0
 var effects: Array[SpellEffect] = []

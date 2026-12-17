@@ -1,5 +1,5 @@
 {
-  "_about": "One Path Ultimate (Pearlescent) per subclass, built from one of five templates. 'placeholder' true means it isn't written yet; ten have a draft name and template from the plan.",
+  "_about": "One Path Ultimate (Pearlescent) per subclass, built from one of five templates. 'placeholder' true means it isn't written yet; ten have a draft name and template from the plan. The Fighter's four have draft rules; {words} in a description are numbers from data/battle/abilities.json.",
   "TEMPLATES": {
     "strike": "One enormous action.",
     "transformation": "Several turns as a powered-up form.",
@@ -9,35 +9,31 @@
   },
   "PATH_ULTIMATES": {
     "fighter.weapon_savant.ultimate": {
-      "name": "Weapon Savant Ultimate",
+      "name": "Masterstroke",
       "subclass": "fighter.weapon_savant",
-      "template": "",
-      "description": "",
-      "placeholder": true,
+      "template": "strike",
+      "description": "Three strikes in a row at one enemy, each harder than the last. They can't be dodged, blocked or parried.",
       "status": "provisional"
     },
     "fighter.field_marshal.ultimate": {
       "name": "Grand Maneuver",
       "subclass": "fighter.field_marshal",
       "template": "field",
-      "description": "",
-      "placeholder": true,
-      "status": "proposed"
+      "description": "For {turns} turns your whole side moves {speed} tile farther, walks away from enemies without being struck, and deals {percent}% more weapon damage. Everyone gets their reaction back.",
+      "status": "provisional"
     },
     "fighter.bulwark.ultimate": {
       "name": "Unbreakable Line",
       "subclass": "fighter.bulwark",
       "template": "salvation",
-      "description": "",
-      "placeholder": true,
-      "status": "proposed"
+      "description": "Allies within {radius} tiles, and you, recover {percent}% of max HP and can't fall below 1 HP until the start of their second turn from now.",
+      "status": "provisional"
     },
     "fighter.magebreaker.ultimate": {
-      "name": "Magebreaker Ultimate",
+      "name": "Dead Silence",
       "subclass": "fighter.magebreaker",
-      "template": "",
-      "description": "",
-      "placeholder": true,
+      "template": "strike",
+      "description": "End an enemy's barrier, lasting spells and prepared attacks, then strike it hard; the blow can't be avoided. It loses {percent}% of its max mana and is silenced for {turns} turns: nothing that costs mana.",
       "status": "provisional"
     },
     "monk.iron_vessel.ultimate": {

@@ -11,6 +11,8 @@
     "ALLY_FALLS": 20,
     "FINISHER": 15
   },
+  "ULTIMATE_COST": {"path_ultimate": 100, "class_ultimate": 200},
+  "ULTIMATE_USES": 1,
   "_heavy": "A single hit that costs this much of max HP (percent) is a heavy hit.",
   "HEAVY_HIT_PERCENT": 20,
   "_knockback": "A push that is blocked hurts for this much of the target's max HP (percent) per tile it couldn't move.",

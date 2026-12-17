@@ -4,12 +4,15 @@ extends RefCounted
 ## have to: the ones that change spells each get a small script that extends this, overrides the
 ## steps it needs and is registered under the Exotic's id:
 ##
-##     SpellModifier.register("arcane.spellshape", SpellshapeModifier.new())
+##     SpellModifier.register("arcane.replication", ReplicationModifier.new())
 ##
-## [SpellCasting] then calls it for every cast by a character with that Exotic. No Exotic is
-## registered yet; their rules come with the class redesign's phase 4 and later.
+## [SpellCasting] then calls it for every cast by a character with that Exotic. The ones in the
+## game are listed in [constant BUILT_IN] and need no registering; the rest come with the class
+## redesign's phase 4 and later.
 ##
 ## The first two steps also run for previews, so they may only change the [SpellCast].
+
+const BUILT_IN: Dictionary = {"arcane.spellshape": "res://systems/true_words/spellshape_modifier.gd"}
 
 static var _by_exotic: Dictionary = {}
 
@@ -29,10 +32,18 @@ static func unregister(exotic_id: String) -> void:
 static func for_caster(caster: BattleUnit) -> Array[SpellModifier]:
 	var found: Array[SpellModifier] = []
 	if caster.is_character():
-		var modifier: SpellModifier = _by_exotic.get(caster.character().class_path.exotic_id()) as SpellModifier
+		var exotic_id: String = caster.character().class_path.exotic_id()
+		if BUILT_IN.has(exotic_id) and not _by_exotic.has(exotic_id):
+			_by_exotic[exotic_id] = (load(str(BUILT_IN[exotic_id])) as GDScript).new()
+		var modifier: SpellModifier = _by_exotic.get(exotic_id) as SpellModifier
 		if modifier != null:
 			found.append(modifier)
 	return found
+
+
+## The shapes this Exotic can give a spell, for the player to pick from (see [member SpellCast.shape]).
+func spell_shapes() -> PackedStringArray:
+	return PackedStringArray()
 
 
 ## Step 1, before cost and power are worked out: change what the spell asks for (its delivery,

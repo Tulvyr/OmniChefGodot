@@ -1,10 +1,10 @@
 {
-  "_about": "One Class Ultimate (Legendary) per class: its signature taken to the limit. Drafts; their battle rules aren't built yet.",
+  "_about": "One Class Ultimate (Legendary) per class: its signature taken to the limit. Drafts; only the Fighter's has battle rules yet (data/battle/abilities.json, which also fills in {words} in a description).",
   "CLASS_ULTIMATES": {
     "fighter.ultimate": {
       "name": "Hundred Techniques",
       "class": "fighter",
-      "description": "A maneuver with every action for 3 turns.",
+      "description": "A maneuver with every action: for {turns} turns you may use each of your maneuvers once a turn, instead of one.",
       "status": "proposed"
     },
     "monk.ultimate": {

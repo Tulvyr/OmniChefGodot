@@ -4,6 +4,8 @@ extends GdUnitTestSuite
 
 func test_every_class_has_a_stand_in_passive() -> void:
 	for class_id: String in ClassPathCatalog.ids("classes"):
+		if class_id == "fighter":
+			continue  # its Signature (maneuvers) replaced the passive
 		var p: Dictionary = ClassPathCatalog.passive(class_id)
 		assert_str(str(p.get("name", ""))).override_failure_message(class_id).is_not_empty()
 		assert_bool((p.get("effects", {}) as Dictionary).is_empty()).override_failure_message(class_id).is_false()

@@ -60,6 +60,10 @@ var resource: ExoticResource
 var conditions: Dictionary = {}
 ## Ability id -> times used this battle (ultimates).
 var uses: Dictionary = {}
+## Abilities used this turn (maneuvers and Presence).
+var used_this_turn: PackedStringArray = PackedStringArray()
+## The category of this fighter's last action, for Flow.
+var last_category: String = ""
 
 
 static func _data() -> GameDataStore:
@@ -163,8 +167,10 @@ func is_bound() -> bool:
 ## of the last one, or with [param ends] "start" as that turn begins (so 1 means "until its next
 ## turn"). A repeat keeps the longer time and the higher value. Kinds the battle knows:
 ## root (can't move), slow and swift (speed -/+ value), braced (takes value% less damage),
-## feinted (its next hit taken can't be dodged, blocked or parried), silenced (no spells),
-## undying (can't fall below 1 HP), sure_footed (moving draws no opportunity attacks).
+## feinted (its next hit taken can't be dodged, blocked or parried), silenced (nothing that costs
+## mana), undying (can't fall below 1 HP), sure_footed (moving draws no opportunity attacks),
+## inspired (deals value% more weapon damage), counter_guard (strikes back for value% of a strike),
+## hundred_techniques (every maneuver once a turn).
 func add_condition(kind: String, turns: int, value: float = 0.0, ends: String = "end", source: String = "") -> void:
 	var old: Dictionary = conditions.get(kind, {}) as Dictionary
 	conditions[kind] = {"turns": maxi(turns, int(old.get("turns", 0))), "ends": ends,
@@ -388,6 +394,7 @@ func to_dict() -> Dictionary:
 		"stunned": stunned, "barrier": barrier, "binding": binding, "invisible": invisible,
 		"last_stand_used": last_stand_used, "regen_carry": regen_carry.duplicate(),
 		"surge": surge, "reactions_used": reactions_used, "conditions": conditions.duplicate(true), "uses": uses.duplicate(),
+		"used_this_turn": used_this_turn.duplicate(), "last_category": last_category,
 		"resource": resource.to_dict() if resource != null else {},
 	}
 
@@ -419,6 +426,8 @@ static func from_dict(data: Dictionary, unit_: Object) -> BattleUnit:
 	result.reactions_used = int(data.get("reactions_used", 0))
 	result.conditions = (data.get("conditions", {}) as Dictionary).duplicate(true)
 	result.uses = (data.get("uses", {}) as Dictionary).duplicate()
+	result.used_this_turn = PackedStringArray(data.get("used_this_turn", PackedStringArray()))
+	result.last_category = str(data.get("last_category", ""))
 	if data.has("resource") and result.resource != null:
 		var saved: ExoticResource = ExoticResource.from_dict(data["resource"] as Dictionary)
 		if saved != null and saved.exotic_id == result.resource.exotic_id:

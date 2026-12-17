@@ -1,0 +1,116 @@
+{
+  "_about": "What class signatures, Exotics and ultimates do in a party battle. Built so far: the Fighter, three Martial Exotics and Spellshape. Every rule and number here is a DRAFT. 'needs' says who has it (class, subclass or exotic id); ultimates belong to the path_ultimates or class_ultimates entry with the same id, which also holds their name and text. {words} in a description are filled in from the entry. 'target' is enemy, ally (yourself included), cell, self or none. 'range' is tiles, or 'weapon'. 'body' true means it can't be used while bound.",
+  "GROUPS": {
+    "maneuver": "Maneuvers: one a turn, alongside your action",
+    "presence": "Presence: set your intent once a turn, alongside your action",
+    "finisher": "Finishers: your action, spending all your Flow",
+    "ultimate": "Ultimates: paid for with Surge, once a battle each"
+  },
+  "_flow": "Which category each battle action counts as for Flow. An action that isn't listed doesn't count. Maneuvers and Finishers name theirs below.",
+  "FLOW_CATEGORIES": {
+    "move": "move",
+    "attack": "attack",
+    "skill": "technique",
+    "cast": "technique",
+    "defend": "defend",
+    "guard": "defend"
+  },
+  "_counterforce": "Defending, guarding or bracing readies you. The next blow against you, or against an ally next to you, is redirected with your reaction: it lands at 'taken' times its force, 'returned' of its full force goes back to an attacker next to you, and they are exposed (+exposed% damage) through next round. A heavy blow also throws the attacker 'throw' tiles.",
+  "COUNTERFORCE": {"taken": 0.6, "returned": 0.5, "exposed": 15, "throw": 2},
+  "_presence": "Each intent works within this many tiles of its center.",
+  "PRESENCE_RADIUS": 2,
+  "ABILITIES": {
+    "fighter.feint": {
+      "name": "Feint", "group": "maneuver", "needs": {"class": "fighter"}, "category": "feint",
+      "target": "enemy", "range": "weapon", "body": true, "status": "draft",
+      "description": "The enemy wastes its reaction, and the next blow against it before its turn ends can't be dodged, blocked or parried."
+    },
+    "fighter.shove": {
+      "name": "Shove", "group": "maneuver", "needs": {"class": "fighter"}, "category": "grapple",
+      "target": "enemy", "range": 1, "body": true, "tiles": 1, "immune_ranks": ["Boss"], "status": "draft",
+      "description": "Push an enemy next to you back {tiles} tile. It is hurt if something blocks it. Bosses can't be shoved."
+    },
+    "fighter.brace": {
+      "name": "Brace", "group": "maneuver", "needs": {"class": "fighter"}, "category": "defend",
+      "target": "none", "percent": 25, "status": "draft",
+      "description": "Take {percent}% less damage until your next turn."
+    },
+    "fighter.reposition": {
+      "name": "Reposition", "group": "maneuver", "needs": {"class": "fighter"}, "category": "move",
+      "target": "cell", "range": 1, "body": true, "status": "draft",
+      "description": "Step to a tile next to you without drawing opportunity attacks."
+    },
+    "fighter.switch_weapon": {
+      "name": "Switch weapon", "group": "maneuver", "needs": {"subclass": "fighter.weapon_savant"}, "category": "",
+      "target": "none", "status": "draft",
+      "description": "Ready the next weapon in your bag. With Flow, each weapon type counts as its own kind of action."
+    },
+    "martial.flow.burst": {
+      "name": "Burst", "group": "finisher", "needs": {"exotic": "martial.flow"}, "category": "attack",
+      "target": "enemy", "range": "weapon", "body": true, "percent": 25, "status": "draft",
+      "description": "Finish on an attack: a strike that deals {percent}% more damage for each Flow."
+    },
+    "martial.flow.counter_guard": {
+      "name": "Counter-guard", "group": "finisher", "needs": {"exotic": "martial.flow"}, "category": "defend",
+      "target": "none", "percent": 20, "status": "draft",
+      "description": "Finish on defend: defend until your next turn, and strike back at everyone who hits you from the next tile, for {percent}% of a strike for each Flow."
+    },
+    "martial.flow.pursuit": {
+      "name": "Pursuit", "group": "finisher", "needs": {"exotic": "martial.flow"}, "category": "move",
+      "target": "cell", "range": "flow", "body": true, "status": "draft",
+      "description": "Finish on a move: go up to 1 tile for each Flow without drawing opportunity attacks. Then strike the weakest enemy in reach, or defend if there is none."
+    },
+    "martial.flow.broken_rhythm": {
+      "name": "Broken rhythm", "group": "finisher", "needs": {"exotic": "martial.flow"}, "category": "feint",
+      "target": "enemy", "range": "weapon", "body": true, "percent": 20, "boss_factor": 0.5, "status": "draft",
+      "description": "Finish on a feint: a {percent}% chance for each Flow that the enemy loses its next turn (half against Bosses). It loses its reaction either way."
+    },
+    "martial.presence.rally": {
+      "name": "Rally", "group": "presence", "needs": {"exotic": "martial.presence"}, "category": "",
+      "target": "self", "state": "rally", "percent": 10, "daze_factor": 0.5, "status": "draft",
+      "description": "Your side takes {percent}% less damage within {radius} tiles, and is dazed half as often."
+    },
+    "martial.presence.intimidate": {
+      "name": "Intimidate", "group": "presence", "needs": {"exotic": "martial.presence"}, "category": "",
+      "target": "self", "state": "intimidate", "percent": 10, "status": "draft",
+      "description": "Enemies within {radius} tiles miss more: +{percent}% chance that their blows are dodged."
+    },
+    "martial.presence.challenge": {
+      "name": "Challenge", "group": "presence", "needs": {"exotic": "martial.presence"}, "category": "",
+      "target": "self", "state": "challenge", "percent": 25, "status": "draft",
+      "description": "Enemies within {radius} tiles deal {percent}% less weapon damage to anyone but you."
+    },
+    "martial.presence.command": {
+      "name": "Command", "group": "presence", "needs": {"exotic": "martial.presence"}, "category": "",
+      "target": "self", "state": "command", "percent": 10, "status": "draft",
+      "description": "Your side deals {percent}% more weapon damage within {radius} tiles."
+    },
+    "fighter.weapon_savant.ultimate": {
+      "group": "ultimate", "tier": "path_ultimate", "category": "attack", "ends_turn": true,
+      "target": "enemy", "range": "weapon", "body": true, "hits": [1.0, 1.25, 1.5], "status": "draft"
+    },
+    "fighter.field_marshal.ultimate": {
+      "group": "ultimate", "tier": "path_ultimate", "category": "technique", "ends_turn": true,
+      "target": "none", "turns": 3, "speed": 1, "percent": 15, "status": "draft"
+    },
+    "fighter.bulwark.ultimate": {
+      "group": "ultimate", "tier": "path_ultimate", "category": "defend", "ends_turn": true,
+      "target": "none", "radius": 3, "turns": 2, "percent": 20, "status": "draft"
+    },
+    "fighter.magebreaker.ultimate": {
+      "group": "ultimate", "tier": "path_ultimate", "category": "attack", "ends_turn": true,
+      "target": "enemy", "range": "weapon", "body": true, "multiplier": 1.75, "turns": 2, "percent": 30, "status": "draft"
+    },
+    "fighter.ultimate": {
+      "group": "ultimate", "tier": "class_ultimate", "category": "", "ends_turn": false,
+      "target": "none", "turns": 3, "status": "draft"
+    }
+  },
+  "_spell_shapes": "Spellshape: how a True Word can be delivered. 'power' is each target's share of the spell, 'cost' multiplies the mana. A line and a cone start at the caster; a burst is centered on the aimed target. They spare your own side from harm, and enemies from help.",
+  "SPELL_SHAPES": {
+    "focus": {"name": "Focus", "description": "everything on one target", "power": 1.0, "cost": 1.1, "length": 0},
+    "line": {"name": "Line", "description": "everyone in a straight line from you", "power": 0.7, "cost": 1.3, "length": 4},
+    "cone": {"name": "Cone", "description": "everyone in a wedge in front of you", "power": 0.6, "cost": 1.4, "length": 3},
+    "burst": {"name": "Burst", "description": "the target and everyone next to it", "power": 0.5, "cost": 1.5, "length": 1}
+  }
+}

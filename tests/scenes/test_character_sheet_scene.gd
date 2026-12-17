@@ -80,7 +80,7 @@ func test_the_class_path_can_be_chosen_from_level_1_to_the_last_tier() -> void:
 	assert_str(_tier_text(sheet, "exotic")).contains("Resonance")
 	for _i: int in 2:
 		_press(sheet, "AddToUnlock")
-	assert_str(_tier_text(sheet, "path_ultimate")).contains("Weapon Savant Ultimate")
+	assert_str(_tier_text(sheet, "path_ultimate")).contains("Masterstroke")
 	assert_str(_tier_text(sheet, "class_ultimate")).contains("Hundred Techniques")
 	for _i: int in 4:
 		_press(sheet, "AddToUnlock")

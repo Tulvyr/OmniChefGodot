@@ -343,6 +343,8 @@ func _show_details(box: VBoxContainer, tier: String, status: Dictionary) -> void
 	if tier != "origin":
 		var entry: Dictionary = ClassPathCatalog.entry(str(status["section"]), str(status["id"]))
 		var description: String = str(entry.get("description", ""))
+		if tier in ["path_ultimate", "class_ultimate"] and not BattleAbilities.rules(str(status["id"])).is_empty():
+			description = BattleAbilities.describe(str(status["id"]))
 		if not description.is_empty():
 			_text(box, description)
 		elif bool(entry.get("placeholder", false)):

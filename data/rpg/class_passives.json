@@ -1,14 +1,7 @@
 {
-  "_about": "TEMPORARY. The old class passives, keyed by class id, so classes still do something in battle until the Class Signatures (class_path/signatures.json) get their battle rules. Then this file goes. Scout uses the old Ranger's.",
+  "_about": "TEMPORARY. The old class passives, keyed by class id, so classes still do something in battle until the Class Signatures (class_path/signatures.json) get their battle rules. A class whose Signature works is no longer here (the Fighter so far). Then this file goes. Scout uses the old Ranger's.",
   "RAGE_BELOW": 0.5,
   "STAND_IN_PASSIVES": {
-    "fighter": {
-      "name": "Weapon Training",
-      "description": "+10% weapon damage.",
-      "effects": {
-        "weapon_damage": 10.0
-      }
-    },
     "monk": {
       "name": "Evasion",
       "description": "+8% dodge chance.",

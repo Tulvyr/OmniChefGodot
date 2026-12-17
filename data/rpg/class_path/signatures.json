@@ -1,10 +1,10 @@
 {
-  "_about": "One Class Signature per class, gained with the class. They replace the old class passives. Drafts; their battle rules aren't built yet.",
+  "_about": "One Class Signature per class, gained with the class. They replace the old class passives. Drafts; only the Fighter's has battle rules yet (the maneuvers in data/battle/abilities.json).",
   "SIGNATURES": {
     "fighter.signature": {
       "name": "Technique",
       "class": "fighter",
-      "description": "One maneuver a round alongside your action.",
+      "description": "One maneuver a round alongside your action: Feint, Shove, Brace or Reposition.",
       "status": "proposed"
     },
     "monk.signature": {

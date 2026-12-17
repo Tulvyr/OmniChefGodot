@@ -26,6 +26,8 @@ var mark_turns: int = 0
 ## The states it can be in, and the one it's in ("" for none).
 var states: PackedStringArray = PackedStringArray()
 var state: String = ""
+## The ally a state is centered on, by key; "" for the holder (a Field Marshal's Presence).
+var anchor: String = ""
 
 
 ## The resource of an Exotic at the start of a battle, or null if it has none.
@@ -123,10 +125,12 @@ func enter(new_state: String) -> bool:
 	return true
 
 
-## For the screen: "Flow 3/5", "Presence: rally".
-func describe() -> String:
+## For the screen: "Flow 3/5", "Presence: rally", "Counterforce: ready" (the mark is on the holder).
+func describe(holder_key: String = "") -> String:
 	match archetype:
 		"marks":
+			if marks.has(holder_key):
+				return "%s: ready" % name()
 			return "%s: %s" % [name(), "%d marked" % marks.size() if not marks.is_empty() else "no marks"]
 		"states":
 			return "%s: %s" % [name(), state if not state.is_empty() else "off"]
@@ -134,7 +138,7 @@ func describe() -> String:
 
 
 func to_dict() -> Dictionary:
-	return {"exotic": exotic_id, "count": count, "marks": marks.duplicate(), "state": state}
+	return {"exotic": exotic_id, "count": count, "marks": marks.duplicate(), "state": state, "anchor": anchor}
 
 
 static func from_dict(data: Dictionary) -> ExoticResource:
@@ -144,4 +148,5 @@ static func from_dict(data: Dictionary) -> ExoticResource:
 	resource.count = clampi(int(data.get("count", resource.count)), 0, resource.cap)
 	resource.marks = (data.get("marks", {}) as Dictionary).duplicate()
 	resource.enter(str(data.get("state", "")))
+	resource.anchor = str(data.get("anchor", ""))
 	return resource
