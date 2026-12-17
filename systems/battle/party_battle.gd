@@ -4,7 +4,7 @@ extends RefCounted
 ##
 ## Fighters act one at a time in initiative order (0.6 × Sense + 0.4 × Agility, worked out once
 ## at the start). On its turn a fighter may [method move] (up to its speed), then takes one
-## action: [method attack], [method use_skill], [method use_technique], [method use_item],
+## action: [method attack], [method use_skill], [method use_technique], [method cast], [method use_item],
 ## [method defend], [method guard], [method flee], [method struggle] or [method wait]. Any
 ## action ends the turn. An action that isn't allowed returns a failure and uses nothing up.
 ##
@@ -12,8 +12,8 @@ extends RefCounted
 ## skills, techniques, items, passives, rewards), with the grid added: attacks need reach (melee
 ## next to the target, bows and crossbows up to 4 tiles with line of sight), spells reach
 ## SPELL_RANGE, items and guarding reach the next tile, and fleeing works only from the edge.
-## True Words magic waits for step 3b; its hooks are the barrier, binding, invisible and stunned
-## fields on [BattleUnit].
+## True Word spells go through [SpellCasting]; the battle checks reach, applies what they do and
+## keeps track of the ones that last.
 ##
 ## The battle is the same every time for the same [GameRng] seed and choices.
 
@@ -40,6 +40,8 @@ var turn_index: int = 0
 ## The current fighter's movement this turn.
 var turn: HexTurn
 var outcome: String = OUTCOME_ONGOING
+## True Word barriers and bindings still in place.
+var lasting_spells: Array[LastingSpell] = []
 ## Every log entry: {round, actor, action, target, amount, critical, text, details}.
 var events: Array[Dictionary] = []
 var award_experience: bool = true
@@ -335,8 +337,7 @@ func flee() -> ActionResult:
 	return _finish(_record("flee", actor, null, 1 if escaped else 0, false, text, {"escaped": escaped, "chance": chance}))
 
 
-## A bound fighter strains against its binding: it weakens by the better of Strength and Will
-## and breaks at 0. (A stand-in until True Words magic brings the real escape rules.)
+## A bound fighter strains against its binding ([method SpellCasting.struggle]).
 func struggle() -> ActionResult:
 	var problem: String = _actor_problem()
 	var actor: BattleUnit = current()
@@ -344,9 +345,11 @@ func struggle() -> ActionResult:
 		problem = "%s isn't bound." % actor.display_name()
 	if not problem.is_empty():
 		return ActionResult.failure(problem)
-	actor.binding = maxf(0.0, actor.binding - maxf(1.0, float(maxi(actor.stat("Strength"), actor.stat("Will")))))
-	var text: String = "%s struggles against the binding: %s" % [actor.display_name(),
-		"breaks free" if not actor.is_bound() else "%.0f strength left" % actor.binding]
+	var escape: Array = SpellCasting.struggle(actor)
+	actor.binding = float(escape[0])
+	var text: String = "%s struggles against the binding: %s" % [actor.display_name(), escape[1]]
+	if actor.is_bound():
+		text += " (%.0f strength left)" % actor.binding
 	return _finish(_record("struggle", actor, null, 0 if actor.is_bound() else 1, false, text))
 
 
@@ -584,6 +587,114 @@ func use_technique(technique: String, target_key: String = "") -> ActionResult:
 			else:
 				text = "%s fails to daze %s (%.0f%% chance)" % [actor.display_name(), chosen.display_name(), chance]
 	return _finish(_record(technique, actor, chosen, amount, critical, text))
+
+
+## Work out a True Word spell without casting it: its cost, effects and problems (reach too).
+func preview_cast(phrase: String, target_keys: Array[String] = []) -> SpellCast:
+	var actor: BattleUnit = current()
+	var targets: Array[BattleUnit] = []
+	var problems: PackedStringArray = PackedStringArray()
+	for target_key: String in target_keys:
+		var target: BattleUnit = fighter(target_key)
+		if target == null or not target.is_active() or (target.side != actor.side and not can_see(actor, target)):
+			problems.append("%s isn't someone %s can target." % [target_key, actor.display_name()])
+		elif not targets.has(target):
+			targets.append(target)
+	var spell_cast: SpellCast = SpellCasting.prepare(actor, phrase, targets)
+	spell_cast.problems.append_array(problems)
+	if spell_cast.spell != null:
+		for target: BattleUnit in spell_cast.targets:
+			var problem: String = reach_problem(actor, target, _spell_reach(spell_cast.spell.delivery))
+			if not problem.is_empty():
+				spell_cast.problems.append(problem)
+	return spell_cast
+
+
+func _spell_reach(delivery: String) -> int:
+	match delivery:
+		"self":
+			return 0
+		"touch":
+			return 1
+	return _data().int_value(GRID, "SPELL_RANGE")
+
+
+## Cast a True Word spell by speaking [param phrase] at the targets (none means yourself, for a
+## spell that harms nobody). Spells reach SPELL_RANGE with line of sight, a touch the next tile.
+## They can't be dodged, blocked or parried. Costs mana and the action.
+func cast(phrase: String, target_keys: Array[String] = []) -> ActionResult:
+	var problem: String = _actor_problem()
+	if not problem.is_empty():
+		return ActionResult.failure(problem)
+	var actor: BattleUnit = current()
+	var spell_cast: SpellCast = preview_cast(phrase, target_keys)
+	var lasting: LastingSpell = LastingSpell.create(spell_cast) if spell_cast.spell != null else null
+	var result_: ActionResult = SpellCasting.resolve(spell_cast, _apply_spell_effect.bind(actor, lasting))
+	if not result_.ok:
+		return result_
+	if not lasting.holds.is_empty():
+		lasting_spells.append(lasting)
+	_drop_empty_spells()
+	var total: int = 0
+	var parts: PackedStringArray = PackedStringArray()
+	for effect: SpellEffect in spell_cast.effects:
+		total += effect.amount
+		if effect.resisted:
+			parts.append("%s resists" % effect.target.display_name())
+		elif not effect.note.is_empty():
+			parts.append(effect.note)
+	parts.append_array(spell_cast.notes)
+	for target: BattleUnit in spell_cast.targets:
+		if not target.is_alive():
+			parts.append("%s falls" % target.display_name())
+	var text: String = "%s casts \"%s\": %s" % [actor.display_name(), phrase, "; ".join(parts)]
+	var first: BattleUnit = spell_cast.targets[0] if spell_cast.targets.size() == 1 else null
+	return _finish(_record("cast", actor, first, total, false, text, {"mana": spell_cast.mana_cost}))
+
+
+## Do one spell effect to its target.
+func _apply_spell_effect(effect: SpellEffect, caster: BattleUnit, lasting: LastingSpell) -> void:
+	var target: BattleUnit = effect.target
+	if not target.is_alive():
+		return  # an earlier effect of this spell felled it
+	match effect.kind:
+		"damage", "destruction":
+			var hit: Array = _apply_damage(target, effect.power, "magical", caster)
+			effect.amount = int(hit[0])
+			effect.applied = true
+			effect.note = "%s takes %d" % [target.display_name(), effect.amount]
+			if int(hit[1]) > 0:
+				effect.note += " (a barrier absorbs %d)" % int(hit[1])
+		"healing":
+			effect.amount = target.heal(StatFormulas.round_half_even(effect.power))
+			effect.applied = true
+			effect.note = "%s recovers %d HP" % [target.display_name(), effect.amount]
+		"protection":
+			_hold(effect, "barrier", lasting)
+		"binding":
+			_hold(effect, "binding", lasting)
+
+
+## Put a barrier or binding on a target. They don't stack: the stronger one stays.
+func _hold(effect: SpellEffect, kind: String, lasting: LastingSpell) -> void:
+	var target: BattleUnit = effect.target
+	if effect.power <= float(target.get(kind)):
+		effect.note = "%s already has a stronger %s" % [target.display_name(), kind]
+		return
+	for older: LastingSpell in lasting_spells:
+		older.release(target, kind)
+	lasting.release(target, kind)
+	target.set(kind, effect.power)
+	lasting.holds.append([target, kind])
+	effect.applied = true
+	effect.note = ("%s gains a barrier (%.0f)" if kind == "barrier" else "%s is bound (%.0f)") % [target.display_name(), effect.power]
+
+
+## Forget lasting spells with nothing left to hold.
+func _drop_empty_spells() -> void:
+	for lasting: LastingSpell in lasting_spells:
+		lasting.drop_broken()
+	lasting_spells = lasting_spells.filter(func(lasting: LastingSpell) -> bool: return not lasting.holds.is_empty())
 
 
 ## Put a damage-over-time effect (bleed, burn or poison) on [param target_key]. Not an action:
@@ -881,6 +992,10 @@ func _finish(event: Dictionary) -> ActionResult:
 
 
 func _clear_fallen() -> void:
+	for lasting: LastingSpell in lasting_spells:
+		if not lasting.caster.is_active():
+			lasting.end()
+	_drop_empty_spells()
 	for each: BattleUnit in units:
 		if not each.is_alive() and map.has_occupant(each.key):
 			map.remove(each.key)
@@ -940,10 +1055,25 @@ func _begin_turn() -> void:
 		return
 
 
-## True Words hook: sustained spells and timed effects will tick here from the caster's second
-## turn on (step 3b).
-func _tick_true_words(_caster: BattleUnit) -> void:
-	pass
+## The caster's lasting spells, at the start of its turn: pay their upkeep or lose them, then
+## count down a round.
+func _tick_true_words(caster: BattleUnit) -> void:
+	_drop_empty_spells()
+	for lasting: LastingSpell in lasting_spells:
+		if lasting.caster != caster:
+			continue
+		var why: String = ""
+		if caster.mana() < lasting.upkeep:
+			why = "%s can't pay its upkeep" % caster.display_name()
+		else:
+			caster.spend_mana(lasting.upkeep)
+			if lasting.rounds_left == 1:
+				why = "its time is up"
+			lasting.rounds_left = maxi(0, lasting.rounds_left - 1)
+		if not why.is_empty():
+			lasting.end()
+			_record("expire", caster, null, 0, false, "\"%s\" ends: %s" % [lasting.phrase, why])
+	_drop_empty_spells()
 
 
 ## Each affliction deals its damage straight to HP, then counts down a turn.

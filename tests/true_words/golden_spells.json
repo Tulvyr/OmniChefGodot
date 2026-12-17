@@ -1,0 +1,6957 @@
+{
+ "_about": "What the Python True Words engine gives for these phrases. The Godot port must match.",
+ "spells": [
+  {
+   "phrase": "Koth",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thrakoth",
+   "words": [
+    "elemental_material.fire.thrakoth.l2.line71"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "damage": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Kothrakel",
+   "words": [
+    "elemental_material.fire.kothrakel.l3.line72"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "damage": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thran",
+   "words": [
+    "elemental_material.water.thran.l1.line75"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "manifestation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Drathun",
+   "words": [
+    "elemental_material.water.drathun.l2.line76"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "manifestation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thranokul",
+   "words": [
+    "elemental_material.water.thranokul.l3.line77"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "manifestation": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Grol",
+   "words": [
+    "elemental_material.earth.grol.l1.line80"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "manifestation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Grolath",
+   "words": [
+    "elemental_material.earth.grolath.l2.line81"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "manifestation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Tholgaron",
+   "words": [
+    "elemental_material.earth.tholgaron.l3.line82"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "manifestation": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Skir",
+   "words": [
+    "elemental_material.air_wind.skir.l1.line85"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "manifestation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Skirath",
+   "words": [
+    "elemental_material.air_wind.skirath.l2.line86"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "manifestation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Krashirun",
+   "words": [
+    "elemental_material.air_wind.krashirun.l3.line87"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "manifestation": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thal",
+   "words": [
+    "elemental_material.light.thal.l1.line90"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thalor",
+   "words": [
+    "elemental_material.light.thalor.l2.line91"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "damage": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thalokarn",
+   "words": [
+    "elemental_material.light.thalokarn.l3.line92"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "damage": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Vesh",
+   "words": [
+    "elemental_material.shadow.vesh.l1.line95"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "manifestation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Veshir",
+   "words": [
+    "elemental_material.shadow.veshir.l2.line96"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "manifestation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shulveshak",
+   "words": [
+    "elemental_material.shadow.shulveshak.l3.line97"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "manifestation": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Krath",
+   "words": [
+    "elemental_material.ice.krath.l1.line100"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Krathul",
+   "words": [
+    "elemental_material.ice.krathul.l2.line101"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "damage": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thrakurul",
+   "words": [
+    "elemental_material.ice.thrakurul.l3.line102"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "damage": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Trak",
+   "words": [
+    "elemental_material.lightning.trak.l1.line105"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Trakorn",
+   "words": [
+    "elemental_material.lightning.trakorn.l2.line106"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "damage": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Grathrakel",
+   "words": [
+    "elemental_material.lightning.grathrakel.l3.line107"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "damage": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Khor",
+   "words": [
+    "elemental_material.other_material.khor.l1.line110"
+   ],
+   "effects": [
+    "creation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "creation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Orun",
+   "words": [
+    "elemental_material.other_material.orun.l1.line111"
+   ],
+   "effects": [
+    "creation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "creation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ilath",
+   "words": [
+    "elemental_material.other_material.ilath.l1.line112"
+   ],
+   "effects": [
+    "creation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "creation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shulfen",
+   "words": [
+    "elemental_material.haze.shulfen.l1.line10001"
+   ],
+   "effects": [
+    "creation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "creation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shulfenath",
+   "words": [
+    "elemental_material.haze.shulfenath.l2.line10002"
+   ],
+   "effects": [
+    "creation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "creation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shulfenar",
+   "words": [
+    "elemental_material.haze.shulfenar.l3.line10003"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "perception": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Aveshulfen",
+   "words": [
+    "elemental_material.elemental_material.aveshulfen.l5.line10004"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "perception": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Khorathen",
+   "words": [
+    "elemental_material.other_material.khorathen.l2.line115"
+   ],
+   "effects": [
+    "creation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "creation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Tholgarun",
+   "words": [
+    "elemental_material.other_material.tholgarun.l2.line116"
+   ],
+   "effects": [
+    "creation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "creation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Grav",
+   "words": [
+    "motion_force.weight.grav.l1.line124"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Gravoth",
+   "words": [
+    "motion_force.weight.gravoth.l2.line125"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Egravothun",
+   "words": [
+    "motion_force.weight.egravothun.l3.line126"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Dran",
+   "words": [
+    "motion_force.push.dran.l1.line129"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Dranokar",
+   "words": [
+    "motion_force.push.dranokar.l2.line130"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Adrinokul",
+   "words": [
+    "motion_force.push.adrinokul.l3.line131"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Brath",
+   "words": [
+    "motion_force.speed.brath.l1.line134"
+   ],
+   "effects": [
+    "movement"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "movement": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Brathir",
+   "words": [
+    "motion_force.speed.brathir.l2.line135"
+   ],
+   "effects": [
+    "movement"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "movement": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Siraneloth",
+   "words": [
+    "motion_force.speed.siraneloth.l3.line136"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "perception": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ghor",
+   "words": [
+    "motion_force.stillness.ghor.l1.line139"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ghorun",
+   "words": [
+    "motion_force.stillness.ghorun.l2.line140"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ilghorun",
+   "words": [
+    "motion_force.stillness.ilghorun.l3.line141"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thrak",
+   "words": [
+    "motion_force.impact.thrak.l1.line144"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thrakos",
+   "words": [
+    "motion_force.impact.thrakos.l2.line145"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "damage": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Anethrakel",
+   "words": [
+    "motion_force.impact.anethrakel.l3.line146"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "damage": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Vreth",
+   "words": [
+    "motion_force.flow.vreth.l1.line149"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Elaroth",
+   "words": [
+    "motion_force.flow.elaroth.l2.line150"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Sivelaroth",
+   "words": [
+    "motion_force.flow.sivelaroth.l3.line151"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thir",
+   "words": [
+    "perception_mind.sight.thir.l1.line159"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "perception": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thiran",
+   "words": [
+    "perception_mind.sight.thiran.l2.line160"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "perception": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ithiralen",
+   "words": [
+    "perception_mind.sight.ithiralen.l3.line161"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "perception": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shal",
+   "words": [
+    "perception_mind.hearing.shal.l1.line164"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "perception": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shalir",
+   "words": [
+    "perception_mind.hearing.shalir.l2.line165"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "perception": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Eshaloren",
+   "words": [
+    "perception_mind.hearing.eshaloren.l3.line166"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "perception": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ith",
+   "words": [
+    "perception_mind.knowledge.ith.l1.line169"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "perception": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Veshak",
+   "words": [
+    "perception_mind.knowledge.veshak.l2.line170"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "perception": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Oriveshak",
+   "words": [
+    "perception_mind.knowledge.oriveshak.l3.line171"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "perception": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thul",
+   "words": [
+    "perception_mind.memory.thul.l1.line174"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "perception": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thulran",
+   "words": [
+    "perception_mind.memory.thulran.l2.line175"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "perception": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ilathrenor",
+   "words": [
+    "perception_mind.memory.ilathrenor.l3.line176"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "perception": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Skel",
+   "words": [
+    "perception_mind.thought.skel.l1.line179"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Orunel",
+   "words": [
+    "perception_mind.thought.orunel.l2.line180"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Siralothen",
+   "words": [
+    "perception_mind.thought.siralothen.l3.line181"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Zhir",
+   "words": [
+    "perception_mind.vision_dream.zhir.l1.line184"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "perception": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Zhirak",
+   "words": [
+    "perception_mind.vision_dream.zhirak.l2.line185"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "perception": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Aveshirak",
+   "words": [
+    "perception_mind.vision_dream.aveshirak.l3.line186"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "perception": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Dral",
+   "words": [
+    "life_change.life_force.dral.l1.line194"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "healing": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Dranoth",
+   "words": [
+    "life_change.life_force.dranoth.l2.line195"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "healing": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Eldranothun",
+   "words": [
+    "life_change.life_force.eldranothun.l3.line196"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "healing": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Gral",
+   "words": [
+    "life_change.growth.gral.l1.line199"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "transformation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Graleth",
+   "words": [
+    "life_change.growth.graleth.l2.line200"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "transformation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Sigraleth",
+   "words": [
+    "life_change.growth.sigraleth.l3.line201"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "transformation": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Keth",
+   "words": [
+    "life_change.healing.keth.l1.line204"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "healing": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Kethar",
+   "words": [
+    "life_change.healing.kethar.l2.line205"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "healing": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ilketharen",
+   "words": [
+    "life_change.healing.ilketharen.l3.line206"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "healing": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Brak",
+   "words": [
+    "life_change.transformation.brak.l1.line209"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "transformation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Brakoth",
+   "words": [
+    "life_change.transformation.brakoth.l2.line210"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "transformation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Amirakel",
+   "words": [
+    "life_change.transformation.amirakel.l3.line211"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "transformation": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thorn",
+   "words": [
+    "life_change.decay.thorn.l1.line214"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "transformation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thornek",
+   "words": [
+    "life_change.decay.thornek.l2.line215"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "transformation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Oshthornek",
+   "words": [
+    "life_change.decay.oshthornek.l3.line216"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "transformation": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Osh",
+   "words": [
+    "life_change.renewal.osh.l1.line219"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "healing": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Rethol",
+   "words": [
+    "life_change.renewal.rethol.l2.line220"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "healing": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Elarenoth",
+   "words": [
+    "life_change.renewal.elarenoth.l3.line221"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "healing": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shul",
+   "words": [
+    "binding_naming.binding.shul.l1.line229"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "binding": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shulak",
+   "words": [
+    "binding_naming.binding.shulak.l2.line230"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "binding": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ashuloren",
+   "words": [
+    "binding_naming.binding.ashuloren.l3.line231"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "binding": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thrul",
+   "words": [
+    "binding_naming.true_name.thrul.l1.line234"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "binding": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thrulon",
+   "words": [
+    "binding_naming.true_name.thrulon.l2.line235"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "binding": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ithulokarn",
+   "words": [
+    "binding_naming.true_name.ithulokarn.l3.line236"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "binding": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ash",
+   "words": [
+    "binding_naming.seal_bond.ash.l1.line239"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "protection": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Orath",
+   "words": [
+    "binding_naming.seal_bond.orath.l2.line240"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "protection": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Siranethul",
+   "words": [
+    "binding_naming.seal_bond.siranethul.l3.line241"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "protection": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Var",
+   "words": [
+    "binding_naming.mastery.var.l1.line244"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "binding": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Varath",
+   "words": [
+    "binding_naming.mastery.varath.l2.line245"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "binding": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Elvarathen",
+   "words": [
+    "binding_naming.mastery.elvarathen.l3.line246"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "binding": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Throk",
+   "words": [
+    "binding_naming.release.throk.l1.line249"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Nirath",
+   "words": [
+    "binding_naming.release.nirath.l2.line250"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "binding": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Avelthrok",
+   "words": [
+    "binding_naming.release.avelthrok.l3.line251"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thrān",
+   "words": [
+    "time_fate.time.thran.l1.line259"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thrānos",
+   "words": [
+    "time_fate.time.thranos.l2.line260"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thrānel",
+   "words": [
+    "time_fate.time.thranel.l3.line261"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ul",
+   "words": [
+    "time_fate.moment.ul.l1.line264"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Skorath",
+   "words": [
+    "time_fate.moment.skorath.l2.line265"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Anuloren",
+   "words": [
+    "time_fate.moment.anuloren.l3.line266"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "transformation": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Sen",
+   "words": [
+    "time_fate.fate.sen.l1.line269"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Senor",
+   "words": [
+    "time_fate.fate.senor.l2.line270"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Siralunor",
+   "words": [
+    "time_fate.fate.siralunor.l3.line271"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Reth",
+   "words": [
+    "time_fate.chance.reth.l1.line274"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ilen",
+   "words": [
+    "time_fate.chance.ilen.l2.line275"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Avelreth",
+   "words": [
+    "time_fate.chance.avelreth.l3.line276"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thulor",
+   "words": [
+    "time_fate.past.thulor.l1.line279"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "perception": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thuloren",
+   "words": [
+    "time_fate.past.thuloren.l2.line280"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "perception": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ilathuloren",
+   "words": [
+    "time_fate.past.ilathuloren.l3.line281"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "perception": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Veshon",
+   "words": [
+    "time_fate.future.veshon.l1.line284"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "perception": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Veshonar",
+   "words": [
+    "time_fate.future.veshonar.l2.line285"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "perception": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Oriveshon",
+   "words": [
+    "time_fate.future.oriveshon.l3.line286"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "perception": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Kral",
+   "words": [
+    "space_place.place.kral.l1.line294"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Kraloth",
+   "words": [
+    "space_place.place.kraloth.l2.line295"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Elkralothen",
+   "words": [
+    "space_place.place.elkralothen.l3.line296"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thren",
+   "words": [
+    "space_place.distance.thren.l1.line299"
+   ],
+   "effects": [
+    "movement"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "movement": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Threnak",
+   "words": [
+    "space_place.distance.threnak.l2.line300"
+   ],
+   "effects": [
+    "movement"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "movement": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Sithrenakor",
+   "words": [
+    "space_place.distance.sithrenakor.l3.line301"
+   ],
+   "effects": [
+    "movement"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "movement": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Vor",
+   "words": [
+    "space_place.gate.vor.l1.line304"
+   ],
+   "effects": [
+    "movement"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "movement": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Vorun",
+   "words": [
+    "space_place.gate.vorun.l2.line305"
+   ],
+   "effects": [
+    "movement"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "movement": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Avelorun",
+   "words": [
+    "space_place.gate.avelorun.l3.line306"
+   ],
+   "effects": [
+    "movement"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "movement": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Vel",
+   "words": [
+    "space_place.barrier.vel.l1.line309"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "protection": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ivelath",
+   "words": [
+    "space_place.barrier.ivelath.l2.line310"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "protection": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shulivelath",
+   "words": [
+    "space_place.barrier.shulivelath.l3.line311"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "protection": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Nul",
+   "words": [
+    "space_place.void.nul.l1.line314"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Veshul",
+   "words": [
+    "space_place.void.veshul.l2.line315"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Veshulor",
+   "words": [
+    "space_place.void.veshulor.l3.line316"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Rūth",
+   "words": [
+    "emotion_will.will.ruth.l1.line324"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Rūthak",
+   "words": [
+    "emotion_will.will.ruthak.l2.line325"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Elrūthaken",
+   "words": [
+    "emotion_will.will.elruthaken.l3.line326"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shir",
+   "words": [
+    "emotion_will.fear.shir.l1.line329"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shirak",
+   "words": [
+    "emotion_will.fear.shirak.l2.line330"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Oshshirak",
+   "words": [
+    "emotion_will.fear.oshshirak.l3.line331"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Grath",
+   "words": [
+    "emotion_will.rage.grath.l1.line334"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Grathol",
+   "words": [
+    "emotion_will.rage.grathol.l2.line335"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Gratharen",
+   "words": [
+    "emotion_will.rage.gratharen.l3.line336"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "El",
+   "words": [
+    "emotion_will.hope.el.l1.line339"
+   ],
+   "effects": [
+    "mind"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "mind": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thralen",
+   "words": [
+    "emotion_will.hope.thralen.l2.line340"
+   ],
+   "effects": [
+    "mind"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "mind": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Sirelaren",
+   "words": [
+    "emotion_will.hope.sirelaren.l3.line341"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "perception": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ivel",
+   "words": [
+    "emotion_will.despair.ivel.l1.line344"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Veshiren",
+   "words": [
+    "emotion_will.despair.veshiren.l2.line345"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Oriveshiren",
+   "words": [
+    "emotion_will.despair.oriveshiren.l3.line346"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Hroth",
+   "words": [
+    "emotion_will.courage.hroth.l1.line349"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "control": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Hrothen",
+   "words": [
+    "emotion_will.courage.hrothen.l2.line350"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "control": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ilhrotharen",
+   "words": [
+    "emotion_will.courage.ilhrotharen.l3.line351"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Kran",
+   "words": [
+    "creation_destruction.creation.kran.l1.line359"
+   ],
+   "effects": [
+    "creation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "creation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Kranoth",
+   "words": [
+    "creation_destruction.creation.kranoth.l2.line360"
+   ],
+   "effects": [
+    "creation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "creation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Elarothun",
+   "words": [
+    "creation_destruction.creation.elarothun.l3.line361"
+   ],
+   "effects": [
+    "creation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "creation": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Nek",
+   "words": [
+    "creation_destruction.destruction.nek.l1.line364"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Nekor",
+   "words": [
+    "creation_destruction.destruction.nekor.l2.line365"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "damage": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Siranekor",
+   "words": [
+    "creation_destruction.destruction.siranekor.l3.line366"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "damage": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Gor",
+   "words": [
+    "creation_destruction.shaping.gor.l1.line369"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "transformation": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Gorath",
+   "words": [
+    "creation_destruction.shaping.gorath.l2.line370"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "transformation": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ilgorathen",
+   "words": [
+    "creation_destruction.shaping.ilgorathen.l3.line371"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "transformation": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Skarn",
+   "words": [
+    "creation_destruction.consumption.skarn.l1.line374"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Skarnul",
+   "words": [
+    "creation_destruction.consumption.skarnul.l2.line375"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "damage": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Oshskarnul",
+   "words": [
+    "creation_destruction.consumption.oshskarnul.l3.line376"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "control": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thok",
+   "words": [
+    "creation_destruction.erasure.thok.l1.line379"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thokul",
+   "words": [
+    "creation_destruction.erasure.thokul.l2.line380"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "damage": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Anthokaren",
+   "words": [
+    "creation_destruction.erasure.anthokaren.l3.line381"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "damage": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Khel",
+   "words": [
+    "protection_ward.protection.khel.l1.line389"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "protection": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Khelath",
+   "words": [
+    "protection_ward.protection.khelath.l2.line390"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "protection": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Kheloren",
+   "words": [
+    "protection_ward.protection.kheloren.l3.line391"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "protection": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Threl",
+   "words": [
+    "protection_ward.shield.threl.l1.line394"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "protection": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Threlon",
+   "words": [
+    "protection_ward.shield.threlon.l2.line395"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "protection": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ithuloren",
+   "words": [
+    "protection_ward.shield.ithuloren.l3.line396"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "protection": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Sketh",
+   "words": [
+    "protection_ward.ward.sketh.l1.line399"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "protection": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Skeloth",
+   "words": [
+    "protection_ward.ward.skeloth.l2.line400"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "protection": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Sireloth",
+   "words": [
+    "protection_ward.ward.sireloth.l3.line401"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "protection": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Vrel",
+   "words": [
+    "protection_ward.repulsion.vrel.l1.line404"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "protection": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Vreloth",
+   "words": [
+    "protection_ward.repulsion.vreloth.l2.line405"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "protection": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Avelgrathol",
+   "words": [
+    "protection_ward.repulsion.avelgrathol.l3.line406"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "protection": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Nir",
+   "words": [
+    "protection_ward.absorption.nir.l1.line409"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "protection": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Throkal",
+   "words": [
+    "protection_ward.absorption.throkal.l2.line410"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "protection": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Elnirathen",
+   "words": [
+    "protection_ward.absorption.elnirathen.l3.line411"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "protection": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Veyrakel",
+   "words": [
+    "elemental_material.elemental_material.veyrakel.l4.line421"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "damage": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Akaroth",
+   "words": [
+    "elemental_material.elemental_material.akaroth.l5.line422"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "damage": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thalunor",
+   "words": [
+    "elemental_material.elemental_material.thalunor.l4.line423"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "manifestation": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Goraleth",
+   "words": [
+    "elemental_material.elemental_material.goraleth.l5.line424"
+   ],
+   "effects": [
+    "manifestation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "manifestation": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ithalor",
+   "words": [
+    "elemental_material.elemental_material.ithalor.l4.line425"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "perception": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Veshakar",
+   "words": [
+    "elemental_material.elemental_material.veshakar.l5.line426"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "perception": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Trakonyr",
+   "words": [
+    "elemental_material.elemental_material.trakonyr.l4.line427"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "damage": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Gravunel",
+   "words": [
+    "motion_force.motion_force.gravunel.l4.line430"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "control": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Anetharok",
+   "words": [
+    "motion_force.motion_force.anetharok.l5.line431"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "control": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Itharenul",
+   "words": [
+    "perception_mind.perception_mind.itharenul.l5.line434"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "perception": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Orivashen",
+   "words": [
+    "perception_mind.perception_mind.orivashen.l4.line435"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "perception": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Eldranor",
+   "words": [
+    "life_change.life_change.eldranor.l5.line438"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "healing": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Amirathen",
+   "words": [
+    "life_change.life_change.amirathen.l4.line439"
+   ],
+   "effects": [
+    "transformation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "transformation": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ashulorak",
+   "words": [
+    "binding_naming.binding_naming.ashulorak.l4.line442"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "binding": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ithulorak",
+   "words": [
+    "binding_naming.binding_naming.ithulorak.l5.line443"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "binding": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thrānorak",
+   "words": [
+    "time_fate.time_fate.thranorak.l5.line446"
+   ],
+   "effects": [
+    "time"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "time": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Siraluneth",
+   "words": [
+    "time_fate.time_fate.siraluneth.l4.line447"
+   ],
+   "effects": [
+    "time"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "time": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Elkralun",
+   "words": [
+    "space_place.space_place.elkralun.l4.line450"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "control": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Anulorak",
+   "words": [
+    "space_place.space_place.anulorak.l5.line451"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "control": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Elrūthoren",
+   "words": [
+    "emotion_will.emotion_will.elruthoren.l5.line454"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "control": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Anetharun",
+   "words": [
+    "emotion_will.emotion_will.anetharun.l4.line455"
+   ],
+   "effects": [
+    "control"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "control": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Elarothen",
+   "words": [
+    "creation_destruction.creation_destruction.elarothen.l4.line458"
+   ],
+   "effects": [
+    "creation"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "creation": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Siranekar",
+   "words": [
+    "creation_destruction.creation_destruction.siranekar.l5.line459"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "binding": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Elkhorun",
+   "words": [
+    "protection_ward.protection_ward.elkhorun.l4.line462"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 160,
+   "powers": {
+    "protection": 160.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ithulorath",
+   "words": [
+    "protection_ward.protection_ward.ithulorath.l5.line463"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 250,
+   "powers": {
+    "protection": 250.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth, burn the goblin",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth bolt strikes the enemy",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "projectile",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Thrakoth blasts every enemy in the room",
+   "words": [
+    "elemental_material.fire.thrakoth.l2.line71"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "large",
+   "duration": "instant",
+   "complexity": "moderate",
+   "targeting": "multiple",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 8.0,
+   "mana_cost": 354,
+   "powers": {
+    "damage": 5.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth bursts outward in a ring",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "burst",
+   "scale": "medium",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 2.0,
+   "mana_cost": 30,
+   "powers": {
+    "damage": 3.75
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Let Koth and Thrakoth scorch the crowd; Dral heals me",
+   "words": [
+    "elemental_material.fire.koth.l1.line70",
+    "elemental_material.fire.thrakoth.l2.line71",
+    "life_change.life_force.dral.l1.line194"
+   ],
+   "effects": [
+    "damage",
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "large",
+   "duration": "instant",
+   "complexity": "complex",
+   "targeting": "self",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": true,
+   "healing_requirement": "",
+   "target_load": 4.0,
+   "mana_cost": 480,
+   "powers": {
+    "damage": 12.5,
+    "healing": 2.5
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Dral heal my wound",
+   "words": [
+    "life_change.life_force.dral.l1.line194"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "ordinary_wounds",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "healing": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Dral mends his deep wound",
+   "words": [
+    "life_change.life_force.dral.l1.line194"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "serious_injury",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "healing": 10.0
+   },
+   "unsupported": [],
+   "problems": 1
+  },
+  {
+   "phrase": "Dranoth cures the poison in her blood",
+   "words": [
+    "life_change.life_force.dranoth.l2.line195"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "healing": 40.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Eldranothun regrow the severed arm",
+   "words": [
+    "life_change.life_force.eldranothun.l3.line196"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "limb_restoration",
+   "target_load": 1.0,
+   "mana_cost": 90,
+   "powers": {
+    "healing": 90.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Dral removes the curse and heals him",
+   "words": [
+    "life_change.life_force.dral.l1.line194"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "healing": 10.0
+   },
+   "unsupported": [],
+   "problems": 1
+  },
+  {
+   "phrase": "Dral heals the ally, the soldier and the creature",
+   "words": [
+    "life_change.life_force.dral.l1.line194"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 3.0,
+   "mana_cost": 18,
+   "powers": {
+    "healing": 3.3333
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ash shields me",
+   "words": [
+    "binding_naming.seal_bond.ash.l1.line239"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "self",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": true,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "protection": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ash forms a barrier around me while I stand",
+   "words": [
+    "binding_naming.seal_bond.ash.l1.line239"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "aura",
+   "scale": "medium",
+   "duration": "sustained",
+   "complexity": "simple",
+   "targeting": "self",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": true,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 40,
+   "powers": {
+    "protection": 4.225
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ash wards us for the battle",
+   "words": [
+    "binding_naming.seal_bond.ash.l1.line239"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "scene",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 25,
+   "powers": {
+    "protection": 5.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Orath raises a wall of light",
+   "words": [
+    "binding_naming.seal_bond.orath.l2.line240"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "wall",
+   "scale": "medium",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 2.0,
+   "mana_cost": 124,
+   "powers": {
+    "protection": 14.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ash guards him until dawn",
+   "words": [
+    "binding_naming.seal_bond.ash.l1.line239"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "long",
+   "complexity": "moderate",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 50,
+   "powers": {
+    "protection": 3.5
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Ash protects me forever",
+   "words": [
+    "binding_naming.seal_bond.ash.l1.line239"
+   ],
+   "effects": [
+    "protection"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "permanent",
+   "complexity": "simple",
+   "targeting": "self",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": true,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 80,
+   "powers": {
+    "protection": 2.0
+   },
+   "unsupported": [],
+   "problems": 1
+  },
+  {
+   "phrase": "Shul binds the enemy",
+   "words": [
+    "binding_naming.binding.shul.l1.line229"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "binding": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shul holds him fast for a few minutes",
+   "words": [
+    "binding_naming.binding.shul.l1.line229"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "scene",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 25,
+   "powers": {
+    "binding": 5.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shul seals every enemy until the danger ends",
+   "words": [
+    "binding_naming.binding.shul.l1.line229"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "scene",
+   "complexity": "complex",
+   "targeting": "multiple",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 8.0,
+   "mana_cost": 114,
+   "powers": {
+    "binding": 0.625
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Shul holds his heart",
+   "words": [
+    "binding_naming.binding.shul.l1.line229"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "binding": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth burns his blood",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth strikes Orc Chieftain and Goblin King",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 2.0,
+   "mana_cost": 15,
+   "powers": {
+    "damage": 5.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth strikes the goblin and the orc",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 2.0,
+   "mana_cost": 15,
+   "powers": {
+    "damage": 5.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth burns a wolf, a bear and a boar",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 3.0,
+   "mana_cost": 18,
+   "powers": {
+    "damage": 3.3333
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth destroys the city",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "colossal",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 16.0,
+   "mana_cost": 280,
+   "powers": {
+    "damage": 0.625
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth burns all of the army",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "huge",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "multiple",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 32.0,
+   "mana_cost": 227,
+   "powers": {
+    "damage": 0.3125
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth burns everyone in the kingdom",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "colossal",
+   "duration": "instant",
+   "complexity": "moderate",
+   "targeting": "multiple",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 64.0,
+   "mana_cost": 700,
+   "powers": {
+    "damage": 0.1562
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth across the distance strikes the enemy",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "remote",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [
+    "distance"
+   ],
+   "missing_domains": [
+    "distance"
+   ],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 18,
+   "powers": {
+    "damage": 8.5
+   },
+   "unsupported": [
+    "remote_delivery"
+   ],
+   "problems": 3
+  },
+  {
+   "phrase": "Thren Koth across the distance strikes the enemy",
+   "words": [
+    "space_place.distance.thren.l1.line299",
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "remote",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [
+    "distance"
+   ],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 35,
+   "powers": {
+    "damage": 8.5
+   },
+   "unsupported": [
+    "remote_delivery"
+   ],
+   "problems": 2
+  },
+  {
+   "phrase": "Thal see behind the wall",
+   "words": [
+    "elemental_material.light.thal.l1.line90"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "remote",
+   "scale": "medium",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 2.0,
+   "mana_cost": 38,
+   "powers": {
+    "perception": 4.25
+   },
+   "unsupported": [],
+   "problems": 1
+  },
+  {
+   "phrase": "Thal reveals the future",
+   "words": [
+    "elemental_material.light.thal.l1.line90"
+   ],
+   "effects": [
+    "perception"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [
+    "future"
+   ],
+   "missing_domains": [
+    "future"
+   ],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "perception": 10.0
+   },
+   "unsupported": [],
+   "problems": 1
+  },
+  {
+   "phrase": "Brath moves me",
+   "words": [
+    "motion_force.speed.brath.l1.line134"
+   ],
+   "effects": [
+    "movement"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "self",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": true,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "movement": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Searing Koth strikes",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth on me",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "self",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "self",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": true,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 9,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth touch burns him",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "touch",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 9,
+   "powers": {
+    "damage": 11.5
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth lance pierces the target",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "beam",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 11,
+   "powers": {
+    "damage": 9.5
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth cone of flame burns several enemies",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "cone",
+   "scale": "medium",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 2.0,
+   "mana_cost": 29,
+   "powers": {
+    "damage": 4.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth burns\nThrakoth burns\nDral heals me",
+   "words": [
+    "elemental_material.fire.koth.l1.line70",
+    "elemental_material.fire.thrakoth.l2.line71",
+    "life_change.life_force.dral.l1.line194"
+   ],
+   "effects": [
+    "damage",
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "medium",
+   "duration": "instant",
+   "complexity": "complex",
+   "targeting": "self",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": true,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 144,
+   "powers": {
+    "damage": 50.0,
+    "healing": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth strikes. Koth strikes. Koth strikes. Koth strikes.",
+   "words": [
+    "elemental_material.fire.koth.l1.line70",
+    "elemental_material.fire.koth.l1.line70",
+    "elemental_material.fire.koth.l1.line70",
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "large",
+   "duration": "instant",
+   "complexity": "complex",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 4.0,
+   "mana_cost": 320,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "Koth heals him",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "healing"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": false,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "healing": 0.0
+   },
+   "unsupported": [
+    "healing"
+   ],
+   "problems": 1
+  },
+  {
+   "phrase": "Dral burns him",
+   "words": [
+    "life_change.life_force.dral.l1.line194"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 0.0
+   },
+   "unsupported": [
+    "damage"
+   ],
+   "problems": 1
+  },
+  {
+   "phrase": "Amirakel binds him forever",
+   "words": [
+    "life_change.transformation.amirakel.l3.line211"
+   ],
+   "effects": [
+    "binding"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "permanent",
+   "complexity": "simple",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 720,
+   "powers": {
+    "binding": 0.0
+   },
+   "unsupported": [
+    "binding"
+   ],
+   "problems": 1
+  },
+  {
+   "phrase": "Koth follows him if he moves, only harming the enemy",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "movement",
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "sustained",
+   "complexity": "intricate",
+   "targeting": "other",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 39,
+   "powers": {
+    "movement": 0.0,
+    "damage": 6.5
+   },
+   "unsupported": [
+    "movement"
+   ],
+   "problems": 1
+  },
+  {
+   "phrase": "a spark of Koth",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "tiny",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 8,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "KothKoth",
+   "error": "SpellValidationError"
+  },
+  {
+   "phrase": "KOTH BURNS",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "koth's fire burns",
+   "words": [
+    "elemental_material.fire.koth.l1.line70"
+   ],
+   "effects": [
+    "damage"
+   ],
+   "delivery": "target",
+   "scale": "small",
+   "duration": "instant",
+   "complexity": "simple",
+   "targeting": "unspecified",
+   "domains": [],
+   "missing_domains": [],
+   "hostile": true,
+   "willing": false,
+   "healing_requirement": "",
+   "target_load": 1.0,
+   "mana_cost": 10,
+   "powers": {
+    "damage": 10.0
+   },
+   "unsupported": [],
+   "problems": 0
+  },
+  {
+   "phrase": "fire burns him",
+   "error": "SpellValidationError"
+  },
+  {
+   "phrase": "",
+   "error": "SpellValidationError"
+  },
+  {
+   "phrase": "Koth. no word here",
+   "error": "SpellValidationError"
+  },
+  {
+   "phrase": "Koth Thrakoth Dral Ash",
+   "error": "SpellValidationError"
+  }
+ ],
+ "casts": [
+  {
+   "level": 1,
+   "stats": {
+    "Intellect": 10
+   },
+   "phrase": "Koth",
+   "mana_cost": 10,
+   "powers": {
+    "damage": 11.0
+   }
+  },
+  {
+   "level": 1,
+   "stats": {
+    "Intellect": 10
+   },
+   "phrase": "Thrakoth blasts every enemy in the room",
+   "mana_cost": 354,
+   "powers": {
+    "damage": 5.5
+   }
+  },
+  {
+   "level": 1,
+   "stats": {
+    "Intellect": 10
+   },
+   "phrase": "Dral heal my wound",
+   "mana_cost": 10,
+   "powers": {
+    "healing": 11.0
+   }
+  },
+  {
+   "level": 1,
+   "stats": {
+    "Intellect": 10
+   },
+   "phrase": "Ash wards us for the battle",
+   "mana_cost": 25,
+   "powers": {
+    "protection": 5.5
+   }
+  },
+  {
+   "level": 1,
+   "stats": {
+    "Intellect": 10
+   },
+   "phrase": "Let Koth and Thrakoth scorch the crowd; Dral heals me",
+   "mana_cost": 480,
+   "powers": {
+    "damage": 13.75,
+    "healing": 2.75
+   }
+  },
+  {
+   "level": 1,
+   "stats": {
+    "Intellect": 10
+   },
+   "phrase": "Shul binds the enemy",
+   "mana_cost": 10,
+   "powers": {
+    "binding": 11.0
+   }
+  },
+  {
+   "level": 12,
+   "stats": {
+    "Intellect": 40,
+    "Mastery": 15,
+    "Versatility": 8
+   },
+   "phrase": "Koth",
+   "mana_cost": 14,
+   "powers": {
+    "damage": 22.96
+   }
+  },
+  {
+   "level": 12,
+   "stats": {
+    "Intellect": 40,
+    "Mastery": 15,
+    "Versatility": 8
+   },
+   "phrase": "Thrakoth blasts every enemy in the room",
+   "mana_cost": 472,
+   "powers": {
+    "damage": 11.48
+   }
+  },
+  {
+   "level": 12,
+   "stats": {
+    "Intellect": 40,
+    "Mastery": 15,
+    "Versatility": 8
+   },
+   "phrase": "Dral heal my wound",
+   "mana_cost": 14,
+   "powers": {
+    "healing": 22.96
+   }
+  },
+  {
+   "level": 12,
+   "stats": {
+    "Intellect": 40,
+    "Mastery": 15,
+    "Versatility": 8
+   },
+   "phrase": "Ash wards us for the battle",
+   "mana_cost": 34,
+   "powers": {
+    "protection": 11.48
+   }
+  },
+  {
+   "level": 12,
+   "stats": {
+    "Intellect": 40,
+    "Mastery": 15,
+    "Versatility": 8
+   },
+   "phrase": "Let Koth and Thrakoth scorch the crowd; Dral heals me",
+   "mana_cost": 640,
+   "powers": {
+    "damage": 28.7,
+    "healing": 5.74
+   }
+  },
+  {
+   "level": 12,
+   "stats": {
+    "Intellect": 40,
+    "Mastery": 15,
+    "Versatility": 8
+   },
+   "phrase": "Shul binds the enemy",
+   "mana_cost": 14,
+   "powers": {
+    "binding": 22.96
+   }
+  },
+  {
+   "level": 60,
+   "stats": {
+    "Intellect": 150,
+    "Mastery": 60,
+    "Versatility": 33
+   },
+   "phrase": "Koth",
+   "mana_cost": 28,
+   "powers": {
+    "damage": 134.5152
+   }
+  },
+  {
+   "level": 60,
+   "stats": {
+    "Intellect": 150,
+    "Mastery": 60,
+    "Versatility": 33
+   },
+   "phrase": "Thrakoth blasts every enemy in the room",
+   "mana_cost": 987,
+   "powers": {
+    "damage": 67.2576
+   }
+  },
+  {
+   "level": 60,
+   "stats": {
+    "Intellect": 150,
+    "Mastery": 60,
+    "Versatility": 33
+   },
+   "phrase": "Dral heal my wound",
+   "mana_cost": 28,
+   "powers": {
+    "healing": 134.5152
+   }
+  },
+  {
+   "level": 60,
+   "stats": {
+    "Intellect": 150,
+    "Mastery": 60,
+    "Versatility": 33
+   },
+   "phrase": "Ash wards us for the battle",
+   "mana_cost": 70,
+   "powers": {
+    "protection": 67.2576
+   }
+  },
+  {
+   "level": 60,
+   "stats": {
+    "Intellect": 150,
+    "Mastery": 60,
+    "Versatility": 33
+   },
+   "phrase": "Let Koth and Thrakoth scorch the crowd; Dral heals me",
+   "mana_cost": 1339,
+   "powers": {
+    "damage": 168.1439,
+    "healing": 33.6288
+   }
+  },
+  {
+   "level": 60,
+   "stats": {
+    "Intellect": 150,
+    "Mastery": 60,
+    "Versatility": 33
+   },
+   "phrase": "Shul binds the enemy",
+   "mana_cost": 28,
+   "powers": {
+    "binding": 134.5152
+   }
+  }
+ ],
+ "resistances": [
+  {
+   "stats": {
+    "Will": 10
+   },
+   "resistance": {
+    "binding": 20.0,
+    "control": 26.0,
+    "transformation": 24.0,
+    "mind": 22.5
+   }
+  },
+  {
+   "stats": {
+    "Will": 35,
+    "Resilience": 12
+   },
+   "resistance": {
+    "binding": 51.0,
+    "control": 38.5,
+    "transformation": 48.8,
+    "mind": 53.5
+   }
+  },
+  {
+   "stats": {
+    "Strength": 20,
+    "Vitality": 17,
+    "Will": 4,
+    "Resilience": 9
+   },
+   "resistance": {
+    "binding": 18.5,
+    "control": 32.2,
+    "transformation": 27.0,
+    "mind": 22.75
+   }
+  }
+ ]
+}

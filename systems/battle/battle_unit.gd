@@ -5,8 +5,8 @@ extends RefCounted
 ## the fighter only through this, so heroes and enemies work the same way.
 ##
 ## Ported from the Python battle.py Combatant, with the damage helpers Character and Enemy had.
-## The True Words hooks (barrier, binding, invisible, stunned) are plain numbers and flags for
-## now; True Words magic (step 3b) will set them.
+## True Word spells set barrier and binding ([LastingSpell] says for how long); invisible waits
+## for the unique effects.
 
 const BATTLE: String = "rpg/battle"
 
@@ -36,9 +36,9 @@ var exposed_until: int = 0
 var enraged: bool = false
 ## Loses its next turn (dazed, or a True Word stun later).
 var stunned: bool = false
-## True Words hook: a barrier that soaks up damage before HP.
+## A True Word barrier that soaks up damage before HP.
 var barrier: float = 0.0
-## True Words hook: the strength of a binding holding this unit; above 0 it is bound.
+## The strength of a True Word binding holding this unit; above 0 it is bound.
 var binding: float = 0.0
 ## True Words hook: opponents can't target an invisible unit.
 var invisible: bool = false

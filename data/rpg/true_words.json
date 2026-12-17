@@ -1,0 +1,443 @@
+{
+  "_about": "True Words rules, exported from the Python omnichef/true_words (base.py, models.py, casting.py). The patterns are case-insensitive regular expressions matched against the spoken phrase; in each list the first match wins.",
+  "WORD_MANA_UNIT": 10,
+  "BASE_EFFECT_UNIT": 10.0,
+  "MAX_WORDS_PER_VERSE": 3,
+  "MAX_TARGET_MANA": 8.0,
+  "SCALE_MANA": {
+    "tiny": 0.75,
+    "small": 1.0,
+    "medium": 1.5,
+    "large": 2.5,
+    "huge": 4.0,
+    "colossal": 7.0
+  },
+  "DURATION_MANA": {
+    "instant": 1.0,
+    "brief": 1.25,
+    "sustained": 1.75,
+    "scene": 2.5,
+    "long": 4.0,
+    "permanent": 8.0
+  },
+  "COMPLEXITY_MANA": {
+    "simple": 1.0,
+    "moderate": 1.25,
+    "complex": 1.6,
+    "intricate": 2.2
+  },
+  "DELIVERY_MANA": {
+    "self": 0.85,
+    "touch": 0.85,
+    "target": 1.0,
+    "projectile": 1.0,
+    "beam": 1.1,
+    "cone": 1.35,
+    "burst": 1.4,
+    "wall": 1.45,
+    "aura": 1.5,
+    "remote": 1.75
+  },
+  "DELIVERY_EFFECT": {
+    "self": 1.0,
+    "touch": 1.15,
+    "target": 1.0,
+    "projectile": 1.0,
+    "beam": 0.95,
+    "cone": 0.8,
+    "burst": 0.75,
+    "wall": 0.7,
+    "aura": 0.65,
+    "remote": 0.85
+  },
+  "DURATION_EFFECT": {
+    "instant": 1.0,
+    "brief": 0.9,
+    "sustained": 0.65,
+    "scene": 0.5,
+    "long": 0.35,
+    "permanent": 0.2
+  },
+  "EFFECT_PRIORITY": [
+    "healing",
+    "protection",
+    "perception",
+    "binding",
+    "transformation",
+    "movement",
+    "creation",
+    "manifestation",
+    "control",
+    "damage",
+    "destruction",
+    "mind",
+    "time",
+    "fate",
+    "space"
+  ],
+  "EFFECT_SUPPORT": {
+    "damage": [
+      "damage",
+      "destruction",
+      "elemental",
+      "force"
+    ],
+    "destruction": [
+      "damage",
+      "destruction"
+    ],
+    "healing": [
+      "healing",
+      "life"
+    ],
+    "protection": [
+      "protection"
+    ],
+    "perception": [
+      "mind",
+      "perception"
+    ],
+    "mind": [
+      "mind",
+      "perception"
+    ],
+    "binding": [
+      "binding",
+      "control"
+    ],
+    "transformation": [
+      "life",
+      "transformation"
+    ],
+    "movement": [
+      "movement",
+      "space"
+    ],
+    "space": [
+      "movement",
+      "space"
+    ],
+    "control": [
+      "control",
+      "fate",
+      "force",
+      "mind",
+      "space",
+      "time"
+    ],
+    "creation": [
+      "creation",
+      "manifestation",
+      "material"
+    ],
+    "manifestation": [
+      "creation",
+      "elemental",
+      "manifestation",
+      "material"
+    ],
+    "time": [
+      "control",
+      "fate",
+      "time"
+    ],
+    "fate": [
+      "control",
+      "fate",
+      "time"
+    ]
+  },
+  "EFFECT_CUES": [
+    [
+      "healing",
+      "\\b(?:heal(?:s|ed|ing)?|mend(?:s|ed|ing)?|clos(?:e|es|ed|ing)|restore(?:s|d|ing)?|cure(?:s|d|ing)?)\\b"
+    ],
+    [
+      "protection",
+      "\\b(?:shield(?:s|ed|ing)?|ward(?:s|ed|ing)?|protect(?:s|ed|ing)?|barrier|guard(?:s|ed|ing)?|defend(?:s|ed|ing)?)\\b"
+    ],
+    [
+      "perception",
+      "\\b(?:see|sees|seeing|sight|hear(?:s|ing)?|reveal(?:s|ed|ing)?|know(?:s|ing)?|show(?:s|ed|ing)?|sense(?:s|d|ing)?|find(?:s|ing)?|locate(?:s|d|ing)?|vision|read(?:s|ing)?|memor(?:y|ies))\\b"
+    ],
+    [
+      "binding",
+      "\\b(?:bind(?:s|ing)?|bound|seal(?:s|ed|ing)?|hold(?:s|ing)?|held|restrain(?:s|ed|ing)?|lock(?:s|ed|ing)?)\\b"
+    ],
+    [
+      "transformation",
+      "\\b(?:change(?:s|d|ing)?|transform(?:s|ed|ing)?|becom(?:e|es|ing)|grow(?:s|ing)?|grew|decay(?:s|ed|ing)?|wither(?:s|ed|ing)?)\\b"
+    ],
+    [
+      "movement",
+      "\\b(?:teleport(?:s|ed|ing)?|gate|move(?:s|d|ing)?|cross(?:es|ed|ing)?|travel(?:s|ed|ing)?|fold(?:s|ed|ing)?|speed(?:s|ed|ing)?)\\b"
+    ],
+    [
+      "damage",
+      "\\b(?:bolt(?:s|ed|ing)?|strik(?:e|es|ing)|blast(?:s|ed|ing)?|burn(?:s|ed|ing)?|scorch(?:es|ed|ing)?|sear(?:s|ed|ing)?|explod(?:e|es|ed|ing)|erupt(?:s|ed|ing)?|burst(?:s|ed|ing)?|smash(?:es|ed|ing)?|shatter(?:s|ed|ing)?|destroy(?:s|ed|ing)?|kill(?:s|ed|ing)?|pierc(?:e|es|ed|ing)|lash(?:es|ed|ing)?|hit(?:s|ting)?|harm(?:s|ed|ing)?)\\b"
+    ],
+    [
+      "control",
+      "\\b(?:push(?:es|ed|ing)?|throw(?:s|ing)?|thrown|hurl(?:s|ed|ing)?|knock(?:s|ed|ing)?|freeze(?:s|d|ing)?|stop(?:s|ped|ping)?|still(?:s|ed|ing)?|slow(?:s|ed|ing)?|repel(?:s|led|ling)?|motionless)\\b"
+    ]
+  ],
+  "DELIVERY_PATTERNS": [
+    [
+      "projectile",
+      "\\b(?:bolt(?:s)?|projectile|shoot(?:s|ing)?|arrow|missile|streak(?:s|ed|ing)?\\s+from\\s+(?:my\\s+)?(?:hand|palm|fingers?))\\b"
+    ],
+    [
+      "beam",
+      "\\b(?:beam|ray|line of|lance)\\b"
+    ],
+    [
+      "touch",
+      "\\b(?:touch(?:es|ed|ing)?|upon touching|with my hand)\\b"
+    ],
+    [
+      "cone",
+      "\\b(?:cone|fan)\\b"
+    ],
+    [
+      "aura",
+      "\\b(?:around\\s+(?:me|us|my\\s+(?:body|shoulders|feet|head))|surround(?:s|ed|ing)?|circle(?:s|d|ing)?|aura|follows me|dances?\\s+around)\\b"
+    ],
+    [
+      "wall",
+      "\\b(?:forms?|creates?|raises?|becomes?|rises? as)\\b[^.!?;]{0,35}\\b(?:wall|barrier|curtain)\\b|\\b(?:wall|barrier) of\\b|\\bblocks?\\s+(?:the\\s+)?doorway\\b"
+    ],
+    [
+      "burst",
+      "\\b(?:burst(?:s|ing)?|explod\\w*|erupt\\w*|outward|ring)\\b"
+    ],
+    [
+      "remote",
+      "\\b(?:across (?:the )?distance|the distance|far away|distant|beyond|wherever|anywhere|behind\\s+(?:the\\s+)?wall|road\\s+between\\s+us|space\\s+between\\s+us)\\b"
+    ]
+  ],
+  "SCALE_PATTERNS": [
+    [
+      "colossal",
+      "\\b(?:city|cities|kingdom|nation|football fields?|multiple city blocks?)\\b"
+    ],
+    [
+      "huge",
+      "\\b(?:battlefield|army|warehouse|mansion|large house|building)\\b"
+    ],
+    [
+      "large",
+      "\\b(?:room|hall|crowd|group|house|tent|garage|many enemies)\\b"
+    ],
+    [
+      "medium",
+      "\\b(?:wall|cone|ring|several|floor|person|body|door|doorway)\\b"
+    ],
+    [
+      "tiny",
+      "\\b(?:spark|candle|fingertip|keyhole|key|coin)\\b"
+    ]
+  ],
+  "DURATION_PATTERNS": [
+    [
+      "permanent",
+      "\\b(?:permanent|permanently|forever|cannot be reversed|never ends?)\\b"
+    ],
+    [
+      "long",
+      "\\b(?:hours?|days?|until tomorrow|until dawn|until dusk|until sunrise|until sunset|all day|all night)\\b"
+    ],
+    [
+      "scene",
+      "\\b(?:minutes?|for the battle|until the danger ends|until danger ends|for the fight)\\b"
+    ],
+    [
+      "sustained",
+      "\\b(?:remains?|continues?|follows?|surrounds?|circles?|dances?\\s+around|while I|as long as|maintain)\\b"
+    ],
+    [
+      "brief",
+      "\\b(?:seconds?|briefly|for a moment|momentarily)\\b"
+    ]
+  ],
+  "COMPLEXITY_MARKERS": [
+    [
+      "conditional",
+      "\\b(?:if|when|whenever|unless|until)\\b",
+      1
+    ],
+    [
+      "selective",
+      "\\b(?:only|except|without harming|but not|ignore|ignores)\\b",
+      2
+    ],
+    [
+      "autonomous",
+      "\\b(?:follow|follows|seek|seeks|track|tracks|pursue|pursues|on its own|automatically)\\b",
+      1
+    ],
+    [
+      "multi_target_logic",
+      "\\b(?:each|every|everyone|whoever|anyone who|everyone except)\\b",
+      1
+    ]
+  ],
+  "DOMAIN_PATTERNS": [
+    [
+      "future",
+      "\\bfuture\\b"
+    ],
+    [
+      "past",
+      "\\bpast\\b"
+    ],
+    [
+      "time",
+      "\\btime\\b"
+    ],
+    [
+      "fate",
+      "\\b(?:fate|destiny)\\b"
+    ],
+    [
+      "memory",
+      "\\b(?:memory|memories)\\b"
+    ],
+    [
+      "true_name",
+      "\\btrue\\s+name\\b"
+    ],
+    [
+      "distance",
+      "\\bdistance\\b"
+    ],
+    [
+      "life",
+      "\\b(?:living\\s+life|life\\s+from\\s+nothing|living\\s+creature|living\\s+being)\\b"
+    ],
+    [
+      "shadow",
+      "\\bshadow(?:\\s+itself)?\\b"
+    ]
+  ],
+  "DOMAIN_AUTHORITY": {
+    "future": [
+      "future"
+    ],
+    "past": [
+      "past"
+    ],
+    "time": [
+      "time"
+    ],
+    "fate": [
+      "fate"
+    ],
+    "memory": [
+      "memory"
+    ],
+    "true_name": [
+      "true_name"
+    ],
+    "distance": [
+      "distance",
+      "gate",
+      "space"
+    ],
+    "life": [
+      "life"
+    ],
+    "shadow": [
+      "shadow"
+    ]
+  },
+  "HOSTILE_EFFECTS": [
+    "binding",
+    "control",
+    "damage",
+    "destruction",
+    "mind",
+    "movement",
+    "transformation"
+  ],
+  "HEALING_REQUIREMENTS": [
+    [
+      "restore_life",
+      "\\b(?:resurrect|dead body|bring back to life|restore(?:s|d|ing)? new life)\\b",
+      4
+    ],
+    [
+      "limb_restoration",
+      "\\b(?:regrow|severed arm|severed leg|lost limb|restore.*limb)\\b",
+      3
+    ],
+    [
+      "poison",
+      "\\b(?:deadly poison|poisoned?|venom)\\b",
+      2
+    ],
+    [
+      "serious_injury",
+      "\\b(?:deep crushed wound|crushed wound|deep wound|serious injury)\\b",
+      2
+    ],
+    [
+      "ordinary_wounds",
+      "\\b(?:cut|wound|bruise|scratch|hp)\\b",
+      1
+    ]
+  ],
+  "CUES": {
+    "hostile_body": "\\b(?:heart|blood|lungs?|inside\\s+(?:his|her|their)|single cell|deadly poison|soul|cannot act|every thought)\\b",
+    "self_delivery": "\\b(?:myself|on me|upon me)\\b",
+    "targets_other": "\\b(?:enemy|enemies|him|his|her|them|their|target|creature|person|ally|soldier|assassin)\\b",
+    "targets_many": "\\b(?:all|each|every|everyone|crowd|group|many|whoever|anyone)\\b",
+    "targets_self": "\\b(?:me|myself|on me|upon me)\\b",
+    "willing": "\\b(?:willing|consenting|consents?|allows? me|asks? me)\\b",
+    "caster_is_target": "\\b(?:me|myself|my)\\b",
+    "load_many": "\\b(?:every|everyone|all|each|whoever|anyone)\\b",
+    "load_area": "\\b(?:cone|burst|ring|wall|aura)\\b",
+    "article_list": "\\b(?:the|a|an)\\s+[a-z][\\w-]*(?:\\s*(?:,\\s*and|,|\\band\\b)\\s*(?:the|a|an)\\s+[a-z][\\w-]*)+",
+    "article": "\\b(?:the|a|an)\\s",
+    "remote_world": "\\b(?:anywhere(?: in the world)?|anywhere in the world|across the world|other side of the world)\\b",
+    "remote_far": "\\b(?:far away|distant|across the distance|the distance|beyond)\\b",
+    "near_obstruction": "\\b(?:behind\\s+(?:the\\s+)?wall|beyond\\s+(?:the\\s+)?door)\\b",
+    "curse": "\\b(?:curse|hex|enchantment)\\b"
+  },
+  "NAME_SENTENCE_STARTERS": [
+    "All",
+    "Every",
+    "The",
+    "Then",
+    "When",
+    "While"
+  ],
+  "BARRIER_STRENGTH_MULTIPLIER": 1.5,
+  "HOSTILE_BODY_RESISTANCE_MULTIPLIER": 1.5,
+  "_durations": "rounds: how many of the caster's turns a barrier or binding lasts (0 = until its upkeep stops). upkeep: the share of the mana cost paid each round.",
+  "DURATION_RULES": {
+    "instant": {
+      "rounds": 1,
+      "upkeep": 0.0
+    },
+    "brief": {
+      "rounds": 1,
+      "upkeep": 0.0
+    },
+    "sustained": {
+      "rounds": 0,
+      "upkeep": 0.15
+    },
+    "scene": {
+      "rounds": 10,
+      "upkeep": 0.1
+    },
+    "long": {
+      "rounds": 10,
+      "upkeep": 0.08
+    },
+    "permanent": {
+      "rounds": 0,
+      "upkeep": 0.0
+    }
+  }
+}

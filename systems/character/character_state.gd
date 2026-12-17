@@ -47,6 +47,9 @@ var mana: int = 0
 ## Advancement skills. Their stat points are already in [member base_stats].
 var skills: Array[SkillState] = []
 
+## Ids of the True Words this character knows. Anyone can cast the ones they know.
+var true_words: PackedStringArray = PackedStringArray()
+
 ## Carried items. The limit can be passed when unequipping (the extra is flagged as overflow).
 var inventory: Array[ItemState] = []
 var inventory_limit: int = 10
@@ -355,6 +358,28 @@ func _add_stat_points(stat: String, points: int) -> void:
 	stats_changed.emit()
 
 
+# ----- True Words -----
+
+
+## Learn a True Word by id or word. (Skill books, and the limit on lineages, come later.)
+func learn_true_word(word: String) -> ActionResult:
+	var id: String = TrueWords.find_id(word)
+	if id.is_empty():
+		return ActionResult.failure("\"%s\" isn't a True Word." % word)
+	if true_words.has(id):
+		return ActionResult.failure("%s already knows %s." % [name, TrueWords.word_of(id)])
+	true_words.append(id)
+	return ActionResult.success("%s learned %s." % [name, TrueWords.word_of(id)], {"id": id})
+
+
+func forget_true_word(word: String) -> ActionResult:
+	var index: int = true_words.find(TrueWords.find_id(word))
+	if index < 0:
+		return ActionResult.failure("%s doesn't know %s." % [name, word])
+	true_words.remove_at(index)
+	return ActionResult.success("%s forgot %s." % [name, word])
+
+
 # ----- inventory and equipment -----
 
 
@@ -601,6 +626,7 @@ func to_dict() -> Dictionary:
 		"hp": hp,
 		"mana": mana,
 		"skills": skills.map(func(skill: SkillState) -> Dictionary: return skill.to_dict()),
+		"true_words": Array(true_words),
 		"inventory_limit": inventory_limit,
 		"inventory": inventory.map(func(item: ItemState) -> Dictionary: return item.to_dict()),
 		"equipped": _equipped_to_dict(),
@@ -640,6 +666,9 @@ static func from_dict(data: Dictionary) -> CharacterState:
 		var skill: SkillState = SkillState.from_dict(entry as Dictionary)
 		if skill != null:
 			c.skills.append(skill)
+	for id: Variant in data.get("true_words", []):
+		if not TrueWords.entry(str(id)).is_empty() and not c.true_words.has(str(id)):
+			c.true_words.append(str(id))
 	c.inventory_limit = maxi(0, int(data.get("inventory_limit", c.inventory_limit)))
 	for entry: Variant in data.get("inventory", []):
 		var item: ItemState = ItemState.from_dict(entry as Dictionary)
