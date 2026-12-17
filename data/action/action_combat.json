@@ -5,6 +5,14 @@
     "weapon": {"name": "Iron Longsword", "weapon_type": "Longsword", "slot": "onehand", "damage_type": "physical"},
     "shield": true, "armor_type": "plate", "skill": ["Heavy Swing", "Strength"], "points_in": ["Strength", "Vitality"]
   },
+  "_test_weapons": "What the testing panel offers; the first is the hero's own.",
+  "TEST_WEAPONS": [
+    {"name": "Iron Longsword", "weapon_type": "Longsword", "slot": "onehand", "damage_type": "physical"},
+    {"name": "Iron Dagger", "weapon_type": "Dagger", "slot": "onehand", "damage_type": "physical"},
+    {"name": "Iron Mace", "weapon_type": "Mace", "slot": "onehand", "damage_type": "physical"},
+    {"name": "Iron Greatsword", "weapon_type": "Greatsword", "slot": "twohand", "damage_type": "physical"},
+    {"name": "Iron Halberd", "weapon_type": "Halberd", "slot": "twohand", "damage_type": "physical"}
+  ],
   "ENEMY_LEVEL": 3,
   "ENEMIES": [
     {"name": "Goblin Spearman", "type": "Soldier", "rank": "Minion", "style": "spearman"},
@@ -16,9 +24,21 @@
     "BASE": 100, "PER_VITALITY": 1.0, "REGEN": 42, "REGEN_PER_AGILITY": 0.4, "REGEN_DELAY": 0.55,
     "REGEN_WHILE_BLOCKING": 0.35, "ROLL": 24, "SPRINT_PER_SECOND": 16, "SPRINT_AGAIN_AT": 20, "BLOCK_PER_IMPACT": 0.8
   },
+  "_stats": "Agility speeds up swings (the game's own formula, +1% per 2 points) up to a cap that is lower for enemies, so their warnings stay readable; it never changes the roll. Strength adds impact (stagger) and makes blocking cheaper. Vitality and Agility's effect on stamina are under STAMINA.",
+  "SPEED_BONUS_CAP": {"hero": 0.40, "enemy": 0.15},
+  "IMPACT_PER_STRENGTH": 0.01,
+  "BLOCK_EASE_PER_STRENGTH": 0.01,
+  "_weapons": "What kind of weapon the hero holds, by weapon_type: swing speed, and what it multiplies (the item's own damage already makes two-handers hit 1.5x as hard). length is the blade in metres. A type not listed is standard. Enemies swing at the speed in ATTACKS.",
+  "WEAPONS": {
+    "light": {"types": ["Dagger"], "speed": 1.30, "damage": 0.95, "impact": 0.75, "stamina": 0.70, "length": 0.60},
+    "standard": {"types": [], "speed": 1.0, "damage": 1.0, "impact": 1.0, "stamina": 1.0, "length": 1.05},
+    "blunt": {"types": ["Mace", "Morningstar", "Warhammer", "Club", "Flanged Mace", "Hand Axe", "War Axe"], "speed": 0.92, "damage": 1.0, "impact": 1.35, "stamina": 1.1, "length": 0.90},
+    "great": {"types": ["Greatsword", "Claymore", "Zweihander", "Executioner Sword", "Greataxe", "Battleaxe", "Executioner's Axe", "Double-bladed Axe", "Maul", "Greatmace", "War Maul", "Thunder Hammer"], "speed": 0.68, "damage": 0.9, "impact": 1.5, "stamina": 1.6, "length": 1.45},
+    "pole": {"types": ["Spear", "Halberd", "Glaive", "Poleaxe", "Trident", "Pike", "Staff", "Quarterstaff", "Scythe"], "speed": 0.85, "damage": 0.9, "impact": 1.1, "stamina": 1.1, "length": 1.65}
+  },
   "INPUT_BUFFER": 0.3,
   "ROLL": {"time": 0.62, "safe_from": 0.04, "safe_until": 0.40, "distance": 4.2},
-  "BLOCK": {"damage_taken": 0.15, "arc": 140},
+  "BLOCK": {"damage_taken": 0.15, "damage_taken_without_shield": 0.45, "arc": 140},
   "STAGGER": {"time": 0.45, "guard_broken": 1.1, "grace": 0.7, "poise_back_after": 2.5},
   "STYLES": {
     "hero": {"poise": 20, "walk": 4.0, "sprint": 6.6, "blocking": 2.0, "turn": 900, "size": 1.0},

@@ -193,3 +193,93 @@ func test_a_goblin_closes_in_circles_and_attacks_only_when_allowed() -> void:
 		goblin.tick(STEP)
 	brain.think(STEP, 3.0, false)
 	assert_bool(brain.committed).is_false()
+
+
+# ----- stats and weapons -----
+
+
+func _weapon(type: String, slot: String = "onehand") -> Dictionary:
+	return {"name": type, "slot": slot, "weapon_type": type, "damage_min": 5, "damage_max": 5, "damage_type": "physical"}
+
+
+## Seconds from asking for an attack until it's over.
+func _attack_time(fighter: ActionFighter, attack: String) -> float:
+	fighter.ask(attack)
+	fighter.tick(STEP)
+	var time: float = 0.0
+	while fighter.state == ActionFighter.ATTACK and time < 5.0:
+		fighter.tick(STEP)
+		time += STEP
+	return time
+
+
+func test_agility_speeds_up_swings_by_the_games_formula_up_to_a_cap() -> void:
+	assert_float(_fighter("hero", {}, {"Agility": 20}).swing_speed()).is_equal_approx(StatFormulas.attack_speed_multiplier(20), 0.001)
+	assert_float(_fighter("hero", {}, {"Agility": 20}).swing_speed()).is_equal_approx(1.1, 0.001)
+	assert_float(_fighter("hero", {}, {"Agility": 500}).swing_speed()).is_equal_approx(1.4, 0.001)
+	assert_float(_fighter("cutthroat", {}, {"Agility": 500}).swing_speed()).is_equal_approx(1.15, 0.001)
+
+
+func test_a_faster_swing_really_takes_less_time() -> void:
+	var slow: float = _attack_time(_fighter("hero", {}, {"Agility": 0}), "heavy")
+	var fast: float = _attack_time(_fighter("hero", {}, {"Agility": 60}), "heavy")
+	assert_float(fast).is_equal_approx(slow / 1.3, 2.0 * STEP)
+
+
+func test_agility_never_changes_the_roll() -> void:
+	for agility: int in [0, 500]:
+		var hero: ActionFighter = _fighter("hero", {}, {"Agility": agility})
+		hero.ask("roll")
+		hero.tick(STEP)
+		var safe: float = 0.0
+		var total: float = 0.0
+		while hero.state == ActionFighter.ROLL:
+			safe += STEP if hero.is_untouchable() else 0.0
+			total += STEP
+			hero.tick(STEP)
+		assert_float(safe).is_equal_approx(ActionFighter._rule("ROLL", "safe_until") - ActionFighter._rule("ROLL", "safe_from"), 1.5 * STEP)
+		assert_float(total).is_equal_approx(ActionFighter._rule("ROLL", "time"), 1.5 * STEP)
+
+
+func test_the_weapon_type_sets_the_base_speed() -> void:
+	var speeds: Array[float] = []
+	for weapon: Dictionary in [_weapon("Greatsword", "twohand"), _weapon("Longsword"), _weapon("Dagger")]:
+		speeds.append(_fighter("hero", {"weapon": weapon}, {"Agility": 0}).swing_speed())
+	assert_bool(speeds[0] < speeds[1] and speeds[1] < speeds[2]).is_true()
+	assert_float(speeds[1]).is_equal(1.0)
+
+
+func test_every_weapon_kind_names_real_weapon_types() -> void:
+	var real: Dictionary = GameDataStore.shared().dict_value("rpg/rpg_tables", "item_names")
+	var known: Array = (real.get("onehand", []) as Array) + (real.get("twohand", []) as Array)
+	var kinds: Dictionary = GameDataStore.shared().dict_value(ActionFighter.TABLE, "WEAPONS")
+	for kind: Variant in kinds:
+		for type: Variant in (kinds[kind] as Dictionary)["types"]:
+			assert_array(known).contains([type])
+
+
+func test_strength_staggers_more_and_blocks_for_less() -> void:
+	var weak: ActionFighter = _fighter("hero", {}, {"Strength": 0})
+	var strong: ActionFighter = _fighter("hero", {}, {"Strength": 50})
+	assert_float(strong.blow_factor("impact")).is_equal_approx(weak.blow_factor("impact") * 1.5, 0.001)
+	assert_float(strong.block_cost(60.0)).is_equal_approx(weak.block_cost(60.0) / 1.5, 0.001)
+
+
+func test_vitality_and_agility_drive_stamina() -> void:
+	var base: ActionFighter = _fighter("hero", {}, {"Vitality": 0, "Agility": 0})
+	var fit: ActionFighter = _fighter("hero", {}, {"Vitality": 30, "Agility": 30})
+	assert_float(fit.max_stamina() - base.max_stamina()).is_equal_approx(30.0, 0.001)
+	assert_float(fit.stamina_regen() - base.stamina_regen()).is_equal_approx(12.0, 0.001)
+
+
+func test_a_weapon_blocks_worse_than_a_shield() -> void:
+	var taken: Array[int] = []
+	for options: Dictionary in [{}, {"weapon": _weapon("Greatsword", "twohand"), "offhand": {"name": "None", "slot": "necklace"}}]:
+		var hero: ActionFighter = _fighter("hero", options, {"Vitality": 80})
+		var goblin: ActionFighter = _fighter("spearman", {}, {"Strength": 80})
+		hero.wants_block = true
+		_swing(goblin, "thrust")
+		var outcome: Dictionary = ActionHits.resolve(goblin, hero, 0.0, _no_crits())
+		assert_str(str(outcome["result"])).is_equal(ActionHits.BLOCKED)
+		taken.append(int(outcome["damage"]))
+	assert_int(taken[1]).is_greater(taken[0])

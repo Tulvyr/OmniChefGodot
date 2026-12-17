@@ -16,6 +16,8 @@ const WARNING: Color = Color(1.0, 0.3, 0.0)
 const FLASH_TIME: float = 0.1
 ## The arm at rest: degrees up, degrees left, metres forward.
 const REST: Vector3 = Vector3(38.0, -18.0, 0.0)
+## Blocking with the weapon itself, held across the body.
+const PARRY: Vector3 = Vector3(22.0, 62.0, 0.25)
 const SHOULDER: Vector3 = Vector3(0.36, 1.12, -0.05)
 
 var fighter: ActionFighter
@@ -102,7 +104,7 @@ func _build_weapon() -> void:
 	_figure.add_child(_arm)
 	_part(_arm, _box(Vector3(0.13, 0.13, 0.5)), SKIN if fighter.is_hero else GOBLIN_SKIN, Vector3(0.0, 0.0, -0.22))
 	var kind: String = str((fighter.style.get("attacks", [""]) as Array)[0])
-	var length: float = 1.05 if fighter.is_hero else 0.7
+	var length: float = fighter.weapon_length() if fighter.is_hero else 0.7
 	var metal: MeshInstance3D
 	if kind == "thrust":
 		length = 1.5
@@ -215,7 +217,7 @@ func _wanted_velocity() -> Vector3:
 		var rules: Dictionary = ActionFighter.attack_rules(fighter.attack)
 		var lead: float = minf(0.2, float(rules["wind_up"]) * 0.6)
 		if fighter.state_time >= float(rules["wind_up"]) - lead:
-			return forward() * float(rules["lunge"]) / (lead + float(rules["active"]))
+			return forward() * float(rules["lunge"]) / (lead + float(rules["active"])) * fighter.swing_speed()
 	return Vector3.ZERO
 
 
@@ -294,7 +296,8 @@ func _swing_ends() -> Array[Vector3]:
 func _pose_arm(delta: float) -> void:
 	var glow: float = 0.0
 	if fighter.state != ActionFighter.ATTACK:
-		_arm_pose = _arm_pose.lerp(REST, 1.0 - exp(-12.0 * delta))
+		var held: Vector3 = PARRY if fighter.is_blocking() and _shield == null else REST
+		_arm_pose = _arm_pose.lerp(held, 1.0 - exp(-12.0 * delta))
 	else:
 		var ends: Array[Vector3] = _swing_ends()
 		var share: float = fighter.phase_progress()

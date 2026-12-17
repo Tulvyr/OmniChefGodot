@@ -29,7 +29,7 @@ var unit: BattleUnit
 var style: Dictionary = {}
 var is_hero: bool = false
 var state: String = FREE
-## Seconds spent in the current state.
+## Seconds spent in the current state. An attack's clock runs at [method swing_speed].
 var state_time: float = 0.0
 ## The attack being made, a key of ATTACKS.
 var attack: String = ""
@@ -39,6 +39,7 @@ var wants_block: bool = false
 var wants_sprint: bool = false
 ## Those already hit by this swing: one swing hits each fighter once.
 var struck: Array[ActionFighter] = []
+var _weapon: Dictionary = {}
 var _poise: float = 0.0
 var _since_hit: float = 0.0
 var _since_stagger: float = 1000.0
@@ -57,11 +58,21 @@ static func attack_rules(id: String) -> Dictionary:
 	return GameDataStore.shared().dict_value(TABLE, "ATTACKS").get(id, {}) as Dictionary
 
 
+## The WEAPONS entry for an item, by its weapon type ("standard" for none or an unlisted one).
+static func weapon_rules(item: ItemState) -> Dictionary:
+	var kinds: Dictionary = GameDataStore.shared().dict_value(TABLE, "WEAPONS")
+	for kind: Variant in kinds:
+		if item != null and ((kinds[kind] as Dictionary)["types"] as Array).has(item.weapon_type):
+			return kinds[kind] as Dictionary
+	return kinds["standard"] as Dictionary
+
+
 static func create(unit_: BattleUnit, style_name: String, hero: bool = false) -> ActionFighter:
 	var made: ActionFighter = ActionFighter.new()
 	made.unit = unit_
 	made.style = GameDataStore.shared().dict_value(TABLE, "STYLES")[style_name] as Dictionary
 	made.is_hero = hero
+	made._weapon = weapon_rules(unit_.weapon() if hero else null)
 	made.stamina = made.max_stamina()
 	made._poise = made.max_poise()
 	return made
@@ -101,11 +112,45 @@ func is_untouchable() -> bool:
 
 
 func is_blocking() -> bool:
-	return wants_block and state == FREE and stamina > 0.0 and unit.shield() != null
+	return wants_block and state == FREE and stamina > 0.0 and (unit.shield() != null or (is_hero and unit.melee_weapon() != null))
 
 
 func is_sprinting() -> bool:
 	return wants_sprint and state == FREE and not is_blocking() and not _winded
+
+
+# ----- what its stats and weapon change -----
+
+
+## How fast its attacks go, 1 being the times in ATTACKS: the weapon's speed times Agility's
+## bonus, which is capped (lower for enemies).
+func swing_speed() -> float:
+	var bonus: float = StatFormulas.attack_speed_multiplier(unit.stat("Agility")) - 1.0
+	return float(_weapon["speed"]) * (1.0 + minf(bonus, _rule("SPEED_BONUS_CAP", "hero" if is_hero else "enemy")))
+
+
+## How much its blows multiply the damage, impact (with Strength) or stamina cost of an attack.
+func blow_factor(of: String) -> float:
+	var factor: float = float(_weapon[of])
+	if of == "impact":
+		factor *= 1.0 + unit.stat("Strength") * GameDataStore.shared().float_value(TABLE, "IMPACT_PER_STRENGTH")
+	return factor
+
+
+## Stamina that blocking a blow of [param impact] costs: less with more Strength.
+func block_cost(impact: float) -> float:
+	var ease: float = 1.0 + unit.stat("Strength") * GameDataStore.shared().float_value(TABLE, "BLOCK_EASE_PER_STRENGTH")
+	return impact * _rule("STAMINA", "BLOCK_PER_IMPACT") / ease
+
+
+## Stamina regained a second, once it starts coming back.
+func stamina_regen() -> float:
+	return _rule("STAMINA", "REGEN") + _rule("STAMINA", "REGEN_PER_AGILITY") * unit.stat("Agility")
+
+
+## The length of its blade, in metres.
+func weapon_length() -> float:
+	return float(_weapon["length"])
 
 
 ## How fast it may walk right now (0 while attacking, rolling or staggered).
@@ -145,8 +190,7 @@ func _tick_stamina(delta: float) -> void:
 	if _regen_wait > 0.0:
 		_regen_wait -= delta
 		return
-	var gain: float = _rule("STAMINA", "REGEN") + _rule("STAMINA", "REGEN_PER_AGILITY") * unit.stat("Agility")
-	stamina = minf(max_stamina(), stamina + gain * delta * (_rule("STAMINA", "REGEN_WHILE_BLOCKING") if is_blocking() else 1.0))
+	stamina = minf(max_stamina(), stamina + stamina_regen() * delta * (_rule("STAMINA", "REGEN_WHILE_BLOCKING") if is_blocking() else 1.0))
 	if stamina >= _rule("STAMINA", "SPRINT_AGAIN_AT"):
 		_winded = false
 
@@ -184,7 +228,7 @@ func ask(action: String) -> void:
 func tick(delta: float) -> void:
 	if state == DEAD:
 		return
-	state_time += delta
+	state_time += delta * (swing_speed() if state == ATTACK else 1.0)
 	_since_hit += delta
 	if state != STAGGER:
 		_since_stagger += delta
@@ -240,7 +284,7 @@ func _do_what_was_asked() -> void:
 func _start_attack(id: String) -> void:
 	attack = id
 	struck.clear()
-	spend_stamina(float(attack_rules(id)["stamina"]))
+	spend_stamina(float(attack_rules(id)["stamina"]) * blow_factor("stamina"))
 	_enter(ATTACK)
 
 

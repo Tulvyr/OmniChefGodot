@@ -25,16 +25,16 @@ static func resolve(attacker: ActionFighter, defender: ActionFighter, angle: flo
 	attacker.struck.append(defender)
 	var rules: Dictionary = ActionFighter.attack_rules(attacker.attack)
 	var rolled: Array = attacker.unit.roll_strike(rng, "", attacker.attack == "heavy")
-	var amount: float = float(rolled[0]) * float(rules["damage"])
+	var amount: float = float(rolled[0]) * float(rules["damage"]) * attacker.blow_factor("damage")
 	amount *= ActionFighter._rule("DAMAGE_SCALE", "hero" if attacker.is_hero else "enemy")
 	if rng.next_float() * 100.0 < BattleRules.crit_chance(attacker.unit):
 		outcome["critical"] = true
 		amount *= BattleRules.crit_multiplier(attacker.unit) * BattleRules.critical_taken_factor(attacker.unit, defender.unit)
-	var impact: float = float(rules["impact"])
+	var impact: float = float(rules["impact"]) * attacker.blow_factor("impact")
 	if defender.is_blocking() and angle <= ActionFighter._rule("BLOCK", "arc") / 2.0:
-		defender.spend_stamina(impact * ActionFighter._rule("STAMINA", "BLOCK_PER_IMPACT"))
+		defender.spend_stamina(defender.block_cost(impact))
 		outcome["result"] = BLOCKED if defender.stamina > 0.0 else GUARD_BROKEN
-		amount *= ActionFighter._rule("BLOCK", "damage_taken")
+		amount *= ActionFighter._rule("BLOCK", "damage_taken" if defender.unit.shield() != null else "damage_taken_without_shield")
 	outcome["damage"] = defender.unit.receive_damage(amount, str(rolled[1]))
 	if not defender.unit.is_alive():
 		outcome["killed"] = true
