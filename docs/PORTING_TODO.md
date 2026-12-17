@@ -276,7 +276,8 @@ The plan and the design record are in `docs/class_redesign/`. Phases 1 to 3 go w
 ### Real-time combat prototype (branch `prototype/action-combat`)
 
 - [x] One Fighter against three goblins in a 3D arena, Dark Souls style (`scenes/action/`).
-- [ ] Colin plays it and decides whether hero battles move to real time.
+- [x] Colin played it: "It feels great."
+- [x] Swing speed, stagger and blocking from stats, weapon kinds, and a testing panel to try them.
 - [ ] If so: animated models and sound, then redesign classes, True Words and companions for it.
 
 ### Step 4: Armies and army combat on 26×26

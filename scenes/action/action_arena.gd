@@ -24,6 +24,13 @@ var hud: ActionHud
 ## "", "victory" or "defeat".
 var outcome: String = ""
 var paused: bool = false
+## Shows the testing panel while paused; only ever on when the game runs from the editor.
+var testing_tools: bool = ActionStatTester.available()
+var _tester: ActionStatTester
+## The testing panel's choices, kept for the next fight: {} for the hero as it comes.
+var _wanted_stats: Dictionary = {}
+var _test_weapon: int = 0
+var _seed: int = 0
 var _brains: Dictionary = {}  # ActionBody -> GoblinBrain
 var _rng: GameRng
 var _freeze: float = 0.0
@@ -43,6 +50,11 @@ func _ready() -> void:
 	hud.restart_pressed.connect(func() -> void: start(randi() % 100000))
 	hud.menu_pressed.connect(func() -> void: get_tree().change_scene_to_file(MENU_SCENE))
 	layer.add_child(hud)
+	if testing_tools:
+		_tester = ActionStatTester.new()
+		_tester.position = Vector2(30.0, 90.0)
+		_tester.changed.connect(_change_hero)
+		layer.add_child(_tester)
 	start(int(Time.get_unix_time_from_system()) % 100000)
 
 
@@ -64,14 +76,13 @@ func start(new_seed: int) -> void:
 	outcome = ""
 	_freeze = 0.0
 	_since_end = 0.0
+	_seed = new_seed
 	_rng = GameRng.from_seed(new_seed)
 	var data: GameDataStore = GameDataStore.shared()
 	var errors: Array[String] = []
-	var character: CharacterState = TestFight.make_hero(data.dict_value(ActionFighter.TABLE, "HERO"), _rng, errors)
-	if character == null:
-		push_error("The combat test couldn't make its hero: " + " ".join(errors))
+	_add_hero(HERO_START, 0.0)
+	if hero == null:
 		return
-	hero = _add_body(BattleUnit.create("hero", character, "party"), "hero", Color(0.26, 0.42, 0.75), HERO_START)
 	for spec: Variant in data.array_value(ActionFighter.TABLE, "ENEMIES"):
 		var number: int = enemies.size()
 		var goblin: EnemyState = TestFight.make_goblin(spec as Dictionary, _rng, number + 1, errors, data.int_value(ActionFighter.TABLE, "ENEMY_LEVEL"))
@@ -86,6 +97,40 @@ func start(new_seed: int) -> void:
 	camera.reset(HERO_START)
 	hud.clear()
 	set_paused(false)
+
+
+## Make the hero, with the testing panel's stats and weapon if any were picked.
+func _add_hero(at: Vector3, turned: float) -> void:
+	var spec: Dictionary = GameDataStore.shared().dict_value(ActionFighter.TABLE, "HERO").duplicate(true)
+	if testing_tools and _test_weapon > 0:
+		spec["weapon"] = ActionStatTester.test_weapons()[_test_weapon]
+		spec["shield"] = str((spec["weapon"] as Dictionary)["slot"]) != "twohand"
+	var errors: Array[String] = []
+	var character: CharacterState = TestFight.make_hero(spec, GameRng.from_seed(_seed), errors)
+	if character != null and testing_tools and not _wanted_stats.is_empty():
+		var extra: Dictionary = {}
+		for stat: String in _wanted_stats:
+			extra[stat] = int(_wanted_stats[stat]) - character.total_stat(stat)
+		spec["stats"] = extra
+		character = TestFight.make_hero(spec, GameRng.from_seed(_seed), errors)
+	if character == null:
+		push_error("The combat test couldn't make its hero: " + " ".join(errors))
+		return
+	hero = _add_body(BattleUnit.create("hero", character, "party"), "hero", Color(0.26, 0.42, 0.75), at)
+	hero.rotation.y = turned
+
+
+## The testing panel changed something: swap in the new hero where the old one stands, healed.
+func _change_hero(stats: Dictionary, weapon: int) -> void:
+	if not testing_tools or hero == null:
+		return
+	_wanted_stats = stats
+	_test_weapon = weapon
+	var old: ActionBody = hero
+	hero = null
+	_add_hero(old.global_position, old.rotation.y)
+	old.queue_free()
+	_tester.show_fighter(hero.fighter)
 
 
 func _add_body(unit: BattleUnit, style: String, color: Color, at: Vector3) -> ActionBody:
@@ -182,10 +227,18 @@ func _add_solid(form: Shape3D, at: Vector3, turned: float = 0.0) -> void:
 func set_paused(pause: bool) -> void:
 	paused = pause
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if pause else Input.MOUSE_MODE_CAPTURED
+	_show_tester(pause)
 	if pause:
 		hud.show_panel("Paused", true)
 	else:
 		hud.hide_panel()
+
+
+func _show_tester(shown: bool) -> void:
+	if _tester != null:
+		_tester.visible = shown
+		if shown and hero != null:
+			_tester.show_fighter(hero.fighter)
 
 
 func _notification(what: int) -> void:
@@ -396,4 +449,5 @@ func _wind_down(delta: float) -> void:
 	if before < END_PANEL_AFTER and _since_end >= END_PANEL_AFTER:
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		locked = null
+		_show_tester(true)
 		hud.show_panel("Victory!" if outcome == "victory" else "You died", false)

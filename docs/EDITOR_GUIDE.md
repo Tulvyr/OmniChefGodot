@@ -98,6 +98,14 @@ turn-based battles are unchanged.
 
 - The green bar is **stamina**: attacks, rolls, sprinting and blocked blows use it. With none left you
   can't attack or roll, and a blocked blow breaks your guard.
+- **Stats:** Agility makes swings faster (+1% per 2 points, at most +40%) and refills stamina faster.
+  Vitality gives more stamina and HP. Strength hits harder, staggers more and makes blocking cheaper.
+  Nothing changes the roll. Enemies get at most +15% speed, so their warnings stay readable.
+- **Weapons:** daggers are quick but light, maces stagger more, greatswords and polearms are slow, long
+  and heavy. Two-handers leave no room for a shield; blocking with the weapon stops about half the damage.
+- **Trying builds:** press **Esc** for the brown testing panel. Its sliders and weapon list change your
+  hero on the spot, healed, and stay for the next fight. It only appears when the game runs from the
+  editor, like the level bar on the character sheet.
 - A goblin's weapon **glows orange** before it strikes. Roll, block, or step out of the way, then hit back
   while it recovers. At most two attack at once.
 - Every number is in `data/action/action_combat.json`: damage, stamina, roll timing, each attack's wind-up

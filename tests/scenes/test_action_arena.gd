@@ -72,3 +72,32 @@ func test_the_lock_takes_the_enemy_ahead_and_moves_on() -> void:
 	await _frames(3)
 	assert_object(arena.get("locked")).is_not_null()
 	assert_object(arena.get("locked")).is_not_same(first)
+
+
+func test_the_testing_panel_changes_the_hero_on_the_spot() -> void:
+	var arena: Node3D = _arena()
+	arena.call("set_paused", true)
+	var tester: ActionStatTester = arena.find_child("ActionStatTester", true, false) as ActionStatTester
+	assert_bool(tester.visible).is_true()
+	var at: Vector3 = (arena.get("hero") as ActionBody).global_position
+	(tester.find_child("Agility", true, false) as HSlider).value = 60.0
+	var hero: ActionBody = arena.get("hero") as ActionBody
+	assert_int(hero.fighter.unit.stat("Agility")).is_equal(60)
+	assert_float(hero.fighter.swing_speed()).is_equal_approx(1.3, 0.001)
+	assert_vector(hero.global_position).is_equal_approx(at, Vector3.ONE * 0.01)
+	var weapons: OptionButton = tester.find_child("Weapon", true, false) as OptionButton
+	weapons.select(3)
+	weapons.item_selected.emit(3)
+	hero = arena.get("hero") as ActionBody
+	assert_str(hero.fighter.unit.weapon().weapon_type).is_equal("Greatsword")
+	assert_object(hero.fighter.unit.shield()).is_null()
+	arena.call("start", 12)
+	assert_int((arena.get("hero") as ActionBody).fighter.unit.stat("Agility")).is_equal(60)
+
+
+func test_without_the_editor_there_is_no_testing_panel() -> void:
+	var arena: Node3D = auto_free((load(SCENE) as PackedScene).instantiate()) as Node3D
+	arena.set("testing_tools", false)
+	add_child(arena)
+	assert_object(arena.find_child("ActionStatTester", true, false)).is_null()
+	assert_bool(ActionStatTester.available()).is_equal(OS.has_feature("editor"))
