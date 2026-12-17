@@ -7,12 +7,6 @@ extends CharacterBody3D
 const WORLD_LAYER: int = 1
 const HERO_LAYER: int = 2
 const ENEMY_LAYER: int = 4
-const SKIN: Color = Color(0.93, 0.76, 0.62)
-const GOBLIN_SKIN: Color = Color(0.48, 0.68, 0.32)
-const STEEL: Color = Color(0.78, 0.8, 0.86)
-const WOOD: Color = Color(0.45, 0.3, 0.18)
-## What an enemy weapon turns as it winds up.
-const WARNING: Color = Color(1.0, 0.3, 0.0)
 const FLASH_TIME: float = 0.1
 ## The arm at rest: degrees up, degrees left, metres forward.
 const REST: Vector3 = Vector3(38.0, -18.0, 0.0)
@@ -32,8 +26,8 @@ var _figure: Node3D
 var _arm: Node3D
 var _shield: Node3D
 var _legs: Array[Node3D] = []
-var _blade_paint: StandardMaterial3D
-var _blade_color: Color
+## What the weapon is painted with; an enemy's glows as it winds up.
+var _weapon_paints: Array[ShaderMaterial] = []
 var _meshes: Array[MeshInstance3D] = []
 var _flash_paint: StandardMaterial3D
 var _flash_left: float = 0.0
@@ -63,7 +57,7 @@ func _build(color: Color) -> void:
 	shape.shape = capsule
 	shape.position.y = 0.85 * size
 	add_child(shape)
-	_flash_paint = _paint(Color.WHITE)
+	_flash_paint = StandardMaterial3D.new()
 	_flash_paint.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_spin = Node3D.new()
 	_spin.position.y = 0.6 * size
@@ -72,54 +66,93 @@ func _build(color: Color) -> void:
 	_figure = Node3D.new()
 	_figure.position.y = -0.6
 	_spin.add_child(_figure)
-	var torso: CapsuleMesh = CapsuleMesh.new()
-	torso.radius = 0.27
-	torso.height = 0.85
-	_part(_figure, torso, color, Vector3(0.0, 1.0, 0.0))
-	var skin: Color = SKIN if fighter.is_hero else GOBLIN_SKIN
-	var head: SphereMesh = SphereMesh.new()
-	head.radius = 0.2
-	head.height = 0.4
-	_part(_figure, head, skin, Vector3(0.0, 1.6, 0.0))
-	_part(_figure, _box(Vector3(0.07, 0.07, 0.12)), skin.darkened(0.2), Vector3(0.0, 1.58, -0.21))
+	_part(_figure, ArtLook.prism(0.30, 0.19, 0.5, 6), color, Vector3(0.0, 1.14, 0.0))
+	_part(_figure, ArtLook.prism(0.21, 0.23, 0.12, 6), ArtLook.color("leather"), Vector3(0.0, 0.86, 0.0))
+	_part(_figure, _box(Vector3(0.1, 0.1, 0.04)), ArtLook.color("steel"), Vector3(0.0, 0.86, -0.22))
+	var skin: Color = _skin()
+	_part(_figure, ArtLook.gem(0.19), skin, Vector3(0.0, 1.6, 0.0))
+	_part(_figure, ArtLook.prism(0.0, 0.045, 0.12, 4), skin.darkened(0.15), Vector3(0.0, 1.57, -0.21)).rotation_degrees.x = -60.0
+	_dress(color)
 	for side: float in [-1.0, 1.0]:
 		if not fighter.is_hero:
-			_part(_figure, _box(Vector3(0.22, 0.07, 0.05)), skin, Vector3(side * 0.26, 1.64, 0.0))
+			_part(_figure, ArtLook.prism(0.0, 0.07, 0.34, 4), skin, Vector3(side * 0.3, 1.66, 0.0)).rotation_degrees.z = -side * 72.0
 		var leg: Node3D = Node3D.new()
 		leg.position = Vector3(side * 0.14, 0.68, 0.0)
 		_figure.add_child(leg)
-		_part(leg, _box(Vector3(0.17, 0.68, 0.2)), color.darkened(0.45), Vector3(0.0, -0.34, 0.0))
+		_part(leg, ArtLook.prism(0.115, 0.075, 0.44, 5), ArtLook.color("ink").lightened(0.12), Vector3(0.0, -0.2, 0.0))
+		_part(leg, ArtLook.prism(0.105, 0.085, 0.28, 5), ArtLook.color("leather"), Vector3(0.0, -0.5, 0.0))
+		_part(leg, _box(Vector3(0.15, 0.1, 0.28)), ArtLook.color("leather").darkened(0.3), Vector3(0.0, -0.63, -0.05))
 		_legs.append(leg)
 	_build_weapon()
 	if fighter.is_hero and fighter.unit.shield() != null:
 		_shield = Node3D.new()
 		_figure.add_child(_shield)
-		_part(_shield, _box(Vector3(0.52, 0.7, 0.07)), STEEL.darkened(0.2), Vector3.ZERO)
-		_part(_shield, _box(Vector3(0.14, 0.14, 0.12)), color, Vector3(0.0, 0.0, -0.03))
+		_part(_shield, _box(Vector3(0.52, 0.7, 0.07)), ArtLook.color("teal"), Vector3.ZERO)
+		_part(_shield, _box(Vector3(0.6, 0.1, 0.09)), ArtLook.color("steel"), Vector3.ZERO)
+		_part(_shield, _box(Vector3(0.16, 0.16, 0.12)), ArtLook.color("cream"), Vector3(0.0, 0.0, -0.03))
+
+
+func _skin() -> Color:
+	return ArtLook.color("cream" if fighter.is_hero else "goblin")
+
+
+## What makes it more than a dummy: the hero's spiky hair, scarf and ragged coat; a goblin's bone
+## mask and torn cloth.
+func _dress(color: Color) -> void:
+	if fighter.is_hero:
+		var hair: Color = ArtLook.color("ink").lerp(ArtLook.color("leather"), 0.3)
+		_part(_figure, ArtLook.gem(0.2, 6), hair, Vector3(0.0, 1.67, 0.045))
+		for spike: Array in [[0.0, 1.86, 0.02, -15.0, 0.0], [-0.13, 1.8, 0.06, 10.0, 38.0], [0.13, 1.8, 0.06, 10.0, -38.0],
+				[0.0, 1.76, 0.2, 70.0, 0.0], [-0.12, 1.64, 0.19, 95.0, 25.0], [0.12, 1.64, 0.19, 95.0, -25.0],
+				[-0.1, 1.76, -0.14, -100.0, 18.0], [0.08, 1.78, -0.14, -110.0, -14.0]]:
+			_part(_figure, ArtLook.prism(0.0, 0.085, 0.26, 4), hair, Vector3(spike[0] as float, spike[1] as float, spike[2] as float)) \
+				.rotation_degrees = Vector3(spike[3] as float, 0.0, spike[4] as float)
+		for side: float in [-1.0, 1.0]:
+			_part(_figure, _box(Vector3(0.07, 0.055, 0.02)), ArtLook.color("cloud"), Vector3(side * 0.075, 1.625, -0.175))
+			_part(_figure, _box(Vector3(0.032, 0.055, 0.02)), ArtLook.color("ink"), Vector3(side * 0.07, 1.625, -0.182))
+			_part(_figure, _box(Vector3(0.09, 0.02, 0.03)), hair, Vector3(side * 0.075, 1.67, -0.18)).rotation_degrees.z = side * 14.0
+		_part(_figure, ArtLook.prism(0.17, 0.27, 0.15, 7), ArtLook.color("teal"), Vector3(0.0, 1.41, 0.0))
+	else:
+		_part(_figure, _box(Vector3(0.2, 0.15, 0.05)), ArtLook.color("bone"), Vector3(0.0, 1.65, -0.17)).rotation_degrees.x = -8.0
+		for side: float in [-1.0, 1.0]:
+			_part(_figure, _box(Vector3(0.05, 0.035, 0.03)), ArtLook.color("red"), Vector3(side * 0.05, 1.66, -0.19)).rotation_degrees.z = side * 20.0
+		for side: float in [-1.0, 1.0]:
+			_part(_figure, ArtLook.prism(0.0, 0.1, 0.3, 4), ArtLook.color("bone"), Vector3(side * 0.31, 1.4, 0.0)).rotation_degrees.z = -side * 40.0
+	# Strips of cloth from the belt, each a different length, open at the front.
+	var strips: int = 7 if fighter.is_hero else 4
+	var reach: float = 0.62 if fighter.is_hero else 0.3
+	for i: int in strips:
+		var angle: float = deg_to_rad(lerpf(-120.0, 120.0, float(i) / (strips - 1)))
+		var long: float = reach * (0.8 + 0.2 * ((i * 3) % 4) / 2.0)
+		var strip: MeshInstance3D = _part(_figure, ArtLook.prism(0.11, 0.0, long, 4), color, Vector3(sin(angle) * 0.25, 0.84 - long / 2.0, cos(angle) * 0.25))
+		strip.rotation = Vector3(-0.28, angle, 0.0)
+		strip.scale.z = 0.3
 
 
 ## The arm, what it holds and the hitbox along it.
 func _build_weapon() -> void:
 	_arm = Node3D.new()
 	_figure.add_child(_arm)
-	_part(_arm, _box(Vector3(0.13, 0.13, 0.5)), SKIN if fighter.is_hero else GOBLIN_SKIN, Vector3(0.0, 0.0, -0.22))
+	_part(_arm, _box(Vector3(0.13, 0.13, 0.5)), _skin(), Vector3(0.0, 0.0, -0.22))
+	_part(_arm, _box(Vector3(0.17, 0.17, 0.22)), ArtLook.color("leather"), Vector3(0.0, 0.0, -0.3))
+	var steel: Color = ArtLook.color("steel")
+	var wood: Color = ArtLook.color("leather")
 	var kind: String = str((fighter.style.get("attacks", [""]) as Array)[0])
 	var length: float = fighter.weapon_length() if fighter.is_hero else 0.7
-	var metal: MeshInstance3D
+	var first: int = _meshes.size()
 	if kind == "thrust":
 		length = 1.5
-		_part(_arm, _box(Vector3(0.05, 0.05, length)), WOOD, Vector3(0.0, 0.0, -0.1 - length / 2.0))
-		metal = _part(_arm, _box(Vector3(0.12, 0.03, 0.3)), STEEL, Vector3(0.0, 0.0, -0.1 - length))
+		_part(_arm, _box(Vector3(0.05, 0.05, length)), wood, Vector3(0.0, 0.0, -0.1 - length / 2.0))
+		_part(_arm, _box(Vector3(0.12, 0.03, 0.3)), steel, Vector3(0.0, 0.0, -0.1 - length))
 	elif kind == "smash":
 		length = 1.15
-		_part(_arm, _box(Vector3(0.08, 0.08, length)), WOOD, Vector3(0.0, 0.0, -0.3 - length / 2.0))
-		metal = _part(_arm, _box(Vector3(0.3, 0.3, 0.42)), STEEL.darkened(0.35), Vector3(0.0, 0.0, -0.25 - length))
+		_part(_arm, _box(Vector3(0.08, 0.08, length)), wood, Vector3(0.0, 0.0, -0.3 - length / 2.0))
+		_part(_arm, _box(Vector3(0.3, 0.3, 0.42)), steel.darkened(0.35), Vector3(0.0, 0.0, -0.25 - length))
 	else:
-		metal = _part(_arm, _box(Vector3(0.035, 0.09, length)), STEEL, Vector3(0.0, 0.0, -0.48 - length / 2.0))
-		_part(_arm, _box(Vector3(0.24, 0.06, 0.05)), WOOD, Vector3(0.0, 0.0, -0.48))
-	_blade_paint = metal.material_override as StandardMaterial3D
-	_blade_color = _blade_paint.albedo_color
-	_blade_paint.emission = WARNING
+		_part(_arm, _box(Vector3(0.035, 0.09, length)), steel, Vector3(0.0, 0.0, -0.48 - length / 2.0))
+		_part(_arm, _box(Vector3(0.24, 0.06, 0.05)), wood, Vector3(0.0, 0.0, -0.48))
+	for part: MeshInstance3D in _meshes.slice(first):
+		_weapon_paints.append(part.material_override as ShaderMaterial)
 	hitbox = Area3D.new()
 	hitbox.collision_layer = 0
 	hitbox.collision_mask = ENEMY_LAYER if fighter.is_hero else HERO_LAYER
@@ -138,17 +171,10 @@ func _box(box_size: Vector3) -> BoxMesh:
 	return mesh
 
 
-func _paint(color: Color) -> StandardMaterial3D:
-	var paint: StandardMaterial3D = StandardMaterial3D.new()
-	paint.albedo_color = color
-	paint.roughness = 0.7
-	return paint
-
-
 func _part(parent: Node3D, mesh: Mesh, color: Color, at: Vector3) -> MeshInstance3D:
 	var part: MeshInstance3D = MeshInstance3D.new()
 	part.mesh = mesh
-	part.material_override = _paint(color)
+	part.material_override = ArtLook.paint(color, 0.45, 5.0)
 	part.position = at
 	parent.add_child(part)
 	_meshes.append(part)
@@ -312,8 +338,7 @@ func _pose_arm(delta: float) -> void:
 				_arm_pose = ends[1].lerp(REST, smoothstep(0.35, 1.0, share))
 	_arm.rotation_degrees = Vector3(_arm_pose.x, _arm_pose.y, 0.0)
 	_arm.position = SHOULDER + Vector3(0.0, 0.0, -_arm_pose.z)
-	# Enemy weapons glow hotter as they wind up: your warning.
+	# Enemy weapons glow brighter as they wind up: your warning.
 	if not fighter.is_hero:
-		_blade_paint.albedo_color = _blade_color.lerp(WARNING, glow)
-		_blade_paint.emission_enabled = glow > 0.05
-		_blade_paint.emission_energy_multiplier = glow
+		for paint: ShaderMaterial in _weapon_paints:
+			paint.set_shader_parameter("glow", glow)

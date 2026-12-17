@@ -1,0 +1,12 @@
+{
+  "_note": "The game's art palette, taken from Colin's reference pictures. Everything in the 3D look is coloured from here.",
+  "COLORS": {
+    "teal": "#5894ae", "slate_blue": "#4b5c81", "cream": "#eac1ac", "dusty_rose": "#9d7576",
+    "red": "#e4343a", "magenta": "#ab3a5e", "purple": "#924390", "plum": "#5a3b70",
+    "ink": "#2e1f33", "slate": "#484b6a",
+    "sky_top": "#1f6fd0", "sky_low": "#8fc4f2", "cloud": "#fff3ec", "beam": "#ff6fd8",
+    "sun": "#ffe2b8", "shadow": "#6a64ae", "rim": "#ffb3d9",
+    "stone": "#8d7fae", "ground": "#d9a98c", "ground_line": "#b9846f", "grass": "#d8a83c",
+    "steel": "#c9d3e6", "leather": "#8a5636", "goblin": "#7fae4a", "bone": "#efe6dc", "warning": "#ff2bb4"
+  }
+}
