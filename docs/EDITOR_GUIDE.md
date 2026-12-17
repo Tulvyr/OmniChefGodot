@@ -246,11 +246,18 @@ are in `data/`, the rules code in `systems/`, and what you see in `scenes/`. Its
 
   | File | What's in it |
   |---|---|
-  | `constants.json` | stats, levels, HP and damage formulas, class stat weights, where Leadership can roll |
+  | `constants.json` | stats, levels, HP and damage formulas, where Leadership can roll |
   | `items.json` and `rpg_tables.json` | gear: names, damage, armour, prices, rarity odds, gear perks |
   | `enemies.json` | the eight enemy types and their stat weights |
   | `consumables.json` and `loot.json` | potions and what enemies drop |
-  | `class_passives.json` | each class's passive |
+  | `class_path/classes.json` | the 18 classes: discipline, resource and the stats their gear favours |
+  | `class_path/` (the other files) | level gates, disciplines, subclasses, Exotics, Class Signatures, Path Ultimates and Class Ultimates |
+  | `class_passives.json` | the old passives, kept only until the Class Signatures have rules |
+  | `true_words.json` | how a spoken True Word spell is read and priced (copied from the Python game, so it's best left alone) |
+
+- The class path files are checked when the game starts and by the tests in `tests/character`. A wrong
+  id or a missing field shows as a red error in the **Output** panel that names the entry. Don't
+  change an `id` once it's in use; change the `name` instead.
 
 - Run the tests after changing numbers (see section 6). A few tests check numbers against the Python
   game, so a deliberate balance change can make one fail; tell Claude and it updates the test.

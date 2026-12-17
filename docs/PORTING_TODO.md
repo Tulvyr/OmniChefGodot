@@ -177,8 +177,9 @@ building it:
   reach the next tile (`SUPPORT_RANGE`). Sweep hits every opponent in weapon reach.
 - A bound unit can't move as well as not attacking or fleeing. Struggling is a simple stand-in
   (the binding weakens by the better of Strength and Will) until True Words arrive in step 3b.
+  (Now the real rule: see step 3b.)
 - True Words hooks are in place but unused: barrier, binding, invisible, stunned, and a hook where
-  spell upkeep will tick each turn.
+  spell upkeep will tick each turn. (Barrier, binding and upkeep are in use since step 3b, part 1.)
 - Dead and fled units leave the map, so their tiles free up.
 - Injuries: party members at 0 HP when the battle ends are listed as injured. Champion wounds
   will hook onto that later.
@@ -190,8 +191,64 @@ building it:
 
 ### Step 3b: True Words magic
 
-- [ ] True Words magic: casting, skill books and unique effects (about 280 KB of Python). Moved out of
-      step 1 so the 12x12 test fight comes sooner; it uses weapons, skills, techniques and potions.
+True Words magic: casting, skill books and unique effects (about 280 KB of Python). Moved out of
+step 1 so the 12x12 test fight comes sooner. Built together with the class redesign (below).
+
+- [x] Read a spoken phrase as a spell: its words, effects, delivery, reach, duration, power and mana
+      cost. 260 phrases give the same results as the Python engine.
+- [x] One casting pipeline (`systems/true_words/spell_casting.gd`) with three places where an Exotic
+      can change a spell: before pricing, before it lands, and afterwards (`spell_modifier.gd`).
+- [x] Characters know True Words, and any class can cast the ones it knows.
+- [x] Casting in the 12x12 battle: damage, healing, barriers and bindings, with upkeep, time limits
+      and the real struggle rule.
+- [ ] The other effects: control, perception, movement, transformation, creation, manifestation,
+      mind, time, fate, space and utility. Until then those spells are refused and cost nothing.
+- [ ] Cones, bursts, rings and walls as shapes on the hex grid.
+- [ ] A Cast button on the battle screen, and spells for the battle AI.
+- [ ] Skill books: learning words, the limits on lineages, casting formulas, and books in loot.
+- [ ] Unique effects (including invisibility).
+- [ ] Casting in army battles and outside battle.
+
+**Part 1 done (2026-12-17).** Choices made while building it:
+- Reach follows the delivery: a "self" spell only reaches you, a touch the next tile, and everything
+  else 4 tiles with line of sight. Spells can't be dodged, blocked or parried.
+- Barriers and bindings don't stack; the stronger one stays.
+- Barriers and bindings end when their caster falls or flees.
+- Only barriers and bindings last. A "sustained" damage or healing spell happens once, with no upkeep.
+- Every spell scales with Intellect until skill books bring their own formulas.
+- Words are learned without limits until skill books arrive.
+- Only Arcane and Spiritual Exotics can change spells. No Exotic has its real rules yet.
+
+### Class redesign
+
+The plan and the design record are in `docs/class_redesign/`. Phases 1 to 3 go with step 3b.
+
+- [x] Data files for disciplines, classes, subclasses, Exotics, Class Signatures, Path Ultimates and
+      Class Ultimates (`data/rpg/class_path/`), with a validator that runs at startup and in the tests.
+- [x] Characters follow a class path (`ClassPath`) with level gates at 1, 5, 10, 20, 30 and up to 90.
+      Journeyman, Ranger and Rogue are gone as classes; Rogue is still an enemy type.
+- [x] Old saves are refused with a clear message.
+- [x] Exotic hooks in the True Words pipeline (step 3b).
+- [ ] Review the 20 subclass and Exotic pairs the validator lists, and write the 57 Path Ultimates.
+- [ ] Real rules for the 18 Class Signatures. Then delete `data/rpg/class_passives.json`: it holds the
+      old passives as temporary stand-ins, because three battle rules still rest on them.
+- [ ] Rules for subclasses, Exotics, Path Ultimates and Class Ultimates, with their resources.
+- [ ] Reactions, including opportunity reactions, on the 12x12 grid.
+- [ ] Designs and rules for the Artifact to Divine tiers (refused as "not in the game yet").
+- [ ] A screen for choosing a class path.
+- [ ] Teach the battle AI about the new abilities.
+- [ ] Update `data/champions/champion_character_generation.json`, which still uses old class names
+      (with step 8).
+
+**Done so far (2026-12-17), 341 gdUnit4 tests passing.** Choices made while building it:
+- The design record has 32 Exotics; the plan says 33. The data follows the record.
+- Mechanic tags are a first draft. So are the Class Signatures and Class Ultimates, which have no
+  battle rules yet. All 57 Path Ultimates are placeholders.
+- Scout uses the old Ranger's Keen Eye as its stand-in passive, and the average of Ranger's and
+  Rogue's gear weights. Quick Study and Envenomed Blades are gone.
+- Choices on the path are permanent; changing your mind (respec) is an open question.
+- Picking a class settles the discipline. An Exotic doesn't need a subclass first.
+- Test-fight heroes and trained commanders get their class directly, even below level 10.
 
 ### Step 4: Armies and army combat on 26×26
 
@@ -501,7 +558,7 @@ sorted by area:
 
 | Folder | What goes there |
 |---|---|
-| `data/rpg/` | Classes, items, enemies, gear perks, consumables, RPG tables, True Words |
+| `data/rpg/` | Class path, items, enemies, gear perks, consumables, RPG tables, True Words |
 | `data/army/` | Troops, troop lineages and progression, army and combat rules, warfare |
 | `data/world/` | World generation, biomes and terrain, travel, flight, world events |
 | `data/town/` | Buildings, districts, resources, materials, processing, population, economy, upkeep, research, town levels, outposts |
