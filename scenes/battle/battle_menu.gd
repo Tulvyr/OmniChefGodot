@@ -6,6 +6,7 @@ extends Control
 const PARTY_SCENE: String = "res://scenes/battle/party_battle.tscn"
 const ARMY_SCENE: String = "res://scenes/battle/army_battle.tscn"
 const WORLD_SCENE: String = "res://scenes/world/world_map.tscn"
+const GEAR_SCENE: String = "res://scenes/character/gear_test.tscn"
 
 var _size_choice: OptionButton
 
@@ -54,6 +55,13 @@ func _ready() -> void:
 	sheet.custom_minimum_size = Vector2(360, 40)
 	sheet.pressed.connect(_open_sheet)
 	column.add_child(sheet)
+	var gear: Button = Button.new()
+	gear.name = "GearButton"
+	gear.text = "Gear test (3D model)"
+	gear.custom_minimum_size = Vector2(360, 40)
+	gear.tooltip_text = "The test hero's 3D model: put on and take off gear and watch it walk."
+	gear.pressed.connect(_open.bind(GEAR_SCENE))
+	column.add_child(gear)
 
 
 func _open_sheet() -> void:

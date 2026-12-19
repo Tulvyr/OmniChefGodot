@@ -1,0 +1,19 @@
+{
+  "_about": "3D models for characters and the gear they wear. ITEM_MODELS maps an item name to its model; items without one show nothing. HIDE_BODY_PARTS lists the base body parts hidden while a slot holds an item that has a model, so skin can't poke through. GEAR_TEST_ITEMS are put in the test hero's bag by 'Gear test (3D model)' in the test menu.",
+  "BASE_MODEL": "res://assets/characters/male_base/MaleBase_Animated.glb",
+  "SKELETON_PATH": "MaleRig/Skeleton3D",
+  "BODY_PARTS": ["MaleArms", "MaleBody", "MaleFeet", "MaleHands", "MaleHead", "MaleLegs"],
+  "ITEM_MODELS": {
+    "Common Shirt": "res://assets/gear/chest/CommonShirt.glb"
+  },
+  "HIDE_BODY_PARTS": {
+    "chest": ["MaleBody"],
+    "pants": ["MaleLegs"],
+    "gloves": ["MaleHands"],
+    "shoes": ["MaleFeet"]
+  },
+  "GEAR_TEST_ITEMS": [
+    {"name": "Common Shirt", "slot": "chest", "armor_type": "cloth", "armor": 1, "quality": "Common",
+     "description": "A plain linen shirt."}
+  ]
+}
